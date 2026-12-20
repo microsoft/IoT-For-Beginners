@@ -1,10 +1,10 @@
 # Ajouter un capteur - Wio Terminal
 
-Dans cette partie de la leçon, vous allez utiliser le capteur de lumière intégré à votre Wio Terminal.
+Dans cette partie de la leçon, vous utiliserez le capteur de lumière de votre Wio Terminal.
 
 ## Matériel
 
-Le capteur utilisé dans cette leçon est un **capteur de lumière** qui utilise une [photodiode](https://wikipedia.org/wiki/Photodiode) pour convertir la lumière en signal électrique. Il s'agit d'un capteur analogique qui envoie une valeur entière entre 0 et 1 023, indiquant une quantité relative de lumière qui ne correspond à aucune unité de mesure standard comme le [lux](https://wikipedia.org/wiki/Lux).
+Le capteur utilisé dans cette leçon est un **capteur de lumière** qui utilise une [photodiode](https://wikipedia.org/wiki/Photodiode) pour convertir la lumière en signal électrique. Il s'agit d'un capteur analogique qui envoie une valeur entière comprise entre 0 et 1 023 indiquant une quantité relative de lumière, sans correspondre à aucune unité de mesure standard telle que [lux](https://wikipedia.org/wiki/Lux).
 
 Le capteur de lumière est intégré au Wio Terminal et est visible à travers la fenêtre en plastique transparent à l'arrière.
 
@@ -18,9 +18,9 @@ L'appareil peut maintenant être programmé pour utiliser le capteur de lumière
 
 Programmez l'appareil.
 
-1. Ouvrez le projet de veilleuse dans VS Code que vous avez créé dans la partie précédente de cet exercice.
+1. Ouvrez dans VS Code le projet de veilleuse que vous avez créé dans la partie précédente de cette activité
 
-1. Ajoutez la ligne suivante à la fin de la fonction `setup` :
+1. Ajoutez la ligne suivante en bas de la `setup` fonction :
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
@@ -28,11 +28,11 @@ Programmez l'appareil.
 
     Cette ligne configure les broches utilisées pour communiquer avec le matériel du capteur.
 
-    La broche `WIO_LIGHT` correspond au numéro de la broche GPIO connectée au capteur de lumière intégré. Cette broche est définie comme `INPUT`, ce qui signifie qu'elle est connectée à un capteur et que des données seront lues à partir de cette broche.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Supprimez le contenu de la fonction `loop`.
+1. Supprimez le contenu de la `loop` fonction.
 
-1. Ajoutez le code suivant à la fonction `loop`, désormais vide.
+1. Ajoutez le code suivant à la `loop` fonction désormais vide.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Programmez l'appareil.
     Serial.println(light);
     ```
 
-    Ce code lit une valeur analogique à partir de la broche `WIO_LIGHT`. Cela permet de récupérer une valeur entre 0 et 1 023 provenant du capteur de lumière intégré. Cette valeur est ensuite envoyée au port série, ce qui vous permet de la lire dans le moniteur série lorsque ce code est exécuté. `Serial.print` écrit le texte sans ajouter de saut de ligne à la fin, donc chaque ligne commencera par `Light value:` et se terminera par la valeur réelle de la lumière.
+    Ce code lit une valeur analogique depuis la `WIO_LIGHT` broche. Il lit une valeur comprise entre 0 et 1 023 provenant du capteur de lumière intégré. Cette valeur est ensuite envoyée au port série afin que vous puissiez la lire dans le moniteur série pendant l'exécution de ce code. `Serial.print` écrit le texte sans saut de ligne à la fin : chaque ligne commencera donc par `Light value:` et se terminera par la valeur réelle de luminosité.
 
-1. Ajoutez un petit délai d'une seconde (1 000 ms) à la fin de la fonction `loop`, car les niveaux de lumière n'ont pas besoin d'être vérifiés en continu. Un délai réduit la consommation d'énergie de l'appareil.
+1. Ajoutez un court délai d'une seconde (1 000 ms) à la fin de la `loop` car il n'est pas nécessaire de vérifier les niveaux de luminosité en continu. Un délai réduit la consommation électrique de l'appareil.
 
     ```cpp
     delay(1000);
     ```
 
-1. Reconnectez le Wio Terminal à votre ordinateur et téléchargez le nouveau code comme vous l'avez fait précédemment.
+1. Reconnectez le Wio Terminal à votre ordinateur et téléversez le nouveau code comme précédemment.
 
-1. Connectez le moniteur série. Les valeurs de lumière seront affichées dans le terminal. Couvrez et découvrez le capteur de lumière à l'arrière du Wio Terminal, et les valeurs changeront.
+1. Connectez le moniteur série. Les valeurs de luminosité s'afficheront dans le terminal. Couvrez puis découvrez le capteur de lumière à l'arrière du Wio Terminal : les valeurs changeront.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,9 +68,13 @@ Programmez l'appareil.
     Light value: 344
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> 💁 Vous trouverez ce code dans le dossier [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) .
 
-😀 Ajouter un capteur à votre programme de veilleuse a été un succès !
+😀 L'ajout d'un capteur à votre programme de veilleuse a réussi!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

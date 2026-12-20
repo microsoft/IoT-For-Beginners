@@ -1,16 +1,20 @@
-# Enquêter sur un projet IoT
+# Étudier un projet IoT
 
-## Instructions
+## Consignes
 
-De nombreux projets IoT, à grande et petite échelle, sont déployés dans le monde entier, allant des fermes intelligentes aux villes intelligentes, en passant par la surveillance de la santé, le transport et l'utilisation des espaces publics.
+De nombreux projets IoT, de grande ou de petite envergure, sont déployés dans le monde entier : des fermes intelligentes aux villes intelligentes, en passant par le suivi des soins de santé, les transports et l’utilisation des espaces publics.
 
-Recherchez sur le web les détails d'un projet qui vous intéresse, idéalement un projet proche de chez vous. Expliquez les avantages et les inconvénients du projet, tels que les bénéfices qu'il apporte, les problèmes qu'il engendre et la manière dont la vie privée est prise en compte.
+Recherchez sur le Web des informations sur un projet qui vous intéresse, idéalement un projet situé près de chez vous. Expliquez les avantages et les inconvénients du projet, notamment les bénéfices qu’il apporte, les problèmes qu’il entraîne et la manière dont la protection de la vie privée est prise en compte.
 
-## Grille d'évaluation
+## Barème
 
-| Critères | Exemplaire | Adéquat | À améliorer |
-| -------- | ---------- | ------- | ----------- |
-| Expliquer les avantages et les inconvénients | A donné une explication claire des avantages et des inconvénients du projet | A donné une explication succincte des avantages et des inconvénients | N'a pas expliqué les avantages ou les inconvénients |
+| Critères | Excellent | Satisfaisant | À améliorer |
+| -------- | --------- | -------- | ----------------- |
+| Expliquer les avantages et les inconvénients | A expliqué clairement les avantages et les inconvénients du projet | A brièvement expliqué les avantages et les inconvénients | N’a expliqué ni les avantages ni les inconvénients |
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

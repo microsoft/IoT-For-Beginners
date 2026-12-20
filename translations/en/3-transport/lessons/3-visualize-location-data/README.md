@@ -4,7 +4,7 @@
 
 > Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click the image for a larger version.
 
-This video provides an introduction to Azure Maps with IoT, a service that will be explored in this lesson.
+This video gives an overview of Azure Maps with IoT, a service that will be covered in this lesson.
 
 [![Azure Maps - The Microsoft Azure Enterprise Location Platform](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
@@ -16,24 +16,24 @@ This video provides an introduction to Azure Maps with IoT, a service that will 
 
 ## Introduction
 
-In the previous lesson, you learned how to collect GPS data from your sensors and save it to the cloud in a storage container using serverless code. Now, you'll learn how to visualize those data points on an Azure map. You'll discover how to create a map on a web page, understand the GeoJSON data format, and use it to plot all the captured GPS points on your map.
+In the last lesson you learned how to get GPS data from your sensors to save to the cloud in a storage container using serverless code. Now you will discover how to visualize those points on an Azure map. You will learn how to create a map on a web page, learn about the GeoJSON data format and how to use it to plot all the captured GPS points on your map.
 
-In this lesson, we’ll cover:
+In this lesson we'll cover:
 
-* [What is data visualization](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Map services](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Create an Azure Maps resource](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Show a map on a web page](../../../../../3-transport/lessons/3-visualize-location-data)
-* [The GeoJSON format](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Plot GPS data on a Map using GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [What is data visualization](#what-is-data-visualization)
+* [Map services](#map-services)
+* [Create an Azure Maps resource](#create-an-azure-maps-resource)
+* [Show a map on a web page](#show-a-map-on-a-web-page)
+* [The GeoJSON format](#the-geojson-format)
+* [Plot GPS data on a Map using GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 This lesson involves a small amount of HTML and JavaScript. If you'd like to learn more about web development using HTML and JavaScript, check out [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 This lesson will involve a small amount of HTML and JavaScript. If you would like to learn more about web development using HTML and JavaScript, check out [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## What is data visualization
 
-Data visualization is the process of representing data in ways that make it easier for humans to understand. While it's often associated with charts and graphs, it encompasses any method of visually representing data to help people not only comprehend it better but also make informed decisions.
+Data visualization, as the name suggests, is about visualizing data in ways that make it easier for humans to understand. It is usually associated with charts and graphs, but is any way of pictorially representing data to help humans to not only understand the data better, but help them make decisions.
 
-For example, in the farm project, you collected soil moisture readings. A table of soil moisture data recorded hourly on June 1, 2021, might look like this:
+Taking a simple example - back in the farm project you captured soil moisture settings. A table of soil moisture data captured every hour for the 1st June 2021 might be something like the following:
 
 | Date             | Reading |
 | ---------------- | ------: |
@@ -62,47 +62,47 @@ For example, in the farm project, you collected soil moisture readings. A table 
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-For a human, interpreting this data can be challenging—it’s just a wall of numbers. To make it more comprehensible, you could plot it on a line chart:
+As a human, understanding that data can be hard. It's a wall of numbers without any meaning. As a first step to visualizing this data, it can be plotted on a line chart:
 
 ![A line chart of the above data](../../../../../translated_images/en/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-This visualization can be further improved by adding a line to indicate when the automated watering system was activated at a soil moisture reading of 450:
+This can be further enhanced by adding a line to indicate when the automated watering system was turned on at a soil moisture reading of 450:
 
 ![A line chart of soil moisture with a line at 450](../../../../../translated_images/en/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-This chart quickly conveys not only the soil moisture levels but also the points where the watering system was triggered.
+This chart shows very quickly not only what the soil moisture levels were, but the points where the watering system was turned on.
 
-Charts are just one way to visualize data. IoT devices that monitor weather conditions might use web or mobile apps to display weather data with symbols, such as a cloud for cloudy days or a rain cloud for rainy days. There are countless ways to visualize data—some serious, others more playful.
+Charts are not the only tool to visualize data. IoT devices that track weather can have web apps or mobile apps that visualize weather conditions using symbols, such as a cloud symbol for cloudy days, a rain cloud for rainy days and so on. There are a huge number of ways to visualize data, many serious, some fun.
 
-✅ Think about the ways you've seen data visualized. Which methods were the clearest and helped you make decisions the fastest?
+✅ Think about ways you've seen data visualized. Which methods have been the clearest and have allowed you to make decisions fastest?
 
-The best visualizations enable humans to make decisions quickly. For instance, a wall of gauges showing various readings from industrial machinery can be overwhelming, but a flashing red light when something goes wrong allows a person to act immediately. Sometimes, the simplest visualization—like a flashing light—is the most effective.
+The best visualizations allow humans to humans to make decisions quickly. For example, having a wall of gauges showing all manner of readings from industrial machinery is hard to process, but a flashing red light when something goes wrong allows a human to make a decision. Sometimes the best visualization is a flashing light!
 
-When working with GPS data, the clearest visualization is often plotting the data on a map. For example, a map showing delivery trucks can help workers at a processing plant anticipate when trucks will arrive. If the map also provides information about the trucks' contents, workers can plan accordingly—e.g., preparing space in a fridge for an incoming refrigerated truck.
+When working with GPS data, the clearest visualization can be to plot the data on a map. A map showing delivery trucks for example, can help workers at a processing plant see when trucks will arrive. If this map shows more that just pictures of trucks at their current locations, but gives an idea of the contents of a truck, then the workers at the plant can plan accordingly - if they see a refrigerated truck close by they know to prepare space in a fridge.
 
 ## Map services
 
-Working with maps is an exciting challenge, and there are many options to choose from, such as Bing Maps, Leaflet, Open Street Maps, and Google Maps. In this lesson, you'll learn about [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) and how it can display your GPS data.
+Working with maps is an interesting exercise, and there are many to choose from such as Bing Maps, Leaflet, Open Street Maps, and Google Maps. In this lesson, you will learn about [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) and how they can display your GPS data.
 
 ![The Azure Maps logo](../../../../../translated_images/en/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps is "a collection of geospatial services and SDKs that use fresh mapping data to provide geographic context to web and mobile applications." It offers developers tools to create interactive maps with features like recommended traffic routes, traffic incident information, indoor navigation, search capabilities, elevation data, weather services, and more.
+Azure Maps is "a collection of geospatial services and SDKs that use fresh mapping data to provide geographic context to web and mobile applications." Developers are provided with tools to create beautiful, interactive maps that can do things like provide recommended traffic routes, give information about traffic incidents, indoor navigation, search capabilities, elevation information, weather services and more.
 
-✅ Try out some [mapping code samples](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Experiment with some [mapping code samples](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Azure Maps allows you to display maps in various styles, such as blank canvases, tiles, satellite images, satellite images with roads, grayscale maps, shaded relief maps for elevation, night view maps, and high-contrast maps. You can integrate real-time updates into your maps using [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). You can also customize the behavior and appearance of your maps by enabling controls for interactions like pinch, drag, and click. To further customize the look, you can add layers such as bubbles, lines, polygons, heat maps, and more. The choice of map style depends on the SDK you use.
+You can display the maps as a blank canvas, tiles, satellite images, satellite images with roads superimposed, various types of grayscale maps, maps with shaded relief to show elevation, night view maps, and a high contrast map. You can get real-time updates on your maps by integrating them with [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). You can control the behavior and look of your maps by enabling various controls to allow the map to react to events like pinch, drag, and click. To control the look of your map, you can add layers that include bubbles, lines, polygons, heat maps, and more. Which style of map you implement depends on your choice of SDK.
 
-You can access Azure Maps APIs through its [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), its [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), or its [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android) for mobile apps.
+You can access Azure Maps APIs by leveraging its [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), its [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), or, if you are building a mobile app, its [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-In this lesson, you'll use the Web SDK to draw a map and display the GPS path of your sensor.
+In this lesson, you will use the web SDK to draw a map and display your sensor's GPS location's path.
 
 ## Create an Azure Maps resource
 
-The first step is to create an Azure Maps account.
+Your first step is to create an Azure Maps account.
 
 ### Task - create an Azure Maps resource
 
-1. Run the following command in your Terminal or Command Prompt to create an Azure Maps resource in your `gps-sensor` resource group:
+1. Run the following command from your Terminal or Command Prompt to create an Azure Maps resource in your `gps-sensor` resource group:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ The first step is to create an Azure Maps account.
                            --sku S1
     ```
 
-    This will create an Azure Maps resource called `gps-sensor`. The `S1` tier is a paid tier that includes a variety of features, with a generous number of free calls.
+    This will create an Azure Maps resource called `gps-sensor`. The tier being used is `S1`, which is a paid tier that includes a range of features, but with a generous amount of calls for free.
 
-    > 💁 To learn about the cost of using Azure Maps, visit the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-2. You'll need an API key for the maps resource. Use the following command to retrieve this key:
+1. You will need an API key for the maps resource. Use the following command to get this key:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ The first step is to create an Azure Maps account.
                               --output table
     ```
 
-    Copy the `PrimaryKey` value.
+    Take a copy of the `PrimaryKey` value.
 
 ## Show a map on a web page
 
-Next, you'll display your map on a web page. For simplicity, we'll use a single `html` file for this small web app. In a production or team environment, your web app will likely have more components.
+Now you can take the next step which is to display your map on a web page. We will use just one `html` file for your small web app; keep in mind that in a production or team environment, your web app will most likely have more moving parts!
 
 ### Task - show a map on a web page
 
-1. Create a file called `index.html` in a folder on your local computer. Add HTML markup to hold a map:
+1. Create a file called index.html in a folder somewhere on your local computer. Add HTML markup to hold a map:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Next, you'll display your map on a web page. For simplicity, we'll use a single 
     </html>
     ```
 
-    The map will load in the `myMap` `div`. A few styles ensure it spans the width and height of the page.
+    The map will load in the `myMap` `div`.  A few styles allow it to span the width and height of the page.
 
-    > 🎓 A `div` is a section of a web page that can be named and styled.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-2. Under the opening `<head>` tag, add an external style sheet to control the map display and an external script from the Web SDK to manage its behavior:
+1. Under the opening `<head>` tag, add an external style sheet to control the map display, and an external script from the Web SDK to manage its behavior:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    This style sheet defines how the map looks, and the script file contains code to load the map. Adding this code is similar to including C++ header files or importing Python modules.
+    This style sheet contains the settings for how the map looks, and the script file contains code to load the map. Adding this code is similar to including C++ header files or importing Python modules.
 
-3. Below that script, add a script block to initialize the map:
+1. Under that script, add a script block to launch the map.
 
     ```javascript
     <script type='text/javascript'>
@@ -183,19 +183,19 @@ Next, you'll display your map on a web page. For simplicity, we'll use a single 
 
     Replace `<subscription_key>` with the API key for your Azure Maps account.
 
-    If you open your `index.html` file in a web browser, you should see a map centered on the Seattle area.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
     ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/en/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Experiment with the zoom and center parameters to adjust your map display. You can use different coordinates corresponding to your data's latitude and longitude to re-center the map.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 A better way to work with web apps locally is to install [http-server](https://www.npmjs.com/package/http-server). You'll need [node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) installed to use this tool. Once installed, navigate to your `index.html` file's location and type `http-server`. The web app will open on a local web server at [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 A better way to work with web apps locally is to install [http-server](https://www.npmjs.com/package/http-server). You will need [node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) installed before using this tool. Once those tools are installed, you can navigate to the location of your `index.html` file and type `http-server`. The web app will open on a local webserver [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## The GeoJSON format
 
-Now that your web app displays a map, the next step is to extract GPS data from your storage account and display it as markers on the map. Before doing that, let’s explore the [GeoJSON](https://wikipedia.org/wiki/GeoJSON) format required by Azure Maps.
+Now that you have your web app in place with the map displaying, you need to extract GPS data from your storage account and display it in a layer of markers on top of the map. Before we do that, let's look at the [GeoJSON](https://wikipedia.org/wiki/GeoJSON) format that is required by Azure Maps.
 
-[GeoJSON](https://geojson.org/) is an open standard JSON specification designed to handle geographic data. You can learn about it by testing sample data using [geojson.io](https://geojson.io), which is also a helpful tool for debugging GeoJSON files.
+[GeoJSON](https://geojson.org/) is an open standard JSON specification with special formatting designed to handle geographic-specific data. You can learn about it by testing sample data using [geojson.io](https://geojson.io), which is also a useful tool to debug GeoJSON files.
 
 Sample GeoJSON data looks like this:
 
@@ -217,22 +217,23 @@ Sample GeoJSON data looks like this:
 }
 ```
 
-Key elements include the `Feature` nested within a `FeatureCollection`. Inside, the `geometry` object contains `coordinates` specifying latitude and longitude.
+Of particular interest is the way the data is nested as a `Feature` within a `FeatureCollection`. Within that object can be found `geometry` with the `coordinates` indicating latitude and longitude.
 
-✅ When building your GeoJSON, ensure the order of `latitude` and `longitude` is correct, or your points will appear in the wrong locations! GeoJSON expects coordinates in the order `lon,lat` for points, not `lat,lon`.
+✅ When building your geoJSON, pay attention to the order of `latitude` and `longitude` in the object, or your points will not appear where they should! GeoJSON expects data in the order `lon,lat` for points, not `lat,lon`.
 
-`Geometry` can have different types, such as a single point or a polygon. In this example, it’s a point with two coordinates: longitude and latitude.
-✅ Azure Maps supports standard GeoJSON along with some [enhanced features](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), such as the ability to draw circles and other geometries.
+`Geometry` can have different types, such as a single point or a polygon. In this example, it is a point with two coordinates specified, the longitude, and the latitude.
+
+✅ Azure Maps supports standard GeoJSON plus some [enhanced features](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) including the ability to draw circles and other geometries.
 
 ## Plot GPS data on a Map using GeoJSON
 
-Now you’re ready to use the data stored in the storage account you set up in the previous lesson. As a reminder, the data is stored as multiple files in blob storage, so you’ll need to retrieve and parse these files for Azure Maps to utilize them.
+Now you are ready to consume data from the storage that you built in the previous lesson. As a reminder, it is stored as a number of files in blob storage so you will need to retrieve the files and parse them so that Azure Maps can use the data.
 
-### Task - Configure storage for web page access
+### Task - configure storage to be accessed from a web page
 
-If you attempt to fetch data from your storage, you might notice errors in your browser’s console. This happens because you need to configure [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) permissions on the storage account to allow external web applications to access its data.
+If you make a call to your storage to fetch the data you might be surprised to see errors occurring in your browser's console. That's because you need to set permissions for [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) on this storage to allow external web apps to read its data.
 
-> 🎓 CORS stands for "Cross-Origin Resource Sharing" and typically needs to be explicitly configured in Azure for security purposes. It prevents unauthorized websites from accessing your data.
+> 🎓 CORS stands for "Cross-Origin Resource Sharing" and usually needs to be set explicitly in Azure for security reasons. It stops sites you don't expect from being able to access your data.
 
 1. Run the following command to enable CORS:
 
@@ -246,9 +247,9 @@ If you attempt to fetch data from your storage, you might notice errors in your 
 
     Replace `<storage_name>` with the name of your storage account. Replace `<key1>` with the account key for your storage account.
 
-    This command allows any website (the wildcard `*` means any) to make a *GET* request to retrieve data from your storage account. The `--services b` parameter ensures this setting applies only to blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Task - Load GPS data from storage
+### Task - load the GPS data from storage
 
 1. Replace the entire contents of the `init` function with the following code:
 
@@ -283,13 +284,13 @@ If you attempt to fetch data from your storage, you might notice errors in your 
 
     Replace `<storage_name>` with the name of your storage account. Replace `<subscription_key>` with the API key for your Azure Maps account.
 
-    Here’s what the code does: First, it fetches your GPS data from the blob container using a URL endpoint constructed with your storage account name. This URL retrieves data from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. Instead of returning the blobs themselves, it provides a URL for each blob that can be used to access the blob data.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 You can paste this URL into your browser to view details of all the blobs in your container. Each item will have a `Url` property that you can also open in your browser to see the blob’s contents.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    The code then loads each blob by calling a `loadJSON` function, which you’ll create next. It initializes the map control and adds code to the `ready` event. This event triggers when the map is displayed on the web page.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    During the `ready` event, an Azure Maps data source is created—a container for GeoJSON data that will be populated later. This data source is then used to create a bubble layer, which displays circles on the map centered at each point in the GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
 1. Add the `loadJSON` function to your script block, below the `init` function:
 
@@ -314,9 +315,10 @@ If you attempt to fetch data from your storage, you might notice errors in your 
     }    
     ```
 
-    This function is called by the fetch routine to parse the JSON data and convert it into longitude and latitude coordinates in GeoJSON format. Once parsed, the data is added as a GeoJSON `Feature`. The map will initialize, and small bubbles will appear along the path plotted by your data.
+    This function is called by the fetch routine to parse through the JSON data and convert it to be read as longitude and latitude coordinates as geoJSON.
+    Once parsed, the data is set as part of a geoJSON `Feature`. The map will be initialized and little bubbles will appear around the path your data is plotting:
 
-1. Open the HTML page in your browser. The map will load, retrieve all the GPS data from storage, and plot it on the map.
+1. Load the HTML page in your browser. It will load the map, then load all the GPS data from storage and plot it on the map.
 
     ![A map of Saint Edward State Park near Seattle, with circles showing a path around the edge of the park](../../../../../translated_images/en/map-path.896832e72dc696ff.webp)
 
@@ -326,7 +328,7 @@ If you attempt to fetch data from your storage, you might notice errors in your 
 
 ## 🚀 Challenge
 
-Displaying static data on a map as markers is useful, but can you enhance this web app to add animation? Try showing the path of the markers over time using the timestamped JSON files. Here are [some samples](https://azuremapscodesamples.azurewebsites.net/) demonstrating how to use animation in maps.
+It's nice to be able to display static data on a map as markers. Can you enhance this web app to add animation and show the path of the markers over time, using the timestamped json files? Here are [some samples](https://azuremapscodesamples.azurewebsites.net/) of using animation within maps.
 
 ## Post-lecture quiz
 
@@ -334,16 +336,11 @@ Displaying static data on a map as markers is useful, but can you enhance this w
 
 ## Review & Self Study
 
-Azure Maps is particularly valuable for working with IoT devices.
+Azure Maps is particularly useful for working with IoT devices.
 
-* Explore its applications in the [Azure Maps documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Expand your knowledge of map creation and waypoints with the [Create your first route-finding app with Azure Maps self-guided learning module on Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Research some of the uses in the [Azure Maps documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Deepen your knowledge of map making and waypoints with the [create your first route finding app with Azure Maps self-guided learning module on Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Assignment
 
 [Deploy your app](assignment.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

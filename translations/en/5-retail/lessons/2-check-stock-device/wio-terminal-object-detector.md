@@ -1,46 +1,46 @@
 # Call your object detector from your IoT device - Wio Terminal
 
-Once your object detector has been published, you can use it with your IoT device.
+Once your object detector has been published, it can be used from your IoT device.
 
 ## Copy the image classifier project
 
-Most of your stock detector will be based on the image classifier you created in a previous lesson.
+The majority of your stock detector is the same as the image classifier you created in a previous lesson.
 
-### Task - Copy the image classifier project
+### Task - copy the image classifier project
 
-1. Connect your ArduCam to your Wio Terminal by following the steps in [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Connect your ArduCam your Wio Terminal, following the steps from [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    You might also want to secure the camera in a fixed position, for example, by hanging the cable over a box or can, or attaching the camera to a box with double-sided tape.
+    You might also want to fix the camera in a single position, for example, by hanging the cable over a box or can, or fixing the camera to a box with double-sided tape.
 
-1. Create a new Wio Terminal project using PlatformIO. Name this project `stock-counter`.
+1. Create a brand new Wio Terminal project using PlatformIO. Call this project `stock-counter`.
 
-1. Follow the steps in [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) to capture images from the camera.
+1. Replicate the steps from [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) to capture images from the camera.
 
-1. Repeat the steps in [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) to call the image classifier. Most of this code will be reused for object detection.
+1. Replicate the steps from [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) to call the image classifier. The majority of this code will be re-used to detect objects.
 
-## Modify the code from a classifier to an object detector
+## Change the code from a classifier to an image detector
 
-The code used for classifying images is very similar to the code for detecting objects. The main difference lies in the URL provided by Custom Vision and the results returned from the call.
+The code you used to classify images is very similar to the code to detect objects. The main difference is the URL that is called that you obtained from Custom Vision, and the results of the call.
 
-### Task - Modify the code from a classifier to an object detector
+### Task - change the code from a classifier to an image detector
 
-1. Add the following include directive at the top of the `main.cpp` file:
+1. Add the following include directive to the top of the `main.cpp` file:
 
     ```cpp
     #include <vector>
     ```
 
-1. Rename the `classifyImage` function to `detectStock`, updating both the function name and its call in the `buttonPressed` function.
+1. Rename the `classifyImage` function to `detectStock`, both the name of the function and the call in the `buttonPressed` function.
 
-1. Above the `detectStock` function, define a threshold to filter out detections with low probabilities:
+1. Above the `detectStock` function, declare a threshold to filter out any detections that have a low probability:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Unlike an image classifier, which returns one result per tag, the object detector returns multiple results. Detections with low probabilities need to be filtered out.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Above the `detectStock` function, define a function to process the predictions:
+1. Above the `detectStock` function, declare a function to process the predictions:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ The code used for classifying images is very similar to the code for detecting o
     }
     ```
 
-    This function takes a list of predictions and prints them to the serial monitor.
+    This takes a list of predictions and prints them to the serial monitor.
 
-1. In the `detectStock` function, replace the contents of the `for` loop that iterates through the predictions with the following:
+1. In the `detectStock` function, replace the contents of the `for` loop that loops through the predictions with the following:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ The code used for classifying images is very similar to the code for detecting o
     processPredictions(passed_predictions);
     ```
 
-    This loop goes through the predictions, compares their probabilities to the threshold, and adds those with higher probabilities to a `list`. The `list` is then passed to the `processPredictions` function.
+    This loops through the predictions, comparing the probability to the threshold. All predictions that have a probability higher than the threshold are added to a `list` and passed to the `processPredictions` function.
 
-1. Upload and run your code. Point the camera at objects on a shelf and press the C button. The output will appear in the serial monitor:
+1. Upload and run your code. Point the camera at objects on a shelf and press the C button. You will see the output in the serial monitor:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,12 @@ The code used for classifying images is very similar to the code for detecting o
     tomato paste:   35.16%
     ```
 
-    > 💁 You may need to adjust the `threshold` to suit your images.
+    > 💁 You may need to adjust the `threshold` to an appropriate value for your images.
 
-    You will also be able to view the captured image and these values in the **Predictions** tab in Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
     ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/en/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
 > 💁 You can find this code in the [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) folder.
 
-😀 Congratulations! Your stock counter program is working successfully!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 Your stock counter program was a success!

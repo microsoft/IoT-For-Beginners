@@ -1,14 +1,14 @@
 # Capture audio - Raspberry Pi
 
-In this part of the lesson, you will write code to record audio on your Raspberry Pi. The audio recording will be controlled by a button.
+In this part of the lesson, you will write code to capture audio on your Raspberry Pi. Audio capture will be controlled by a button.
 
 ## Hardware
 
-The Raspberry Pi requires a button to manage the audio recording.
+The Raspberry Pi needs a button to control the audio capture.
 
-The button you'll use is a Grove button. This is a digital sensor that toggles a signal on or off. These buttons can be configured to send a high signal when pressed and a low signal when not, or vice versa.
+The button you will use is a Grove button. This is a digital sensor that turns a signal on or off. These buttons can be configured to send a high signal when the button is pressed, and low when it is not, or low when pressed and high when not.
 
-If you're using a ReSpeaker 2-Mics Pi HAT as a microphone, you don't need to connect an external button since this hat already has one built in. Skip to the next section.
+If you are using a ReSpeaker 2-Mics Pi HAT as a microphone, then there is no need to connect a button as this hat has one fitted already. Skip to the next section.
 
 ### Connect the button
 
@@ -18,23 +18,23 @@ The button can be connected to the Grove base hat.
 
 ![A grove button](../../../../../translated_images/en/grove-button.a70cfbb809a85636.webp)
 
-1. Insert one end of a Grove cable into the socket on the button module. It will only fit one way.
+1. Insert one end of a Grove cable into the socket on the button module. It will only go in one way round.
 
-1. With the Raspberry Pi powered off, connect the other end of the Grove cable to the digital socket labeled **D5** on the Grove Base hat attached to the Pi. This socket is the second from the left in the row of sockets next to the GPIO pins.
+1. With the Raspberry Pi powered off, connect the other end of the Grove cable to the digital socket marked **D5** on the Grove Base hat attached to the Pi. This socket is the second from the left, on the row of sockets next to the GPIO pins.
 
 ![The grove button connected to socket D5](../../../../../translated_images/en/pi-button.c7a1a4f55943341c.webp)
 
 ## Capture audio
 
-You can record audio from the microphone using Python code.
+You can capture audio from the microphone using Python code.
 
 ### Task - capture audio
 
-1. Power up the Pi and wait for it to boot.
+1. Power up the Pi and wait for it to boot
 
-1. Open VS Code, either directly on the Pi or by connecting via the Remote SSH extension.
+1. Launch VS Code, either directly on the Pi, or connect via the Remote SSH extension.
 
-1. The PyAudio Pip package provides functions to record and play audio. This package depends on some audio libraries that need to be installed first. Run the following commands in the terminal to install them:
+1. The PyAudio Pip package has functions to record and play back audio. This package depends on some audio libraries that need to be installed first. Run the following commands in the terminal to install these:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ You can record audio from the microphone using Python code.
     pip3 install pyaudio
     ```
 
-1. Create a new folder called `smart-timer` and add a file named `app.py` to this folder.
+1. Create a new folder called `smart-timer` and add a file called `app.py` to this folder.
 
-1. Add the following imports at the top of the file:
+1. Add the following imports to the top of this file:
 
     ```python
     import io
@@ -60,59 +60,59 @@ You can record audio from the microphone using Python code.
     from grove.factory import Factory
     ```
 
-    This imports the `pyaudio` module, some standard Python modules for handling wave files, and the `grove.factory` module to import a `Factory` for creating a button class.
+    This imports the `pyaudio` module, some standard Python modules to handle wave files, and the `grove.factory` module to import a `Factory` to create a button class.
 
 1. Below this, add code to create a Grove button.
 
-    If you're using the ReSpeaker 2-Mics Pi HAT, use the following code:
+    If you are using the ReSpeaker 2-Mics Pi HAT, use the following code:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    This creates a button on port **D17**, which is the port connected to the button on the ReSpeaker 2-Mics Pi HAT. This button is configured to send a low signal when pressed.
+    This creates a button on port **D17**, the port that the button on the ReSpeaker 2-Mics Pi HAT is connected to. This button is set to send a low signal when pressed.
 
-    If you're not using the ReSpeaker 2-Mics Pi HAT and are instead using a Grove button connected to the base hat, use this code:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    This creates a button on port **D5**, configured to send a high signal when pressed.
+    This creates a button on port **D5** that is set to send a high signal when pressed.
 
-1. Below this, create an instance of the PyAudio class to manage audio:
+1. Below this, create an instance of the PyAudio class to handle audio:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Specify the hardware card number for the microphone and speaker. This will be the number you identified earlier in the lesson by running `arecord -l` and `aplay -l`.
+1. Declare the hardware card number for the microphone and speaker. This will be the number of the card you found by running `arecord -l` and `aplay -l` earlier in this lesson.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Replace `<microphone card number>` with the number of your microphone's card.
+    Replace `<microphone card number>` with the number of your microphones card.
 
-    Replace `<speaker card number>` with the number of your speaker's card, which is the same number you set in the `alsa.conf` file.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Below this, define the sample rate for audio recording and playback. You may need to adjust this depending on your hardware.
+1. Below this, declare the sample rate to use for the audio capture and playback. You may need to change this depending on the hardware you are using.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    If you encounter sample rate errors when running the code later, change this value to `44100` or `16000`. Higher values result in better sound quality.
+    If you get sample rate errors when running this code later, change this value to `44100` or `16000`. The higher the value, the better the quality of the sound.
 
-1. Below this, create a new function called `capture_audio`. This function will handle audio recording from the microphone:
+1. Below this, create a new function called `capture_audio`. This will be called to capture audio from the microphone:
 
     ```python
     def capture_audio():
     ```
 
-1. Inside this function, add the following code to record audio:
+1. Inside this function, add the following to capture the audio:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ You can record audio from the microphone using Python code.
     stream.close()
     ```
 
-    This code opens an audio input stream using the PyAudio object. The stream captures audio from the microphone at 16KHz, storing it in buffers of 4096 bytes.
+    This code opens an audio input stream using the PyAudio object. This stream will capture audio from the microphone at 16KHz, capturing it in buffers of 4096 bytes in size.
 
-    The code loops while the Grove button is pressed, reading these 4096-byte buffers into an array each time.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 You can learn more about the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
     Once the button is released, the stream is stopped and closed.
 
-1. Add the following code at the end of this function:
+1. Add the following to the end of this function:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ You can record audio from the microphone using Python code.
     return wav_buffer
     ```
 
-    This code creates a binary buffer and writes all the recorded audio to it as a [WAV file](https://wikipedia.org/wiki/WAV). WAV is a standard format for storing uncompressed audio. The buffer is then returned.
+    This code creates a binary buffer, and writes all the captured audio to it as a [WAV file](https://wikipedia.org/wiki/WAV). This is a standard way to write uncompressed audio to a file. This buffer is then returned.
 
-1. Add the following `play_audio` function to play back the recorded audio:
+1. Add the following `play_audio` function to play back the audio buffer:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ You can record audio from the microphone using Python code.
             stream.close()
     ```
 
-    This function opens another audio stream, this time for output, to play the audio. It uses the same settings as the input stream. The buffer is opened as a wave file and written to the output stream in 4096-byte chunks, playing the audio. The stream is then closed.
+    This function opens another audio stream, this time for output - to play the audio. It uses the same settings as the input stream. The buffer is then opened as a wave file and written to the output stream in 4096 byte chunks, playing the audio. The stream is then closed.
 
-1. Add the following code below the `capture_audio` function to loop until the button is pressed. Once the button is pressed, the audio is recorded and then played back.
+1. Add the following code below the `capture_audio` function to loop until the button is pressed. Once the button is pressed, the audio is captured, then played.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ You can record audio from the microphone using Python code.
         play_audio(buffer)
     ```
 
-1. Run the code. Press the button and speak into the microphone. Release the button when you're done, and you'll hear the recording.
+1. Run the code. Press the button and speak into the microphone. Release the button when you are done, and you will hear the recording.
 
-    You may see some ALSA errors when the PyAudio instance is created. These errors are caused by configurations for audio devices that aren't present on the Pi. You can ignore them.
+    You may get some ALSA errors when the PyAudio instance is created. This is due to configuration on the Pi for audio devices you don't have. You can ignore these errors.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,19 +200,14 @@ You can record audio from the microphone using Python code.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    If you encounter the following error:
+    If you get the following error:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    change the `rate` to either 44100 or 16000.
+    then change the `rate` to either 44100 or 16000.
 
 > 💁 You can find this code in the [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) folder.
 
-😀 Your audio recording program is working perfectly!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 Your audio recording program was a success!

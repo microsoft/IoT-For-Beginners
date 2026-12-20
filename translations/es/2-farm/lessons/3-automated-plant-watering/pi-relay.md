@@ -1,18 +1,18 @@
 # Controlar un relé - Raspberry Pi
 
-En esta parte de la lección, agregarás un relé a tu Raspberry Pi además del sensor de humedad del suelo, y lo controlarás en función del nivel de humedad del suelo.
+En esta parte de la lección, agregarás un relé a tu Raspberry Pi, además del sensor de humedad del suelo, y lo controlarás según el nivel de humedad del suelo.
 
 ## Hardware
 
 La Raspberry Pi necesita un relé.
 
-El relé que usarás es un [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), un relé normalmente abierto (lo que significa que el circuito de salida está abierto o desconectado cuando no se envía señal al relé) que puede manejar circuitos de salida de hasta 250V y 10A.
+El relé que usarás es un [relé Grove](https://www.seeedstudio.com/Grove-Relay.html), un relé normalmente abierto (lo que significa que el circuito de salida está abierto o desconectado cuando no se envía ninguna señal al relé) que puede manejar circuitos de salida de hasta 250 V y 10 A.
 
-Este es un actuador digital, por lo que se conecta a un pin digital en el Grove Base Hat.
+Este es un actuador digital, por lo que se conecta a un pin digital del Grove Base Hat.
 
 ### Conectar el relé
 
-El relé Grove puede conectarse a la Raspberry Pi.
+El relé Grove se puede conectar a la Raspberry Pi.
 
 #### Tarea
 
@@ -20,43 +20,43 @@ Conecta el relé.
 
 ![Un relé Grove](../../../../../translated_images/es/grove-relay.d426958ca210fbd0.webp)
 
-1. Inserta un extremo de un cable Grove en el conector del relé. Solo encajará de una manera.
+1. Inserta un extremo de un cable Grove en la toma del relé. Solo se puede insertar en una orientación.
 
-1. Con la Raspberry Pi apagada, conecta el otro extremo del cable Grove al conector digital marcado como **D5** en el Grove Base Hat conectado a la Pi. Este conector es el segundo desde la izquierda, en la fila de conectores junto a los pines GPIO. Deja el sensor de humedad del suelo conectado al conector **A0**.
+1. Con la Raspberry Pi apagada, conecta el otro extremo del cable Grove a la toma digital marcada como **D5** en el Grove Base Hat conectado a la Pi. Esta toma es la segunda desde la izquierda, en la fila de tomas junto a los pines GPIO. Deja el sensor de humedad del suelo conectado a la toma **A0** .
 
-![El relé Grove conectado al conector D5, y el sensor de humedad del suelo conectado al conector A0](../../../../../translated_images/es/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
+![El relé Grove conectado a la toma D5 y el sensor de humedad del suelo conectado a la toma A0](../../../../../translated_images/es/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
 
-1. Inserta el sensor de humedad del suelo en la tierra, si no lo has hecho ya en la lección anterior.
+1. Inserta el sensor de humedad del suelo en la tierra, si aún no lo hiciste en la lección anterior.
 
 ## Programar el relé
 
-La Raspberry Pi ahora puede ser programada para usar el relé conectado.
+Ahora se puede programar la Raspberry Pi para que use el relé conectado.
 
 ### Tarea
 
 Programa el dispositivo.
 
-1. Enciende la Pi y espera a que arranque.
+1. Enciende la Pi y espera a que arranque
 
-1. Abre el proyecto `soil-moisture-sensor` de la lección anterior en VS Code si no está ya abierto. Estarás agregando a este proyecto.
+1. Abre el proyecto `soil-moisture-sensor` de la lección anterior en VS Code, si aún no está abierto. Vas a agregar código a este proyecto.
 
-1. Añade el siguiente código al archivo `app.py` debajo de las importaciones existentes:
+1. Agrega el siguiente código al archivo `app.py` debajo de las importaciones existentes:
 
     ```python
     from grove.grove_relay import GroveRelay
     ```
 
-    Esta declaración importa el `GroveRelay` de las bibliotecas de Python Grove para interactuar con el relé Grove.
+    Esta instrucción importa la clase `GroveRelay` de las bibliotecas Grove Python para interactuar con el relé Grove.
 
-1. Añade el siguiente código debajo de la declaración de la clase `ADC` para crear una instancia de `GroveRelay`:
+1. Agrega el siguiente código debajo de la declaración de la clase `ADC` para crear una instancia `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Esto crea un relé usando el pin **D5**, el pin digital al que conectaste el relé.
+    Esto crea un relé usando el pin **D5**, , el pin digital al que conectaste el relé.
 
-1. Para probar que el relé funciona, añade lo siguiente al bucle `while True:`:
+1. Para probar que el relé funciona, agrega lo siguiente al `while True:` bucle:
 
     ```python
     relay.on()
@@ -64,15 +64,15 @@ Programa el dispositivo.
     relay.off()
     ```
 
-    El código enciende el relé, espera 0.5 segundos, luego apaga el relé.
+    El código enciende el relé, espera 0,5 segundos y luego lo apaga.
 
-1. Ejecuta la aplicación de Python. El relé se encenderá y apagará cada 10 segundos, con un retraso de medio segundo entre encender y apagar. Escucharás el clic del relé al encenderse y apagarse. Un LED en la placa Grove se encenderá cuando el relé esté encendido y se apagará cuando el relé esté apagado.
+1. Ejecuta la aplicación de Python. El relé se encenderá y apagará cada 10 segundos, con una pausa de medio segundo entre el encendido y el apagado. Oirás cómo el relé hace clic al encenderse y luego al apagarse. Un LED de la placa Grove se encenderá cuando el relé esté activado y se apagará cuando el relé esté desactivado.
 
     ![El relé encendiéndose y apagándose](../../../../../images/relay-turn-on-off.gif)
 
-## Controlar el relé según la humedad del suelo
+## Controlar el relé con la humedad del suelo
 
-Ahora que el relé funciona, puede ser controlado en respuesta a las lecturas de humedad del suelo.
+Ahora que el relé funciona, se puede controlar en respuesta a las lecturas de humedad del suelo.
 
 ### Tarea
 
@@ -89,11 +89,11 @@ Controla el relé.
         relay.off()
     ```
 
-    Este código verifica el nivel de humedad del suelo desde el sensor de humedad del suelo. Si está por encima de 450, enciende el relé, y lo apaga cuando baja de 450.
+    Este código comprueba el nivel de humedad del suelo que detecta el sensor. Si supera 450, enciende el relé y lo apaga cuando baja de 450.
 
-    > 💁 Recuerda que el sensor capacitivo de humedad del suelo lee que cuanto más bajo es el nivel de humedad del suelo, más humedad hay en la tierra y viceversa.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Ejecuta la aplicación de Python. Verás que el relé se enciende o apaga dependiendo del nivel de humedad del suelo. Prueba en tierra seca, luego añade agua.
+1. Ejecuta la aplicación de Python. Verás que el relé se enciende o se apaga según el nivel de humedad del suelo. Pruébalo con tierra seca y luego agrégale agua.
 
     ```output
     Soil Moisture: 638
@@ -104,11 +104,13 @@ Controla el relé.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Puedes encontrar este código en la carpeta [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi).
+> 💁 Puedes encontrar este código en la carpeta [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) .
 
-😀 ¡Tu programa para controlar un relé con el sensor de humedad del suelo fue un éxito!
+😀 ¡Tu programa para controlar un relé con el sensor de humedad del suelo funcionó correctamente!!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,8 @@
-# Datos de ubicación de la tienda
+# Almacenar datos de ubicación
 
-![Una vista general en sketchnote de esta lección](../../../../../translated_images/es/lesson-12.ca7f53039712a3ec.webp)
+![Resumen visual de esta lección](../../../../../translated_images/es/lesson-12.ca7f53039712a3ec.webp)
 
-> Sketchnote por [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para una versión más grande.
+> Resumen visual de [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para verla en tamaño más grande.
 
 ## Cuestionario previo a la lección
 
@@ -10,104 +10,104 @@
 
 ## Introducción
 
-En la última lección, aprendiste cómo usar un sensor GPS para capturar datos de ubicación. Para usar estos datos y visualizar la ubicación de un camión cargado de alimentos y su recorrido, es necesario enviarlos a un servicio IoT en la nube y luego almacenarlos en algún lugar.
+En la última lección, aprendiste a usar un sensor GPS para capturar datos de ubicación. Para usar estos datos para visualizar la ubicación de un camión cargado de alimentos y su recorrido, es necesario enviarlos a un servicio de IoT en la nube y luego almacenarlos en algún lugar.
 
-En esta lección aprenderás sobre las diferentes formas de almacenar datos IoT y cómo guardar datos de tu servicio IoT utilizando código sin servidor.
+En esta lección conocerás las distintas formas de almacenar datos de IoT y aprenderás a almacenar datos de tu servicio de IoT mediante código sin servidor.
 
-En esta lección cubriremos:
+En esta lección veremos:
 
-* [Datos estructurados y no estructurados](../../../../../3-transport/lessons/2-store-location-data)
-* [Enviar datos GPS a un IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Rutas calientes, templadas y frías](../../../../../3-transport/lessons/2-store-location-data)
-* [Manejar eventos GPS usando código sin servidor](../../../../../3-transport/lessons/2-store-location-data)
-* [Cuentas de almacenamiento de Azure](../../../../../3-transport/lessons/2-store-location-data)
-* [Conectar tu código sin servidor al almacenamiento](../../../../../3-transport/lessons/2-store-location-data)
+* [Datos estructurados y no estructurados](#structured-and-unstructured-data)
+* [Enviar datos GPS a un IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Rutas de datos calientes, templadas y frías](#hot-warm-and-cold-paths)
+* [Manejar eventos GPS mediante código sin servidor](#handle-gps-events-using-serverless-code)
+* [Cuentas de Azure Storage](#azure-storage-accounts)
+* [Conectar el código sin servidor al almacenamiento](#connect-your-serverless-code-to-storage)
 
 ## Datos estructurados y no estructurados
 
-Los sistemas informáticos manejan datos, y estos datos vienen en diferentes formas y tamaños. Pueden variar desde números individuales, grandes cantidades de texto, videos e imágenes, hasta datos IoT. Los datos generalmente se dividen en una de dos categorías: *estructurados* y *no estructurados*.
+Los sistemas informáticos trabajan con datos, y estos pueden tener todo tipo de formas y tamaños. Pueden variar desde números individuales hasta grandes cantidades de texto, videos e imágenes, y datos de IoT. Por lo general, los datos se pueden dividir en dos categorías: *estructurados* y datos *no estructurados* .
 
-* **Datos estructurados** son datos con una estructura bien definida y rígida que no cambia, y usualmente se mapean a tablas de datos con relaciones. Un ejemplo es la información de una persona, incluyendo su nombre, fecha de nacimiento y dirección.
+* **Los datos estructurados** son datos con una estructura bien definida y rígida que no cambia y que, por lo general, se organiza en tablas de datos con relaciones entre ellas. Un ejemplo son los datos personales de una persona, como su nombre, fecha de nacimiento y dirección.
 
-* **Datos no estructurados** son datos sin una estructura bien definida y rígida, incluyendo datos que pueden cambiar de estructura frecuentemente. Un ejemplo son documentos como textos escritos o hojas de cálculo.
+* **Los datos no estructurados** son datos sin una estructura rígida y bien definida, incluidos los datos cuya estructura puede cambiar con frecuencia. Un ejemplo son los documentos, como los textos o las hojas de cálculo.
 
-✅ Investiga: ¿Puedes pensar en otros ejemplos de datos estructurados y no estructurados?
+✅ Investiga un poco: ¿Se te ocurren otros ejemplos de datos estructurados y no estructurados?
 
-> 💁 También existen datos semiestructurados que tienen estructura pero no encajan en tablas de datos fijas.
+> 💁 También existen los datos semiestructurados, que tienen estructura, pero no encajan en tablas de datos fijas.
 
-Los datos IoT generalmente se consideran datos no estructurados.
+Por lo general, los datos de IoT se consideran datos no estructurados.
 
-Imagina que estás añadiendo dispositivos IoT a una flota de vehículos para una gran granja comercial. Podrías querer usar diferentes dispositivos para diferentes tipos de vehículos. Por ejemplo:
+Imagina que agregaras dispositivos IoT a una flota de vehículos de una gran explotación agrícola comercial. Quizás quieras usar distintos dispositivos para cada tipo de vehículo. Por ejemplo:
 
-* Para vehículos agrícolas como tractores, necesitas datos GPS para asegurarte de que están trabajando en los campos correctos.
-* Para camiones de reparto que transportan alimentos a almacenes, necesitas datos GPS, así como datos de velocidad y aceleración para garantizar que el conductor maneje de forma segura, además de datos de identidad del conductor y de inicio/parada para cumplir con las leyes locales sobre horas de trabajo.
-* Para camiones refrigerados, también necesitas datos de temperatura para asegurarte de que los alimentos no se calienten o enfríen demasiado y se echen a perder durante el transporte.
+* Para los vehículos agrícolas, como los tractores, querrías datos GPS para asegurarte de que trabajen en los campos correctos.
+* Para los camiones de reparto que transportan alimentos a los almacenes, querrías datos GPS, además de datos de velocidad y aceleración, para asegurarte de que el conductor conduzca de forma segura, así como la identidad del conductor y los datos de inicio y/fin de la conducción para garantizar el cumplimiento de las leyes locales sobre las horas de trabajo.
+* Para los camiones refrigerados, también querrías datos de temperatura para asegurarte de que los alimentos no se calienten o enfríen demasiado y se estropeen durante el transporte.
 
-Estos datos pueden cambiar constantemente. Por ejemplo, si el dispositivo IoT está en la cabina de un camión, los datos que envía pueden cambiar según el remolque, por ejemplo, enviando datos de temperatura solo cuando se utiliza un remolque refrigerado.
+Estos datos pueden cambiar constantemente. Por ejemplo, si el dispositivo IoT está en la cabina de un camión, los datos que envía pueden variar cuando cambia el remolque; por ejemplo, solo enviaría datos de temperatura cuando se use un remolque refrigerado.
 
-✅ ¿Qué otros datos IoT podrían capturarse? Piensa en los tipos de cargas que los camiones pueden transportar, así como en datos de mantenimiento.
+✅ ¿Qué otros datos de IoT se podrían capturar? Piensa en los tipos de cargas que pueden transportar los camiones, así como en los datos de mantenimiento.
 
-Estos datos varían de un vehículo a otro, pero todos se envían al mismo servicio IoT para su procesamiento. El servicio IoT necesita ser capaz de procesar estos datos no estructurados, almacenándolos de una manera que permita buscarlos o analizarlos, pero que funcione con diferentes estructuras de datos.
+Estos datos varían de un vehículo a otro, pero todos se envían al mismo servicio de IoT para su procesamiento. El servicio de IoT debe poder procesar estos datos no estructurados y almacenarlos de forma que se puedan buscar o analizar, pero que admita diferentes estructuras de datos.
 
-### Almacenamiento SQL vs NoSQL
+### Almacenamiento SQL frente a NoSQL
 
-Las bases de datos son servicios que permiten almacenar y consultar datos. Las bases de datos vienen en dos tipos: SQL y NoSQL.
+Las bases de datos son servicios que permiten almacenar y consultar datos. Hay dos tipos de bases de datos: SQL y NoSQL.
 
 #### Bases de datos SQL
 
-Las primeras bases de datos fueron Sistemas de Gestión de Bases de Datos Relacionales (RDBMS), o bases de datos relacionales. También se conocen como bases de datos SQL debido al Lenguaje de Consulta Estructurado (SQL) utilizado para interactuar con ellas para agregar, eliminar, actualizar o consultar datos. Estas bases de datos consisten en un esquema: un conjunto bien definido de tablas de datos, similar a una hoja de cálculo. Cada tabla tiene múltiples columnas con nombres. Cuando insertas datos, agregas una fila a la tabla, colocando valores en cada una de las columnas. Esto mantiene los datos en una estructura muy rígida: aunque puedes dejar columnas vacías, si deseas agregar una nueva columna, debes hacerlo en la base de datos, rellenando valores para las filas existentes. Estas bases de datos son relacionales, en el sentido de que una tabla puede tener una relación con otra.
+Las primeras bases de datos fueron los sistemas de gestión de bases de datos relacionales (RDBMS), o bases de datos relacionales. También se conocen como bases de datos SQL, por el lenguaje de consulta estructurado (SQL) que se usa para interactuar con ellas y agregar, eliminar, actualizar o consultar datos. Estas bases de datos constan de un esquema: un conjunto bien definido de tablas de datos, similar a una hoja de cálculo. Cada tabla tiene varias columnas con nombre. Al insertar datos, se agrega una fila a la tabla, con valores en cada columna. Esto mantiene los datos en una estructura muy rígida; aunque puedes dejar columnas vacías, si quieres agregar una columna nueva, debes hacerlo en la base de datos y rellenar los valores de las filas existentes. Estas bases de datos son relacionales, ya que una tabla puede tener una relación con otra.
 
-![Una base de datos relacional con el ID de la tabla de usuarios relacionado con la columna de ID de usuario de la tabla de compras, y el ID de la tabla de productos relacionado con el ID de producto de la tabla de compras](../../../../../translated_images/es/sql-database.be160f12bfccefd3.webp)
+![Una base de datos relacional en la que el ID de la tabla User se relaciona con la columna del ID de usuario de la tabla purchases, y el ID de la tabla products se relaciona con el ID del producto de la tabla purchases](../../../../../translated_images/es/sql-database.be160f12bfccefd3.webp)
 
-Por ejemplo, si almacenas los detalles personales de un usuario en una tabla, tendrías algún tipo de ID único interno por usuario que se utiliza en una fila de una tabla que contiene el nombre y la dirección del usuario. Si luego quisieras almacenar otros detalles sobre ese usuario, como sus compras, en otra tabla, tendrías una columna en la nueva tabla para el ID de ese usuario. Cuando buscas un usuario, puedes usar su ID para obtener sus detalles personales de una tabla y sus compras de otra.
+Por ejemplo, si almacenaras los datos personales de los usuarios en una tabla, tendrías algún tipo de ID interno único para cada usuario, que se usaría en una fila de una tabla con el nombre y la dirección del usuario. Si luego quisieras almacenar otros datos sobre ese usuario, como sus compras, en otra tabla, tendrías una columna en la nueva tabla para el ID de ese usuario. Cuando buscas a un usuario, puedes usar su ID para obtener sus datos personales de una tabla y sus compras de otra.
 
-Las bases de datos SQL son ideales para almacenar datos estructurados y para cuando deseas asegurarte de que los datos coincidan con tu esquema.
+Las bases de datos SQL son ideales para almacenar datos estructurados y cuando quieres asegurarte de que los datos se ajusten a tu esquema.
 
-✅ Si no has usado SQL antes, tómate un momento para leer sobre ello en la [página de SQL en Wikipedia](https://wikipedia.org/wiki/SQL).
+✅ Si nunca has usado SQL, tómate un momento para leer sobre ello en la [página de SQL en Wikipedia](https://wikipedia.org/wiki/SQL).
 
 Algunas bases de datos SQL conocidas son Microsoft SQL Server, MySQL y PostgreSQL.
 
-✅ Investiga: Lee sobre algunas de estas bases de datos SQL y sus capacidades.
+✅ Investiga un poco: Lee sobre algunas de estas bases de datos SQL y sus capacidades.
 
-#### Bases de datos NoSQL
+#### Base de datos NoSQL
 
-Las bases de datos NoSQL se llaman NoSQL porque no tienen la misma estructura rígida de las bases de datos SQL. También se conocen como bases de datos de documentos, ya que pueden almacenar datos no estructurados como documentos.
+Las bases de datos NoSQL se llaman así porque no tienen la misma estructura rígida que las bases de datos SQL. También se conocen como bases de datos documentales, ya que pueden almacenar datos no estructurados, como documentos.
 
 > 💁 A pesar de su nombre, algunas bases de datos NoSQL permiten usar SQL para consultar los datos.
 
-![Documentos en carpetas en una base de datos NoSQL](../../../../../translated_images/es/noqsl-database.62d24ccf5b73f60d.webp)
+![Documentos en carpetas de una base de datos NoSQL](../../../../../translated_images/es/noqsl-database.62d24ccf5b73f60d.webp)
 
-Las bases de datos NoSQL no tienen un esquema predefinido que limite cómo se almacenan los datos; en cambio, puedes insertar cualquier dato no estructurado, generalmente utilizando documentos JSON. Estos documentos pueden organizarse en carpetas, similar a los archivos en tu computadora. Cada documento puede tener diferentes campos en comparación con otros documentos. Por ejemplo, si estuvieras almacenando datos IoT de tus vehículos agrícolas, algunos podrían tener campos para datos de acelerómetro y velocidad, mientras que otros podrían tener campos para la temperatura en el remolque. Si agregaras un nuevo tipo de camión, como uno con básculas integradas para rastrear el peso de los productos transportados, entonces tu dispositivo IoT podría agregar este nuevo campo y podría almacenarse sin cambios en la base de datos.
+Las bases de datos NoSQL no tienen un esquema predefinido que limite cómo se almacenan los datos. En su lugar, puedes insertar cualquier dato no estructurado, normalmente usando documentos JSON. Estos documentos se pueden organizar en carpetas, de forma similar a los archivos de tu computadora. Cada documento puede tener campos distintos de los demás. Por ejemplo, si almacenases datos de IoT de los vehículos de tu explotación agrícola, algunos podrían tener campos para datos del acelerómetro y de velocidad, y otros, campos para la temperatura del remolque. Si agregaras un nuevo tipo de camión, como uno con básculas integradas para registrar el peso de los productos transportados, tu dispositivo IoT podría agregar ese nuevo campo y almacenarlo sin ningún cambio en la base de datos.
 
-Algunas bases de datos NoSQL conocidas incluyen Azure CosmosDB, MongoDB y CouchDB.
+Algunas bases de datos NoSQL conocidas son Azure CosmosDB, MongoDB y CouchDB.
 
-✅ Investiga: Lee sobre algunas de estas bases de datos NoSQL y sus capacidades.
+✅ Investiga un poco: Lee sobre algunas de estas bases de datos NoSQL y sus capacidades.
 
-En esta lección, usarás almacenamiento NoSQL para guardar datos IoT.
+En esta lección, usarás almacenamiento NoSQL para guardar datos de IoT.
 
 ## Enviar datos GPS a un IoT Hub
 
-En la última lección capturaste datos GPS de un sensor GPS conectado a tu dispositivo IoT. Para almacenar estos datos IoT en la nube, necesitas enviarlos a un servicio IoT. Una vez más, usarás Azure IoT Hub, el mismo servicio IoT en la nube que utilizaste en el proyecto anterior.
+En la última lección, capturaste datos GPS de un sensor GPS conectado a tu dispositivo IoT. Para almacenar estos datos de IoT en la nube, debes enviarlos a un servicio de IoT. Una vez más, usarás Azure IoT Hub, el mismo servicio de IoT en la nube que usaste en el proyecto anterior.
 
-![Enviando telemetría GPS desde un dispositivo IoT a IoT Hub](../../../../../translated_images/es/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![Envío de telemetría GPS desde un dispositivo IoT a IoT Hub](../../../../../translated_images/es/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Tarea - enviar datos GPS a un IoT Hub
+### Tarea: enviar datos GPS a un IoT Hub
 
-1. Crea un nuevo IoT Hub utilizando el nivel gratuito.
+1. Crea un IoT Hub nuevo usando el nivel gratuito.
 
-    > ⚠️ Puedes consultar las [instrucciones para crear un IoT Hub del proyecto 2, lección 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) si es necesario.
+    > ⚠️ Puedes consultar las [instrucciones para crear un IoT Hub del proyecto 2, lección 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) si lo necesitas.
 
-    Recuerda crear un nuevo Grupo de Recursos. Nombra el nuevo Grupo de Recursos `gps-sensor` y el nuevo IoT Hub con un nombre único basado en `gps-sensor`, como `gps-sensor-<tu nombre>`.
+    Recuerda crear un nuevo grupo de recursos. Asigna al nuevo grupo de recursos el nombre `gps-sensor`, y al nuevo IoT Hub un nombre único basado en `gps-sensor`, por ejemplo `gps-sensor-<your name>`.
 
-    > 💁 Si aún tienes tu IoT Hub del proyecto anterior, puedes reutilizarlo. Recuerda usar el nombre de este IoT Hub y el Grupo de Recursos en el que está al crear otros servicios.
+    > 💁 Si aún tienes tu IoT Hub del proyecto anterior, puedes volver a usarlo. Recuerda usar el nombre de este IoT Hub y el del grupo de recursos en el que se encuentra al crear otros servicios.
 
-1. Agrega un nuevo dispositivo al IoT Hub. Llama a este dispositivo `gps-sensor`. Obtén la cadena de conexión para el dispositivo.
+1. Agrega un dispositivo nuevo al IoT Hub. Llámalo `gps-sensor`. Obtén la cadena de conexión del dispositivo.
 
-1. Actualiza el código de tu dispositivo para enviar los datos GPS al nuevo IoT Hub utilizando la cadena de conexión del dispositivo obtenida en el paso anterior.
+1. Actualiza el código de tu dispositivo para enviar los datos GPS al nuevo IoT Hub usando la cadena de conexión del dispositivo del paso anterior.
 
-    > ⚠️ Puedes consultar las [instrucciones para conectar tu dispositivo a un IoT del proyecto 2, lección 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) si es necesario.
+    > ⚠️ Puedes consultar las [instrucciones para conectar tu dispositivo a un IoT del proyecto 2, lección 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) si lo necesitas.
 
-1. Cuando envíes los datos GPS, hazlo en formato JSON con el siguiente formato:
+1. Al enviar los datos GPS, hazlo en formato JSON y con la siguiente estructura:
 
     ```json
     {
@@ -119,9 +119,9 @@ En la última lección capturaste datos GPS de un sensor GPS conectado a tu disp
     }
     ```
 
-1. Envía datos GPS cada minuto para no exceder tu asignación diaria de mensajes.
+1. Envía datos GPS cada minuto para no agotar la asignación diaria de mensajes.
 
-Si estás utilizando el Wio Terminal, recuerda agregar todas las bibliotecas necesarias y configurar la hora utilizando un servidor NTP. Tu código también debe asegurarse de haber leído todos los datos del puerto serial antes de enviar la ubicación GPS, utilizando el código existente de la última lección. Usa el siguiente código para construir el documento JSON:
+Si usas el Wio Terminal, recuerda agregar todas las bibliotecas necesarias y establecer la hora mediante un servidor NTP. Tu código también deberá asegurarse de haber leído todos los datos del puerto serie antes de enviar la ubicación GPS, usando el código existente de la última lección. Usa el siguiente código para crear el documento JSON:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Si estás utilizando un dispositivo IoT virtual, recuerda instalar todas las bibliotecas necesarias utilizando un entorno virtual.
+Si usas un dispositivo IoT virtual, recuerda instalar todas las bibliotecas necesarias usando un entorno virtual.
 
-Para tanto el Raspberry Pi como el dispositivo IoT virtual, utiliza el código existente de la última lección para obtener los valores de latitud y longitud, luego envíalos en el formato JSON correcto con el siguiente código:
+Tanto para Raspberry Pi como para el dispositivo IoT virtual, usa el código existente de la última lección para obtener los valores de latitud y longitud y, después, envíalos en el formato JSON correcto con el siguiente código:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,100 +139,102 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Puedes encontrar este código en la carpeta [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) o [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 Puedes encontrar este código en la carpeta [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) o [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Ejecuta el código de tu dispositivo y asegúrate de que los mensajes estén fluyendo hacia IoT Hub utilizando el comando CLI `az iot hub monitor-events`.
+Ejecuta el código del dispositivo y asegúrate de que los mensajes estén llegando a IoT Hub usando el comando `az iot hub monitor-events` de la CLI.
 
-## Rutas calientes, templadas y frías
+## Rutas de datos calientes, templadas y frías
 
-Los datos que fluyen desde un dispositivo IoT hacia la nube no siempre se procesan en tiempo real. Algunos datos necesitan procesamiento en tiempo real, otros pueden procesarse poco tiempo después, y otros pueden procesarse mucho más tarde. El flujo de datos hacia diferentes servicios que procesan los datos en diferentes momentos se conoce como rutas calientes, templadas y frías.
+Los datos que fluyen desde un dispositivo IoT a la nube no siempre se procesan en tiempo real. Algunos datos requieren procesamiento en tiempo real, otros se pueden procesar poco después y otros, mucho más tarde. El flujo de datos hacia distintos servicios que los procesan en momentos diferentes se denomina rutas calientes, templadas y frías.
 
 ### Ruta caliente
 
-La ruta caliente se refiere a los datos que necesitan ser procesados en tiempo real o casi en tiempo real. Usarías datos de ruta caliente para alertas, como recibir notificaciones de que un vehículo se está acercando a un depósito o que la temperatura en un camión refrigerado es demasiado alta.
+La ruta caliente se refiere a los datos que deben procesarse en tiempo real o casi en tiempo real. Se usarían datos de la ruta caliente para las alertas, como recibir una alerta cuando un vehículo se acerca a un depósito o cuando la temperatura de un camión refrigerado es demasiado alta.
 
-Para usar datos de ruta caliente, tu código respondería a eventos tan pronto como sean recibidos por tus servicios en la nube.
+Para usar datos de la ruta caliente, tu código respondería a los eventos en cuanto los reciban tus servicios en la nube.
 
 ### Ruta templada
 
-La ruta templada se refiere a los datos que pueden procesarse poco tiempo después de ser recibidos, por ejemplo, para informes o análisis a corto plazo. Usarías datos de ruta templada para informes diarios sobre el kilometraje de los vehículos, utilizando datos recopilados el día anterior.
+La ruta templada se refiere a datos que pueden procesarse poco después de recibirse, por ejemplo, para generar informes o realizar análisis a corto plazo. Se usarían datos de la ruta templada para elaborar informes diarios sobre el kilometraje de los vehículos, usando los datos recopilados el día anterior.
 
-Los datos de ruta templada se almacenan una vez que son recibidos por el servicio en la nube dentro de algún tipo de almacenamiento que pueda ser accedido rápidamente.
+Los datos de la ruta templada se almacenan en cuanto los recibe el servicio en la nube, en algún tipo de almacenamiento al que se pueda acceder rápidamente.
 
 ### Ruta fría
 
-La ruta fría se refiere a datos históricos, almacenando datos a largo plazo para ser procesados cuando sea necesario. Por ejemplo, podrías usar la ruta fría para obtener informes anuales de kilometraje de vehículos o realizar análisis de rutas para encontrar la ruta más óptima y reducir costos de combustible.
+La ruta fría se refiere a datos históricos, almacenados a largo plazo para procesarlos cuando sea necesario. Por ejemplo, podrías usar la ruta fría para obtener informes anuales sobre el kilometraje de los vehículos o analizar las rutas para encontrar la más óptima y reducir los costos de combustible.
 
-Los datos de ruta fría se almacenan en almacenes de datos: bases de datos diseñadas para almacenar grandes cantidades de datos que nunca cambiarán y que pueden ser consultados de manera rápida y sencilla. Normalmente tendrías un trabajo regular en tu aplicación en la nube que se ejecutaría a una hora regular cada día, semana o mes para mover datos del almacenamiento de ruta templada al almacén de datos.
+Los datos de la ruta fría se almacenan en almacenes de datos, bases de datos diseñadas para guardar grandes cantidades de datos que nunca cambiarán y que se pueden consultar de forma rápida y sencilla. Normalmente, tendrías una tarea periódica en tu aplicación en la nube que se ejecutaría a una hora regular cada día, semana o mes para trasladar los datos del almacenamiento de la ruta templada al almacén de datos.
 
-✅ Piensa en los datos que has capturado hasta ahora en estas lecciones. ¿Son datos de ruta caliente, templada o fría?
+✅ Piensa en los datos que has capturado hasta ahora en estas lecciones. ¿Son datos de la ruta caliente, templada o fría?
 
-## Manejar eventos GPS usando código sin servidor
+## Manejar eventos GPS mediante código sin servidor
 
-Una vez que los datos están fluyendo hacia tu IoT Hub, puedes escribir código sin servidor para escuchar eventos publicados en el punto de conexión compatible con Event-Hub. Esta es la ruta templada: estos datos serán almacenados y utilizados en la próxima lección para informes sobre el recorrido.
+Una vez que los datos fluyan hacia tu IoT Hub, puedes escribir código sin servidor para escuchar los eventos publicados en el punto de conexión compatible con Event Hub. Esta es la ruta templada: estos datos se almacenarán y se usarán en la próxima lección para generar informes sobre el recorrido.
 
-![Enviando telemetría GPS desde un dispositivo IoT a IoT Hub, luego a Azure Functions mediante un disparador de Event Hub](../../../../../translated_images/es/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![Envío de telemetría GPS desde un dispositivo IoT a IoT Hub y, luego, a Azure Functions mediante un desencadenador de Event Hub](../../../../../translated_images/es/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Tarea - manejar eventos GPS usando código sin servidor
+### Tarea: manejar eventos GPS mediante código sin servidor
 
-1. Crea una aplicación de Azure Functions utilizando la CLI de Azure Functions. Usa el runtime de Python y créala en una carpeta llamada `gps-trigger`, utilizando el mismo nombre para el proyecto de la aplicación de Functions. Asegúrate de crear un entorno virtual para esto.
-> ⚠️ Puedes consultar las [instrucciones para crear un proyecto de Azure Functions del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) si es necesario.
-1. Agrega un desencadenador de eventos de IoT Hub que utilice el endpoint compatible con Event Hub del IoT Hub.
+1. Crea una aplicación de Azure Functions usando la CLI de Azure Functions. Usa el entorno de ejecución de Python y créala en una carpeta llamada `gps-trigger`, y usa el mismo nombre para el nombre del proyecto de Functions App. Asegúrate de crear un entorno virtual para usarlo en este proyecto.
 
-   > ⚠️ Puedes consultar las [instrucciones para crear un desencadenador de eventos de IoT Hub del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) si es necesario.
+    > ⚠️ Puedes consultar las [instrucciones para crear un proyecto de Azure Functions del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) si lo necesitas.
 
-1. Configura la cadena de conexión del endpoint compatible con Event Hub en el archivo `local.settings.json`, y utiliza la clave correspondiente en el archivo `function.json`.
+1. Agrega un desencadenador de eventos de IoT Hub que use el punto de conexión de IoT Hub compatible con Event Hub.
+
+    > ⚠️ Puedes consultar las [instrucciones para crear un desencadenador de eventos de IoT Hub del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) si lo necesitas.
+
+1. Establece la cadena de conexión del punto de conexión compatible con Event Hub en el archivo `local.settings.json` y usa la clave de esa entrada en el archivo `function.json` .
 
 1. Usa la aplicación Azurite como emulador de almacenamiento local.
 
-1. Ejecuta tu aplicación de funciones para asegurarte de que está recibiendo eventos desde tu dispositivo GPS. Asegúrate de que tu dispositivo IoT también esté funcionando y enviando datos GPS.
+1. Ejecuta la aplicación de Functions para asegurarte de que recibe eventos de tu dispositivo GPS. Asegúrate de que tu dispositivo IoT también esté en funcionamiento y enviando datos GPS.
 
-   ```output
+    ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Cuentas de Almacenamiento de Azure
+## Cuentas de Azure Storage
 
 ![El logotipo de Azure Storage](../../../../../translated_images/es/azure-storage-logo.605c0f602c640d48.webp)
 
-Las Cuentas de Almacenamiento de Azure son un servicio de almacenamiento de propósito general que puede almacenar datos de diversas maneras. Puedes almacenar datos como blobs, en colas, en tablas o como archivos, y todo al mismo tiempo.
+Azure Storage Accounts es un servicio de almacenamiento de uso general que puede almacenar datos de distintas maneras. Puedes almacenar datos como blobs, en colas, en tablas o como archivos, y todo al mismo tiempo.
 
 ### Almacenamiento de blobs
 
-La palabra *Blob* significa objetos binarios grandes, pero se ha convertido en el término para cualquier dato no estructurado. Puedes almacenar cualquier dato en el almacenamiento de blobs, desde documentos JSON que contienen datos de IoT, hasta archivos de imágenes y películas. El almacenamiento de blobs tiene el concepto de *contenedores*, que son como carpetas nombradas donde puedes almacenar datos, similar a las tablas en una base de datos relacional. Estos contenedores pueden tener una o más carpetas para almacenar blobs, y cada carpeta puede contener otras carpetas, similar a cómo se almacenan los archivos en el disco duro de tu computadora.
+La palabra *Blob* significa objetos binarios grandes, pero se ha convertido en el término para cualquier dato no estructurado. Puedes almacenar cualquier dato en el almacenamiento de blobs, desde documentos JSON que contienen datos de IoT hasta archivos de imagen y vídeo. El almacenamiento de blobs utiliza el concepto de *contenedores*, denominados depósitos en los que puedes almacenar datos, de forma similar a las tablas de una base de datos relacional. Estos contenedores pueden tener una o varias carpetas para almacenar blobs, y cada carpeta puede contener otras carpetas, de forma similar a como se almacenan los archivos en el disco duro de tu ordenador.
 
-Usarás el almacenamiento de blobs en esta lección para almacenar datos de IoT.
+En esta lección utilizarás el almacenamiento de blobs para guardar datos de IoT.
 
-✅ Investiga: Lee sobre el [Almacenamiento de Blobs de Azure](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Investiga: lee sobre [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Almacenamiento de tablas
 
-El almacenamiento de tablas te permite almacenar datos semiestructurados. El almacenamiento de tablas es en realidad una base de datos NoSQL, por lo que no requiere un conjunto definido de tablas de antemano, pero está diseñado para almacenar datos en una o más tablas, con claves únicas para definir cada fila.
+El almacenamiento de tablas te permite guardar datos semiestructurados. En realidad, el almacenamiento de tablas es una base de datos NoSQL, por lo que no requiere definir de antemano un conjunto de tablas, pero está diseñado para almacenar datos en una o varias tablas, con claves únicas que identifican cada fila.
 
-✅ Investiga: Lee sobre el [Almacenamiento de Tablas de Azure](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Investiga: lee sobre [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Almacenamiento de colas
+### Almacenamiento en colas
 
-El almacenamiento de colas te permite almacenar mensajes de hasta 64 KB de tamaño en una cola. Puedes agregar mensajes al final de la cola y leerlos desde el principio. Las colas almacenan mensajes indefinidamente mientras haya espacio de almacenamiento disponible, lo que permite que los mensajes se almacenen a largo plazo y se lean cuando sea necesario. Por ejemplo, si quisieras ejecutar un trabajo mensual para procesar datos GPS, podrías agregar mensajes a una cola todos los días durante un mes y luego, al final del mes, procesar todos los mensajes de la cola.
+El almacenamiento en colas te permite guardar mensajes de hasta 64 KB en una cola. Puedes añadir mensajes al final de la cola y leerlos desde el principio. Las colas almacenan los mensajes indefinidamente mientras haya espacio de almacenamiento, por lo que permiten guardar mensajes a largo plazo y leerlos cuando sea necesario. Por ejemplo, si quisieras ejecutar un trabajo mensual para procesar datos GPS, podrías añadirlos a una cola cada día durante un mes y, al final del mes, procesar todos los mensajes de la cola.
 
-✅ Investiga: Lee sobre el [Almacenamiento de Colas de Azure](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Investiga: lee sobre [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
 ### Almacenamiento de archivos
 
-El almacenamiento de archivos es el almacenamiento de archivos en la nube, y cualquier aplicación o dispositivo puede conectarse utilizando protocolos estándar de la industria. Puedes escribir archivos en el almacenamiento de archivos y luego montarlo como una unidad en tu PC o Mac.
+El almacenamiento de archivos guarda archivos en la nube, y cualquier aplicación o dispositivo puede conectarse mediante protocolos estándar del sector. Puedes escribir archivos en el almacenamiento de archivos y luego montarlo como una unidad en tu PC o Mac.
 
-✅ Investiga: Lee sobre el [Almacenamiento de Archivos de Azure](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Investiga: lee sobre [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
 ## Conecta tu código sin servidor al almacenamiento
 
-Tu aplicación de funciones ahora necesita conectarse al almacenamiento de blobs para almacenar los mensajes del IoT Hub. Hay dos maneras de hacerlo:
+Ahora tu aplicación de funciones debe conectarse al almacenamiento de blobs para guardar los mensajes del IoT Hub. Hay dos maneras de hacerlo:
 
-* Dentro del código de la función, conecta al almacenamiento de blobs utilizando el SDK de Python para blobs y escribe los datos como blobs.
-* Usa un enlace de salida de función para vincular el valor de retorno de la función al almacenamiento de blobs y que el blob se guarde automáticamente.
+* Conectar al almacenamiento de blobs desde el código de la función mediante el SDK de Python para el almacenamiento de blobs y escribir los datos como blobs
+* Usar un enlace de salida de función para enlazar el valor devuelto por la función al almacenamiento de blobs y guardar el blob automáticamente
 
-En esta lección, usarás el SDK de Python para ver cómo interactuar con el almacenamiento de blobs.
+En esta lección utilizarás el SDK de Python para ver cómo interactuar con el almacenamiento de blobs.
 
-![Enviando telemetría GPS desde un dispositivo IoT a IoT Hub, luego a Azure Functions a través de un desencadenador de Event Hub, y luego guardándolo en el almacenamiento de blobs](../../../../../translated_images/es/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Envío de telemetría GPS desde un dispositivo IoT a IoT Hub, luego a Azure Functions mediante un desencadenador de Event Hubs y, finalmente, almacenamiento en blobs](../../../../../translated_images/es/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
 Los datos se guardarán como un blob JSON con el siguiente formato:
 
@@ -248,57 +250,57 @@ Los datos se guardarán como un blob JSON con el siguiente formato:
 }
 ```
 
-### Tarea - conecta tu código sin servidor al almacenamiento
+### Tarea: conecta tu código sin servidor al almacenamiento
 
-1. Crea una cuenta de almacenamiento de Azure. Nómbrala algo como `gps<tu nombre>`.
+1. Crea una cuenta de Azure Storage. Ponle un nombre como `gps<your name>`.
 
-   > ⚠️ Puedes consultar las [instrucciones para crear una cuenta de almacenamiento del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) si es necesario.
+    > ⚠️ Si es necesario, puedes consultar las [instrucciones para crear una cuenta de almacenamiento del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  si las necesitas.
 
-   Si aún tienes una cuenta de almacenamiento del proyecto anterior, puedes reutilizarla.
+    Si aún tienes una cuenta de almacenamiento del proyecto anterior, puedes volver a utilizarla.
 
-   > 💁 Podrás usar la misma cuenta de almacenamiento para implementar tu aplicación de Azure Functions más adelante en esta lección.
+    > 💁 Más adelante en esta lección podrás usar la misma cuenta de almacenamiento para implementar tu aplicación de Azure Functions.
 
 1. Ejecuta el siguiente comando para obtener la cadena de conexión de la cuenta de almacenamiento:
 
-   ```sh
+    ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-   Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento que creaste en el paso anterior.
+    Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento que creaste en el paso anterior.
 
-1. Agrega una nueva entrada al archivo `local.settings.json` para la cadena de conexión de tu cuenta de almacenamiento, utilizando el valor del paso anterior. Nómbrala `STORAGE_CONNECTION_STRING`.
+1. Añade una entrada nueva al `local.settings.json` archivo para la cadena de conexión de tu cuenta de almacenamiento, usando el valor del paso anterior. Asígnale el nombre `STORAGE_CONNECTION_STRING`
 
-1. Agrega lo siguiente al archivo `requirements.txt` para instalar los paquetes Pip de almacenamiento de Azure:
+1. Añade lo siguiente al `requirements.txt` archivo para instalar los paquetes de Pip de Azure Storage:
 
-   ```sh
+    ```sh
     azure-storage-blob
     ```
 
-   Instala los paquetes de este archivo en tu entorno virtual.
+    Instala los paquetes de este archivo en tu entorno virtual.
 
-   > Si obtienes un error, actualiza tu versión de Pip en tu entorno virtual a la última versión con el siguiente comando, y luego intenta nuevamente:
-   >
-   > ```sh
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
+    >
+    > ```sh
     > pip install --upgrade pip
     > ```
 
-1. En el archivo `__init__.py` para el `iot-hub-trigger`, agrega las siguientes declaraciones de importación:
+1. En el `__init__.py` archivo de `iot-hub-trigger`, añade las siguientes instrucciones de importación:
 
-   ```python
+    ```python
     import json
     import os
     import uuid
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-   El módulo del sistema `json` se usará para leer y escribir JSON, el módulo del sistema `os` se usará para leer la cadena de conexión, y el módulo del sistema `uuid` se usará para generar un ID único para la lectura GPS.
+    El módulo `json` system se utilizará para leer y escribir JSON, el módulo `os` system se utilizará para leer la cadena de conexión, y el módulo `uuid` system se utilizará para generar un ID único para la lectura GPS.
 
-   El paquete `azure.storage.blob` contiene el SDK de Python para trabajar con el almacenamiento de blobs.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Antes del método `main`, agrega la siguiente función auxiliar:
+1. Antes del método `main` , añade la siguiente función auxiliar:
 
-   ```python
+    ```python
     def get_or_create_container(name):
         connection_str = os.environ['STORAGE_CONNECTION_STRING']
         blob_service_client = BlobServiceClient.from_connection_string(connection_str)
@@ -310,33 +312,33 @@ Los datos se guardarán como un blob JSON con el siguiente formato:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-   El SDK de blobs de Python no tiene un método auxiliar para crear un contenedor si no existe. Este código cargará la cadena de conexión desde el archivo `local.settings.json` (o desde los Application Settings una vez implementado en la nube), luego creará una clase `BlobServiceClient` a partir de esta para interactuar con la cuenta de almacenamiento de blobs. Luego recorre todos los contenedores de la cuenta de almacenamiento de blobs, buscando uno con el nombre proporcionado; si encuentra uno, devolverá una clase `ContainerClient` que puede interactuar con el contenedor para crear blobs. Si no encuentra uno, se crea el contenedor y se devuelve el cliente para el nuevo contenedor.
+    El SDK de blobs de Python no tiene un método auxiliar para crear un contenedor si no existe. Este código cargará la cadena de conexión del archivo `local.settings.json` , (o de Application Settings una vez que se implemente en la nube), y luego creará una clase `BlobServiceClient` para interactuar con la cuenta de almacenamiento de blobs. Después recorre todos los contenedores de la cuenta de almacenamiento de blobs y busca uno con el nombre indicado; si lo encuentra, devuelve una clase `ContainerClient` que puede interactuar con el contenedor para crear blobs. Si no lo encuentra, se crea el contenedor y se devuelve el cliente del nuevo contenedor.
 
-   Cuando se crea el nuevo contenedor, se otorga acceso público para consultar los blobs en el contenedor. Esto se usará en la próxima lección para visualizar los datos GPS en un mapa.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. A diferencia de la humedad del suelo, con este código queremos almacenar cada evento, así que agrega el siguiente código dentro del bucle `for event in events:` en la función `main`, debajo de la declaración `logging`:
+1. A diferencia del caso de la humedad del suelo, con este código queremos almacenar cada evento, así que añade el siguiente código dentro del bucle `for event in events:` de la función `main` , debajo de la instrucción `logging` :
 
-   ```python
+    ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-   Este código obtiene el ID del dispositivo desde los metadatos del evento, y luego lo utiliza para crear un nombre de blob. Los blobs pueden almacenarse en carpetas, y el ID del dispositivo se usará como el nombre de la carpeta, por lo que cada dispositivo tendrá todos sus eventos GPS en una carpeta. El nombre del blob es esta carpeta, seguido de un nombre de documento, separados por barras diagonales, similar a las rutas en Linux y macOS (similar también a Windows, pero Windows usa barras invertidas). El nombre del documento es un ID único generado utilizando el módulo `uuid` de Python, con el tipo de archivo `json`.
+    Este código obtiene el ID del dispositivo de los metadatos del evento y luego lo utiliza para crear un nombre de blob. Los blobs pueden almacenarse en carpetas, y el ID del dispositivo se utilizará como nombre de la carpeta, de modo que cada dispositivo tendrá todos sus eventos GPS en una sola carpeta. El nombre del blob es esta carpeta, seguida de un nombre de documento, separados por barras diagonales, como en las rutas de Linux y macOS (y también de Windows, aunque Windows utiliza barras invertidas). El nombre del documento es un ID único generado mediante el módulo de Python `uuid` , con el tipo de archivo `json`.
 
-   Por ejemplo, para el ID del dispositivo `gps-sensor`, el nombre del blob podría ser `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Agrega el siguiente código debajo de esto:
+1. Añade el siguiente código debajo de esto:
 
-   ```python
+    ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-   Este código obtiene el cliente del contenedor utilizando la clase auxiliar `get_or_create_container`, y luego obtiene un objeto cliente de blob utilizando el nombre del blob. Estos clientes de blob pueden referirse a blobs existentes o, como en este caso, a un nuevo blob.
+    Este código obtiene el cliente del contenedor mediante la clase auxiliar `get_or_create_container` y luego obtiene un objeto de cliente de blob utilizando el nombre del blob. Estos clientes de blob pueden hacer referencia a blobs existentes o, como en este caso, a un blob nuevo.
 
-1. Agrega el siguiente código después de esto:
+1. Añade el siguiente código después de esto:
 
-   ```python
+    ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
     blob_body = {
         'device_id' : device_id,
@@ -345,60 +347,60 @@ Los datos se guardarán como un blob JSON con el siguiente formato:
     }
     ```
 
-   Esto construye el cuerpo del blob que se escribirá en el almacenamiento de blobs. Es un documento JSON que contiene el ID del dispositivo, la hora en que se envió la telemetría al IoT Hub, y las coordenadas GPS de la telemetría.
+    Esto construye el cuerpo del blob que se escribirá en el almacenamiento de blobs. Es un documento JSON que contiene el ID del dispositivo, la hora a la que se envió la telemetría a IoT Hub y las coordenadas GPS de la telemetría.
 
-   > 💁 Es importante usar la hora en que el mensaje fue encolado en lugar de la hora actual para obtener la hora en que se envió el mensaje. Podría estar en el hub por un tiempo antes de ser recogido si la aplicación de funciones no está en ejecución.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Agrega lo siguiente debajo de este código:
+1. Añade lo siguiente debajo de este código:
 
-   ```python
+    ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-   Este código registra que un blob está a punto de ser escrito con sus detalles, y luego sube el cuerpo del blob como el contenido del nuevo blob.
+    Este código registra que se va a escribir un blob junto con sus detalles y, a continuación, carga el cuerpo del blob como contenido del nuevo blob.
 
-1. Ejecuta la aplicación de funciones. Verás que se están escribiendo blobs para todos los eventos GPS en la salida:
+1. Ejecuta la aplicación de Functions. Verás que se escriben blobs para todos los eventos GPS en la salida:
 
-   ```output
+    ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
     ...
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-   > 💁 Asegúrate de no estar ejecutando el monitor de eventos de IoT Hub al mismo tiempo.
+    > 💁 Asegúrate de no estar ejecutando al mismo tiempo el monitor de eventos de IoT Hub.
 
-> 💁 Puedes encontrar este código en la carpeta [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions).
+> 💁 Puedes encontrar este código en la carpeta [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Tarea - verifica los blobs subidos
+### Tarea: verifica los blobs cargados
 
-1. Para ver los blobs creados, puedes usar el [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), una herramienta gratuita que te permite ver y administrar tus cuentas de almacenamiento, o desde la CLI.
+1. Para ver los blobs creados, puedes usar [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), una herramienta gratuita que permite ver y administrar tus cuentas de almacenamiento, o la CLI.
 
-   1. Para usar la CLI, primero necesitarás una clave de cuenta. Ejecuta el siguiente comando para obtener esta clave:
+    1. Para utilizar la CLI, primero necesitarás una clave de cuenta. Ejecuta el siguiente comando para obtenerla:
 
-      ```sh
+        ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-      Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento.
+        Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento.
 
-      Copia el valor de `key1`.
+        Copy the value of `key1`.
 
-   1. Ejecuta el siguiente comando para listar los blobs en el contenedor:
+    1. Run the following command to list the blobs in the container:
 
-      ```sh
+        ```sh
         az storage blob list --container-name gps-data \
                              --output table \
                              --account-name <storage_name> \
                              --account-key <key1>
         ```
 
-      Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento, y `<key1>` por el valor de `key1` que copiaste en el último paso.
+        Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento y `<key1>` por el valor de `key1` que copiaste en el paso anterior.
 
-      Esto listará todos los blobs en el contenedor:
+        This will list out all the blobs in the container:
 
-      ```output
+        ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
         ----------------------------------------------------  -----------  -----------  --------  ------------------------  -------------------------  ----------
         gps-sensor/1810d55e-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:27+00:00
@@ -407,9 +409,9 @@ Los datos se guardarán como un blob JSON con el siguiente formato:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-   1. Descarga uno de los blobs utilizando el siguiente comando:
+    1. Descarga uno de los blobs con el siguiente comando:
 
-      ```sh
+        ```sh
         az storage blob download --container-name gps-data \
                                  --account-name <storage_name> \
                                  --account-key <key1> \
@@ -417,54 +419,58 @@ Los datos se guardarán como un blob JSON con el siguiente formato:
                                  --file <file_name>
         ```
 
-      Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento, y `<key1>` por el valor de `key1` que copiaste en el paso anterior.
+        Sustituye `<storage_name>` por el nombre de la cuenta de almacenamiento y `<key1>` por el valor de `key1` que copiaste en el paso anterior.
 
-      Sustituye `<blob_name>` por el nombre completo de la columna `Name` del resultado del último paso, incluyendo el nombre de la carpeta. Sustituye `<file_name>` por el nombre de un archivo local para guardar el blob.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-   Una vez descargado, puedes abrir el archivo JSON en VS Code, y verás el blob que contiene los detalles de ubicación GPS:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
-   ```json
+    ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Tarea - implementa tu aplicación de funciones en la nube
+### Tarea: implementa tu aplicación de Functions en la nube
 
-Ahora que tu aplicación de funciones está funcionando, puedes implementarla en la nube.
+Ahora que tu aplicación de Functions funciona, puedes implementarla en la nube.
 
-1. Crea una nueva aplicación de Azure Functions, utilizando la cuenta de almacenamiento que creaste anteriormente. Nómbrala algo como `gps-sensor-` y agrega un identificador único al final, como algunas palabras aleatorias o tu nombre.
+1. Crea una nueva aplicación de Azure Functions usando la cuenta de almacenamiento que creaste anteriormente. Asígnale un nombre como `gps-sensor-` y añade al final un identificador único, como algunas palabras aleatorias o tu nombre.
 
-   > ⚠️ Puedes consultar las [instrucciones para crear una aplicación de funciones del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) si es necesario.
+    > ⚠️ Si es necesario, puedes consultar las [instrucciones para crear una aplicación de Functions del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) si las necesitas.
 
-1. Sube los valores de `IOT_HUB_CONNECTION_STRING` y `STORAGE_CONNECTION_STRING` a los Application Settings.
+1. Carga los valores de `IOT_HUB_CONNECTION_STRING` y `STORAGE_CONNECTION_STRING` en Application Settings
 
-   > ⚠️ Puedes consultar las [instrucciones para subir Application Settings del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) si es necesario.
+    > ⚠️ Si es necesario, puedes consultar las [instrucciones para cargar Application Settings del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) si las necesitas.
 
-1. Implementa tu aplicación de funciones local en la nube.
-> ⚠️ Puedes consultar las [instrucciones para implementar tu aplicación de funciones desde el proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) si es necesario.
+1. Implementa tu aplicación local de Functions en la nube.
+
+    > ⚠️ Si es necesario, puedes consultar las [instrucciones para implementar tu aplicación de Functions del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) si las necesitas.
+
 ---
 
-## 🚀 Desafío
+## 🚀 Reto
 
-Los datos de GPS no son perfectamente precisos, y las ubicaciones detectadas pueden estar desviadas por unos pocos metros, o incluso más, especialmente en túneles y áreas con edificios altos.
+Los datos GPS no son perfectamente precisos y las ubicaciones detectadas pueden desviarse unos metros, o incluso más, especialmente en túneles y zonas con edificios altos.
 
-¿Has pensado cómo la navegación por satélite podría superar esto? ¿Qué datos tiene tu sistema de navegación que podrían permitirle hacer mejores predicciones sobre tu ubicación?
+Piensa en cómo podría la navegación por satélite superar este problema. ¿Qué datos tiene tu navegador GPS que le permitirían hacer mejores predicciones sobre tu ubicación?
 
 ## Cuestionario posterior a la clase
 
 [Cuestionario posterior a la clase](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Revisión y estudio autónomo
+## Repaso y estudio autónomo
 
-* Lee sobre datos estructurados en la [página de modelo de datos en Wikipedia](https://wikipedia.org/wiki/Data_model)
-* Lee sobre datos semiestructurados en la [página de datos semiestructurados en Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
-* Lee sobre datos no estructurados en la [página de datos no estructurados en Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
-* Aprende más sobre Azure Storage y los diferentes tipos de almacenamiento en la [documentación de Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Lee sobre los datos estructurados en la [página de modelos de datos de Wikipedia](https://wikipedia.org/wiki/Data_model)
+* Lee sobre los datos semiestructurados en la [página de datos semiestructurados de Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
+* Lee sobre los datos no estructurados en la [página de datos no estructurados de Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
+* Lee más sobre Azure Storage y los distintos tipos de almacenamiento en la [documentación de Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Tarea
 
-[Investiga sobre enlaces de funciones](assignment.md)
+[Investiga los enlaces de funciones](assignment.md)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

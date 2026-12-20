@@ -1,8 +1,8 @@
 # Clean up your project
 
-After completing each project, it's a good practice to delete your cloud resources.
+After you complete each project, it is good to delete your cloud resources.
 
-During the lessons for each project, you may have created some of the following:
+In the lessons for each project, you may have created some of the following:
 
 * A Resource Group
 * An IoT Hub
@@ -14,11 +14,11 @@ During the lessons for each project, you may have created some of the following:
 * An Azure Container Registry
 * A cognitive services resource
 
-Most of these resources won't incur any costs—they're either completely free or you're using a free tier. For services that require a paid tier, you would have been using them at a level covered by the free allowance or costing only a few cents.
+Most of these resources will have no cost - either they are completely free, or you are using a free tier. For services that require a paid tier, you would have been using them at a level that is included in the free allowance, or will only cost a few cents.
 
-Even though the costs are relatively low, it's still a good idea to delete these resources once you're finished. For example, you can only have one IoT Hub on the free tier, so if you want to create another, you'll need to switch to a paid tier.
+Even with the relatively low costs, it's worth deleting these resources when you are done. You can only have one IoT Hub using the free tier for example, so if you want to create another you will need to use a paid tier.
 
-All your services were created within Resource Groups, which makes management easier. You can delete the Resource Group, and all the services within it will be deleted as well.
+All your services were created inside Resource Groups, and this makes it easier to manage. You can delete the Resource Group, and all the services in that Resource Group will be deleted along with it.
 
 To delete the Resource Group, run the following command in your terminal or command prompt:
 
@@ -26,21 +26,16 @@ To delete the Resource Group, run the following command in your terminal or comm
 az group delete --name <resource-group-name>
 ```
 
-Replace `<resource-group-name>` with the name of the Resource Group you want to delete.
+Replace `<resource-group-name>` with the name of the Resource Group you are interested in.
 
-You'll see a confirmation prompt:
+A confirmation will appear:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Type `y` to confirm and delete the Resource Group.
+Enter `y` to confirm and delete the Resource Group.
 
-It may take some time to delete all the services.
+It will take a while to delete all the services.
 
-> 💁 You can find more information about deleting resource groups in the [Azure Resource Manager resource group and resource deletion documentation on Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+> 💁 You can read more about deleting resource groups on the [Azure Resource Manager resource group and resource deletion documentation on Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)

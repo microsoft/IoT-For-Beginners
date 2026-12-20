@@ -12,6 +12,7 @@
   - [9](../2-farm/lessons/5-migrate-application-to-the-cloud/README.md)
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
+
 - Transport
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
@@ -23,6 +24,7 @@
   - [16](../4-manufacturing/lessons/2-check-fruit-from-device/README.md)
   - [17](../4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)
   - [18](../4-manufacturing/lessons/4-trigger-fruit-detector/README.md)
+
   
 - Retail
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
@@ -33,8 +35,3 @@
   - [22](../6-consumer/lessons/2-language-understanding/README.md)
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
   - [24](../6-consumer/lessons/4-multiple-language-support/README.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

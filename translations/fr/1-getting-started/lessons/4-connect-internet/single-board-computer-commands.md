@@ -1,10 +1,10 @@
-# Contrôlez votre veilleuse via Internet - Matériel IoT virtuel et Raspberry Pi
+# Contrôlez votre veilleuse sur Internet - Matériel IoT virtuel et Raspberry Pi
 
 Dans cette partie de la leçon, vous allez vous abonner aux commandes envoyées par un broker MQTT à votre Raspberry Pi ou à votre appareil IoT virtuel.
 
-## S'abonner aux commandes
+## S’abonner aux commandes
 
-L'étape suivante consiste à s'abonner aux commandes envoyées par le broker MQTT et à y répondre.
+L’étape suivante consiste à s’abonner aux commandes envoyées par le broker MQTT et à y répondre.
 
 ### Tâche
 
@@ -12,17 +12,17 @@ Abonnez-vous aux commandes.
 
 1. Ouvrez le projet de veilleuse dans VS Code.
 
-1. Si vous utilisez un appareil IoT virtuel, assurez-vous que le terminal exécute l'environnement virtuel. Si vous utilisez un Raspberry Pi, vous n'aurez pas besoin d'utiliser un environnement virtuel.
+1. Si vous utilisez un appareil IoT virtuel, assurez-vous que le terminal exécute l’environnement virtuel. Si vous utilisez un Raspberry Pi, vous n’utiliserez pas d’environnement virtuel.
 
-1. Ajoutez le code suivant après les définitions de `client_telemetry_topic` :
+1. Ajoutez le code suivant après les définitions de `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    Le `server_command_topic` est le sujet MQTT auquel l'appareil s'abonnera pour recevoir les commandes LED.
+    Le `server_command_topic` est le sujet MQTT auquel l’appareil s’abonnera pour recevoir les commandes de la LED.
 
-1. Ajoutez le code suivant juste au-dessus de la boucle principale, après la ligne `mqtt_client.loop_start()` :
+1. Ajoutez le code suivant juste avant la boucle principale, après la ligne `mqtt_client.loop_start()` :
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,19 +38,23 @@ Abonnez-vous aux commandes.
     mqtt_client.on_message = handle_command
     ```
 
-    Ce code définit une fonction, `handle_command`, qui lit un message sous forme de document JSON et recherche la valeur de la propriété `led_on`. Si elle est définie sur `True`, la LED s'allume, sinon elle s'éteint.
+    Ce code définit une fonction, `handle_command`, qui lit un message sous forme de document JSON et recherche la valeur de la propriété `led_on` . Si elle est définie sur `True` , la LED s’allume, sinon elle s’éteint.
 
-    Le client MQTT s'abonne au sujet sur lequel le serveur enverra des messages et configure la fonction `handle_command` pour qu'elle soit appelée lorsqu'un message est reçu.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Le gestionnaire `on_message` est appelé pour tous les sujets auxquels on s'est abonné. Si vous écrivez plus tard du code qui écoute plusieurs sujets, vous pouvez obtenir le sujet auquel le message a été envoyé à partir de l'objet `message` passé à la fonction de gestion.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Exécutez le code de la même manière que vous avez exécuté le code de la partie précédente de l'exercice. Si vous utilisez un appareil IoT virtuel, assurez-vous que l'application CounterFit est en cours d'exécution et que le capteur de lumière et la LED ont été créés sur les broches correctes.
+1. Exécutez le code de la même manière que celui de la partie précédente du devoir. Si vous utilisez un appareil IoT virtuel, assurez-vous que l’application CounterFit est en cours d’exécution et que le capteur de luminosité et la LED ont été créés sur les bonnes broches.
 
-1. Ajustez les niveaux de lumière détectés par votre appareil physique ou virtuel. Les messages reçus et les commandes envoyées seront affichés dans le terminal. La LED s'allumera et s'éteindra également en fonction du niveau de lumière.
+1. Faites varier les niveaux de luminosité détectés par votre appareil physique ou virtuel. Les messages reçus et les commandes envoyées s’afficheront dans le terminal. La LED s’allumera et s’éteindra également en fonction du niveau de luminosité.
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) ou dans le dossier [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Vous trouverez ce code dans le dossier [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) ou dans le dossier [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Vous avez réussi à coder votre appareil pour qu'il réponde aux commandes d'un broker MQTT.
+😀 Vous avez réussi à programmer votre appareil pour qu’il réponde aux commandes d’un broker MQTT.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

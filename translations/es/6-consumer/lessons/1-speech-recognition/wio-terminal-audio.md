@@ -1,26 +1,26 @@
 # Capturar audio - Wio Terminal
 
-En esta parte de la lección, escribirás código para capturar audio en tu Wio Terminal. La captura de audio será controlada por uno de los botones en la parte superior del Wio Terminal.
+En esta parte de la lección, escribirás código para capturar audio en tu Wio Terminal. La captura de audio se controlará con uno de los botones de la parte superior del Wio Terminal.
 
 ## Programar el dispositivo para capturar audio
 
-Puedes capturar audio desde el micrófono utilizando código en C++. El Wio Terminal solo tiene 192KB de RAM, lo que no es suficiente para capturar más de un par de segundos de audio. Sin embargo, cuenta con 4MB de memoria flash, que se puede usar para guardar el audio capturado.
+Puedes capturar audio del micrófono usando código C++. El Wio Terminal solo tiene 192 KB de RAM, cantidad insuficiente para capturar más de un par de segundos de audio. También tiene 4 MB de memoria flash, que puedes usar en su lugar para guardar el audio capturado.
 
-El micrófono integrado captura una señal analógica, que se convierte en una señal digital que el Wio Terminal puede procesar. Al capturar audio, los datos deben ser capturados en el momento correcto; por ejemplo, para capturar audio a 16KHz, los datos deben ser capturados exactamente 16,000 veces por segundo, con intervalos iguales entre cada muestra. En lugar de usar tu código para hacer esto, puedes utilizar el controlador de acceso directo a memoria (DMAC). Este es un circuito que puede capturar una señal y escribirla en la memoria sin interrumpir el código que se está ejecutando en el procesador.
+El micrófono integrado captura una señal analógica, que se convierte en una señal digital que el Wio Terminal puede usar. Al capturar audio, los datos deben capturarse en el momento adecuado; por ejemplo, para capturar audio a 16 KHz, el audio debe capturarse exactamente 16 000 veces por segundo, con intervalos iguales entre cada muestra. En lugar de usar tu código para hacerlo, puedes usar el controlador de acceso directo a memoria (DMAC). Se trata de un circuito que puede capturar una señal de algún lugar y escribirla en la memoria sin interrumpir el código que se ejecuta en el procesador.
 
-✅ Lee más sobre DMA en la [página de acceso directo a memoria en Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Obtén más información sobre DMA en la [página de acceso directo a memoria de Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
 
-![El audio del micrófono pasa a un ADC y luego al DMAC. Este escribe en un búfer. Cuando este búfer está lleno, se procesa y el DMAC escribe en un segundo búfer](../../../../../translated_images/es/dmac-adc-buffers.4509aee49145c90b.webp)
+![El audio del micrófono llega a un ADC y luego al DMAC. Este escribe en un búfer. Cuando el búfer está lleno, se procesa y el DMAC escribe en un segundo búfer](../../../../../translated_images/es/dmac-adc-buffers.4509aee49145c90b.webp)
 
-El DMAC puede capturar audio desde el ADC en intervalos fijos, como 16,000 veces por segundo para audio a 16KHz. Puede escribir estos datos capturados en un búfer de memoria preasignado, y cuando este se llena, lo pone a disposición de tu código para procesarlo. Usar esta memoria puede retrasar la captura de audio, pero puedes configurar múltiples búferes. El DMAC escribe en el búfer 1, y cuando este se llena, notifica a tu código para procesarlo mientras el DMAC escribe en el búfer 2. Cuando el búfer 2 se llena, notifica a tu código y vuelve a escribir en el búfer 1. De esta manera, mientras proceses cada búfer en menos tiempo del que toma llenarlo, no perderás datos.
+El DMAC puede capturar audio del ADC a intervalos fijos, por ejemplo, 16 000 veces por segundo para audio de 16 KHz. Puede escribir los datos capturados en un búfer de memoria preasignado y, cuando este se llena, ponerlo a disposición de tu código para que lo procese. Usar esta memoria puede retrasar la captura de audio, pero puedes configurar varios búferes. El DMAC escribe en el búfer 1 y, cuando está lleno, notifica a tu código que procese el búfer 1, mientras el DMAC escribe en el búfer 2. Cuando el búfer 2 está lleno, notifica a tu código y vuelve a escribir en el búfer 1. De este modo, siempre que proceses cada búfer en menos tiempo del que se tarda en llenar uno, no perderás ningún dato.
 
-Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash. La memoria flash necesita ser escrita utilizando direcciones definidas, especificando dónde escribir y cuánto escribir, similar a actualizar un arreglo de bytes en memoria. La memoria flash tiene granularidad, lo que significa que las operaciones de borrado y escritura dependen no solo de ser de un tamaño fijo, sino de alinearse a ese tamaño. Por ejemplo, si la granularidad es de 4096 bytes y solicitas un borrado en la dirección 4200, podría borrar todos los datos desde la dirección 4096 hasta la 8192. Esto significa que al escribir los datos de audio en la memoria flash, deben ser en bloques del tamaño correcto.
+Una vez capturado cada búfer, se puede escribir en la memoria flash. Para escribir en la memoria flash hay que usar direcciones definidas, especificando dónde escribir y cuántos datos escribir, de forma similar a actualizar una matriz de bytes en la memoria. La memoria flash tiene una granularidad, lo que significa que las operaciones de borrado y escritura dependen de que el tamaño sea fijo y de que esté alineado con ese tamaño. Por ejemplo, si la granularidad es de 4096 bytes y solicitas un borrado en la dirección 4200, se podrían borrar todos los datos desde la dirección 4096 hasta la 8192. Esto significa que, al escribir los datos de audio en la memoria flash, deben estar divididos en bloques del tamaño correcto.
 
-### Tarea - configurar la memoria flash
+### Tarea: configurar la memoria flash
 
-1. Crea un nuevo proyecto de Wio Terminal utilizando PlatformIO. Llama a este proyecto `smart-timer`. Agrega código en la función `setup` para configurar el puerto serial.
+1. Crea un proyecto nuevo de Wio Terminal con PlatformIO. Llama a este proyecto `smart-timer`. Añade código en la `setup` función para configurar el puerto serie.
 
-1. Agrega las siguientes dependencias de biblioteca al archivo `platformio.ini` para proporcionar acceso a la memoria flash:
+1. Añade las siguientes dependencias de bibliotecas al `platformio.ini` archivo para acceder a la memoria flash:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Abre el archivo `main.cpp` y agrega la siguiente directiva de inclusión para la biblioteca de memoria flash en la parte superior del archivo:
+1. Abre el `main.cpp` archivo y añade la siguiente directiva include para la biblioteca de memoria flash al principio del archivo:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD significa Serial Flash Universal Driver, y es una biblioteca diseñada para trabajar con todos los chips de memoria flash.
+    > 🎓 SFUD significa Serial Flash Universal Driver y es una biblioteca diseñada para funcionar con todos los chips de memoria flash
 
-1. En la función `setup`, agrega el siguiente código para configurar la biblioteca de almacenamiento flash:
+1. En la `setup` función, añade el siguiente código para configurar la biblioteca de almacenamiento flash:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Esto se ejecuta en un bucle hasta que la biblioteca SFUD se inicializa, luego activa las lecturas rápidas. La memoria flash integrada puede ser accedida utilizando una Interfaz Serial Periférica en Cola (QSPI), un tipo de controlador SPI que permite acceso continuo a través de una cola con un uso mínimo del procesador. Esto hace que sea más rápido leer y escribir en la memoria flash.
+    Esto repite el proceso hasta que se inicializa la biblioteca SFUD y, a continuación, activa las lecturas rápidas. Se puede acceder a la memoria flash integrada mediante una interfaz periférica serie encolada (QSPI), un tipo de controlador SPI que permite el acceso continuo mediante una cola con un uso mínimo del procesador. Esto acelera la lectura y escritura en la memoria flash.
 
-1. Crea un nuevo archivo en la carpeta `src` llamado `flash_writer.h`.
+1. Crea un archivo nuevo en la carpeta `src` llamado `flash_writer.h`.
 
-1. Agrega lo siguiente en la parte superior de este archivo:
+1. Añade lo siguiente al principio de este archivo:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     #include <sfud.h>
     ```
 
-    Esto incluye algunos archivos de cabecera necesarios, incluyendo el archivo de cabecera para la biblioteca SFUD para interactuar con la memoria flash.
+    Esto incluye algunos archivos de encabezado necesarios, incluido el archivo de encabezado de la biblioteca SFUD para interactuar con la memoria flash
 
-1. Define una clase en este nuevo archivo de cabecera llamada `FlashWriter`:
+1. Define una clase llamada `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     };
     ```
 
-1. En la sección `private`, agrega el siguiente código:
+1. En la sección `private` , añade el siguiente código:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     const sfud_flash *_flash;
     ```
 
-    Esto define algunos campos para el búfer que se usará para almacenar datos antes de escribirlos en la memoria flash. Hay un arreglo de bytes, `_sfudBuffer`, para escribir datos, y cuando este se llena, los datos se escriben en la memoria flash. El campo `_sfudBufferPos` almacena la ubicación actual para escribir en este búfer, y `_sfudBufferWritePos` almacena la ubicación en la memoria flash para escribir. `_flash` es un puntero a la memoria flash donde se escribirá; algunos microcontroladores tienen múltiples chips de memoria flash.
+    Esto define algunos campos para el búfer que se usará para almacenar datos antes de escribirlos en la memoria flash. Hay una matriz de bytes, `_sfudBuffer`, en la que se escriben los datos; cuando está llena, los datos se escriben en la memoria flash. El campo `_sfudBufferPos` almacena la ubicación actual donde se escribirá en este búfer, y el campo `_sfudBufferWritePos` almacena la ubicación de la memoria flash donde se escribirá. `_flash` es un puntero a la memoria flash en la que se escribirá; algunos microcontroladores tienen varios chips de memoria flash.
 
-1. Agrega el siguiente método a la sección `public` para inicializar esta clase:
+1. Añade el siguiente método a la sección `public` para inicializar esta clase:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    Esto configura la memoria flash en el Wio Terminal para escribir, y establece los búferes basándose en el tamaño de grano de la memoria flash. Esto está en un método `init`, en lugar de un constructor, ya que necesita ser llamado después de que la memoria flash haya sido configurada en la función `setup`.
+    Esto configura la memoria flash del Wio Terminal para escribir en ella y configura los búferes según el tamaño de granularidad de la memoria flash. Esto está en un método `init` en lugar de en un constructor, ya que debe llamarse después de configurar la memoria flash en la función `setup` .
 
-1. Agrega el siguiente código a la sección `public`:
+1. Añade el siguiente código a la sección `public` :
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    Este código define métodos para escribir bytes en el sistema de almacenamiento flash. Funciona escribiendo en un búfer en memoria que tiene el tamaño correcto para la memoria flash, y cuando este se llena, se escribe en la memoria flash, borrando cualquier dato existente en esa ubicación. También hay un método `flushSfudBuffer` para escribir un búfer incompleto, ya que los datos capturados no serán múltiplos exactos del tamaño de grano, por lo que la parte final de los datos necesita ser escrita.
+    Este código define métodos para escribir bytes en el sistema de almacenamiento flash. Funciona escribiendo en un búfer en memoria del tamaño adecuado para la memoria flash y, cuando está lleno, se escribe en la memoria flash, borrando los datos existentes en esa ubicación. También hay un método `flushSfudBuffer` para escribir un búfer incompleto, ya que los datos capturados no tendrán un tamaño que sea un múltiplo exacto del tamaño de granularidad, por lo que es necesario escribir la parte final de los datos.
 
-    > 💁 La parte final de los datos escribirá datos adicionales no deseados, pero esto está bien ya que solo se leerán los datos necesarios.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Tarea - configurar la captura de audio
+### Tarea: configurar la captura de audio
 
-1. Crea un nuevo archivo en la carpeta `src` llamado `config.h`.
+1. Crea un archivo nuevo en la carpeta `src` llamado `config.h`.
 
-1. Agrega lo siguiente en la parte superior de este archivo:
+1. Añade lo siguiente al principio de este archivo:
 
     ```cpp
     #pragma once
@@ -155,19 +155,19 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
 
     Este código configura algunas constantes para la captura de audio.
 
-    | Constante             | Valor  | Descripción |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | La tasa de muestreo para el audio. 16,000 es 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | La duración del audio a capturar. Esto está configurado a 4 segundos. Para grabar audio más largo, aumenta este valor. |
-    | SAMPLES               | 64000  | El número total de muestras de audio que se capturarán. Configurado como la tasa de muestreo * el número de segundos |
-    | BUFFER_SIZE           | 128044 | El tamaño del búfer de audio a capturar. El audio se capturará como un archivo WAV, que tiene 44 bytes de cabecera, luego 128,000 bytes de datos de audio (cada muestra tiene 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | El tamaño de los búferes para capturar audio desde el DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Si encuentras que 4 segundos son muy cortos para solicitar un temporizador, puedes aumentar el valor de `SAMPLE_LENGTH_SECONDS`, y todos los demás valores se recalcularán.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Crea un nuevo archivo en la carpeta `src` llamado `mic.h`.
+1. Crea un archivo nuevo en la carpeta `src` llamado `mic.h`.
 
-1. Agrega lo siguiente en la parte superior de este archivo:
+1. Añade lo siguiente al principio de este archivo:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     #include "flash_writer.h"
     ```
 
-    Esto incluye algunos archivos de cabecera necesarios, incluyendo los archivos `config.h` y `FlashWriter`.
+    Esto incluye algunos archivos de encabezado necesarios, incluidos los archivos de encabezado `config.h` y `FlashWriter` .
 
-1. Agrega lo siguiente para definir una clase `Mic` que pueda capturar desde el micrófono:
+1. Añade lo siguiente para definir una clase `Mic` que pueda capturar audio del micrófono:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     Mic mic;
     ```
 
-    Esta clase actualmente solo tiene un par de campos para rastrear si la grabación ha comenzado y si una grabación está lista para ser utilizada. Cuando el DMAC está configurado, escribe continuamente en los búferes de memoria, por lo que el indicador `_isRecording` determina si estos deben ser procesados o ignorados. El indicador `_isRecordingReady` se establecerá cuando se hayan capturado los 4 segundos de audio requeridos. El campo `_writer` se utiliza para guardar los datos de audio en la memoria flash.
+    Por ahora, esta clase solo tiene un par de campos para indicar si se ha iniciado la grabación y si hay una grabación lista para usarse. Cuando se configura el DMAC, este escribe continuamente en búferes de memoria, por lo que el indicador `_isRecording` determina si deben procesarse o ignorarse. El indicador `_isRecordingReady` se establecerá cuando se hayan capturado los 4 segundos de audio requeridos. El campo `_writer` se usa para guardar los datos de audio en la memoria flash.
 
-    Luego se declara una variable global para una instancia de la clase `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Agrega el siguiente código a la sección `private` de la clase `Mic`:
+1. Añade el siguiente código a la sección `private` de la clase `Mic` :
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Este código define un método `configureDmaAdc` que configura el DMAC, conectándolo al ADC y configurándolo para llenar dos búferes alternos, `_adc_buf_0` y `_adc_buf_1`.
+    Este código define un método `configureDmaAdc` que configura el DMAC, lo conecta al ADC y lo configura para llenar dos búferes alternos distintos, `_adc_buf_0` y `_adc_buf_0`.
 
-    > 💁 Una de las desventajas del desarrollo en microcontroladores es la complejidad del código necesario para interactuar con el hardware, ya que tu código opera a un nivel muy bajo interactuando directamente con el hardware. Este código es más complejo que el que escribirías para una computadora de placa única o una computadora de escritorio, ya que no hay un sistema operativo que ayude. Existen algunas bibliotecas disponibles que pueden simplificar esto, pero aún hay mucha complejidad.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. A continuación, agrega el siguiente código:
+1. Debajo de esto, añade el siguiente código:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    Este código define la cabecera WAV como una estructura que ocupa 44 bytes de memoria. Escribe detalles sobre la tasa de audio, el tamaño y el número de canales. Luego, esta cabecera se escribe en la memoria flash.
+    Este código define el encabezado WAV como una estructura que ocupa 44 bytes de memoria. En él se escriben detalles sobre la frecuencia, el tamaño y el número de canales del archivo de audio. Luego, este encabezado se escribe en la memoria flash
 
-1. A continuación, agrega lo siguiente para declarar un método que se llamará cuando los búferes de audio estén listos para ser procesados:
+1. Debajo de este código, añade lo siguiente para declarar un método que se llamará cuando los búferes de audio estén listos para procesarse:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    Los búferes de audio son arreglos de enteros de 16 bits que contienen el audio del ADC. El ADC devuelve valores sin signo de 12 bits (0-1023), por lo que estos deben convertirse a valores con signo de 16 bits, y luego convertirse en 2 bytes para ser almacenados como datos binarios sin procesar.
+    Los búferes de audio son matrices de enteros de 16 bits que contienen el audio del ADC. El ADC devuelve valores sin signo de 12 bits (0-1023), por lo que deben convertirse en valores con signo de 16 bits y luego en 2 bytes para almacenarlos como datos binarios sin procesar.
 
-    Estos bytes se escriben en los búferes de memoria flash. La escritura comienza en el índice 44, que es el desplazamiento de los 44 bytes escritos como la cabecera del archivo WAV. Una vez que se hayan capturado todos los bytes necesarios para la duración de audio requerida, los datos restantes se escriben en la memoria flash.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. En la sección `public` de la clase `Mic`, agrega el siguiente código:
+1. En la sección `public` de la clase `Mic` , añade el siguiente código:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    Este código será llamado por el DMAC para indicar a tu código que procese los búferes. Verifica que haya datos para procesar y llama al método `audioCallback` con el búfer correspondiente.
+    El DMAC llamará a este código para indicar a tu código que procese los búferes. Comprueba si hay datos que procesar y llama al método `audioCallback` con el búfer correspondiente.
 
-1. Fuera de la clase, después de la declaración `Mic mic;`, agrega el siguiente código:
+1. Fuera de la clase, después de la declaración `Mic mic;` , añade el siguiente código:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    El `DMAC_1_Handler` será llamado por el DMAC cuando los búferes estén listos para ser procesados. Esta función se encuentra por nombre, por lo que solo necesita existir para ser llamada.
+    El `DMAC_1_Handler` lo llamará el DMAC cuando los búferes estén listos para procesarse. Esta función se busca por nombre, así que solo tiene que existir para que se la pueda llamar.
 
-1. Agrega los siguientes dos métodos a la sección `public` de la clase `Mic`:
+1. Añade los dos métodos siguientes a la sección `public` de la clase `Mic` :
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    El método `init` contiene el código para inicializar la clase `Mic`. Este método establece el voltaje correcto para el pin del micrófono, configura el escritor de memoria flash, escribe la cabecera del archivo WAV y configura el DMAC. El método `reset` reinicia la memoria flash y vuelve a escribir la cabecera después de que el audio haya sido capturado y utilizado.
+    El método `init` contiene código para inicializar la clase `Mic` . Este método establece el voltaje correcto para el pin del micrófono, configura el escritor de memoria flash, escribe el encabezado del archivo WAV y configura el DMAC. El método `reset` restablece la memoria flash y vuelve a escribir el encabezado después de capturar y usar el audio.
 
-### Tarea - capturar audio
+### Tarea: capturar audio
 
-1. En el archivo `main.cpp`, agrega una directiva de inclusión para el archivo de cabecera `mic.h`:
+1. En el archivo `main.cpp` , y una directiva include para el archivo de encabezado `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. En la función `setup`, inicializa el botón C. La captura de audio comenzará cuando se presione este botón y continuará durante 4 segundos:
+1. En la función `setup` , inicializa el botón C. La captura de audio comenzará al pulsar este botón y continuará durante 4 segundos:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. A continuación, inicializa el micrófono y luego imprime en la consola que el audio está listo para ser capturado:
+1. Debajo de esto, inicializa el micrófono y luego imprime en la consola que el audio está listo para capturarse:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     Serial.println("Ready.");
     ```
 
-1. Encima de la función `loop`, define una función para procesar el audio capturado. Por ahora, esta no hace nada, pero más adelante en esta lección enviará el audio para convertirlo a texto:
+1. Encima de la función `loop` , define una función para procesar el audio capturado. Por ahora no hace nada, pero más adelante en esta lección enviará el habla para convertirla en texto:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-1. Agrega lo siguiente a la función `loop`:
+1. Añade lo siguiente a la función `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     }
     ```
 
-    Este código verifica el botón C, y si este se presiona y la grabación no ha comenzado, entonces el campo `_isRecording` de la clase `Mic` se establece en verdadero. Esto hará que el método `audioCallback` de la clase `Mic` almacene audio hasta que se hayan capturado 4 segundos. Una vez que se hayan capturado 4 segundos de audio, el campo `_isRecording` se establece en falso y el campo `_isRecordingReady` se establece en verdadero. Esto luego se verifica en la función `loop`, y cuando es verdadero, se llama a la función `processAudio`, y luego se reinicia la clase `Mic`.
+    Este código comprueba el botón C y, si está pulsado y la grabación no se ha iniciado, establece en true el campo `_isRecording` de la clase `Mic` . Esto hará que el método `audioCallback` de la clase `Mic` almacene audio hasta que se hayan capturado 4 segundos. Una vez capturados los 4 segundos de audio, el campo `_isRecording` se establece en false y el campo `_isRecordingReady` se establece en true. Esto se comprueba luego en la función `loop` y, cuando es true, se llama a la función `processAudio` y luego se restablece la clase del micrófono.
 
-1. Compila este código, súbelo a tu Wio Terminal y pruébalo a través del monitor serial. Presiona el botón C (el que está en el lado izquierdo, más cercano al interruptor de encendido) y habla. Se capturarán 4 segundos de audio.
+1. Compila este código, súbelo a tu Wio Terminal y pruébalo con el monitor serie. Pulsa el botón C (el de la izquierda, el más cercano al interruptor de encendido)y habla. Se capturarán 4 segundos de audio.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Una vez que cada búfer ha sido capturado, puede escribirse en la memoria flash.
     Starting recording...
     Finished recording
     ```
-💁 Puedes encontrar este código en la carpeta [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
-😀 ¡Tu programa de grabación de audio fue un éxito!
+
+> 💁 Puedes encontrar este código en el [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) directorio.
+
+😀 Tu programa de grabación de audio fue todo un éxito!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

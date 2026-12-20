@@ -1,10 +1,10 @@
 # Control your nightlight over the Internet - Wio Terminal
 
-In this part of the lesson, you will send telemetry data with light levels from your Wio Terminal to the MQTT broker.
+In this part of the lesson, you will send telemetry with light levels from your Wio Terminal to the MQTT broker.
 
 ## Install the JSON Arduino libraries
 
-A common way to send messages over MQTT is by using JSON. There is an Arduino library for JSON that simplifies reading and writing JSON documents.
+A popular way to send messages over MQTT is using JSON. There is an Arduino library for JSON that makes reading and writing JSON documents easier.
 
 ### Task
 
@@ -22,11 +22,11 @@ Install the Arduino JSON library.
 
 ## Publish telemetry
 
-The next step is to create a JSON document with telemetry data and send it to the MQTT broker.
+The next step is to create a JSON document with telemetry and send it to the MQTT broker.
 
 ### Task - publish telemetry
 
-Send telemetry data to the MQTT broker.
+Publish telemetry to the MQTT broker.
 
 1. Add the following code to the bottom of the `config.h` file to define the telemetry topic name for the MQTT broker:
 
@@ -34,9 +34,9 @@ Send telemetry data to the MQTT broker.
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    The `CLIENT_TELEMETRY_TOPIC` is the topic where the device will publish light levels.
+    The `CLIENT_TELEMETRY_TOPIC` is the topic the device will publish light levels to.
 
-1. Open the `main.cpp` file.
+1. Open the `main.cpp` file
 
 1. Add the following `#include` directive to the top of the file:
 
@@ -61,9 +61,9 @@ Send telemetry data to the MQTT broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    This code reads the light level and creates a JSON document using ArduinoJson that contains this level. It is then serialized into a string and published to the telemetry MQTT topic by the MQTT client.
+    This code reads the light level, and creates a JSON document using ArduinoJson containing this level. This is then serialized to a string and published on the telemetry MQTT topic by the MQTT client.
 
-1. Upload the code to your Wio Terminal, and use the Serial Monitor to observe the light levels being sent to the MQTT broker.
+1. Upload the code to your Wio Terminal, and use the Serial Monitor to see the light levels being sent to the MQTT broker.
 
     ```output
     Connecting to WiFi..
@@ -76,9 +76,4 @@ Send telemetry data to the MQTT broker.
 
 > 💁 You can find this code in the [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) folder.
 
-😀 You have successfully sent telemetry data from your device.
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 You have successfully sent telemetry from your device.

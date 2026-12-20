@@ -1,18 +1,18 @@
 # Texto a voz - Raspberry Pi
 
-En esta parte de la lección, escribirás código para convertir texto a voz utilizando el servicio de voz.
+En esta parte de la lección, escribirás código para convertir texto a voz mediante el servicio de voz.
 
-## Convertir texto a voz utilizando el servicio de voz
+## Convertir texto a voz mediante el servicio de voz
 
-El texto puede enviarse al servicio de voz utilizando la API REST para obtener un archivo de audio que puede reproducirse en tu dispositivo IoT. Al solicitar la conversión a voz, debes proporcionar la voz que se utilizará, ya que se puede generar voz utilizando una variedad de voces diferentes.
+El texto se puede enviar al servicio de voz mediante la API REST para obtener un archivo de audio que se pueda reproducir en tu dispositivo IoT. Al solicitar el audio, debes indicar la voz que quieres usar, ya que se puede generar con una variedad de voces diferentes.
 
-Cada idioma admite una gama de voces distintas, y puedes realizar una solicitud REST al servicio de voz para obtener la lista de voces compatibles para cada idioma.
+Cada idioma admite distintas voces, y puedes hacer una solicitud REST al servicio de voz para obtener la lista de voces admitidas para cada idioma.
 
-### Tarea - obtener una voz
+### Tarea: obtener una voz
 
-1. Abre el proyecto `smart-timer` en VS Code.
+1. Abre el `smart-timer` proyecto en VS Code.
 
-1. Agrega el siguiente código encima de la función `say` para solicitar la lista de voces para un idioma:
+1. Agrega el siguiente código antes de la `say` función para solicitar la lista de voces de un idioma:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Cada idioma admite una gama de voces distintas, y puedes realizar una solicitud 
     print(f'Using voice {voice}')
     ```
 
-    Este código define una función llamada `get_voice` que utiliza el servicio de voz para obtener una lista de voces. Luego encuentra la primera voz que coincide con el idioma que se está utilizando.
+    Este código define una función llamada `get_voice` que usa el servicio de voz para obtener una lista de voces. Luego encuentra la primera voz que coincide con el idioma que se está usando.
 
-    Esta función se llama para almacenar la primera voz, y el nombre de la voz se imprime en la consola. Esta voz puede solicitarse una vez y el valor puede usarse en cada llamada para convertir texto a voz.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 Puedes obtener la lista completa de voces compatibles en la [documentación de soporte de idiomas y voces en Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Si deseas usar una voz específica, puedes eliminar esta función y codificar directamente el nombre de la voz desde esta documentación. Por ejemplo:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Tarea - convertir texto a voz
+### Tarea: convertir texto a voz
 
-1. Debajo de esto, define una constante para el formato de audio que se recuperará del servicio de voz. Cuando solicitas audio, puedes hacerlo en una variedad de formatos diferentes.
+1. Debajo de esto, define una constante para el formato de audio que se obtendrá de los servicios de voz. Al solicitar audio, puedes hacerlo en una variedad de formatos diferentes.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    El formato que puedes usar depende de tu hardware. Si obtienes errores de `Invalid sample rate` al reproducir el audio, cambia esto a otro valor. Puedes encontrar la lista de valores compatibles en la [documentación de la API REST de texto a voz en Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Necesitarás usar audio en formato `riff`, y los valores que puedes probar son `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` y `riff-48khz-16bit-mono-pcm`.
+    El formato que puedes usar depende de tu hardware. Si recibes `Invalid sample rate` errores al reproducir el audio, cámbialo por otro valor. Puedes encontrar la lista de valores admitidos en la [documentación de la API REST de texto a voz en Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Tendrás que usar el formato `riff` de audio, y los valores que puedes probar son `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` y `riff-48khz-16bit-mono-pcm`.
 
-1. Debajo de esto, declara una función llamada `get_speech` que convertirá el texto a voz utilizando la API REST del servicio de voz:
+1. Debajo de esto, declara una función llamada `get_speech` que convertirá el texto a voz mediante la API REST del servicio de voz:
 
     ```python
     def get_speech(text):
     ```
 
-1. En la función `get_speech`, define la URL a la que llamar y los encabezados que se deben pasar:
+1. En la función `get_speech` , define la URL que se va a llamar y los encabezados que se van a enviar:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -82,24 +82,24 @@ Cada idioma admite una gama de voces distintas, y puedes realizar una solicitud 
     ssml += '</speak>'
     ```
 
-    Este SSML establece el idioma y la voz a utilizar, junto con el texto a convertir.
+    Este SSML establece el idioma y la voz que se usarán, junto con el texto que se va a convertir.
 
-1. Finalmente, agrega código en esta función para realizar la solicitud REST y devolver los datos de audio binarios:
+1. Por último, agrega código a esta función para realizar la solicitud REST y devolver los datos de audio binarios:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
     return io.BytesIO(response.content)
     ```
 
-### Tarea - reproducir el audio
+### Tarea: reproducir el audio
 
-1. Debajo de la función `get_speech`, define una nueva función para reproducir el audio devuelto por la llamada a la API REST:
+1. Debajo de la función `get_speech` , define una nueva función para reproducir el audio devuelto por la llamada a la API REST:
 
     ```python
     def play_speech(speech):
     ```
 
-1. El `speech` pasado a esta función será el audio binario devuelto por la API REST. Usa el siguiente código para abrirlo como un archivo wave y pasarlo a PyAudio para reproducir el audio:
+1. Los datos `speech` que se pasen a esta función serán el audio binario devuelto por la API REST. Usa el siguiente código para abrirlo como archivo wave y pasarlo a PyAudio para reproducir el audio:
 
     ```python
     def play_speech(speech):
@@ -120,28 +120,30 @@ Cada idioma admite una gama de voces distintas, y puedes realizar una solicitud 
             stream.close()
     ```
 
-    Este código utiliza un flujo de PyAudio, igual que al capturar audio. La diferencia aquí es que el flujo se configura como un flujo de salida, y los datos se leen del audio y se envían al flujo.
+    Este código usa un flujo de PyAudio, igual que al capturar audio. La diferencia es que aquí el flujo se configura como flujo de salida, y los datos se leen del audio y se envían al flujo.
 
-    En lugar de codificar directamente los detalles del flujo, como la tasa de muestreo, estos se leen de los datos de audio.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. Reemplaza el contenido de la función `say` con lo siguiente:
+1. Reemplaza el contenido de la función `say` por lo siguiente:
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    Este código convierte el texto a voz como datos de audio binarios y reproduce el audio.
+    Este código convierte el texto a voz en forma de datos de audio binarios y reproduce el audio.
 
-1. Ejecuta la aplicación y asegúrate de que la función de la aplicación también esté en ejecución. Configura algunos temporizadores y escucharás una respuesta hablada indicando que tu temporizador ha sido configurado, y luego otra respuesta hablada cuando el temporizador se complete.
+1. Ejecuta la aplicación y asegúrate de que la aplicación de función también esté en ejecución. Configura algunos temporizadores y oirás una respuesta hablada que indica que se configuró el temporizador, y luego otra cuando este termine.
 
-    Si obtienes errores de `Invalid sample rate`, cambia el `playback_format` como se describió anteriormente.
+    Si recibes `Invalid sample rate` errores, cambia el `playback_format` como se describió anteriormente.
 
-> 💁 Puedes encontrar este código en la carpeta [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi).
+> 💁 Puedes encontrar este código en la carpeta [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) .
 
-😀 ¡Tu programa de temporizador fue un éxito!
+😀 El programa del temporizador funcionó correctamente!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

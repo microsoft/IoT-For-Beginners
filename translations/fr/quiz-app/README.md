@@ -1,8 +1,8 @@
-# Quiz
+# Questionnaires
 
-Voici les quiz avant et après les cours de [l’IoT pour les débutants](https://aka.ms/iot-beginners). L’application utilise Vue 3, Vue Router 4 et Vue I18n 11, avec Vite pour les compilations de développement et de production.
+Voici les questionnaires avant et après les cours pour [IoT for Beginners](https://aka.ms/iot-beginners). L’application utilise Vue 3, Vue Router 4 et Vue I18n 11, avec Vite pour le développement et les compilations de production.
 
-Les questions du quiz sont regroupées dans `src/assets/translations`. Conservez leur format JSON actuel lorsque vous modifiez les questions ; le texte des questions est affiché en texte brut, et non en HTML ou en expressions de messages de traduction.
+Les questions du quiz sont regroupées à partir de `src/assets/translations`. Conservez leur format JSON existant lorsque vous modifiez les questions ; le texte des questions est affiché en texte brut, et non en HTML ou en expressions de messages de traduction.
 
 ## Configuration du projet
 
@@ -20,18 +20,18 @@ npm run serve
 
 Le serveur de développement écoute sur `127.0.0.1`. Gardez-le en local : ce n’est pas un serveur de production et il ne doit pas être exposé à Internet.
 
-## Compiler et vérifier
+## Compilation et vérifications
 
-Compilez les fichiers statiques de production dans `dist`, puis vérifiez le code source avec ESLint :
+Générez les fichiers statiques de production dans `dist`, puis vérifiez le code source avec ESLint :
 
 ```sh
 npm run build
 npm run lint
 ```
 
-Pour tester la compilation de production en local, exécutez `npm run preview`. Les commandes de développement et d’aperçu sont réservées à une utilisation locale.
+Pour essayer localement la compilation de production, exécutez `npm run preview`. Les commandes de développement et d’aperçu sont toutes deux réservées à un usage local.
 
-Les tests de régression dans le navigateur couvrent les quatre langues prises en charge, les réponses au quiz et la fin du quiz, la navigation ainsi que les entrées de langue non prises en charge. Après avoir compilé l’application de quiz ci-dessus, exécutez ces commandes depuis la racine du dépôt pour installer les dépendances de test et le navigateur, puis lancer les tests :
+Les tests de régression dans le navigateur couvrent les quatre langues prises en charge, les réponses au quiz et sa finalisation, la navigation ainsi que les entrées de langue non prises en charge. Après avoir compilé l’application de quiz ci-dessus, exécutez ces commandes depuis la racine du dépôt pour installer les dépendances de test et le navigateur, puis lancer les tests :
 
 ```sh
 npm ci
@@ -41,7 +41,7 @@ npm run test:quiz
 
 ## Déploiement sur Azure
 
-Déployez le contenu de `quiz-app/dist`, et non l’arborescence source ni le serveur de développement. Dans [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), connectez votre fork et utilisez les paramètres de compilation suivants :
+Déployez le contenu de `quiz-app/dist`, et non l’arborescence des sources ni le serveur de développement. Dans [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), connectez votre fork et utilisez ces paramètres de compilation :
 
 | Paramètre | Valeur |
 | --- | --- |
@@ -50,11 +50,11 @@ Déployez le contenu de `quiz-app/dist`, et non l’arborescence source ni le se
 | Emplacement de sortie | `dist` |
 | Node.js | Une version prise en charge par `package.json` |
 
-Laissez Azure générer le workflow de déploiement et stockez son jeton de déploiement comme secret GitHub Actions. Ne mettez jamais le jeton dans le code source.
+Laissez Azure générer le workflow de déploiement et stocker son jeton de déploiement comme secret GitHub Actions. Ne placez jamais le jeton dans le code source.
 
-Le fichier inclus `public/staticwebapp.config.json` réécrit les routes côté client telles que `/quiz/1` vers `index.html`, afin que l’actualisation d’une URL de quiz fonctionne. Les autres hébergeurs statiques doivent également configurer cette redirection vers l’historique. Pour déployer dans un sous-répertoire, définissez l’option `base` comme option dans `vite.config.mjs`; le routeur utilise automatiquement cette base.
+Le fichier `public/staticwebapp.config.json` fourni réécrit les routes côté client telles que `/quiz/1` vers `index.html`, afin que l’actualisation d’une URL de quiz fonctionne. Les autres hébergeurs statiques nécessitent le même repli vers l’historique. Pour déployer dans un sous-répertoire, définissez l’option `base` de Vite dans `vite.config.mjs`; le routeur utilise automatiquement cette base.
 
-Crédits : basé sur [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+Remerciements : inspiré de [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 

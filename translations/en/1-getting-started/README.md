@@ -1,6 +1,6 @@
 # Getting Started with IoT
 
-In this section of the curriculum, you will be introduced to the Internet of Things and learn the basic concepts, including creating your first 'Hello World' IoT project that connects to the cloud. This project is a nightlight that turns on when the light levels measured by a sensor decrease.
+In this section of the curriculum, you will be introduced to the Internet of Things, and learn the basic concepts including building your first 'Hello World' IoT project connecting to the cloud. This project is a nightlight that lights up as light levels measured by a sensor drop.
 
 ![The LED connected to the WIO turning on and off as the light level changes](../../../images/wio-running-assignment-1-1.gif)
 
@@ -14,8 +14,3 @@ In this section of the curriculum, you will be introduced to the Internet of Thi
 ## Credits
 
 All the lessons were written with ♥️ by [Jim Bennett](https://GitHub.com/JimBobBennett)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

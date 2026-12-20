@@ -4,13 +4,13 @@ In this part of the lesson, you will send the image captured by the camera to th
 
 ## Classify an image
 
-The Custom Vision service has a REST API that you can call from the Wio Terminal to classify images. This REST API is accessed via an HTTPS connection—a secure HTTP connection.
+The Custom Vision service has a REST API you can call from the Wio Terminal use to classify images. This REST API is accessed over an HTTPS connection - a secure HTTP connection.
 
-When interacting with HTTPS endpoints, the client code needs to request the public key certificate from the server being accessed and use it to encrypt the traffic it sends. Your web browser does this automatically, but microcontrollers do not. You will need to request this certificate manually and use it to create a secure connection to the REST API. These certificates don't change, so once you have a certificate, it can be hard-coded into your application.
+When interacting with HTTPS endpoints, the client code needs to request the public key certificate from the server being accessed, and use that to encrypt the traffic it sends. Your web browser does this automatically, but microcontrollers do not. You will need to request this certificate manually and use it to create a secure connection to the REST API. These certificates don't change, so once you have a certificate, it can be hard coded in your application.
 
-These certificates contain public keys and don't need to be kept secure. You can use them in your source code and share them publicly on platforms like GitHub.
+These certificates contain public keys, and don't need to be kept secure. You can use them in your source code and share them in public on places like GitHub.
 
-### Task - Set up an SSL client
+### Task - set up a SSL client
 
 1. Open the `fruit-quality-detector` app project if it's not already open.
 
@@ -54,9 +54,9 @@ These certificates contain public keys and don't need to be kept secure. You can
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    This is the *Microsoft Azure DigiCert Global Root G2 certificate*—one of the certificates used by many Azure services globally.
+    This is the *Microsoft Azure DigiCert Global Root G2 certificate* - it's one of the certificates used by many Azure services globally.
 
-    > 💁 To verify that this is the correct certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
@@ -84,7 +84,7 @@ These certificates contain public keys and don't need to be kept secure. You can
     client.setCACert(CERTIFICATE);
     ```
 
-### Task - Classify an image
+### Task - classify an image
 
 1. Add the following as an additional line to the `lib_deps` list in the `platformio.ini` file:
 
@@ -92,7 +92,7 @@ These certificates contain public keys and don't need to be kept secure. You can
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    This imports [ArduinoJson](https://arduinojson.org), an Arduino JSON library, which will be used to decode the JSON response from the REST API.
+    This imports [ArduinoJson](https://arduinojson.org), an Arduino JSON library, and will be used to decode the JSON response from the REST API.
 
 1. In `config.h`, add constants for the prediction URL and Key from the Custom Vision service:
 
@@ -146,17 +146,17 @@ These certificates contain public keys and don't need to be kept secure. You can
     }
     ```
 
-    This code starts by declaring an `HTTPClient`—a class that contains methods to interact with REST APIs. It then connects the client to the prediction URL using the `WiFiClientSecure` instance that was set up with the Azure public key.
+    This code starts by declaring an `HTTPClient` - a class that contains methods to interact with REST APIs. It then connects the client to the prediction URL using the `WiFiClientSecure` instance that was set up with the Azure public key.
 
-    Once connected, it sends headers—information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, and the `Prediction-Key` header passes the Custom Vision prediction key.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Next, a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST requests are used for sending data and receiving a response. There are other request types, such as GET requests, which retrieve data. GET requests are used by your web browser to load web pages.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK**—the POST request was successful.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 You can see all the response status codes on the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes).
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
     If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
@@ -181,9 +181,9 @@ These certificates contain public keys and don't need to be kept secure. You can
     }
     ```
 
-    The important part here is the `predictions` array. This contains the predictions, with one entry for each tag containing the tag name and the probability. The probabilities returned are floating-point numbers from 0-1, with 0 being a 0% chance of matching the tag and 1 being a 100% chance.
+    The important part here is the `predictions` array. This contains the predictions, with one entry for each tag containing the tag name and the probability. The probabilities returned are floating point numbers from 0-1, with 0 being a 0% chance of matching the tag, and 1 being a 100% chance.
 
-    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability indicating how likely the image matches that tag.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
     This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
@@ -193,7 +193,7 @@ These certificates contain public keys and don't need to be kept secure. You can
     classifyImage(buffer, length);
     ```
 
-    > 💁 If you replace the code that saves to the SD card, you can clean up your code by removing the `setupSDCard` and `saveToSDCard` functions.
+    > 💁 If you replace the code that saves to the SD card you can clean up your code removing the `setupSDCard` and `saveToSDCard` functions.
 
 1. Upload and run your code. Point the camera at some fruit and press the C button. You will see the output in the serial monitor:
 
@@ -213,8 +213,3 @@ These certificates contain public keys and don't need to be kept secure. You can
 > 💁 You can find this code in the [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) folder.
 
 😀 Your fruit quality classifier program was a success!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

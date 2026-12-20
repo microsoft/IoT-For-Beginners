@@ -1,26 +1,26 @@
 # Compter le stock depuis votre appareil IoT - Wio Terminal
 
-Une combinaison des prédictions et de leurs boîtes englobantes peut être utilisée pour compter le stock dans une image.
+La combinaison des prédictions et de leurs boîtes englobantes peut servir à compter les articles en stock dans une image.
 
 ## Compter le stock
 
-![4 boîtes de concentré de tomate avec des boîtes englobantes autour de chaque boîte](../../../../../translated_images/fr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 boîtes de concentré de tomates, chacune entourée d’une boîte englobante](../../../../../translated_images/fr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si ce chevauchement était beaucoup plus important, les boîtes englobantes pourraient indiquer le même objet. Pour compter correctement les objets, vous devez ignorer les boîtes avec un chevauchement significatif.
+Dans l’image ci-dessus, les boîtes englobantes se chevauchent légèrement. Si ce chevauchement était beaucoup plus important, les boîtes pourraient désigner le même objet. Pour compter correctement les objets, vous devez ignorer les boîtes qui se chevauchent de manière importante.
 
-### Tâche - compter le stock en ignorant le chevauchement
+### Tâche - compter le stock en ignorant les chevauchements
 
-1. Ouvrez votre projet `stock-counter` s'il n'est pas déjà ouvert.
+1. Ouvrez votre `stock-counter` projet s’il n’est pas déjà ouvert.
 
-1. Au-dessus de la fonction `processPredictions`, ajoutez le code suivant :
+1. Au-dessus de la `processPredictions` fonction, ajoutez le code suivant :
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Cela définit le pourcentage de chevauchement autorisé avant que les boîtes englobantes ne soient considérées comme le même objet. 0.20 définit un chevauchement de 20 %.
+    Cela définit le pourcentage de chevauchement autorisé avant que les boîtes englobantes soient considérées comme désignant le même objet. 0.20 définit un chevauchement de 20 %.
 
-1. En dessous de cela, et au-dessus de la fonction `processPredictions`, ajoutez le code suivant pour calculer le chevauchement entre deux rectangles :
+1. En dessous de cela, et au-dessus de la `processPredictions` fonction, ajoutez le code suivant pour calculer le chevauchement entre deux rectangles :
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     }
     ```
 
-    Ce code définit une structure `Point` pour stocker les points sur l'image, et une structure `Rect` pour définir un rectangle à l'aide d'une coordonnée en haut à gauche et en bas à droite. Il définit ensuite une fonction `area` qui calcule la surface d'un rectangle à partir d'une coordonnée en haut à gauche et en bas à droite.
+    Ce code définit une `Point` structure pour stocker les points de l’image, et une `Rect` structure pour définir un rectangle à l’aide des coordonnées du coin supérieur gauche et du coin inférieur droit. Il définit ensuite une `area` fonction qui calcule l’aire d’un rectangle à partir des coordonnées du coin supérieur gauche et du coin inférieur droit.
 
-    Ensuite, il définit une fonction `overlappingArea` qui calcule la surface de chevauchement de 2 rectangles. S'ils ne se chevauchent pas, elle retourne 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. En dessous de la fonction `overlappingArea`, déclarez une fonction pour convertir une boîte englobante en un `Rect` :
+1. En dessous de la `overlappingArea` fonction, déclarez une fonction pour convertir une boîte englobante en `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     }
     ```
 
-    Cela prend une prédiction de l'objet détecteur, extrait la boîte englobante et utilise les valeurs de la boîte englobante pour définir un rectangle. Le côté droit est calculé à partir de la gauche plus la largeur. Le bas est calculé comme le haut plus la hauteur.
+    Cette opération prend une prédiction du détecteur d’objets, en extrait la boîte englobante et utilise ses valeurs pour définir un rectangle. Le côté droit est calculé en additionnant la gauche et la largeur. Le bas est calculé en additionnant le haut et la hauteur.
 
-1. Les prédictions doivent être comparées entre elles, et si 2 prédictions ont un chevauchement supérieur au seuil, l'une d'elles doit être supprimée. Le seuil de chevauchement est un pourcentage, donc il doit être multiplié par la taille de la plus petite boîte englobante pour vérifier que le chevauchement dépasse le pourcentage donné de la boîte englobante, et non le pourcentage donné de l'image entière. Commencez par supprimer le contenu de la fonction `processPredictions`.
+1. Les prédictions doivent être comparées entre elles et, si deux prédictions se chevauchent au-delà du seuil, l’une d’elles doit être supprimée. Le seuil de chevauchement est un pourcentage ; il faut donc le multiplier par l’aire de la plus petite boîte englobante pour vérifier que le chevauchement dépasse le pourcentage indiqué de cette boîte, et non le pourcentage indiqué de l’image entière. Commencez par supprimer le contenu de la `processPredictions` fonction.
 
-1. Ajoutez ce qui suit à la fonction `processPredictions` vide :
+1. Ajoutez le code suivant à la fonction vide `processPredictions` fonction :
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     }
     ```
 
-    Ce code déclare un vecteur pour stocker les prédictions qui ne se chevauchent pas. Il parcourt ensuite toutes les prédictions, créant un `Rect` à partir de la boîte englobante.
+    Ce code déclare un vecteur pour stocker les prédictions qui ne se chevauchent pas. Il parcourt ensuite toutes les prédictions et crée un `Rect` à partir de la boîte englobante.
 
-    Ensuite, ce code parcourt les prédictions restantes, en commençant par celle qui suit la prédiction actuelle. Cela empêche les prédictions d'être comparées plus d'une fois - une fois que 1 et 2 ont été comparées, il n'est pas nécessaire de comparer 2 avec 1, seulement avec 3, 4, etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Pour chaque paire de prédictions, la surface de chevauchement est calculée. Elle est ensuite comparée à la surface de la plus petite boîte englobante - si le chevauchement dépasse le pourcentage seuil de la plus petite boîte englobante, la prédiction est marquée comme non validée. Si après avoir comparé tous les chevauchements, la prédiction passe les vérifications, elle est ajoutée à la collection `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 C'est une méthode très simpliste pour supprimer les chevauchements, en supprimant simplement la première dans une paire qui se chevauche. Pour du code en production, vous voudriez ajouter plus de logique ici, comme prendre en compte les chevauchements entre plusieurs objets, ou si une boîte englobante est contenue dans une autre.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Après cela, ajoutez le code suivant pour envoyer les détails des prédictions validées au moniteur série :
+1. Ensuite, ajoutez le code suivant pour envoyer les détails des prédictions retenues au moniteur série :
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     }
     ```
 
-    Ce code parcourt les prédictions validées et imprime leurs détails sur le moniteur série.
+    Ce code parcourt les prédictions retenues et affiche leurs détails sur le moniteur série.
 
-1. En dessous de cela, ajoutez du code pour imprimer le nombre d'articles comptés sur le moniteur série :
+1. En dessous, ajoutez du code pour afficher le nombre d’éléments comptés sur le moniteur série :
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     Serial.println(" stock items.");
     ```
 
-    Cela pourrait ensuite être envoyé à un service IoT pour alerter si les niveaux de stock sont bas.
+    Ces données pourraient ensuite être envoyées à un service IoT afin de signaler que les niveaux de stock sont bas.
 
-1. Téléchargez et exécutez votre code. Pointez la caméra vers des objets sur une étagère et appuyez sur le bouton C. Essayez d'ajuster la valeur `overlap_threshold` pour voir les prédictions ignorées.
+1. Téléversez et exécutez votre code. Pointez la caméra vers des objets sur une étagère et appuyez sur le bouton C. Essayez de modifier la valeur `overlap_threshold` pour voir les prédictions ignorées.
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     Counted 4 stock items.
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Vous trouverez ce code dans le dossier [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Votre programme de compteur de stock a été un succès !
+😀 Votre programme de comptage du stock fonctionne parfaitement!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

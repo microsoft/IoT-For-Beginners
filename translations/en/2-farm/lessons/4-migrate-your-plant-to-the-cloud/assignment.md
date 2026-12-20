@@ -2,23 +2,18 @@
 
 ## Instructions
 
-Cloud platforms, like Microsoft's Azure, provide more than just virtual machines for rent. The main categories of cloud services include:
+Clouds, such as Azure from Microsoft, offer more than just computes to rent. The main type of cloud offerings include:
 
 * Infrastructure as a service (IaaS)
 * Platform as a service (PaaS)
 * Serverless
 * Software as a service (SaaS)
 
-Understand these different types of services, and explain what they are and how they differ. Discuss which services are most relevant for IoT developers.
+Learn about these different types of offerings, and explain what they are and how they differ. Explain which offerings are relevant for IoT developers.
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Explain the different cloud offerings | Provided clear explanations of all 4 types of services | Explained 3 types of services | Explained only 1 or 2 types of services |
-| Explain which offering is relevant for IoT | Gave a detailed explanation of which services are relevant for IoT developers and why | Gave an explanation of which services are relevant for IoT developers but did not explain why | Could not explain which services are relevant for IoT developers |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Explain the different cloud offerings | Gave clear explanations of all 4 types of offerings | Was able to explain 3 types of offerings | Was only able to explain 1 or 2 of the offerings |
+| Explain which offering is relevant for IoT | Described an explanation of which offerings are relevant for IoT developers and why | Described an explanation of which offerings are relevant for IoT developers but not why | Was unable to describe which offerings are relevant for IoT developers |

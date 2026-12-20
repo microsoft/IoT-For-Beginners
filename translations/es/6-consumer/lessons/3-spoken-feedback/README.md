@@ -1,8 +1,8 @@
-# Configura un temporizador y proporciona retroalimentación hablada
+# Configurar un temporizador y proporcionar comentarios hablados
 
-![Un resumen visual de esta lección](../../../../../translated_images/es/lesson-23.f38483e1d4df4828.webp)
+![Resumen visual de esta lección](../../../../../translated_images/es/lesson-23.f38483e1d4df4828.webp)
 
-> Boceto por [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para una versión más grande.
+> Esquema visual de [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para ver una versión más grande.
 
 ## Cuestionario previo a la lección
 
@@ -10,84 +10,84 @@
 
 ## Introducción
 
-Los asistentes inteligentes no son dispositivos de comunicación unidireccional. Les hablas y ellos responden:
+Los asistentes inteligentes no son dispositivos de comunicación unidireccionales. Les hablas y te responden:
 
-"Alexa, configura un temporizador de 3 minutos"
+«Alexa, configura un temporizador de 3 minutos»
 
-"Ok, tu temporizador está configurado para 3 minutos"
+«De acuerdo, el temporizador está configurado para 3 minutos»
 
-En las últimas 2 lecciones aprendiste cómo tomar un discurso y convertirlo en texto, y luego extraer una solicitud de temporizador de ese texto. En esta lección aprenderás cómo configurar el temporizador en el dispositivo IoT, respondiendo al usuario con palabras habladas que confirmen su temporizador y alertándoles cuando el temporizador haya terminado.
+En las últimas 2 lecciones aprendiste a tomar voz y convertirla en texto, y luego a extraer de ese texto una solicitud para configurar un temporizador. En esta lección aprenderás a configurar el temporizador en el dispositivo IoT, responder al usuario con palabras habladas que confirmen la duración del temporizador y avisarle cuando haya terminado.
 
-En esta lección cubriremos:
+En esta lección veremos:
 
-* [Texto a voz](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Configurar el temporizador](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Convertir texto a voz](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Texto a voz](#text-to-speech)
+* [Configurar el temporizador](#set-the-timer)
+* [Convertir texto a voz](#convert-text-to-speech)
 
 ## Texto a voz
 
-Texto a voz, como su nombre lo indica, es el proceso de convertir texto en audio que contiene las palabras habladas. El principio básico es descomponer las palabras del texto en sus sonidos constituyentes (conocidos como fonemas) y unir el audio de esos sonidos, ya sea utilizando audio pregrabado o generado por modelos de inteligencia artificial.
+El texto a voz, como su nombre indica, es el proceso de convertir texto en audio que contiene ese texto pronunciado. El principio básico consiste en dividir las palabras del texto en los sonidos que las componen, (conocidos como fonemas), y unir el audio de esos sonidos, ya sea usando audio pregrabado o audio generado por modelos de IA.
 
-![Las tres etapas de los sistemas típicos de texto a voz](../../../../../translated_images/es/tts-overview.193843cf3f5ee09f.webp)
+![Las tres etapas de los sistemas habituales de conversión de texto a voz](../../../../../translated_images/es/tts-overview.193843cf3f5ee09f.webp)
 
-Los sistemas de texto a voz generalmente tienen 3 etapas:
+Los sistemas de texto a voz suelen tener 3 etapas:
 
-* Análisis de texto  
-* Análisis lingüístico  
-* Generación de forma de onda  
+* Análisis del texto
+* Análisis lingüístico
+* Generación de la forma de onda
 
-### Análisis de texto
+### Análisis del texto
 
-El análisis de texto implica tomar el texto proporcionado y convertirlo en palabras que puedan usarse para generar voz. Por ejemplo, si conviertes "Hola mundo", no se necesita análisis de texto, las dos palabras pueden convertirse directamente en voz. Sin embargo, si tienes "1234", esto podría necesitar convertirse en las palabras "Mil doscientos treinta y cuatro" o "Uno, dos, tres, cuatro" dependiendo del contexto. Para "Tengo 1234 manzanas", sería "Mil doscientos treinta y cuatro", pero para "El niño contó 1234" sería "Uno, dos, tres, cuatro".
+El análisis del texto consiste en tomar el texto proporcionado y convertirlo en palabras que se puedan usar para generar voz. Por ejemplo, si conviertes «Hola mundo», no hace falta analizar el texto: las dos palabras se pueden convertir directamente en voz. Sin embargo, si tienes «1234», quizá haya que convertirlo en «mil doscientos treinta y cuatro» o en «uno, dos, tres, cuatro», según el contexto. En «Tengo 1234 manzanas», sería «mil doscientos treinta y cuatro», pero en «El niño contó 1234», sería «uno, dos, tres, cuatro».
 
-Las palabras creadas varían no solo por el idioma, sino también por la región de ese idioma. Por ejemplo, en inglés americano, 120 sería "One hundred twenty", mientras que en inglés británico sería "One hundred and twenty", con el uso de "and" después de los cientos.
+Las palabras que se generan varían no solo según el idioma, sino también según la variante regional de ese idioma. Por ejemplo, en inglés estadounidense, 120 se dice «One hundred twenty», mientras que en inglés británico se dice «One hundred and twenty», con la palabra «and» después de las centenas.
 
-✅ Algunos otros ejemplos que requieren análisis de texto incluyen "in" como abreviatura de pulgada, y "st" como abreviatura de santo o calle. ¿Puedes pensar en otros ejemplos en tu idioma de palabras que sean ambiguas sin contexto?
+✅ Algunos otros ejemplos que requieren análisis del texto son «in» como abreviatura de «inch» y «st» como abreviatura de «saint» y «street». ¿Se te ocurren otros ejemplos en tu idioma de palabras ambiguas sin contexto?
 
-Una vez que se han definido las palabras, se envían para análisis lingüístico.
+Una vez definidas las palabras, se envían para su análisis lingüístico.
 
 ### Análisis lingüístico
 
-El análisis lingüístico descompone las palabras en fonemas. Los fonemas no solo se basan en las letras utilizadas, sino también en las otras letras de la palabra. Por ejemplo, en inglés el sonido de la 'a' en 'car' y 'care' es diferente. El idioma inglés tiene 44 fonemas diferentes para las 26 letras del alfabeto, algunos compartidos por diferentes letras, como el mismo fonema utilizado al inicio de 'circle' y 'serpent'.
+El análisis lingüístico divide las palabras en fonemas. Los fonemas dependen no solo de las letras utilizadas, sino también de las demás letras de la palabra. Por ejemplo, en inglés, el sonido de la «a» en «car» es distinto del de «care». El inglés tiene 44 fonemas diferentes para las 26 letras del alfabeto; algunos fonemas corresponden a letras distintas, como el mismo fonema al principio de «circle» y «serpent».
 
 ✅ Investiga: ¿Cuáles son los fonemas de tu idioma?
 
-Una vez que las palabras se han convertido en fonemas, estos necesitan datos adicionales para soportar la entonación, ajustando el tono o la duración dependiendo del contexto. Un ejemplo es que en inglés, los aumentos de tono pueden usarse para convertir una oración en una pregunta, elevando el tono de la última palabra para implicar una pregunta.
+Una vez convertidas las palabras en fonemas, estos necesitan datos adicionales para expresar la entonación y ajustar el tono o la duración según el contexto. Por ejemplo, en inglés se puede subir el tono para convertir una frase en pregunta; elevar el tono en la última palabra indica que se trata de una pregunta.
 
-Por ejemplo, la oración "You have an apple" es una afirmación que dice que tienes una manzana. Si el tono sube al final, aumentando en la palabra "apple", se convierte en la pregunta "You have an apple?", preguntando si tienes una manzana. El análisis lingüístico necesita usar el signo de interrogación al final para decidir aumentar el tono.
+Por ejemplo, la frase «You have an apple» es una afirmación que dice que tienes una manzana. Si el tono sube al final, elevándose en la palabra «apple», se convierte en la pregunta «You have an apple?», que pregunta si tienes una manzana. El análisis lingüístico debe usar el signo de interrogación final para decidir que hay que subir el tono.
 
-Una vez que se han generado los fonemas, se pueden enviar para la generación de forma de onda para producir la salida de audio.
+Una vez generados los fonemas, se pueden enviar para generar la forma de onda y producir la salida de audio.
 
-### Generación de forma de onda
+### Generación de la forma de onda
 
-Los primeros sistemas electrónicos de texto a voz usaban grabaciones de audio individuales para cada fonema, lo que resultaba en voces muy monótonas y robóticas. El análisis lingüístico producía fonemas, estos se cargaban desde una base de datos de sonidos y se unían para crear el audio.
+Los primeros sistemas electrónicos de conversión de texto a voz usaban grabaciones de audio individuales para cada fonema, lo que producía voces muy monótonas y robóticas. El análisis lingüístico generaba los fonemas, que se cargaban desde una base de datos de sonidos y se unían para crear el audio.
 
-✅ Investiga: Encuentra algunas grabaciones de audio de los primeros sistemas de síntesis de voz. Compáralas con la síntesis de voz moderna, como la que se usa en los asistentes inteligentes.
+✅ Investiga: Busca algunas grabaciones de audio de los primeros sistemas de síntesis de voz. Compáralas con la síntesis de voz moderna, como la que usan los asistentes inteligentes.
 
-La generación de forma de onda más moderna utiliza modelos de aprendizaje automático (ML) construidos con aprendizaje profundo (redes neuronales muy grandes que actúan de manera similar a las neuronas en el cerebro) para producir voces más naturales que pueden ser indistinguibles de las humanas.
+La generación moderna de formas de onda usa modelos de aprendizaje automático creados mediante aprendizaje profundo, (redes neuronales muy grandes que funcionan de manera similar a las neuronas del cerebro,) para producir voces más naturales que pueden ser indistinguibles de las humanas.
 
-> 💁 Algunos de estos modelos de ML pueden ser reentrenados utilizando aprendizaje por transferencia para sonar como personas reales. Esto significa que usar la voz como un sistema de seguridad, algo que los bancos están intentando cada vez más, ya no es una buena idea, ya que cualquiera con una grabación de unos minutos de tu voz puede hacerse pasar por ti.
+> 💁 Algunos de estos modelos de aprendizaje automático se pueden volver a entrenar mediante transferencia de aprendizaje para que suenen como personas reales. Esto significa que usar la voz como sistema de seguridad —algo que los bancos intentan hacer cada vez más— ya no es una buena idea, pues cualquiera que tenga una grabación de unos minutos de tu voz puede suplantarte.
 
-Estos grandes modelos de ML están siendo entrenados para combinar los tres pasos en sintetizadores de voz de extremo a extremo.
+Estos grandes modelos de aprendizaje automático se están entrenando para combinar los tres pasos en sintetizadores de voz integrales.
 
 ## Configurar el temporizador
 
-Para configurar el temporizador, tu dispositivo IoT necesita llamar al endpoint REST que creaste usando código serverless, y luego usar el número resultante de segundos para configurar un temporizador.
+Para configurar el temporizador, tu dispositivo IoT debe llamar al endpoint REST que creaste con código sin servidor y, luego, usar el número de segundos resultante para configurar un temporizador.
 
-### Tarea - llamar a la función serverless para obtener el tiempo del temporizador
+### Tarea: llamar a la función sin servidor para obtener la duración del temporizador
 
-Sigue la guía relevante para llamar al endpoint REST desde tu dispositivo IoT y configurar un temporizador para el tiempo requerido:
+Sigue la guía correspondiente para llamar al endpoint REST desde tu dispositivo IoT y configurar un temporizador para el tiempo requerido:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)  
-* [Computadora de placa única - Raspberry Pi/Dispositivo IoT virtual](single-board-computer-set-timer.md)  
+* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
+* [Computadora de placa única - Raspberry Pi/Dispositivo IoT virtual](single-board-computer-set-timer.md)
 
 ## Convertir texto a voz
 
-El mismo servicio de voz que usaste para convertir voz a texto puede usarse para convertir texto de vuelta a voz, y esto puede reproducirse a través de un altavoz en tu dispositivo IoT. El texto a convertir se envía al servicio de voz, junto con el tipo de audio requerido (como la tasa de muestreo), y se devuelve un dato binario que contiene el audio.
+El mismo servicio de voz que usaste para convertir voz en texto se puede usar para convertir texto de nuevo en voz, que luego se puede reproducir por un altavoz de tu dispositivo IoT. El texto que se va a convertir se envía al servicio de voz junto con el tipo de audio requerido, (como la frecuencia de muestreo,)y se devuelve información binaria que contiene el audio.
 
-Cuando envías esta solicitud, lo haces utilizando *Lenguaje de Marcado de Síntesis de Voz* (SSML), un lenguaje de marcado basado en XML para aplicaciones de síntesis de voz. Esto define no solo el texto a convertir, sino también el idioma del texto, la voz a usar, e incluso puede usarse para definir velocidad, volumen y tono para algunas o todas las palabras en el texto.
+Al enviar esta solicitud, usas *el lenguaje de marcado para síntesis de voz* (SSML), un lenguaje de marcado basado en XML para aplicaciones de síntesis de voz. Este define no solo el texto que se va a convertir, sino también el idioma del texto y la voz que se usará; incluso puede servir para definir la velocidad, el volumen y el tono de algunas o todas las palabras del texto.
 
-Por ejemplo, este SSML define una solicitud para convertir el texto "Tu temporizador de 3 minutos y 5 segundos ha sido configurado" a voz usando una voz en inglés británico llamada `en-GB-MiaNeural`
+Por ejemplo, este SSML define una solicitud para convertir en voz el texto «Your 3 minute 5 second time has been set» usando una voz británica en inglés llamada `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,31 +97,31 @@ Por ejemplo, este SSML define una solicitud para convertir el texto "Tu temporiz
 </speak>
 ```
 
-> 💁 La mayoría de los sistemas de texto a voz tienen múltiples voces para diferentes idiomas, con acentos relevantes como una voz en inglés británico con acento inglés y una voz en inglés de Nueva Zelanda con acento neozelandés.
+> 💁 La mayoría de los sistemas de texto a voz tienen varias voces para distintos idiomas, con acentos pertinentes, como una voz británica en inglés con acento inglés y una voz neozelandesa en inglés con acento neozelandés.
 
-### Tarea - convertir texto a voz
+### Tarea: convertir texto a voz
 
-Sigue la guía relevante para convertir texto a voz usando tu dispositivo IoT:
+Sigue la guía correspondiente para convertir texto a voz con tu dispositivo IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)  
-* [Computadora de placa única - Raspberry Pi](pi-text-to-speech.md)  
-* [Computadora de placa única - Dispositivo virtual](virtual-device-text-to-speech.md)  
+* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
+* [Computadora de placa única - Raspberry Pi](pi-text-to-speech.md)
+* [Computadora de placa única - dispositivo virtual](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Desafío
 
-SSML tiene formas de cambiar cómo se pronuncian las palabras, como agregar énfasis a ciertas palabras, agregar pausas o cambiar el tono. Prueba algunas de estas opciones, enviando diferentes SSML desde tu dispositivo IoT y comparando los resultados. Puedes leer más sobre SSML, incluyendo cómo cambiar la forma en que se pronuncian las palabras en la [especificación de la Versión 1.1 del Lenguaje de Marcado de Síntesis de Voz (SSML) del consorcio World Wide Web](https://www.w3.org/TR/speech-synthesis11/).
+SSML ofrece maneras de cambiar cómo se pronuncian las palabras, por ejemplo, enfatizando ciertas palabras, agregando pausas o cambiando el tono. Prueba algunas de estas opciones: envía distintos SSML desde tu dispositivo IoT y compara los resultados. Puedes leer más sobre SSML, incluido cómo cambiar la forma en que se pronuncian las palabras, en la [especificación del lenguaje de marcado para síntesis de voz (SSML) versión 1.1 del consorcio World Wide Web](https://www.w3.org/TR/speech-synthesis11/).
 
 ## Cuestionario posterior a la lección
 
 [Cuestionario posterior a la lección](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Revisión y autoestudio
+## Repaso y estudio autónomo
 
-* Lee más sobre síntesis de voz en la [página de síntesis de voz en Wikipedia](https://wikipedia.org/wiki/Speech_synthesis)  
-* Lee más sobre cómo los delincuentes están utilizando la síntesis de voz para robar en la [noticia de la BBC sobre voces falsas que 'ayudan a los cibercriminales a robar dinero'](https://www.bbc.com/news/technology-48908736)  
-* Aprende más sobre los riesgos para los actores de voz por versiones sintetizadas de sus voces en el [artículo de Vice sobre cómo esta demanda de TikTok está destacando cómo la IA está perjudicando a los actores de voz](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)  
+* Lee más sobre la síntesis de voz en la [página de síntesis de voz de Wikipedia](https://wikipedia.org/wiki/Speech_synthesis)
+* Lee más sobre cómo los delincuentes usan la síntesis de voz para robar en la noticia de BBC sobre [las voces falsas que ayudan a los ciberdelincuentes a robar dinero](https://www.bbc.com/news/technology-48908736)
+* Descubre más sobre los riesgos que las versiones sintetizadas de sus voces representan para los actores de voz en el artículo de [Vice sobre cómo esta demanda de TikTok pone de relieve que la IA está perjudicando a los actores de voz](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Tarea
 
@@ -129,5 +129,7 @@ SSML tiene formas de cambiar cómo se pronuncian las palabras, como agregar énf
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

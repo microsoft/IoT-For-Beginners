@@ -1,18 +1,13 @@
-# Explore an IoT Project
+# Investigate an IoT project
 
 ## Instructions
 
-There are numerous IoT projects being implemented worldwide, ranging from smart farms to smart cities, healthcare monitoring, transportation, and public space management.
+There are many large and small scale IoT projects being rolled out globally, from smart farms to smart cities, in healthcare monitoring, transport, and for the use of public spaces.
 
-Search online for information about a project that interests you, preferably one located near you. Discuss the advantages and disadvantages of the project, including the benefits it provides, any issues it creates, and how privacy concerns are addressed.
+Search the web for details of a project that interests you, ideally one close to where you live. Explain the upsides and the downsides of the project, such as what benefit comes from it, any problems it causes and how privacy is taken into consideration.
 
 ## Rubric
 
-| Criteria | Outstanding | Satisfactory | Needs Improvement |
-| -------- | ----------- | ------------ | ----------------- |
-| Discuss the advantages and disadvantages | Provided a detailed explanation of the project's advantages and disadvantages | Provided a brief explanation of the project's advantages and disadvantages | Did not discuss the project's advantages or disadvantages |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Criteria | Exemplary | Adequate | Needs Improvement |
+| -------- | --------- | -------- | ----------------- |
+| Explain the upsides and downsides | Gave a clear explanation of the upsides and downsides of the project | Gave a brief explanation of the upsides and downsides | Didn't explain the upsides or the downsides |

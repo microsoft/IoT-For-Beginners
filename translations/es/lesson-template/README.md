@@ -1,20 +1,20 @@
-# [Tema de la lección]
+# [Lesson Topic]
 
-![Incrustar un video aquí](../../../lesson-template/video-url)
+![Inserta un video aquí](../../../lesson-template/video-url)
 
-## [Cuestionario previo a la clase](../../../lesson-template/quiz-url)
+## [Cuestionario previo a la lección](../../../lesson-template/quiz-url)
 
-[Describe lo que aprenderemos]
+[Describe what we will learn]
 
 ### Introducción
 
-Describe lo que se cubrirá
+Describe lo que se tratará
 
 > Notas
 
-### Prerrequisitos
+### Requisito previo
 
-¿Qué pasos deberían haberse completado antes de esta lección?
+¿Qué pasos deberían haberse cubierto antes de esta lección?
 
 ### Preparación
 
@@ -22,35 +22,37 @@ Pasos preparatorios para comenzar esta lección
 
 ---
 
-[Avanza por el contenido en bloques]
+[Step through content in blocks]
 
-## [Tema 1]
+## [Topic 1]
 
 ### Tarea:
 
-Trabajen juntos para mejorar progresivamente su base de código y construir el proyecto con código compartido:
+Trabajen juntos para mejorar progresivamente su base de código y crear el proyecto con código compartido:
 
 ```html
 code blocks
 ```
 
-✅ Verificación de conocimiento: aprovecha este momento para ampliar el conocimiento de los estudiantes con preguntas abiertas
+✅ Comprobación de conocimientos: aprovecha este momento para ampliar los conocimientos de los estudiantes con preguntas abiertas
 
-## [Tema 2]
+## [Topic 2]
 
-## [Tema 3]
+## [Topic 3]
 
-🚀 Desafío: Agrega un desafío para que los estudiantes trabajen colaborativamente en clase y mejoren el proyecto
+🚀 Desafío: añade un desafío para que los estudiantes trabajen en equipo en clase y mejoren el proyecto
 
-Opcional: agrega una captura de pantalla de la interfaz de usuario de la lección completada si es apropiado
+Opcional: añade una captura de pantalla de la interfaz de usuario de la lección terminada, si corresponde
 
-## [Cuestionario posterior a la clase](../../../lesson-template/quiz-url)
+## [Cuestionario posterior a la lección](../../../lesson-template/quiz-url)
 
-## Revisión y estudio autónomo
+## Repaso y estudio autónomo
 
-**Entrega de tarea [MM/YY]**: [Nombre de la tarea](assignment.md)
+**Fecha de entrega de la tarea [MM/YY]**: [Nombre de la tarea](assignment.md)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

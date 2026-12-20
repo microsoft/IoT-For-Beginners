@@ -1,12 +1,12 @@
 # Count stock from your IoT device - Wio Terminal
 
-A combination of predictions and their bounding boxes can be used to count stock in an image.
+A combination of the predictions and their bounding boxes can be used to count stock in an image.
 
 ## Count stock
 
 ![4 cans of tomato paste with bounding boxes around each can](../../../../../translated_images/en/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-In the image shown above, the bounding boxes slightly overlap. If this overlap were much larger, the bounding boxes might represent the same object. To count the objects accurately, you need to ignore boxes with significant overlap.
+In the image shown above, the bounding boxes have a small overlap. If this overlap was much larger, then the bounding boxes may indicate the same object. To count the objects correctly, you need to ignore boxes with a significant overlap.
 
 ### Task - count stock ignoring overlap
 
@@ -18,7 +18,7 @@ In the image shown above, the bounding boxes slightly overlap. If this overlap w
     const float overlap_threshold = 0.20f;
     ```
 
-    This defines the percentage overlap allowed before the bounding boxes are considered to represent the same object. 0.20 corresponds to a 20% overlap.
+    This defines the percentage overlap allowed before the bounding boxes are considered to be the same object. 0.20 defines a 20% overlap.
 
 1. Below this, and above the `processPredictions` function, add the following code to calculate the overlap between two rectangles:
 
@@ -53,9 +53,9 @@ In the image shown above, the bounding boxes slightly overlap. If this overlap w
     }
     ```
 
-    This code defines a `Point` struct to store points on the image, and a `Rect` struct to define a rectangle using a top-left and bottom-right coordinate. It then defines an `area` function that calculates the area of a rectangle from a top-left and bottom-right coordinate.
+    This code defines a `Point` struct to store points on the image, and a `Rect` struct to define a rectangle using a top left and bottom right coordinate. It then defines an `area` function that calculates the area of a rectangle from a top left and bottom right coordinate.
 
-    Next, it defines an `overlappingArea` function that calculates the overlapping area of two rectangles. If they don't overlap, it returns 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
 1. Below the `overlappingArea` function, declare a function to convert a bounding box to a `Rect`:
 
@@ -76,9 +76,9 @@ In the image shown above, the bounding boxes slightly overlap. If this overlap w
     }
     ```
 
-    This function takes a prediction from the object detector, extracts the bounding box, and uses the values from the bounding box to define a rectangle. The right side is calculated as the left plus the width. The bottom is calculated as the top plus the height.
+    This takes a prediction from the object detector, extracts the bounding box and uses the values on the bounding box to define a rectangle. The right side is calculated from the left plus the width. The bottom is calculated as the top plus the height.
 
-1. The predictions need to be compared to each other, and if two predictions have an overlap greater than the threshold, one of them needs to be removed. The overlap threshold is a percentage, so it needs to be multiplied by the size of the smallest bounding box to ensure the overlap exceeds the given percentage of the bounding box, not the percentage of the entire image. Start by deleting the content of the `processPredictions` function.
+1. The predictions need to be compared to each other, and if 2 predictions have an overlap of more that the threshold, one of them needs to be deleted. The overlap threshold is a percentage, so needs to be multiplied by the size of the smallest bounding box to check that the overlap exceeds the given percentage of the bounding box, not the given percentage of the whole image. Start by deleting the content of the `processPredictions` function.
 
 1. Add the following to the empty `processPredictions` function:
 
@@ -115,11 +115,11 @@ In the image shown above, the bounding boxes slightly overlap. If this overlap w
 
     This code declares a vector to store the predictions that don't overlap. It then loops through all the predictions, creating a `Rect` from the bounding box.
 
-    Next, this code loops through the remaining predictions, starting with the one after the current prediction. This prevents predictions from being compared more than once—once predictions 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    For each pair of predictions, the overlapping area is calculated. This is then compared to the area of the smallest bounding box—if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If, after comparing all overlaps, the prediction passes the checks, it is added to the `passed_predictions` collection.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 This is a very basic way to handle overlaps, simply removing the first one in an overlapping pair. For production code, you would want to add more logic here, such as considering overlaps between multiple objects or checking if one bounding box is entirely contained within another.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
 1. After this, add the following code to send details of the passed predictions to the serial monitor:
 
@@ -146,7 +146,7 @@ In the image shown above, the bounding boxes slightly overlap. If this overlap w
     Serial.println(" stock items.");
     ```
 
-    This could then be sent to an IoT service to alert you if stock levels are low.
+    This could then be sent to an IoT service to alert if the stock levels are low.
 
 1. Upload and run your code. Point the camera at objects on a shelf and press the C button. Try adjusting the `overlap_threshold` value to see predictions being ignored.
 
@@ -165,8 +165,3 @@ In the image shown above, the bounding boxes slightly overlap. If this overlap w
 > 💁 You can find this code in the [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) folder.
 
 😀 Your stock counter program was a success!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

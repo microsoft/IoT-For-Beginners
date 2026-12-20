@@ -2,15 +2,10 @@
 
 ## Instructions
 
-In the previous project, you deployed your image classifier to the edge. Now, do the same with your object detector by exporting it as a compact model, running it on the edge, and accessing the edge version from your IoT device.
+In the last project, you deployed your image classifier to the edge. Do the same with your object detector, exporting it as a compact model and running it on the edge, accessing the edge version from your IoT device.
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Deploy your object detector to the edge | Successfully used the correct compact domain, exported the object detector, and ran it on the edge | Successfully used the correct compact domain and exported the object detector, but was unable to run it on the edge | Failed to use the correct compact domain, export the object detector, and run it on the edge |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Deploy your object detector to the edge | Was able to use the correct compact domain, export the object detector and run it on the edge | Was able to use the correct compact domain, and export the object detector, but was unable to run it on the edge | Was unable to use the correct compact domain, export the object detector, and run it on the edge  |

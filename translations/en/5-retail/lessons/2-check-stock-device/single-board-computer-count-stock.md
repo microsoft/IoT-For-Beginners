@@ -1,22 +1,22 @@
 # Count stock from your IoT device - Virtual IoT Hardware and Raspberry Pi
 
-You can use a combination of predictions and their bounding boxes to count stock in an image.
+A combination of the predictions and their bounding boxes can be used to count stock in an image
 
 ## Show bounding boxes
 
-As a useful debugging step, you can not only print out the bounding boxes but also draw them on the image that was saved to disk when an image was captured.
+As a helpful debugging step you can not only print out the bounding boxes, but you can also draw them on the image that was written to disk when an image was captured.
 
-### Task - Print the bounding boxes
+### Task - print the bounding boxes
 
-1. Make sure the `stock-counter` project is open in VS Code, and the virtual environment is activated if you are using a virtual IoT device.
+1. Ensure the `stock-counter` project is open in VS Code, and the virtual environment is activated if you are using a virtual IoT device.
 
-1. Modify the `print` statement in the `for` loop to the following to display the bounding boxes in the console:
+1. Change the `print` statement in the `for` loop to the following to print the bounding boxes to the console:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Run the app with the camera pointing at some stock on a shelf. The bounding boxes will be displayed in the console, showing left, top, width, and height values ranging from 0-1.
+1. Run the app with the camera pointing at some stock on a shelf. The bounding boxes will be printed to the console, with left, top, width and height values from 0-1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ As a useful debugging step, you can not only print out the bounding boxes but al
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Task - Draw bounding boxes on the image
+### Task - draw bounding boxes on the image
 
-1. The Pip package [Pillow](https://pypi.org/project/Pillow/) can be used to draw on images. Install it using the following command:
+1. The Pip package [Pillow](https://pypi.org/project/Pillow/) can be used to draw on images. Install this with the following command:
 
     ```sh
     pip3 install pillow
     ```
 
-    If you are using a virtual IoT device, ensure you run this command inside the activated virtual environment.
+    If you are using a virtual IoT device, make sure to run this from inside the activated virtual environment.
 
-1. Add the following import statement at the top of the `app.py` file:
+1. Add the following import statement to the top of the `app.py` file:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    This imports the necessary code to edit the image.
+    This imports code needed to edit the image.
 
-1. Add the following code at the end of the `app.py` file:
+1. Add the following code to the end of the `app.py` file:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ As a useful debugging step, you can not only print out the bounding boxes but al
         im.save('image.jpg')
     ```
 
-    This code opens the previously saved image for editing. It loops through the predictions to get the bounding boxes and calculates the bottom-right coordinate using the bounding box values (0-1). These values are then converted to image coordinates by multiplying them by the respective dimensions of the image. For example, if the left value is 0.5 on an image that is 600 pixels wide, it converts to 300 (0.5 x 600 = 300).
+    This code opens the image that was saved earlier for editing. It then loops through the predictions getting the bounding boxes, and calculates the bottom right coordinate using the bounding box values from 0-1. These are then converted to image coordinates by multiplying by the relevant dimension of the image. For example, if the left value was 0.5 on an image that was 600 pixels wide, this would convert it to 300 (0.5 x 600 = 300).
 
-    Each bounding box is drawn on the image using a red line. Finally, the edited image is saved, overwriting the original image.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Run the app with the camera pointing at some stock on a shelf. You will see the `image.jpg` file in the VS Code explorer, and you can open it to view the bounding boxes.
+1. Run the app with the camera pointing at some stock on a shelf. You will see the `image.jpg` file in the VS Code explorer, and you will be able to select it to see the bounding boxes.
 
     ![4 cans of tomato paste with bounding boxes around each can](../../../../../translated_images/en/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Count stock
 
-In the image above, the bounding boxes have a small overlap. If the overlap were much larger, the bounding boxes might represent the same object. To count the objects accurately, you need to ignore boxes with significant overlap.
+In the image shown above, the bounding boxes have a small overlap. If this overlap was much larger, then the bounding boxes may indicate the same object. To count the objects correctly, you need to ignore boxes with a significant overlap.
 
-### Task - Count stock while ignoring overlap
+### Task - count stock ignoring overlap
 
-1. The Pip package [Shapely](https://pypi.org/project/Shapely/) can be used to calculate intersections. If you are using a Raspberry Pi, you will need to install a library dependency first:
+1. The Pip package [Shapely](https://pypi.org/project/Shapely/) can be used to calculate the intersection. If you are using a Raspberry Pi, you will need to install a library dependency first:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ In the image above, the bounding boxes have a small overlap. If the overlap were
     pip3 install shapely
     ```
 
-    If you are using a virtual IoT device, ensure you run this command inside the activated virtual environment.
+    If you are using a virtual IoT device, make sure to run this from inside the activated virtual environment.
 
-1. Add the following import statement at the top of the `app.py` file:
+1. Add the following import statement to the top of the `app.py` file:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    This imports the necessary code to create polygons for calculating overlap.
+    This imports code needed to create polygons to calculate overlap.
 
-1. Add the following code above the section that draws the bounding boxes:
+1. Above the code that draws the bounding boxes, add the following code:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    This defines the percentage overlap allowed before bounding boxes are considered to represent the same object. A value of 0.20 represents a 20% overlap.
+    This defines the percentage overlap allowed before the bounding boxes are considered to be the same object. 0.20 defines a 20% overlap.
 
-1. To calculate overlap using Shapely, the bounding boxes need to be converted into Shapely polygons. Add the following function to achieve this:
+1. To calculate overlap using Shapely, the bounding boxes need to be converted into Shapely polygons. Add the following function to do this:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ In the image above, the bounding boxes have a small overlap. If the overlap were
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    This function creates a polygon using the bounding box of a prediction.
+    This creates a polygon using the bounding box of a prediction.
 
-1. The logic for removing overlapping objects involves comparing all bounding boxes. If any pairs of predictions have bounding boxes that overlap more than the threshold, one of the predictions is deleted. To compare all predictions, you compare prediction 1 with 2, 3, 4, etc., then 2 with 3, 4, etc. The following code performs this comparison:
+1. The logic for removing overlapping objects involves comparing all bounding boxes and if any pairs of predictions have bounding boxes that overlap more than the threshold, delete one of the predictions. To compare all the predictions, you compare prediction 1 with 2, 3, 4, etc., then 2 with 3, 4, etc. The following code does this:
 
     ```python
     to_delete = []
@@ -148,21 +148,16 @@ In the image above, the bounding boxes have a small overlap. If the overlap were
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    The overlap is calculated using Shapely's `Polygon.intersection` method, which returns a polygon representing the overlap. The area of this polygon is then calculated. The overlap threshold is not an absolute value but needs to be a percentage of the bounding box. Therefore, the smallest bounding box is identified, and the overlap threshold is used to calculate the maximum allowable overlap area as a percentage of the smallest bounding box. If the overlap exceeds this, the prediction is marked for deletion.
+    The overlap is calculated using the Shapely `Polygon.intersection` method that returns a polygon that has the overlap. The area is then calculated from this polygon. This overlap threshold is not an absolute value, but needs to be a percentage of the bounding box, so the smallest bounding box is found, and the overlap threshold is used to calculate what area the overlap can be to not exceed the percentage overlap threshold of the smallest bounding box. If the overlap exceeds this, the prediction is marked for deletion.
 
-    Once a prediction is marked for deletion, it doesn't need to be checked again, so the inner loop breaks to check the next prediction. Since you cannot delete items from a list while iterating through it, the bounding boxes that exceed the overlap threshold are added to the `to_delete` list and then deleted at the end.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Finally, the stock count is printed to the console. This count could be sent to an IoT service to trigger alerts if stock levels are low. All of this code is executed before the bounding boxes are drawn, so the generated images will show stock predictions without overlaps.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 This is a very basic way to handle overlaps, simply removing the first one in an overlapping pair. For production code, you would want to add more sophisticated logic, such as considering overlaps between multiple objects or handling cases where one bounding box is entirely contained within another.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Run the app with the camera pointing at some stock on a shelf. The output will show the number of bounding boxes without overlaps exceeding the threshold. Try adjusting the `overlap_threshold` value to see how predictions are ignored.
+1. Run the app with the camera pointing at some stock on a shelf. The output will indicate the number of bounding boxes without overlaps that exceed the threshold. Try adjusting the `overlap_threshold` value to see predictions being ignored.
 
 > 💁 You can find this code in the [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) or [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) folder.
 
 😀 Your stock counter program was a success!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

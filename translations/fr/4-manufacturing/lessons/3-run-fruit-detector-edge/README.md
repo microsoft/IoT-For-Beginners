@@ -1,121 +1,121 @@
-# Exécutez votre détecteur de fruits en périphérie
+# Exécuter votre détecteur de fruits en périphérie
 
-![Un aperçu illustré de cette leçon](../../../../../translated_images/fr/lesson-17.bc333c3c35ba8e42.webp)
+![Vue d’ensemble de cette leçon sous forme de sketchnote](../../../../../translated_images/fr/lesson-17.bc333c3c35ba8e42.webp)
 
-> Illustration par [Nitya Narasimhan](https://github.com/nitya). Cliquez sur l'image pour une version agrandie.
+> Sketchnote par [Nitya Narasimhan](https://github.com/nitya). Cliquez sur l’image pour l’agrandir.
 
-Cette vidéo donne un aperçu de l'exécution de classificateurs d'images sur des appareils IoT, le sujet abordé dans cette leçon.
+Cette vidéo présente l’exécution de classificateurs d’images sur des appareils IoT, le sujet abordé dans cette leçon.
 
 [![Custom Vision AI sur Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Quiz avant la leçon
+## Quiz préliminaire
 
-[Quiz avant la leçon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Quiz préliminaire](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Introduction
 
-Dans la dernière leçon, vous avez utilisé votre classificateur d'images pour distinguer les fruits mûrs des fruits non mûrs, en envoyant une image capturée par la caméra de votre appareil IoT via Internet à un service cloud. Ces appels prennent du temps, coûtent de l'argent et, selon le type de données d'image utilisées, peuvent poser des problèmes de confidentialité.
+Dans la leçon précédente, vous avez utilisé votre classificateur d’images pour classer des fruits mûrs et non mûrs, en envoyant via Internet à un service cloud une image capturée par la caméra de votre appareil IoT. Ces appels prennent du temps, coûtent de l’argent et, selon le type de données d’image que vous utilisez, peuvent avoir des implications en matière de confidentialité.
 
-Dans cette leçon, vous apprendrez à exécuter des modèles d'apprentissage automatique (ML) en périphérie - sur des appareils IoT fonctionnant sur votre propre réseau plutôt que dans le cloud. Vous découvrirez les avantages et les inconvénients de l'informatique en périphérie par rapport à l'informatique dans le cloud, comment déployer votre modèle d'IA en périphérie et comment y accéder depuis votre appareil IoT.
+Dans cette leçon, vous allez découvrir comment exécuter des modèles d’apprentissage automatique (AA) en périphérie, sur des appareils IoT connectés à votre propre réseau plutôt que dans le cloud. Vous découvrirez les avantages et les inconvénients de l’informatique en périphérie par rapport à l’informatique cloud, comment déployer votre modèle d’IA en périphérie et comment y accéder depuis votre appareil IoT.
 
 Dans cette leçon, nous aborderons :
 
-* [L'informatique en périphérie](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Enregistrer un appareil IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Configurer un appareil IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Exporter votre modèle](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Préparer votre conteneur pour le déploiement](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Déployer votre conteneur](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Utiliser votre appareil IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Informatique en périphérie](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Enregistrer un appareil IoT Edge](#register-an-iot-edge-device)
+* [Configurer un appareil IoT Edge](#set-up-an-iot-edge-device)
+* [Exporter votre modèle](#export-your-model)
+* [Préparer votre conteneur pour le déploiement](#prepare-your-container-for-deployment)
+* [Déployer votre conteneur](#deploy-your-container)
+* [Utiliser votre appareil IoT Edge](#use-your-iot-edge-device)
 
-## L'informatique en périphérie
+## Informatique en périphérie
 
-L'informatique en périphérie consiste à traiter les données IoT aussi près que possible de l'endroit où elles sont générées. Au lieu de traiter ces données dans le cloud, ce traitement est déplacé à la périphérie du cloud - sur votre réseau interne.
+L’informatique en périphérie consiste à traiter les données IoT aussi près que possible de leur lieu de production. Au lieu d’effectuer ce traitement dans le cloud, on le déplace à la périphérie du cloud, c’est-à-dire sur votre réseau interne.
 
-![Un diagramme d'architecture montrant des services Internet dans le cloud et des appareils IoT sur un réseau local](../../../../../translated_images/fr/cloud-without-edge.b4da641f6022c95e.webp)
+![Schéma d’architecture montrant des services Internet dans le cloud et des appareils IoT sur un réseau local](../../../../../translated_images/fr/cloud-without-edge.b4da641f6022c95e.webp)
 
-Dans les leçons précédentes, vos appareils collectaient des données et les envoyaient au cloud pour analyse, en exécutant des fonctions sans serveur ou des modèles d'IA dans le cloud.
+Dans les leçons précédentes, vous avez utilisé des appareils qui collectaient des données et les envoyaient dans le cloud pour y être analysées, où s’exécutaient des fonctions sans serveur ou des modèles d’IA.
 
-![Un diagramme d'architecture montrant des appareils IoT sur un réseau local se connectant à des appareils en périphérie, et ces appareils en périphérie se connectant au cloud](../../../../../translated_images/fr/cloud-with-edge.1e26462c62c126fe.webp)
+![Schéma d’architecture montrant des appareils IoT sur un réseau local connectés à des appareils de périphérie, lesquels sont connectés au cloud](../../../../../translated_images/fr/cloud-with-edge.1e26462c62c126fe.webp)
 
-L'informatique en périphérie consiste à déplacer certains services cloud hors du cloud et sur des ordinateurs fonctionnant sur le même réseau que les appareils IoT, ne communiquant avec le cloud que si nécessaire. Par exemple, vous pouvez exécuter des modèles d'IA sur des appareils en périphérie pour analyser la maturité des fruits, et n'envoyer que des analyses au cloud, comme le nombre de fruits mûrs par rapport aux fruits non mûrs.
+L’informatique en périphérie consiste à déplacer certains services du cloud vers des ordinateurs exécutés sur le même réseau que les appareils IoT, qui ne communiquent avec le cloud qu’en cas de besoin. Par exemple, vous pouvez exécuter des modèles d’IA sur des appareils de périphérie pour déterminer si des fruits sont mûrs, et n’envoyer au cloud que des données analytiques, comme le nombre de fruits mûrs par rapport aux fruits non mûrs.
 
-✅ Réfléchissez aux applications IoT que vous avez développées jusqu'à présent. Quelles parties pourraient être déplacées en périphérie ?
+✅ Réfléchissez aux applications IoT que vous avez développées jusqu’à présent. Quelles parties pourraient être déplacées en périphérie ?
 
 ### Avantages
 
-Les avantages de l'informatique en périphérie sont :
+Les avantages de l’informatique en périphérie sont les suivants :
 
-1. **Vitesse** - l'informatique en périphérie est idéale pour les données sensibles au temps, car les actions sont effectuées sur le même réseau que l'appareil, plutôt que de faire des appels via Internet. Cela permet des vitesses plus élevées, car les réseaux internes peuvent fonctionner à des vitesses beaucoup plus rapides que les connexions Internet, avec des données parcourant une distance beaucoup plus courte.
+1. **Rapidité** - l’informatique en périphérie est idéale pour les données sensibles au facteur temps, car les actions sont effectuées sur le même réseau que l’appareil, au lieu de passer par Internet. Cela permet d’obtenir des vitesses plus élevées, car les réseaux internes peuvent être considérablement plus rapides que les connexions Internet et les données parcourent une distance beaucoup plus courte.
 
-    > 💁 Bien que les câbles optiques soient utilisés pour les connexions Internet, permettant aux données de voyager à la vitesse de la lumière, les données peuvent prendre du temps pour parcourir le monde jusqu'aux fournisseurs de cloud. Par exemple, si vous envoyez des données d'Europe vers des services cloud aux États-Unis, il faut au moins 28 ms pour que les données traversent l'Atlantique dans un câble optique, sans compter le temps nécessaire pour acheminer les données jusqu'au câble transatlantique, les convertir de signaux électriques en signaux lumineux et vice-versa de l'autre côté, puis du câble optique au fournisseur de cloud.
+    > 💁 Même si les câbles optiques utilisés pour les connexions Internet permettent aux données de voyager à la vitesse de la lumière, celles-ci peuvent mettre du temps à parcourir le monde jusqu’aux fournisseurs de services cloud. Par exemple, si vous envoyez des données depuis l’Europe vers des services cloud aux États-Unis, il faut au moins 28 ms pour que les données traversent l’Atlantique dans un câble optique, sans même tenir compte du temps nécessaire pour atteindre le câble transatlantique, convertir les signaux électriques en signaux lumineux puis effectuer la conversion inverse à l’autre extrémité, et enfin passer du câble optique au fournisseur de services cloud.
 
-    L'informatique en périphérie nécessite également moins de trafic réseau, réduisant le risque de ralentissement des données en raison de la congestion sur la bande passante limitée disponible pour une connexion Internet.
+    L’informatique en périphérie nécessite également moins de trafic réseau, ce qui réduit le risque de ralentissement de vos données dû à l’encombrement de la bande passante limitée disponible pour une connexion Internet.
 
-1. **Accessibilité à distance** - l'informatique en périphérie fonctionne lorsque vous avez une connectivité limitée ou inexistante, ou lorsque la connectivité est trop coûteuse pour être utilisée en continu. Par exemple, dans des zones de catastrophe humanitaire où l'infrastructure est limitée, ou dans des pays en développement.
+1. **Accessibilité à distance** - l’informatique en périphérie fonctionne lorsque la connectivité est limitée ou inexistante, ou lorsqu’elle est trop coûteuse pour être utilisée en continu. C’est le cas, par exemple, dans les zones touchées par des catastrophes humanitaires, où les infrastructures sont limitées, ou dans les pays en développement.
 
-1. **Coûts réduits** - collecter, stocker, analyser des données et déclencher des actions sur un appareil en périphérie réduit l'utilisation des services cloud, ce qui peut réduire le coût global de votre application IoT. On observe une augmentation récente des appareils conçus pour l'informatique en périphérie, comme les cartes accélératrices d'IA telles que le [Jetson Nano de NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), capables d'exécuter des charges de travail d'IA à l'aide de matériel basé sur GPU pour moins de 100 USD.
+1. **Coûts réduits** - la collecte, le stockage et l’analyse des données, ainsi que le déclenchement d’actions sur l’appareil de périphérie, réduisent l’utilisation des services cloud, ce qui peut diminuer le coût global de votre application IoT. On observe récemment une hausse du nombre d’appareils conçus pour l’informatique en périphérie, comme les cartes accélératrices d’IA telles que la [Jetson Nano de NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), qui peut exécuter des charges de travail d’IA grâce à du matériel doté d’un GPU sur des appareils coûtant moins de$100.
 
-1. **Confidentialité et sécurité** - avec l'informatique en périphérie, les données restent sur votre réseau et ne sont pas téléchargées dans le cloud. Cela est souvent préférable pour les informations sensibles et identifiables personnellement, d'autant plus que les données n'ont pas besoin d'être stockées après analyse, ce qui réduit considérablement le risque de fuites de données. Des exemples incluent les données médicales et les images de caméras de sécurité.
+1. **Confidentialité et sécurité** - avec l’informatique en périphérie, les données restent sur votre réseau et ne sont pas envoyées dans le cloud. Cette solution est souvent privilégiée pour les informations sensibles et permettant d’identifier personnellement une personne, notamment parce qu’il n’est pas nécessaire de conserver les données après leur analyse, ce qui réduit considérablement le risque de fuite. Les données médicales et les images de caméras de sécurité en sont des exemples.
 
-1. **Gestion des appareils non sécurisés** - si vous avez des appareils avec des failles de sécurité connues que vous ne souhaitez pas connecter directement à votre réseau ou à Internet, vous pouvez les connecter à un réseau séparé via un appareil IoT Edge passerelle. Cet appareil en périphérie peut également avoir une connexion à votre réseau plus large ou à Internet, et gérer les flux de données dans les deux sens.
+1. **Gestion des appareils non sécurisés** - si vous possédez des appareils présentant des failles de sécurité connues que vous ne souhaitez pas connecter directement à votre réseau ou à Internet, vous pouvez les connecter à un réseau séparé, relié à un appareil IoT Edge faisant office de passerelle. Cet appareil de périphérie peut également être connecté à votre réseau plus étendu ou à Internet, et gérer les flux de données dans les deux sens.
 
-1. **Support pour les appareils incompatibles** - si vous avez des appareils qui ne peuvent pas se connecter à IoT Hub, par exemple des appareils qui ne peuvent se connecter qu'en utilisant des connexions HTTP ou des appareils qui n'ont que le Bluetooth, vous pouvez utiliser un appareil IoT Edge comme passerelle pour transmettre les messages à IoT Hub.
+1. **Prise en charge des appareils incompatibles** - si vous possédez des appareils qui ne peuvent pas se connecter à IoT Hub, par exemple des appareils qui ne peuvent utiliser que des connexions HTTP ou qui ne disposent que du Bluetooth pour se connecter, vous pouvez utiliser un appareil IoT Edge comme passerelle pour transférer les messages vers IoT Hub.
 
-✅ Faites des recherches : Quels autres avantages l'informatique en périphérie pourrait-elle offrir ?
+✅ Faites des recherches : quels autres avantages l’informatique en périphérie pourrait-elle présenter ?
 
 ### Inconvénients
 
-Il existe des inconvénients à l'informatique en périphérie, où le cloud peut être une option préférable :
+L’informatique en périphérie présente des inconvénients, et le cloud peut parfois être préférable :
 
-1. **Échelle et flexibilité** - le cloud peut s'adapter aux besoins réseau et de données en temps réel en ajoutant ou réduisant des serveurs et d'autres ressources. Ajouter plus d'ordinateurs en périphérie nécessite d'ajouter manuellement des appareils.
+1. **Évolutivité et flexibilité** - l’informatique cloud peut s’adapter en temps réel aux besoins du réseau et des données en ajoutant ou en réduisant des serveurs et d’autres ressources. Pour ajouter des ordinateurs de périphérie, il faut installer manuellement d’autres appareils.
 
-1. **Fiabilité et résilience** - le cloud offre plusieurs serveurs souvent situés dans plusieurs endroits pour la redondance et la récupération après sinistre. Obtenir le même niveau de redondance en périphérie nécessite de gros investissements et beaucoup de travail de configuration.
+1. **Fiabilité et résilience** - l’informatique cloud fournit plusieurs serveurs, souvent répartis sur plusieurs sites, afin d’assurer la redondance et la reprise après sinistre. Pour obtenir le même niveau de redondance en périphérie, il faut réaliser d’importants investissements et effectuer de nombreux travaux de configuration.
 
-1. **Maintenance** - les fournisseurs de services cloud assurent la maintenance et les mises à jour des systèmes.
+1. **Maintenance** - les fournisseurs de services cloud assurent la maintenance et les mises à jour du système.
 
-✅ Faites des recherches : Quels autres inconvénients l'informatique en périphérie pourrait-elle avoir ?
+✅ Faites des recherches : quels autres inconvénients l’informatique en périphérie pourrait-elle présenter ?
 
-Les inconvénients sont en réalité l'opposé des avantages du cloud - vous devez construire et gérer ces appareils vous-même, plutôt que de vous appuyer sur l'expertise et l'échelle des fournisseurs de cloud.
+Les inconvénients sont en réalité l’inverse des avantages du cloud : vous devez construire et gérer ces appareils vous-même, au lieu de vous appuyer sur l’expertise et les capacités des fournisseurs de services cloud.
 
-Certains risques sont atténués par la nature même de l'informatique en périphérie. Par exemple, si vous avez un appareil en périphérie fonctionnant dans une usine collectant des données de machines, vous n'avez pas besoin de penser à certains scénarios de récupération après sinistre. Si l'usine perd l'électricité, vous n'avez pas besoin d'un appareil de secours, car les machines qui génèrent les données que l'appareil en périphérie traite seront également sans électricité.
+Certains risques sont atténués par la nature même de l’informatique en périphérie. Par exemple, si un appareil de périphérie installé dans une usine recueille des données sur des machines, vous n’avez pas à envisager certains scénarios de reprise après sinistre. Si l’usine subit une coupure de courant, vous n’avez pas besoin d’un appareil de périphérie de secours, car les machines qui génèrent les données traitées par l’appareil de périphérie seront elles aussi privées d’alimentation.
 
-Pour les systèmes IoT, vous voudrez souvent un mélange d'informatique en périphérie et dans le cloud, en tirant parti de chaque service en fonction des besoins du système, de ses utilisateurs et de ses mainteneurs.
+Pour les systèmes IoT, vous aurez souvent besoin de combiner informatique cloud et informatique en périphérie, en tirant parti de chaque service selon les besoins du système, de ses clients et de ses responsables de maintenance.
 
 ## Azure IoT Edge
 
-![Le logo Azure IoT Edge](../../../../../translated_images/fr/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Logo Azure IoT Edge](../../../../../translated_images/fr/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge est un service qui peut vous aider à déplacer des charges de travail hors du cloud vers la périphérie. Vous configurez un appareil comme appareil en périphérie, et depuis le cloud, vous pouvez déployer du code sur cet appareil. Cela vous permet de combiner les capacités du cloud et de la périphérie.
+Azure IoT Edge est un service qui peut vous aider à déplacer des charges de travail du cloud vers la périphérie. Vous configurez un appareil comme appareil de périphérie, puis vous pouvez y déployer du code depuis le cloud. Vous pouvez ainsi combiner les capacités du cloud et de la périphérie.
 
-> 🎓 *Charges de travail* est un terme désignant tout service effectuant un travail, comme des modèles d'IA, des applications ou des fonctions sans serveur.
+> 🎓 *Charges de travail* est un terme qui désigne tout service effectuant un travail quelconque, comme des modèles d’IA, des applications ou des fonctions sans serveur.
 
-Par exemple, vous pouvez entraîner un classificateur d'images dans le cloud, puis le déployer sur un appareil en périphérie. Votre appareil IoT envoie alors des images à l'appareil en périphérie pour classification, plutôt que d'envoyer les images via Internet. Si vous devez déployer une nouvelle version du modèle, vous pouvez l'entraîner dans le cloud et utiliser IoT Edge pour mettre à jour le modèle sur l'appareil en périphérie.
+Par exemple, vous pouvez entraîner un classificateur d’images dans le cloud, puis le déployer depuis le cloud sur un appareil de périphérie. Votre appareil IoT envoie alors les images à l’appareil de périphérie pour les classifier, au lieu de les envoyer sur Internet. Si vous devez déployer une nouvelle version du modèle, vous pouvez l’entraîner dans le cloud et utiliser IoT Edge pour mettre à jour le modèle sur l’appareil de périphérie.
 
-> 🎓 Les logiciels déployés sur IoT Edge sont appelés *modules*. Par défaut, IoT Edge exécute des modules qui communiquent avec IoT Hub, tels que les modules `edgeAgent` et `edgeHub`. Lorsque vous déployez un classificateur d'images, celui-ci est déployé comme un module supplémentaire.
+> 🎓 Les logiciels déployés sur IoT Edge sont appelés *modules*. Par défaut, IoT Edge exécute des modules qui communiquent avec IoT Hub, comme les modules `edgeAgent` et `edgeHub` . Lors du déploiement d’un classificateur d’images, celui-ci est déployé sous la forme d’un module supplémentaire.
 
-IoT Edge est intégré à IoT Hub, vous permettant de gérer les appareils en périphérie avec le même service que vous utiliseriez pour gérer les appareils IoT, avec le même niveau de sécurité.
+IoT Edge est intégré à IoT Hub. Vous pouvez donc gérer les appareils de périphérie à l’aide du même service que celui utilisé pour gérer les appareils IoT, avec le même niveau de sécurité.
 
-IoT Edge exécute du code à partir de *conteneurs* - des applications autonomes exécutées en isolation des autres applications sur votre ordinateur. Lorsqu'un conteneur est exécuté, il agit comme un ordinateur distinct fonctionnant à l'intérieur de votre ordinateur, avec ses propres logiciels, services et applications. La plupart du temps, les conteneurs ne peuvent accéder à rien sur votre ordinateur, sauf si vous choisissez de partager des éléments comme un dossier avec le conteneur. Le conteneur expose ensuite des services via un port ouvert auquel vous pouvez vous connecter ou exposer à votre réseau.
+IoT Edge exécute du code provenant de *conteneurs* - des applications autonomes exécutées de manière isolée des autres applications de votre ordinateur. Lorsqu’un conteneur est exécuté, il se comporte comme un ordinateur distinct fonctionnant à l’intérieur de votre ordinateur, avec ses propres logiciels, services et applications. La plupart du temps, les conteneurs ne peuvent accéder à aucun élément de votre ordinateur, sauf si vous choisissez de partager certains éléments, comme un dossier. Le conteneur expose ensuite des services par l’intermédiaire d’un port ouvert auquel vous pouvez vous connecter ou que vous pouvez exposer sur votre réseau.
 
-![Une requête web redirigée vers un conteneur](../../../../../translated_images/fr/container-web-browser.4ee81dd4f0d8838c.webp)
+![Une requête Web redirigée vers un conteneur](../../../../../translated_images/fr/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Par exemple, vous pouvez avoir un conteneur avec un site web fonctionnant sur le port 80, le port HTTP par défaut, et vous pouvez ensuite l'exposer depuis votre ordinateur également sur le port 80.
+Par exemple, vous pouvez exécuter un site Web dans un conteneur sur le port 80, le port HTTP par défaut, puis l’exposer également depuis votre ordinateur sur le port 80.
 
-✅ Faites des recherches : Lisez sur les conteneurs et des services comme Docker ou Moby.
+✅ Faites des recherches : renseignez-vous sur les conteneurs et les services tels que Docker ou Moby.
 
-Vous pouvez utiliser Custom Vision pour télécharger des classificateurs d'images et les déployer sous forme de conteneurs, soit directement sur un appareil, soit via IoT Edge. Une fois qu'ils fonctionnent dans un conteneur, ils peuvent être accessibles en utilisant la même API REST que la version cloud, mais avec le point de terminaison pointant vers l'appareil en périphérie exécutant le conteneur.
+Vous pouvez utiliser Custom Vision pour télécharger des classificateurs d’images et les déployer sous forme de conteneurs, soit en les exécutant directement sur un appareil, soit en les déployant via IoT Edge. Une fois exécutés dans un conteneur, ils sont accessibles à l’aide de la même API REST que la version cloud, mais avec un point de terminaison pointant vers l’appareil Edge sur lequel le conteneur s’exécute.
 
 ## Enregistrer un appareil IoT Edge
 
-Pour utiliser un appareil IoT Edge, il doit être enregistré dans IoT Hub.
+Pour utiliser un appareil IoT Edge, vous devez l’enregistrer dans IoT Hub.
 
-### Tâche - Enregistrer un appareil IoT Edge
+### Tâche : enregistrer un appareil IoT Edge
 
-1. Créez un IoT Hub dans le groupe de ressources `fruit-quality-detector`. Donnez-lui un nom unique basé sur `fruit-quality-detector`.
+1. Créez un IoT Hub dans le `fruit-quality-detector` groupe de ressources. Donnez-lui un nom unique basé sur `fruit-quality-detector`.
 
-1. Enregistrez un appareil IoT Edge appelé `fruit-quality-detector-edge` dans votre IoT Hub. La commande pour cela est similaire à celle utilisée pour enregistrer un appareil non-edge, sauf que vous passez l'option `--edge-enabled`.
+1. Enregistrez dans votre IoT Hub un appareil IoT Edge nommé `fruit-quality-detector-edge` La commande à utiliser est similaire à celle utilisée pour enregistrer un appareil qui n’est pas un appareil de périphérie, sauf que vous devez ajouter l’indicateur `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ Pour utiliser un appareil IoT Edge, il doit être enregistré dans IoT Hub.
 
     Remplacez `<hub_name>` par le nom de votre IoT Hub.
 
-1. Obtenez la chaîne de connexion pour votre appareil en utilisant la commande suivante :
+1. Récupérez la chaîne de connexion de votre appareil à l’aide de la commande suivante :
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,88 +135,88 @@ Pour utiliser un appareil IoT Edge, il doit être enregistré dans IoT Hub.
 
     Remplacez `<hub_name>` par le nom de votre IoT Hub.
 
-    Prenez une copie de la chaîne de connexion affichée dans la sortie.
+    Take a copy of the connection string that is shown in the output.
 
 ## Configurer un appareil IoT Edge
 
-Une fois que vous avez créé l'enregistrement de l'appareil en périphérie dans votre IoT Hub, vous pouvez configurer l'appareil en périphérie.
+Une fois l’enregistrement de l’appareil de périphérie créé dans votre IoT Hub, vous pouvez configurer l’appareil de périphérie.
 
-### Tâche - Installer et démarrer le runtime IoT Edge
+### Tâche : installer et démarrer le runtime IoT Edge
 
-**Le runtime IoT Edge ne fonctionne qu'avec des conteneurs Linux.** Il peut être exécuté sur Linux ou sur Windows en utilisant des machines virtuelles Linux.
+**Le runtime IoT Edge exécute uniquement des conteneurs Linux.** Il peut s’exécuter sous Linux ou sous Windows à l’aide de machines virtuelles Linux.
 
-* Si vous utilisez un Raspberry Pi comme appareil IoT, celui-ci exécute une version de Linux prise en charge et peut héberger le runtime IoT Edge. Suivez le [guide d'installation d'Azure IoT Edge pour Linux sur la documentation Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pour installer IoT Edge et définir la chaîne de connexion.
+* Si vous utilisez un Raspberry Pi comme appareil IoT, il exécute une version prise en charge de Linux et peut héberger le runtime IoT Edge. Suivez le guide [Installer Azure IoT Edge pour Linux sur Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pour installer IoT Edge et définir la chaîne de connexion.
 
-    > 💁 Rappelez-vous, Raspberry Pi OS est une variante de Debian Linux.
+    > 💁 N’oubliez pas que Raspberry Pi OS est une variante de Debian Linux.
 
-* Si vous n'utilisez pas de Raspberry Pi mais avez un ordinateur Linux, vous pouvez exécuter le runtime IoT Edge. Suivez le [guide d'installation d'Azure IoT Edge pour Linux sur la documentation Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pour installer IoT Edge et définir la chaîne de connexion.
+* Si vous n’utilisez pas de Raspberry Pi, mais que vous disposez d’un ordinateur Linux, vous pouvez y exécuter le runtime IoT Edge. Suivez le guide [Installer Azure IoT Edge pour Linux sur Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pour installer IoT Edge et définir la chaîne de connexion.
 
-* Si vous utilisez Windows, vous pouvez installer le runtime IoT Edge dans une machine virtuelle Linux en suivant la section [installer et démarrer le runtime IoT Edge du guide de démarrage rapide pour déployer votre premier module IoT Edge sur un appareil Windows dans la documentation Microsoft](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Vous pouvez arrêter lorsque vous atteignez la section *Déployer un module*.
+* Si vous utilisez Windows, vous pouvez installer le runtime IoT Edge dans une machine virtuelle Linux en suivant la section [Installer et démarrer le runtime IoT Edge du guide de démarrage rapide « Déployer votre premier module IoT Edge sur un appareil Windows » sur Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Vous pouvez vous arrêter lorsque vous arrivez à la section *Déployer un module* .
 
-* Si vous utilisez macOS, vous pouvez créer une machine virtuelle (VM) dans le cloud pour l'utiliser comme appareil IoT Edge. Ce sont des ordinateurs que vous pouvez créer dans le cloud et auxquels vous pouvez accéder via Internet. Vous pouvez créer une VM Linux avec IoT Edge installé. Suivez le [guide de création d'une machine virtuelle exécutant IoT Edge](vm-iotedge.md) pour des instructions sur la façon de procéder.
+* Si vous utilisez macOS, vous pouvez créer une machine virtuelle (MV) dans le cloud pour l’utiliser comme appareil IoT Edge. Ce sont des ordinateurs que vous pouvez créer dans le cloud et auxquels vous pouvez accéder via Internet. Vous pouvez créer une machine virtuelle Linux sur laquelle IoT Edge est installé. Suivez le guide [Créer une machine virtuelle exécutant IoT Edge](vm-iotedge.md) pour savoir comment procéder.
 
 ## Exporter votre modèle
 
-Pour exécuter le classificateur en périphérie, il doit être exporté depuis Custom Vision. Custom Vision peut générer deux types de modèles - des modèles standards et des modèles compacts. Les modèles compacts utilisent diverses techniques pour réduire la taille du modèle, le rendant suffisamment petit pour être téléchargé et déployé sur des appareils IoT.
+Pour exécuter le classificateur en périphérie, vous devez l’exporter depuis Custom Vision. Custom Vision peut générer deux types de modèles : des modèles standard et des modèles compacts. Les modèles compacts utilisent différentes techniques pour réduire la taille du modèle afin qu’il soit suffisamment petit pour être téléchargé et déployé sur des appareils IoT.
 
-Lorsque vous avez créé le classificateur d'images, vous avez utilisé le domaine *Food*, une version du modèle optimisée pour l'entraînement sur des images alimentaires. Dans Custom Vision, vous changez le domaine de votre projet, en utilisant vos données d'entraînement pour entraîner un nouveau modèle avec le nouveau domaine. Tous les domaines pris en charge par Custom Vision sont disponibles en versions standard et compactes.
+Lors de la création du classificateur d’images, vous avez utilisé le domaine *Food* , une version du modèle optimisée pour l’entraînement sur des images d’aliments. Dans Custom Vision, vous pouvez modifier le domaine de votre projet et entraîner un nouveau modèle avec vos données d’entraînement et le nouveau domaine. Tous les domaines pris en charge par Custom Vision sont disponibles en versions standard et compacte.
 
-### Tâche - Entraîner votre modèle en utilisant le domaine Food (compact)
-1. Lancez le portail Custom Vision sur [CustomVision.ai](https://customvision.ai) et connectez-vous si ce n'est pas déjà fait. Ensuite, ouvrez votre projet `fruit-quality-detector`.
+### Tâche : entraîner votre modèle avec le domaine Food (compact) »
 
-1. Sélectionnez le bouton **Paramètres** (l'icône ⚙).
+1. Ouvrez le portail Custom Vision à l’adresse [CustomVision.ai](https://customvision.ai) et connectez-vous si ce n’est pas déjà fait. Ouvrez ensuite votre `fruit-quality-detector` projet.
 
-1. Dans la liste *Domaines*, sélectionnez *Food (compact)*.
+1. Sélectionnez le bouton **Paramètres** (icône (⚙))
 
-1. Sous *Capacités d'exportation*, assurez-vous que *Plateformes de base (Tensorflow, CoreML, ONNX, ...)* est sélectionné.
+1. Dans la liste des *domaines* , sélectionnez *Food (compact)*
 
-1. En bas de la page des paramètres, sélectionnez **Enregistrer les modifications**.
+1. Sous *Capacités d’exportation*, vérifiez que *Plateformes de base (Tensorflow, CoreML, ONNX, ...)* est sélectionné.
 
-1. Réentraînez le modèle avec le bouton **Entraîner**, en sélectionnant *Entraînement rapide*.
+1. En bas de la page Paramètres, sélectionnez **Enregistrer les modifications**.
+
+1. Réentraînez le modèle à l’aide du bouton **Entraîner** en sélectionnant *Entraînement rapide*.
 
 ### Tâche - exporter votre modèle
 
 Une fois le modèle entraîné, il doit être exporté sous forme de conteneur.
 
-1. Sélectionnez l'onglet **Performance**, et trouvez votre dernière itération entraînée avec le domaine compact.
+1. Sélectionnez l’onglet **Performances** et trouvez votre dernière itération entraînée à l’aide du domaine compact.
 
-1. Cliquez sur le bouton **Exporter** en haut.
+1. Sélectionnez le bouton **Exporter** en haut.
 
-1. Sélectionnez **DockerFile**, puis choisissez une version correspondant à votre appareil edge :
+1. Sélectionnez **DockerFile**, puis choisissez une version correspondant à votre appareil périphérique :
 
-    * Si vous exécutez IoT Edge sur un ordinateur Linux, un ordinateur Windows ou une machine virtuelle, sélectionnez la version *Linux*.
-    * Si vous exécutez IoT Edge sur un Raspberry Pi, sélectionnez la version *ARM (Raspberry Pi 3)*.
+    * Si vous exécutez IoT Edge sur un ordinateur Linux, un ordinateur Windows ou une machine virtuelle, sélectionnez la version *Linux* .
+    * Si vous exécutez IoT Edge sur un Raspberry Pi, sélectionnez la version *ARM (Raspberry Pi 3)* .
 
-    
-> 🎓 Docker est l'un des outils les plus populaires pour gérer les conteneurs, et un DockerFile est un ensemble d'instructions pour configurer le conteneur.
+    > 🎓 Docker est l’un des outils les plus populaires pour gérer les conteneurs, et un DockerFile est un ensemble d’instructions expliquant comment configurer le conteneur.
 
-1. Cliquez sur **Exporter** pour que Custom Vision crée les fichiers nécessaires, puis sur **Télécharger** pour les télécharger dans un fichier zip.
+1. Sélectionnez **Exporter** pour que Custom Vision crée les fichiers nécessaires, puis **Télécharger** pour les télécharger dans un fichier zip.
 
 1. Enregistrez les fichiers sur votre ordinateur, puis décompressez le dossier.
 
 ## Préparer votre conteneur pour le déploiement
 
-![Les conteneurs sont construits puis poussés vers un registre de conteneurs, puis déployés depuis le registre vers un appareil edge à l'aide de IoT Edge](../../../../../translated_images/fr/container-edge-flow.c246050dd60ceefd.webp)
+![Les conteneurs sont créés, puis envoyés vers un registre de conteneurs, avant d’être déployés depuis ce registre sur un appareil périphérique à l’aide d’IoT Edge](../../../../../translated_images/fr/container-edge-flow.c246050dd60ceefd.webp)
 
-Une fois que vous avez téléchargé votre modèle, il doit être construit dans un conteneur, puis poussé vers un registre de conteneurs - un emplacement en ligne où vous pouvez stocker des conteneurs. IoT Edge peut ensuite télécharger le conteneur depuis le registre et le pousser vers votre appareil.
+Une fois votre modèle téléchargé, il doit être intégré à un conteneur, puis envoyé vers un registre de conteneurs, un emplacement en ligne où vous pouvez stocker des conteneurs. IoT Edge peut ensuite télécharger le conteneur depuis le registre et l’envoyer vers votre appareil.
 
-![Logo du registre de conteneurs Azure](../../../../../translated_images/fr/azure-container-registry-logo.09494206991d4b29.webp)
+![Le logo d’Azure Container Registry](../../../../../translated_images/fr/azure-container-registry-logo.09494206991d4b29.webp)
 
-Le registre de conteneurs que vous utiliserez pour cette leçon est Azure Container Registry. Ce n'est pas un service gratuit, donc pour économiser de l'argent, assurez-vous de [nettoyer votre projet](../../../clean-up.md) une fois terminé.
+Le registre de conteneurs que vous utiliserez pour cette leçon est Azure Container Registry. Ce service n’est pas gratuit ; pour économiser de l’argent, veillez donc à [nettoyer votre projet](../../../clean-up.md) une fois que vous avez terminé.
 
-> 💁 Vous pouvez consulter les coûts d'utilisation d'un registre de conteneurs Azure sur la [page de tarification Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Vous pouvez consulter les coûts d’utilisation d’Azure Container Registry sur la [page des tarifs d’Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
 ### Tâche - installer Docker
 
-Pour construire et déployer le classificateur, vous devrez peut-être installer [Docker](https://www.docker.com/).
+Pour créer et déployer le classificateur, vous devrez peut-être installer [Docker](https://www.docker.com/).
 
-Vous n'aurez besoin de le faire que si vous prévoyez de construire votre conteneur sur un appareil différent de celui sur lequel vous avez installé IoT Edge - lors de l'installation de IoT Edge, Docker est installé pour vous.
+Vous n’aurez besoin de le faire que si vous prévoyez de créer votre conteneur depuis un appareil différent de celui sur lequel IoT Edge est installé. Docker est installé lors de l’installation d’IoT Edge.
 
-1. Si vous construisez le conteneur Docker sur un appareil différent de votre appareil IoT Edge, suivez les instructions d'installation de Docker sur la [page d'installation de Docker](https://www.docker.com/products/docker-desktop) pour installer Docker Desktop ou le moteur Docker. Assurez-vous qu'il fonctionne après l'installation.
+1. Si vous créez le conteneur Docker sur un appareil différent de votre appareil IoT Edge, suivez les instructions d’installation de Docker sur la [page d’installation de Docker](https://www.docker.com/products/docker-desktop) pour installer Docker Desktop ou le moteur Docker. Assurez-vous qu’il est en cours d’exécution après l’installation.
 
 ### Tâche - créer une ressource de registre de conteneurs
 
-1. Exécutez la commande suivante depuis votre terminal ou invite de commande pour créer une ressource Azure Container Registry :
+1. Exécutez la commande suivante dans votre terminal ou à l’invite de commandes pour créer une ressource Azure Container Registry :
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -224,9 +224,9 @@ Vous n'aurez besoin de le faire que si vous prévoyez de construire votre conten
                   --name <Container registry name>
     ```
 
-    Remplacez `<Container registry name>` par un nom unique pour votre registre de conteneurs, en utilisant uniquement des lettres et des chiffres. Basez ce nom sur `fruitqualitydetector`. Ce nom devient une partie de l'URL pour accéder au registre de conteneurs, donc il doit être globalement unique.
+    Remplacez `<Container registry name>` par un nom unique pour votre registre de conteneurs, composé uniquement de lettres et de chiffres. Choisissez-le en vous basant sur `fruitqualitydetector`. Ce nom fait partie de l’URL permettant d’accéder au registre de conteneurs ; il doit donc être unique à l’échelle mondiale.
 
-1. Connectez-vous au registre de conteneurs Azure avec la commande suivante :
+1. Connectez-vous à Azure Container Registry à l’aide de la commande suivante :
 
     ```sh
     az acr login --name <Container registry name>
@@ -234,7 +234,7 @@ Vous n'aurez besoin de le faire que si vous prévoyez de construire votre conten
 
     Remplacez `<Container registry name>` par le nom que vous avez utilisé pour votre registre de conteneurs.
 
-1. Activez le mode administrateur pour le registre de conteneurs afin de générer un mot de passe avec la commande suivante :
+1. Activez le mode administrateur pour le registre de conteneurs afin de pouvoir générer un mot de passe, à l’aide de la commande suivante :
 
     ```sh
     az acr update --admin-enabled true \
@@ -243,7 +243,7 @@ Vous n'aurez besoin de le faire que si vous prévoyez de construire votre conten
 
     Remplacez `<Container registry name>` par le nom que vous avez utilisé pour votre registre de conteneurs.
 
-1. Générez des mots de passe pour votre registre de conteneurs avec la commande suivante :
+1. Générez des mots de passe pour votre registre de conteneurs à l’aide de la commande suivante :
 
     ```sh
      az acr credential renew --password-name password \
@@ -253,31 +253,31 @@ Vous n'aurez besoin de le faire que si vous prévoyez de construire votre conten
 
     Remplacez `<Container registry name>` par le nom que vous avez utilisé pour votre registre de conteneurs.
 
-    Prenez une copie de la valeur de `PASSWORD`, car vous en aurez besoin plus tard.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Tâche - construire votre conteneur
+### Tâche - créer votre conteneur
 
-Ce que vous avez téléchargé depuis Custom Vision était un DockerFile contenant des instructions sur la façon dont le conteneur doit être construit, ainsi que du code d'application qui sera exécuté à l'intérieur du conteneur pour héberger votre modèle Custom Vision, ainsi qu'une API REST pour l'appeler. Vous pouvez utiliser Docker pour construire un conteneur tagué à partir du DockerFile, puis le pousser vers votre registre de conteneurs.
+Le fichier que vous avez téléchargé depuis Custom Vision était un DockerFile contenant des instructions expliquant comment créer le conteneur, ainsi que le code de l’application qui s’exécutera à l’intérieur du conteneur pour héberger votre modèle Custom Vision et une API REST permettant de l’appeler. Vous pouvez utiliser Docker pour créer un conteneur balisé à partir du DockerFile, puis l’envoyer vers votre registre de conteneurs.
 
-> 🎓 Les conteneurs reçoivent un tag qui définit un nom et une version pour eux. Lorsque vous devez mettre à jour un conteneur, vous pouvez le construire avec le même tag mais une version plus récente.
+> 🎓 Les conteneurs reçoivent une balise qui définit leur nom et leur version. Lorsque vous devez mettre à jour un conteneur, vous pouvez le créer avec la même balise, mais avec une version plus récente.
 
-1. Ouvrez votre terminal ou invite de commande et naviguez vers le modèle décompressé que vous avez téléchargé depuis Custom Vision.
+1. Ouvrez votre terminal ou l’invite de commandes et accédez au modèle décompressé que vous avez téléchargé depuis Custom Vision.
 
-1. Exécutez la commande suivante pour construire et taguer l'image :
+1. Exécutez la commande suivante pour créer et baliser l’image :
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Remplacez `<platform>` par la plateforme sur laquelle ce conteneur sera exécuté. Si vous exécutez IoT Edge sur un Raspberry Pi, définissez cette valeur sur `linux/armhf`, sinon définissez-la sur `linux/amd64`.
+    Remplacez `<platform>` par la plateforme sur laquelle ce conteneur s’exécutera. Si vous exécutez IoT Edge sur un Raspberry Pi, définissez cette valeur sur `linux/armhf`, sinon définissez-la sur `linux/amd64`.
 
-    > 💁 Si vous exécutez cette commande depuis l'appareil sur lequel vous exécutez IoT Edge, comme depuis votre Raspberry Pi, vous pouvez omettre la partie `--platform <platform>` car elle par défaut à la plateforme actuelle.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Remplacez `<Container registry name>` par le nom que vous avez utilisé pour votre registre de conteneurs.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Si vous utilisez Linux ou Raspberry Pi OS, vous devrez peut-être utiliser `sudo` pour exécuter cette commande.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker construira l'image, configurant tous les logiciels nécessaires. L'image sera ensuite taguée comme `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -315,9 +315,9 @@ Ce que vous avez téléchargé depuis Custom Vision était un DockerFile contena
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Tâche - pousser votre conteneur vers votre registre de conteneurs
+### Tâche - envoyer votre conteneur vers votre registre de conteneurs
 
-1. Utilisez la commande suivante pour pousser votre conteneur vers votre registre de conteneurs :
+1. Utilisez la commande suivante pour envoyer votre conteneur vers votre registre de conteneurs :
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
@@ -325,9 +325,9 @@ Ce que vous avez téléchargé depuis Custom Vision était un DockerFile contena
 
     Remplacez `<Container registry name>` par le nom que vous avez utilisé pour votre registre de conteneurs.
 
-    > 💁 Si vous utilisez Linux, vous devrez peut-être utiliser `sudo` pour exécuter cette commande.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Le conteneur sera poussé vers le registre de conteneurs.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -345,7 +345,7 @@ Ce que vous avez téléchargé depuis Custom Vision était un DockerFile contena
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Pour vérifier le push, vous pouvez lister les conteneurs dans votre registre avec la commande suivante :
+1. Pour vérifier l’envoi, vous pouvez répertorier les conteneurs de votre registre à l’aide de la commande suivante :
 
     ```sh
     az acr repository list --output table \
@@ -361,17 +361,17 @@ Ce que vous avez téléchargé depuis Custom Vision était un DockerFile contena
     classifier
     ```
 
-    Vous verrez votre classificateur listé dans la sortie.
+    Votre classificateur apparaîtra dans le résultat.
 
 ## Déployer votre conteneur
 
-Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pour le déployer, vous devez définir un manifeste de déploiement - un document JSON qui liste les modules qui seront déployés sur l'appareil edge.
+Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pour le déployer, vous devez définir un manifeste de déploiement, un document JSON qui répertorie les modules à déployer sur l’appareil périphérique.
 
 ### Tâche - créer le manifeste de déploiement
 
-1. Créez un nouveau fichier appelé `deployment.json` quelque part sur votre ordinateur.
+1. Créez un fichier nommé `deployment.json` quelque part sur votre ordinateur.
 
-1. Ajoutez ce qui suit à ce fichier :
+1. Ajoutez le contenu suivant à ce fichier :
 
     ```json
     {
@@ -442,11 +442,11 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
     }
     ```
 
-    > 💁 Vous pouvez trouver ce fichier dans le dossier [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Vous trouverez ce fichier dans le dossier [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Remplacez les trois instances de `<Container registry name>` par le nom que vous avez utilisé pour votre registre de conteneurs. Une est dans la section du module `ImageClassifier`, les deux autres sont dans la section `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Remplacez `<Container registry password>` dans la section `registryCredentials` par le mot de passe de votre registre de conteneurs.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
 1. Depuis le dossier contenant votre manifeste de déploiement, exécutez la commande suivante :
 
@@ -458,15 +458,15 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
 
     Remplacez `<hub_name>` par le nom de votre IoT Hub.
 
-    Le module de classificateur d'images sera déployé sur votre appareil edge.
+    The image classifier module will be deployed to your edge device.
 
-### Tâche - vérifier que le classificateur fonctionne
+### Tâche - vérifier que le classificateur est en cours d’exécution
 
-1. Connectez-vous à l'appareil IoT Edge :
+1. Connectez-vous à l’appareil IoT Edge :
 
-    * Si vous utilisez un Raspberry Pi pour exécuter IoT Edge, connectez-vous via ssh depuis votre terminal ou via une session SSH distante dans VS Code.
-    * Si vous exécutez IoT Edge dans un conteneur Linux sur Windows, suivez les étapes du [guide de vérification de la configuration réussie](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) pour vous connecter à l'appareil IoT Edge.
-    * Si vous exécutez IoT Edge sur une machine virtuelle, vous pouvez vous connecter en SSH à la machine en utilisant le `adminUsername` et le `password` que vous avez définis lors de la création de la VM, et en utilisant soit l'adresse IP soit le nom DNS :
+    * Si vous utilisez un Raspberry Pi pour exécuter IoT Edge, connectez-vous avec ssh depuis votre terminal ou via une session SSH à distance dans VS Code
+    * Si vous exécutez IoT Edge dans un conteneur Linux sous Windows, suivez les étapes du guide [Vérifier la bonne configuration](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) pour vous connecter à l’appareil IoT Edge.
+    * Si vous exécutez IoT Edge sur une machine virtuelle, vous pouvez vous y connecter en SSH à l’aide du `adminUsername` et du `password` que vous avez définis lors de la création de la machine virtuelle, et en utilisant son adresse IP ou son nom DNS :
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -478,7 +478,7 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Entrez votre mot de passe lorsque demandé.
+        Saisissez votre mot de passe lorsque vous y êtes invité
 
 1. Une fois connecté, exécutez la commande suivante pour obtenir la liste des modules IoT Edge :
 
@@ -488,7 +488,7 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
 
     > 💁 Vous devrez peut-être exécuter cette commande avec `sudo`.
 
-    Vous verrez les modules en cours d'exécution :
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -498,7 +498,7 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Vérifiez les journaux du module de classificateur d'images avec la commande suivante :
+1. Vérifiez les journaux du module Image classifier à l’aide de la commande suivante :
 
     ```sh
     iotedge logs ImageClassifier
@@ -522,16 +522,16 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Tâche - tester le classificateur d'images
+### Tâche - tester le classificateur d’images
 
-1. Vous pouvez utiliser CURL pour tester le classificateur d'images en utilisant l'adresse IP ou le nom d'hôte de l'ordinateur exécutant l'agent IoT Edge. Trouvez l'adresse IP :
+1. Vous pouvez utiliser CURL pour tester le classificateur d’images à l’aide de l’adresse IP ou du nom d’hôte de l’ordinateur exécutant l’agent IoT Edge. Trouvez l’adresse IP :
 
-    * Si vous êtes sur la même machine que celle où IoT Edge est exécuté, vous pouvez utiliser `localhost` comme nom d'hôte.
-    * Si vous utilisez une VM, vous pouvez utiliser soit l'adresse IP soit le nom DNS de la VM.
-    * Sinon, vous pouvez obtenir l'adresse IP de la machine exécutant IoT Edge :
-      * Sur Windows 10, suivez le [guide pour trouver votre adresse IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Sur macOS, suivez le [guide pour trouver votre adresse IP sur un Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Sur Linux, suivez la section sur la recherche de votre adresse IP privée dans le [guide pour trouver votre adresse IP sous Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Si vous utilisez la même machine que celle où IoT Edge est exécuté, vous pouvez utiliser `localhost` comme nom d’hôte.
+    * Si vous utilisez une machine virtuelle, vous pouvez utiliser son adresse IP ou son nom DNS
+    * Sinon, vous pouvez obtenir l’adresse IP de la machine exécutant IoT Edge :
+      * Sous Windows 10, suivez le guide [Trouver votre adresse IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Sous macOS, suivez le guide [Comment trouver votre adresse IP sur un Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Sous Linux, consultez la section consacrée à la recherche de votre adresse IP privée dans le guide [Comment trouver votre adresse IP sous Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
 1. Vous pouvez tester le conteneur avec un fichier local en exécutant la commande curl suivante :
 
@@ -542,9 +542,9 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
          --data-binary '@<file_Name>' 
     ```
 
-    Remplacez `<IP address or name>` par l'adresse IP ou le nom d'hôte de l'ordinateur exécutant IoT Edge. Remplacez `<file_Name>` par le nom du fichier à tester.
+    Remplacez `<IP address or name>` par l’adresse IP ou le nom d’hôte de l’ordinateur exécutant IoT Edge. Remplacez `<file_Name>` par le nom du fichier à tester.
 
-    Vous verrez les résultats de la prédiction dans la sortie :
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -569,48 +569,52 @@ Votre conteneur peut maintenant être déployé sur votre appareil IoT Edge. Pou
     }
     ```
 
-    > 💁 Il n'est pas nécessaire de fournir une clé de prédiction ici, car cela n'utilise pas une ressource Azure. La sécurité serait plutôt configurée sur le réseau interne en fonction des besoins de sécurité internes, plutôt que de s'appuyer sur un point de terminaison public et une clé API.
+    > 💁 Il n’est pas nécessaire de fournir une clé de prédiction ici, car aucune ressource Azure n’est utilisée. La sécurité serait plutôt configurée sur le réseau interne en fonction de ses exigences de sécurité, au lieu de dépendre d’un point de terminaison public et d’une clé API.
 
 ## Utiliser votre appareil IoT Edge
 
-Maintenant que votre classificateur d'images a été déployé sur un appareil IoT Edge, vous pouvez l'utiliser depuis votre appareil IoT.
+Maintenant que votre classificateur d’images a été déployé sur un appareil IoT Edge, vous pouvez l’utiliser depuis votre appareil IoT.
 
 ### Tâche - utiliser votre appareil IoT Edge
 
-Suivez le guide correspondant pour classifier des images en utilisant le classificateur IoT Edge :
+Suivez le guide correspondant pour classifier des images à l’aide du classificateur IoT Edge :
 
 * [Arduino - Wio Terminal](wio-terminal.md)
 * [Ordinateur monocarte - Raspberry Pi/Appareil IoT virtuel](single-board-computer.md)
 
 ### Réentraînement du modèle
 
-L'un des inconvénients de l'exécution de classificateurs d'images sur IoT Edge est qu'ils ne sont pas connectés à votre projet Custom Vision. Si vous regardez l'onglet **Prédictions** dans Custom Vision, vous ne verrez pas les images qui ont été classifiées en utilisant le classificateur basé sur Edge.
+L’un des inconvénients de l’exécution de classificateurs d’images sur IoT Edge est qu’ils ne sont pas connectés à votre projet Custom Vision. Si vous consultez l’onglet **Prédictions** dans Custom Vision, vous ne verrez pas les images classifiées à l’aide du classificateur exécuté sur la périphérie.
 
-C'est le comportement attendu - les images ne sont pas envoyées au cloud pour être classifiées, donc elles ne seront pas disponibles dans le cloud. L'un des avantages de l'utilisation de IoT Edge est la confidentialité, en s'assurant que les images ne quittent pas votre réseau, un autre est de pouvoir travailler hors ligne, sans dépendre du téléchargement d'images lorsque l'appareil n'a pas de connexion Internet. L'inconvénient est l'amélioration de votre modèle - vous devrez mettre en œuvre un autre moyen de stocker les images qui peuvent être reclassifiées manuellement pour améliorer et réentraîner le classificateur d'images.
+C’est le comportement attendu : les images ne sont pas envoyées dans le cloud pour être classifiées et ne seront donc pas disponibles dans le cloud. L’un des avantages d’IoT Edge est la confidentialité, qui garantit que les images ne quittent pas votre réseau. Un autre avantage est de pouvoir travailler hors ligne et de ne pas dépendre du téléversement des images lorsque l’appareil n’a pas de connexion Internet. L’inconvénient concerne l’amélioration de votre modèle : vous devrez mettre en œuvre une autre méthode de stockage des images afin de pouvoir les reclassifier manuellement pour améliorer et réentraîner le classificateur d’images.
 
-✅ Réfléchissez à des moyens de télécharger des images pour réentraîner le classificateur.
+✅ Réfléchissez aux moyens de téléverser des images pour réentraîner le classificateur.
 
 ---
 
 ## 🚀 Défi
 
-Exécuter des modèles d'IA sur des appareils edge peut être plus rapide que dans le cloud - le saut réseau est plus court. Ils peuvent également être plus lents car le matériel qui exécute le modèle peut ne pas être aussi puissant que le cloud.
+L’exécution de modèles d’IA sur des appareils périphériques peut être plus rapide que dans le cloud, car le trajet réseau est plus court. Elle peut aussi être plus lente, car le matériel qui exécute le modèle n’est peut-être pas aussi puissant que le cloud.
 
-Faites des mesures de temps et comparez si l'appel à votre appareil edge est plus rapide ou plus lent que l'appel au cloud. Réfléchissez aux raisons pour expliquer la différence, ou l'absence de différence. Recherchez des moyens d'exécuter des modèles d'IA plus rapidement sur le edge en utilisant du matériel spécialisé.
+Effectuez quelques mesures et comparez la rapidité de l’appel à votre appareil périphérique à celle de l’appel au cloud. Réfléchissez aux raisons qui pourraient expliquer une différence, ou l’absence de différence. Faites des recherches sur les moyens d’accélérer l’exécution des modèles d’IA en périphérie à l’aide de matériel spécialisé.
 
-## Quiz post-lecture
+## Quiz de fin de cours
 
-[Quiz post-lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Quiz de fin de cours](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Revue & Auto-étude
+## Révision et étude personnelle
 
-* Lisez-en plus sur les conteneurs sur la [page de virtualisation au niveau du système d'exploitation sur Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Lisez-en davantage sur l'informatique en périphérie, en mettant l'accent sur la manière dont la 5G peut contribuer à son expansion, dans l'[article "Qu'est-ce que l'informatique en périphérie et pourquoi est-ce important ?" sur NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Apprenez-en plus sur l'exécution de services d'IA dans IoT Edge en regardant l'[épisode "Apprenez à utiliser Azure IoT Edge sur un service d'IA préconstruit en périphérie pour effectuer une détection de langue" de Learn Live sur Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Pour en savoir plus sur les conteneurs, consultez la [page sur la virtualisation au niveau du système d’exploitation sur Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization)
+* Pour en savoir plus sur l’informatique en périphérie, et notamment sur la façon dont la 5G peut contribuer à son développement, consultez l’ [article « Qu’est-ce que l’informatique en périphérie et pourquoi est-elle importante ? » sur NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Découvrez comment exécuter des services d’IA dans IoT Edge en regardant l’ [épisode Learn Live de Microsoft Channel9 sur l’utilisation d’Azure IoT Edge avec un service d’IA préconfiguré en périphérie pour détecter la langue](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Devoir
 
-[Exécutez d'autres services en périphérie](assignment.md)
+[Exécuter d’autres services en périphérie](assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

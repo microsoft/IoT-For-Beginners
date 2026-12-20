@@ -1,16 +1,20 @@
-# Répondre aux résultats de classification
+# Réagir aux résultats de classification
 
 ## Instructions
 
-Votre appareil a classé des images et dispose des valeurs pour les prédictions. Votre appareil peut utiliser ces informations pour agir - il peut les envoyer à IoT Hub pour un traitement par d'autres systèmes, ou contrôler un actionneur tel qu'une LED qui s'allume lorsque le fruit n'est pas mûr.
+Votre appareil a classifié des images et dispose des valeurs des prédictions. Il peut utiliser ces informations pour effectuer une action : les envoyer à IoT Hub afin que d’autres systèmes les traitent, ou commander un actionneur, par exemple une LED qui s’allume lorsque le fruit n’est pas mûr.
 
-Ajoutez du code à votre appareil pour répondre de la manière de votre choix - soit en envoyant des données à un IoT Hub, soit en contrôlant un actionneur, ou en combinant les deux et en envoyant des données à un IoT Hub avec un code sans serveur qui détermine si le fruit est mûr ou non et renvoie une commande pour contrôler un actionneur.
+Ajoutez du code à votre appareil pour qu’il réagisse comme vous le souhaitez : envoyez des données à IoT Hub, commandez un actionneur, ou combinez les deux en envoyant des données à IoT Hub avec du code sans serveur qui détermine si le fruit est mûr et renvoie une commande pour contrôler un actionneur.
 
-## Critères
+## Barème
 
-| Critères | Exemplaire | Adéquat | À améliorer |
-| -------- | ---------- | ------- | ----------- |
-| Répondre aux prédictions | A réussi à implémenter une réponse aux prédictions qui fonctionne de manière cohérente avec des prédictions de même valeur. | A réussi à implémenter une réponse qui n'est pas dépendante des prédictions, comme simplement envoyer des données brutes à un IoT Hub. | N'a pas réussi à programmer l'appareil pour répondre aux prédictions. |
+| Critères | Excellent | Satisfaisant | À améliorer |
+| -------- | --------- | -------- | ----------------- |
+| Réagir aux prédictions | A réussi à mettre en œuvre une réaction aux prédictions qui fonctionne de manière cohérente pour des prédictions de même valeur. | A réussi à mettre en œuvre une réaction qui ne dépend pas des prédictions, par exemple en envoyant simplement des données brutes à IoT Hub. | N’a pas réussi à programmer l’appareil pour qu’il réagisse aux prédictions. |
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

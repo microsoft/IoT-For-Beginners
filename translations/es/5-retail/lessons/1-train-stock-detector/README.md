@@ -1,12 +1,12 @@
-# Entrena un detector de existencias
+# Entrenar un detector de objetos
 
-![Una vista general ilustrada de esta lección](../../../../../translated_images/es/lesson-19.cf6973cecadf080c.webp)
+![Resumen visual de esta lección](../../../../../translated_images/es/lesson-19.cf6973cecadf080c.webp)
 
-> Ilustración por [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para una versión más grande.
+> Apuntes visuales de [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para verla en mayor tamaño.
 
-Este video ofrece una visión general sobre la detección de objetos con el servicio Azure Custom Vision, un servicio que se cubrirá en esta lección.
+Este video ofrece una descripción general de la detección de objetos con el servicio Azure Custom Vision, un servicio que se tratará en esta lección.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2: detección de objetos fácil | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
 > 🎥 Haz clic en la imagen de arriba para ver el video
 
@@ -16,176 +16,177 @@ Este video ofrece una visión general sobre la detección de objetos con el serv
 
 ## Introducción
 
-En el proyecto anterior, utilizaste IA para entrenar un clasificador de imágenes: un modelo que puede determinar si una imagen contiene algo, como fruta madura o inmadura. Otro tipo de modelo de IA que se puede usar con imágenes es la detección de objetos. Estos modelos no clasifican una imagen por etiquetas, sino que están entrenados para reconocer objetos y pueden encontrarlos en imágenes, no solo detectando que el objeto está presente, sino también dónde se encuentra en la imagen. Esto permite contar objetos en imágenes.
+En el proyecto anterior, usaste IA para entrenar un clasificador de imágenes, un modelo que puede determinar si una imagen contiene algo, como fruta madura o fruta verde. Otro tipo de modelo de IA que se puede usar con imágenes es la detección de objetos. Estos modelos no clasifican una imagen por etiquetas; en cambio, se entrenan para reconocer objetos y pueden encontrarlos en las imágenes. No solo detectan que el objeto está presente en la imagen, sino también dónde se encuentra. Esto te permite contar objetos en las imágenes.
 
-En esta lección aprenderás sobre la detección de objetos, incluyendo cómo puede ser utilizada en el comercio minorista. También aprenderás cómo entrenar un detector de objetos en la nube.
+En esta lección aprenderás sobre la detección de objetos, incluido cómo se puede usar en el comercio minorista. También aprenderás a entrenar un detector de objetos en la nube.
 
-En esta lección cubriremos:
+En esta lección trataremos lo siguiente:
 
-* [Detección de objetos](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Uso de la detección de objetos en el comercio minorista](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Entrenar un detector de objetos](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Probar tu detector de objetos](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Reentrenar tu detector de objetos](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Detección de objetos](#object-detection)
+* [Usar la detección de objetos en el comercio minorista](#use-object-detection-in-retail)
+* [Entrenar un detector de objetos](#train-an-object-detector)
+* [Probar tu detector de objetos](#test-your-object-detector)
+* [Volver a entrenar tu detector de objetos](#retrain-your-object-detector)
 
 ## Detección de objetos
 
-La detección de objetos implica identificar objetos en imágenes utilizando IA. A diferencia del clasificador de imágenes que entrenaste en el último proyecto, la detección de objetos no se trata de predecir la mejor etiqueta para una imagen en su conjunto, sino de encontrar uno o más objetos en una imagen.
+La detección de objetos consiste en detectar objetos en imágenes mediante IA. A diferencia del clasificador de imágenes que entrenaste en el último proyecto, la detección de objetos no consiste en predecir la mejor etiqueta para toda una imagen, sino en encontrar uno o varios objetos en ella.
 
-### Detección de objetos vs clasificación de imágenes
+### Detección de objetos frente a clasificación de imágenes
 
-La clasificación de imágenes se trata de clasificar una imagen en su totalidad: cuáles son las probabilidades de que toda la imagen coincida con cada etiqueta. Obtienes probabilidades para cada etiqueta utilizada para entrenar el modelo.
+La clasificación de imágenes consiste en clasificar una imagen en su conjunto: ¿cuáles son las probabilidades de que toda la imagen coincida con cada etiqueta? Obtienes las probabilidades correspondientes a todas las etiquetas usadas para entrenar el modelo.
 
-![Clasificación de imágenes de nueces de marañón y pasta de tomate](../../../../../translated_images/es/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Clasificación de imágenes de anacardos y pasta de tomate](../../../../../translated_images/es/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-En el ejemplo anterior, dos imágenes son clasificadas utilizando un modelo entrenado para clasificar envases de nueces de marañón o latas de pasta de tomate. La primera imagen es un envase de nueces de marañón y tiene dos resultados del clasificador de imágenes:
+En el ejemplo anterior, se clasifican dos imágenes mediante un modelo entrenado para clasificar envases de anacardos o latas de pasta de tomate. La primera imagen muestra un envase de anacardos y el clasificador de imágenes devuelve dos resultados:
 
-| Etiqueta         | Probabilidad |
-| ---------------- | -----------: |
-| `nueces de marañón` | 98.4%       |
-| `pasta de tomate`   | 1.6%        |
+| Etiqueta            | Probabilidad |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-La segunda imagen es una lata de pasta de tomate, y los resultados son:
+La segunda imagen muestra una lata de pasta de tomate y estos son los resultados:
 
-| Etiqueta         | Probabilidad |
-| ---------------- | -----------: |
-| `nueces de marañón` | 0.7%        |
-| `pasta de tomate`   | 99.3%       |
+| Etiqueta            | Probabilidad |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Podrías usar estos valores con un porcentaje de umbral para predecir qué hay en la imagen. Pero, ¿qué pasaría si una imagen contuviera múltiples latas de pasta de tomate o tanto nueces de marañón como pasta de tomate? Los resultados probablemente no te darían lo que necesitas. Aquí es donde entra la detección de objetos.
+Podrías usar estos valores con un porcentaje de umbral para predecir qué contiene la imagen. Pero ¿qué pasa si una imagen contiene varias latas de pasta de tomate, o tanto anacardos como pasta de tomate? Probablemente, los resultados no serían los que buscas. Aquí es donde entra en juego la detección de objetos.
 
-La detección de objetos implica entrenar un modelo para reconocer objetos. En lugar de darle imágenes que contienen el objeto y decirle que cada imagen es una etiqueta u otra, destacas la sección de una imagen que contiene el objeto específico y la etiquetas. Puedes etiquetar un solo objeto en una imagen o varios. De esta manera, el modelo aprende cómo se ve el objeto en sí, no solo cómo se ven las imágenes que contienen el objeto.
+La detección de objetos consiste en entrenar un modelo para que reconozca objetos. En vez de proporcionarle imágenes que contienen el objeto e indicarle que cada imagen corresponde a una etiqueta u otra, marcas la sección de la imagen que contiene el objeto específico y le asignas una etiqueta. Puedes etiquetar uno o varios objetos en una imagen. De este modo, el modelo aprende cómo es el objeto en sí, y no solo cómo son las imágenes que lo contienen.
 
-Cuando lo usas para predecir imágenes, en lugar de obtener una lista de etiquetas y porcentajes, obtienes una lista de objetos detectados, con su cuadro delimitador y la probabilidad de que el objeto coincida con la etiqueta asignada.
+Cuando lo uses para predecir el contenido de imágenes, en lugar de obtener una lista de etiquetas y porcentajes, obtendrás una lista de objetos detectados, con su cuadro delimitador y la probabilidad de que el objeto coincida con la etiqueta asignada.
 
-> 🎓 *Cuadros delimitadores* son los cuadros alrededor de un objeto.
+> 🎓 *Cuadros delimitadores* son los recuadros que rodean un objeto.
 
-![Detección de objetos de nueces de marañón y pasta de tomate](../../../../../translated_images/es/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Detección de objetos de anacardos y pasta de tomate](../../../../../translated_images/es/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-La imagen anterior contiene tanto un envase de nueces de marañón como tres latas de pasta de tomate. El detector de objetos detectó las nueces de marañón, devolviendo el cuadro delimitador que contiene las nueces de marañón con el porcentaje de probabilidad de que el cuadro delimitador contenga el objeto, en este caso 97.6%. El detector de objetos también ha detectado tres latas de pasta de tomate y proporciona tres cuadros delimitadores separados, uno para cada lata detectada, y cada uno tiene una probabilidad de que el cuadro delimitador contenga una lata de pasta de tomate.
+La imagen anterior contiene un envase de anacardos y tres latas de pasta de tomate. El detector de objetos detectó los anacardos y devolvió el cuadro delimitador que los contiene, junto con la probabilidad de que el cuadro delimitador contenga el objeto, que en este caso es del 97,6 %. El detector también detectó tres latas de pasta de tomate y proporcionó tres cuadros delimitadores independientes, uno para cada lata detectada, cada uno con la probabilidad de que el cuadro delimitador contenga una lata de pasta de tomate.
 
-✅ Piensa en algunos escenarios diferentes en los que podrías querer usar modelos de IA basados en imágenes. ¿Cuáles necesitarían clasificación y cuáles necesitarían detección de objetos?
+✅ Piensa en algunos escenarios distintos en los que te gustaría usar modelos de IA basados en imágenes. ¿Cuáles requerirían clasificación y cuáles detección de objetos?
 
 ### Cómo funciona la detección de objetos
 
-La detección de objetos utiliza modelos de aprendizaje automático complejos. Estos modelos funcionan dividiendo la imagen en múltiples celdas y luego verifican si el centro del cuadro delimitador coincide con el centro de una imagen que coincide con una de las imágenes utilizadas para entrenar el modelo. Puedes pensar en esto como una especie de ejecución de un clasificador de imágenes sobre diferentes partes de la imagen para buscar coincidencias.
+La detección de objetos usa modelos de ML complejos. Estos modelos dividen la imagen en varias celdas y luego comprueban si el centro del cuadro delimitador coincide con el centro de una imagen que corresponda a alguna de las imágenes usadas para entrenar el modelo. Puedes imaginarlo como ejecutar un clasificador de imágenes en distintas partes de la imagen para buscar coincidencias.
 
-> 💁 Esto es una simplificación drástica. Existen muchas técnicas para la detección de objetos, y puedes leer más sobre ellas en la [página de detección de objetos en Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Esta es una simplificación muy drástica. Existen muchas técnicas de detección de objetos; puedes leer más sobre ellas en la [página de detección de objetos de Wikipedia](https://wikipedia.org/wiki/Object_detection).
 
-Hay varios modelos diferentes que pueden realizar detección de objetos. Un modelo particularmente famoso es [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), que es increíblemente rápido y puede detectar 20 clases diferentes de objetos, como personas, perros, botellas y autos.
+Hay varios modelos diferentes que pueden detectar objetos. Un modelo especialmente conocido es [YOLO (Solo miras una vez)](https://pjreddie.com/darknet/yolo/), que es increíblemente rápido y puede detectar 20 clases de objetos diferentes, como personas, perros, botellas y automóviles.
 
-✅ Investiga sobre el modelo YOLO en [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Lee sobre el modelo YOLO en [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Los modelos de detección de objetos pueden ser reentrenados utilizando aprendizaje por transferencia para detectar objetos personalizados.
+Los modelos de detección de objetos se pueden volver a entrenar mediante el aprendizaje por transferencia para detectar objetos personalizados.
 
-## Uso de la detección de objetos en el comercio minorista
+## Usar la detección de objetos en el comercio minorista
 
-La detección de objetos tiene múltiples usos en el comercio minorista. Algunos incluyen:
+La detección de objetos tiene múltiples usos en el comercio minorista. Algunos son:
 
-* **Revisión y conteo de existencias** - reconocer cuando las existencias son bajas en los estantes. Si las existencias son demasiado bajas, se pueden enviar notificaciones al personal o a robots para reabastecer los estantes.
-* **Detección de mascarillas** - en tiendas con políticas de uso de mascarillas durante eventos de salud pública, la detección de objetos puede reconocer personas con mascarillas y sin ellas.
-* **Facturación automatizada** - detectar artículos tomados de los estantes en tiendas automatizadas y facturar a los clientes de manera adecuada.
-* **Detección de peligros** - reconocer artículos rotos en el suelo o líquidos derramados, alertando a los equipos de limpieza.
+* **Control y recuento de existencias** : reconoce cuándo quedan pocas existencias en las estanterías. Si las existencias son escasas, se pueden enviar notificaciones al personal o a los robots para que repongan las estanterías.
+* **Detección de mascarillas** : en las tiendas que exigen el uso de mascarillas durante emergencias de salud pública, la detección de objetos puede reconocer a las personas que llevan mascarilla y a las que no.
+* **Facturación automatizada** : detecta los artículos que se retiran de las estanterías en tiendas automatizadas y cobra a los clientes de forma adecuada.
+* **Detección de peligros** : reconoce artículos rotos en el suelo o líquidos derramados y avisa a los equipos de limpieza.
 
-✅ Investiga: ¿Cuáles son algunos otros casos de uso para la detección de objetos en el comercio minorista?
+✅ Investiga un poco: ¿qué otros casos de uso podría tener la detección de objetos en el comercio minorista?
 
 ## Entrenar un detector de objetos
 
-Puedes entrenar un detector de objetos utilizando Custom Vision, de manera similar a como entrenaste un clasificador de imágenes.
+Puedes entrenar un detector de objetos con Custom Vision, de forma similar a como entrenaste un clasificador de imágenes.
 
-### Tarea - crear un detector de objetos
+### Tarea: crear un detector de objetos
 
-1. Crea un grupo de recursos para este proyecto llamado `stock-detector`.
+1. Crea un grupo de recursos para este proyecto llamado `stock-detector`
 
-1. Crea un recurso de entrenamiento gratuito de Custom Vision y un recurso de predicción gratuito de Custom Vision en el grupo de recursos `stock-detector`. Nómbralos `stock-detector-training` y `stock-detector-prediction`.
+1. Crea un recurso de entrenamiento gratuito de Custom Vision y un recurso de predicción gratuito de Custom Vision en el `stock-detector` grupo de recursos. Asígnales los nombres `stock-detector-training` y `stock-detector-prediction`.
 
-    > 💁 Solo puedes tener un recurso gratuito de entrenamiento y predicción, así que asegúrate de haber limpiado tu proyecto de las lecciones anteriores.
+    > 💁 Solo puedes tener un recurso gratuito de entrenamiento y otro de predicción, así que asegúrate de haber limpiado el proyecto de las lecciones anteriores.
 
-    > ⚠️ Puedes consultar [las instrucciones para crear recursos de entrenamiento y predicción del proyecto 4, lección 1 si es necesario](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Si lo necesitas, puedes consultar [las instrucciones para crear recursos de entrenamiento y predicción del proyecto 4, lección 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Inicia el portal de Custom Vision en [CustomVision.ai](https://customvision.ai) e inicia sesión con la cuenta de Microsoft que utilizaste para tu cuenta de Azure.
+1. Abre el portal de Custom Vision en [CustomVision.ai](https://customvision.ai)e inicia sesión con la cuenta Microsoft que usaste para tu cuenta de Azure.
 
-1. Sigue la [sección Crear un nuevo proyecto del inicio rápido para construir un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) para crear un nuevo proyecto de Custom Vision. La interfaz de usuario puede cambiar y esta documentación siempre será la referencia más actualizada.
+1. Sigue la sección [Crear un proyecto nuevo de la guía de inicio rápido Crear un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) para crear un proyecto de Custom Vision. Es posible que la interfaz de usuario cambie; esta documentación es siempre la referencia más actualizada.
 
-    Llama a tu proyecto `stock-detector`.
+    Llama al proyecto `stock-detector`.
 
-    Cuando crees tu proyecto, asegúrate de usar el recurso `stock-detector-training` que creaste anteriormente. Usa el tipo de proyecto *Detección de objetos* y el dominio *Productos en estantes*.
+    Cuando crees el proyecto, asegúrate de usar el recurso que `stock-detector-training` creaste anteriormente. Usa el tipo de proyecto *Detección de objetos* y el dominio *Productos en estanterías* .
 
-    ![La configuración del proyecto de Custom Vision con el nombre configurado como fruit-quality-detector, sin descripción, el recurso configurado como fruit-quality-detector-training, el tipo de proyecto configurado como clasificación, los tipos de clasificación configurados como multi-clase y los dominios configurados como alimentos](../../../../../translated_images/es/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Configuración del proyecto de Custom Vision: nombre fruit-quality-detector, sin descripción, recurso fruit-quality-detector-training, tipo de proyecto clasificación, tipos de clasificación multiclase y dominios alimentos](../../../../../translated_images/es/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ El dominio de productos en estantes está específicamente dirigido a detectar existencias en estantes de tiendas. Lee más sobre los diferentes dominios en la [documentación Seleccionar un dominio en Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ El dominio de productos en estanterías está específicamente destinado a detectar existencias en las estanterías de las tiendas. Obtén más información sobre los distintos dominios en la documentación [Seleccionar un dominio de Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Tómate un tiempo para explorar la interfaz de usuario de Custom Vision para tu detector de objetos.
+✅ Dedica un tiempo a explorar la interfaz de usuario de Custom Vision para tu detector de objetos.
 
-### Tarea - entrenar tu detector de objetos
+### Tarea: entrenar tu detector de objetos
 
-Para entrenar tu modelo necesitarás un conjunto de imágenes que contengan los objetos que deseas detectar.
+Para entrenar tu modelo, necesitarás un conjunto de imágenes que contengan los objetos que quieres detectar.
 
-1. Reúne imágenes que contengan el objeto a detectar. Necesitarás al menos 15 imágenes que contengan cada objeto a detectar desde una variedad de ángulos diferentes y en diferentes condiciones de iluminación, pero mientras más, mejor. Este detector de objetos utiliza el dominio *Productos en estantes*, así que intenta configurar los objetos como si estuvieran en un estante de tienda. También necesitarás algunas imágenes para probar el modelo. Si estás detectando más de un objeto, querrás algunas imágenes de prueba que contengan todos los objetos.
+1. Reúne imágenes que contengan el objeto que quieres detectar. Necesitarás al menos 15 imágenes de cada objeto que quieras detectar, tomadas desde distintos ángulos y con diferentes condiciones de iluminación, aunque cuantas más, mejor. Este detector de objetos usa el dominio *Productos en estanterías* , así que intenta disponer los objetos como si estuvieran en una estantería de una tienda. También necesitarás algunas imágenes para probar el modelo. Si detectas más de un objeto, procura que algunas imágenes de prueba contengan todos los objetos.
 
-    > 💁 Las imágenes con múltiples objetos diferentes cuentan para el mínimo de 15 imágenes para todos los objetos en la imagen.
+    > 💁 Las imágenes con varios objetos diferentes cuentan para el mínimo de 15 imágenes de cada objeto que aparece en ellas.
 
-    Tus imágenes deben ser png o jpeg, menores a 6MB. Si las creas con un iPhone, por ejemplo, pueden ser imágenes HEIC de alta resolución, por lo que necesitarán ser convertidas y posiblemente reducidas. Mientras más imágenes, mejor, y deberías tener un número similar de objetos maduros e inmaduros.
+    Tus imágenes deben ser PNG o JPEG y tener menos de 6 MB. Si, por ejemplo, las creas con un iPhone, podrían ser imágenes HEIC de alta resolución, por lo que tendrás que convertirlas y quizá reducir su tamaño. Cuantas más imágenes, mejor; además, debería haber una cantidad similar de imágenes de fruta madura y verde.
 
-    El modelo está diseñado para productos en estantes, así que intenta tomar las fotos de los objetos en estantes.
+    El modelo está diseñado para productos en estanterías, así que intenta fotografiar los objetos en estanterías.
 
-    Puedes encontrar algunas imágenes de ejemplo que puedes usar en la carpeta [images](../../../../../5-retail/lessons/1-train-stock-detector/images) de nueces de marañón y pasta de tomate que puedes usar.
+    Puedes encontrar algunas imágenes de ejemplo que puedes usar en la carpeta [images](../../../../../5-retail/lessons/1-train-stock-detector/images) de anacardos y pasta de tomate.
 
-1. Sigue la [sección Subir y etiquetar imágenes del inicio rápido para construir un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) para subir tus imágenes de entrenamiento. Crea etiquetas relevantes dependiendo de los tipos de objetos que deseas detectar.
+1. Sigue la sección [Cargar y etiquetar imágenes de la guía de inicio rápido Crear un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) para cargar tus imágenes de entrenamiento. Crea etiquetas pertinentes según los tipos de objetos que quieras detectar.
 
-    ![Los cuadros de diálogo de carga muestran la carga de imágenes de plátanos maduros e inmaduros](../../../../../translated_images/es/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Cuadros de diálogo de carga que muestran la carga de imágenes de plátanos maduros y verdes](../../../../../translated_images/es/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Cuando dibujes cuadros delimitadores para los objetos, mantenlos ajustados alrededor del objeto. Puede tomar un tiempo delinear todas las imágenes, pero la herramienta detectará lo que cree que son los cuadros delimitadores, haciéndolo más rápido.
+    Cuando dibujes cuadros delimitadores alrededor de los objetos, procura que queden bien ajustados. Puede llevar un tiempo delinear todas las imágenes, pero la herramienta detectará los cuadros delimitadores que considera adecuados, lo que agiliza el proceso.
 
-    ![Etiquetando algo de pasta de tomate](../../../../../translated_images/es/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Etiquetado de pasta de tomate](../../../../../translated_images/es/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Si tienes más de 15 imágenes para cada objeto, puedes entrenar después de 15 y usar la función **Etiquetas sugeridas**. Esto utilizará el modelo entrenado para detectar los objetos en la imagen no etiquetada. Luego puedes confirmar los objetos detectados o rechazar y volver a dibujar los cuadros delimitadores. Esto puede ahorrar *mucho* tiempo.
+    > 💁 Si tienes más de 15 imágenes de cada objeto, puedes entrenar el modelo después de las primeras 15 y luego usar la función **Etiquetas sugeridas** . Esta función usará el modelo entrenado para detectar los objetos en las imágenes sin etiquetar. Después puedes confirmar los objetos detectados o rechazarlos y volver a dibujar los cuadros delimitadores. Esto puede ahorrarte *mucho* tiempo.
 
-1. Sigue la [sección Entrenar el detector del inicio rápido para construir un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) para entrenar el detector de objetos en tus imágenes etiquetadas.
+1. Sigue la sección [Entrenar el detector de la guía de inicio rápido Crear un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) para entrenar el detector de objetos con las imágenes etiquetadas.
 
-    Se te dará una opción de tipo de entrenamiento. Selecciona **Entrenamiento rápido**.
+    Se te ofrecerá elegir un tipo de entrenamiento. Selecciona **Entrenamiento rápido**.
 
-El detector de objetos comenzará a entrenarse. Tomará unos minutos para que el entrenamiento se complete.
+A continuación, se entrenará el detector de objetos. El entrenamiento tardará unos minutos en completarse.
 
 ## Probar tu detector de objetos
 
-Una vez que tu detector de objetos esté entrenado, puedes probarlo dándole nuevas imágenes para detectar objetos.
+Una vez entrenado el detector de objetos, puedes probarlo proporcionándole imágenes nuevas en las que detectar objetos.
 
-### Tarea - probar tu detector de objetos
+### Tarea: probar tu detector de objetos
 
-1. Usa el botón **Prueba rápida** para subir imágenes de prueba y verificar que los objetos sean detectados. Usa las imágenes de prueba que creaste anteriormente, no ninguna de las imágenes que usaste para entrenar.
+1. Usa el botón **Prueba rápida** para cargar imágenes de prueba y verificar que se detecten los objetos. Usa las imágenes de prueba que creaste anteriormente, no ninguna de las imágenes que usaste para el entrenamiento.
 
-    ![3 latas de pasta de tomate detectadas con probabilidades de 38%, 35.5% y 34.6%](../../../../../translated_images/es/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![3 latas de pasta de tomate detectadas con probabilidades del 38 %, 35,5 % y 34,6 %](../../../../../translated_images/es/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Prueba todas las imágenes de prueba que tengas y observa las probabilidades.
+1. Prueba todas las imágenes de prueba a las que tengas acceso y observa las probabilidades.
 
-## Reentrenar tu detector de objetos
+## Volver a entrenar tu detector de objetos
 
-Cuando pruebes tu detector de objetos, puede que no dé los resultados que esperas, al igual que con los clasificadores de imágenes en el proyecto anterior. Puedes mejorar tu detector de objetos reentrenándolo con imágenes que no detecta correctamente.
+Al probar el detector de objetos, es posible que no obtengas los resultados esperados, igual que ocurría con los clasificadores de imágenes del proyecto anterior. Puedes mejorar el detector de objetos volviéndolo a entrenar con imágenes que clasifica incorrectamente.
 
-Cada vez que haces una predicción utilizando la opción de prueba rápida, la imagen y los resultados se almacenan. Puedes usar estas imágenes para reentrenar tu modelo.
+Cada vez que hagas una predicción con la opción de prueba rápida, se guardarán la imagen y los resultados. Puedes usar estas imágenes para volver a entrenar el modelo.
 
-1. Usa la pestaña **Predicciones** para localizar las imágenes que usaste para probar.
+1. Usa la pestaña **Predicciones** para encontrar las imágenes que usaste para las pruebas
 
-1. Confirma cualquier detección precisa, elimina las incorrectas y agrega cualquier objeto faltante.
+1. Confirma las detecciones correctas, elimina las incorrectas y añade los objetos que falten.
 
-1. Reentrena y vuelve a probar el modelo.
+1. Vuelve a entrenar y probar el modelo.
 
 ---
 
-## 🚀 Desafío
+## 🚀 Reto
 
-¿Qué pasaría si usaras el detector de objetos con artículos de aspecto similar, como latas de pasta de tomate y latas de tomates picados de la misma marca?
+¿Qué ocurriría si usaras el detector de objetos con artículos de aspecto similar, como latas de pasta de tomate y de tomate troceado de la misma marca?
 
-Si tienes artículos de aspecto similar, pruébalo agregando imágenes de ellos a tu detector de objetos.
+Si tienes artículos de aspecto similar, pruébalo añadiendo imágenes de estos al detector de objetos.
 
 ## Cuestionario posterior a la lección
-[Cuestionario posterior a la clase](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-## Revisión y estudio personal
+[Cuestionario posterior a la lección](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Cuando entrenaste tu detector de objetos, habrás visto valores como *Precisión*, *Recall* y *mAP* que califican el modelo creado. Investiga qué significan estos valores utilizando [la sección Evaluar el detector del inicio rápido para construir un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Lee más sobre la detección de objetos en la [página de detección de objetos en Wikipedia](https://wikipedia.org/wiki/Object_detection)
+## Repaso y estudio autónomo
+
+* Al entrenar el detector de objetos, habrás visto valores de *Precisión*, *Exhaustividad*, y *mAP* que evalúan el modelo creado. Lee sobre el significado de estos valores en [la sección Evaluar el detector de la guía de inicio rápido Crear un detector de objetos en la documentación de Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Obtén más información sobre la detección de objetos en la [página de detección de objetos de Wikipedia](https://wikipedia.org/wiki/Object_detection)
 
 ## Tarea
 
@@ -193,5 +194,7 @@ Si tienes artículos de aspecto similar, pruébalo agregando imágenes de ellos 
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

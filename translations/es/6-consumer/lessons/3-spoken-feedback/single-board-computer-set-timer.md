@@ -1,32 +1,32 @@
-# Configurar un temporizador - Hardware IoT Virtual y Raspberry Pi
+# Configurar un temporizador - Hardware IoT virtual y Raspberry Pi
 
-En esta parte de la lección, llamarás a tu código sin servidor para interpretar el habla y configurar un temporizador en tu dispositivo IoT virtual o Raspberry Pi basado en los resultados.
+En esta parte de la lección, llamarás a tu código sin servidor para interpretar el habla y configurar un temporizador en tu dispositivo IoT virtual o Raspberry Pi según los resultados.
 
 ## Configurar un temporizador
 
-El texto que se obtiene de la llamada de reconocimiento de voz debe enviarse a tu código sin servidor para ser procesado por LUIS, obteniendo el número de segundos para el temporizador. Este número de segundos se puede usar para configurar un temporizador.
+El texto que devuelve la llamada de conversión de voz a texto debe enviarse a tu código sin servidor para que LUIS lo procese y devuelva el número de segundos del temporizador. Este número de segundos se puede usar para configurar un temporizador.
 
-Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de Python. Esta clase toma un tiempo de retraso y una función, y después del tiempo de retraso, la función se ejecuta.
+Los temporizadores se pueden configurar usando la clase de Python `threading.Timer` . Esta clase recibe un tiempo de espera y una función; una vez transcurrido el tiempo de espera, se ejecuta la función.
 
-### Tarea - enviar el texto a la función sin servidor
+### Tarea: enviar el texto a la función sin servidor
 
-1. Abre el proyecto `smart-timer` en VS Code y asegúrate de que el entorno virtual esté cargado en la terminal si estás utilizando un dispositivo IoT virtual.
+1. Abre el proyecto `smart-timer` en VS Code y asegúrate de que el entorno virtual esté cargado en el terminal si estás usando un dispositivo IoT virtual.
 
-1. Encima de la función `process_text`, declara una función llamada `get_timer_time` para llamar al endpoint REST que creaste:
+1. Encima de la función `process_text` , declara una función llamada `get_timer_time` para llamar al extremo REST que creaste:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Agrega el siguiente código a esta función para definir la URL que se llamará:
+1. Agrega el siguiente código a esta función para definir la URL a la que se llamará:
 
     ```python
     url = '<URL>'
     ```
 
-    Reemplaza `<URL>` con la URL de tu endpoint REST que construiste en la última lección, ya sea en tu computadora o en la nube.
+    Reemplaza `<URL>` por la URL del extremo REST que creaste en la lección anterior, ya sea en tu equipo o en la nube.
 
-1. Agrega el siguiente código para establecer el texto como una propiedad pasada como JSON en la llamada:
+1. Agrega el siguiente código para establecer el texto como una propiedad que se envía como JSON en la llamada:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
     response = requests.post(url, json=body)
     ```
 
-1. Debajo de esto, recupera los `seconds` del payload de la respuesta, devolviendo 0 si la llamada falló:
+1. Debajo de esto, recupera el `seconds` de la carga útil de la respuesta y devuelve 0 si la llamada falla:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
     return payload['seconds']
     ```
 
-    Las llamadas HTTP exitosas devuelven un código de estado en el rango de 200, y tu código sin servidor devuelve 200 si el texto fue procesado y reconocido como la intención de configurar un temporizador.
+    Las llamadas HTTP correctas devuelven un código de estado del rango 200, y tu código sin servidor devuelve 200 si se procesó el texto y se reconoció como la intención de configurar el temporizador.
 
-### Tarea - configurar un temporizador en un hilo en segundo plano
+### Tarea: configurar un temporizador en un hilo en segundo plano
 
-1. Agrega la siguiente declaración de importación al principio del archivo para importar la biblioteca de Python `threading`:
+1. Agrega la siguiente instrucción de importación al principio del archivo para importar la biblioteca threading de Python:
 
     ```python
     import threading
     ```
 
-1. Encima de la función `process_text`, agrega una función para hablar una respuesta. Por ahora, esto solo escribirá en la consola, pero más adelante en esta lección, esto hablará el texto.
+1. Encima de la función `process_text` , agrega una función para decir una respuesta. Por ahora, solo la escribirá en la consola, pero más adelante en esta lección se pronunciará el texto.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Debajo de esto, agrega una función que será llamada por un temporizador para anunciar que el temporizador ha terminado:
+1. Debajo de esto, agrega una función a la que llamará un temporizador para anunciar que ha terminado:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,7 +76,7 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
         say(announcement)
     ```
 
-    Esta función toma el número de minutos y segundos del temporizador y construye una frase para decir que el temporizador ha terminado. Verificará el número de minutos y segundos, e incluirá cada unidad de tiempo solo si tiene un valor. Por ejemplo, si el número de minutos es 0, solo se incluirán los segundos en el mensaje. Esta frase se envía luego a la función `say`.
+    Esta función recibe el número de minutos y segundos del temporizador y crea una frase para anunciar que ha terminado. Comprobará el número de minutos y segundos, e incluirá cada unidad de tiempo solo si tiene un valor. Por ejemplo, si el número de minutos es 0, el mensaje solo incluirá los segundos. Luego, esta frase se envía a la función `say` .
 
 1. Debajo de esto, agrega la siguiente función `create_timer` para crear un temporizador:
 
@@ -86,9 +86,9 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Esta función toma el número total de segundos para el temporizador que se enviará en el comando y lo convierte en minutos y segundos. Luego crea y comienza un objeto temporizador utilizando el número total de segundos, pasando la función `announce_timer` y una lista que contiene los minutos y segundos. Cuando el temporizador finaliza, llamará a la función `announce_timer` y pasará el contenido de esta lista como parámetros, de modo que el primer elemento de la lista se pase como el parámetro `minutes` y el segundo elemento como el parámetro `seconds`.
+    Esta función recibe el número total de segundos del temporizador que se enviará en el comando y lo convierte a minutos y segundos. Luego, crea e inicia un objeto de temporizador usando el número total de segundos y le pasa la función `announce_timer` y una lista que contiene los minutos y los segundos. Cuando transcurra el tiempo del temporizador, llamará a la función `announce_timer` y pasará el contenido de esta lista como parámetros: el primer elemento de la lista se pasa como parámetro `minutes` y el segundo elemento como parámetro `seconds` .
 
-1. Al final de la función `create_timer`, agrega algo de código para construir un mensaje que se le dirá al usuario para anunciar que el temporizador está comenzando:
+1. Al final de la función `create_timer` , agrega código para crear un mensaje que se dirá al usuario para anunciar que el temporizador está empezando:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
     say(announcement)
     ```
 
-    Nuevamente, esto solo incluye la unidad de tiempo que tiene un valor. Esta frase se envía luego a la función `say`.
+    De nuevo, esto solo incluye la unidad de tiempo que tenga un valor. Luego, esta frase se envía a la función `say` .
 
-1. Agrega lo siguiente al final de la función `process_text` para obtener el tiempo del temporizador a partir del texto y luego crear el temporizador:
+1. Agrega lo siguiente al final de la función `process_text` para obtener del texto el tiempo del temporizador y, a continuación, crearlo:
 
     ```python
     seconds = get_timer_time(text)
@@ -112,7 +112,7 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
 
     El temporizador solo se crea si el número de segundos es mayor que 0.
 
-1. Ejecuta la aplicación y asegúrate de que la aplicación de funciones también esté en ejecución. Configura algunos temporizadores y la salida mostrará que el temporizador se está configurando y luego mostrará cuando finaliza:
+1. Ejecuta la aplicación y asegúrate de que la aplicación de función también esté en ejecución. Configura algunos temporizadores y la salida mostrará cuándo se configuran y cuándo termina el tiempo:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Los temporizadores se pueden configurar utilizando la clase `threading.Timer` de
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Puedes encontrar este código en la carpeta [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) o [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Puedes encontrar este código en [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) o [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) carpeta.
 
-😀 ¡Tu programa de temporizador fue un éxito!
+😀 ¡Tu programa de temporizador funcionó correctamente!!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

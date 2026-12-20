@@ -1,18 +1,18 @@
 # Decode GPS data - Wio Terminal
 
-In this part of the lesson, you will decode the NMEA messages read from the GPS sensor by the Wio Terminal and extract the latitude and longitude.
+In this part of the lesson, you will decode the NMEA messages read from the GPS sensor by the Wio Terminal, and extract the latitude and longitude.
 
 ## Decode GPS data
 
-Once the raw NMEA data has been read from the serial port, it can be decoded using an open-source NMEA library.
+Once the raw NMEA data has been read from the serial port, it can be decoded using an open source NMEA library.
 
 ### Task - decode GPS data
 
 Program the device to decode the GPS data.
 
-1. Open the `gps-sensor` app project if it's not already open.
+1. Open the `gps-sensor` app project if it's not already open
 
-1. Add a library dependency for the [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) library to the project's `platformio.ini` file. This library contains code for decoding NMEA data.
+1. Add a library dependency for the [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) library to the projects `platformio.ini` file. This library has code for decoding NMEA data.
 
     ```ini
     lib_deps =
@@ -48,7 +48,7 @@ Program the device to decode the GPS data.
     }
     ```
 
-    This code reads the next character from the UART serial port into the `gps` NMEA decoder. After each character, it checks if the decoder has read a valid sentence, then verifies if it has read a valid location. If the location is valid, it sends the data to the serial monitor, along with the number of satellites that contributed to this fix.
+    This code reads the next character from the UART serial port into the `gps` NMEA decoder. After each character, it will check to see if the decoder has read a valid sentence, then check to see if it has read a valid location. If the location is valid, it send it to the serial monitor, along with the number of satellites that contributed to this fix.
 
 1. Build and upload the code to the Wio Terminal.
 
@@ -67,8 +67,3 @@ Program the device to decode the GPS data.
 > 💁 You can find this code in the [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) folder.
 
 😀 Your GPS sensor program with data decoding was a success!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

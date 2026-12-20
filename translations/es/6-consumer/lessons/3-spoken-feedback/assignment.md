@@ -2,16 +2,18 @@
 
 ## Instrucciones
 
-En la tarea de la última lección, agregaste una intención de cancelar temporizador a LUIS. Para esta tarea, necesitas manejar esta intención en el código serverless, enviar un comando al dispositivo IoT y luego cancelar el temporizador.
+En la tarea de la última lección, agregaste a LUIS una intención para cancelar el temporizador. En esta tarea, debes gestionar esta intención en el código sin servidor, enviar un comando al dispositivo IoT y, luego, cancelar el temporizador.
 
-## Criterios de evaluación
+## Rúbrica
 
-| Criterios | Sobresaliente | Adecuado | Necesita Mejorar |
-| --------- | ------------- | -------- | ----------------- |
-| Manejar la intención en el código serverless y enviar un comando | Fue capaz de manejar la intención y enviar un comando al dispositivo | Fue capaz de manejar la intención pero no pudo enviar el comando al dispositivo | No fue capaz de manejar la intención |
-| Cancelar el temporizador en el dispositivo | Fue capaz de recibir el comando y cancelar el temporizador | Fue capaz de recibir el comando pero no cancelar el temporizador | No fue capaz de recibir el comando |
+| Criterios | Excelente | Adecuado | Necesita mejorar |
+| -------- | --------- | -------- | ----------------- |
+| Gestionar la intención en el código sin servidor y enviar un comando | Pudo gestionar la intención y enviar un comando al dispositivo | Pudo gestionar la intención, pero no pudo enviar el comando al dispositivo | No pudo gestionar la intención |
+| Cancelar el temporizador en el dispositivo | Pudo recibir el comando y cancelar el temporizador | Pudo recibir el comando, pero no pudo cancelar el temporizador | No pudo recibir el comando |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

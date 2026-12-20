@@ -1,92 +1,92 @@
-# Mesurer la température - Matériel IoT Virtuel
+# Mesurer la température - Matériel IoT virtuel
 
 Dans cette partie de la leçon, vous allez ajouter un capteur de température à votre appareil IoT virtuel.
 
-## Matériel Virtuel
+## Matériel virtuel
 
-L'appareil IoT virtuel utilisera un capteur simulé Grove Digital Humidity and Temperature. Cela permet de garder ce laboratoire similaire à l'utilisation d'un Raspberry Pi avec un capteur physique Grove DHT11.
+L'appareil IoT virtuel utilisera un capteur Grove numérique simulé d'humidité et de température. Ainsi, ce laboratoire sera identique à celui réalisé avec un Raspberry Pi et un capteur Grove DHT11 physique.
 
-Le capteur combine un **capteur de température** avec un **capteur d'humidité**, mais dans ce laboratoire, vous vous concentrez uniquement sur le composant du capteur de température. Sur un appareil IoT physique, le capteur de température serait une [thermistance](https://wikipedia.org/wiki/Thermistor) qui mesure la température en détectant un changement de résistance lorsque la température varie. Les capteurs de température sont généralement des capteurs numériques qui convertissent en interne la résistance mesurée en une température en degrés Celsius (ou Kelvin, ou Fahrenheit).
+Le capteur combine un **capteur de température** avec un **capteur d'humidité**, mais, dans ce laboratoire, vous ne vous intéressez qu'au composant capteur de température. Dans un appareil IoT physique, le capteur de température serait une [thermistance](https://wikipedia.org/wiki/Thermistor) qui mesure la température en détectant une variation de résistance lorsque la température change. Les capteurs de température sont généralement des capteurs numériques qui convertissent en interne la résistance mesurée en une température en degrés Celsius (ou Kelvin, ou Fahrenheit).
 
 ### Ajouter les capteurs à CounterFit
 
-Pour utiliser un capteur virtuel d'humidité et de température, vous devez ajouter les deux capteurs à l'application CounterFit.
+Pour utiliser un capteur virtuel d'humidité et de température, vous devez ajouter les deux capteurs à l'application CounterFit
 
 #### Tâche - ajouter les capteurs à CounterFit
 
 Ajoutez les capteurs d'humidité et de température à l'application CounterFit.
 
-1. Créez une nouvelle application Python sur votre ordinateur dans un dossier appelé `temperature-sensor` avec un fichier unique nommé `app.py`, un environnement virtuel Python, et ajoutez les packages pip de CounterFit.
+1. Créez une nouvelle application Python sur votre ordinateur dans un dossier appelé `temperature-sensor` avec un seul fichier appelé `app.py` et un environnement virtuel Python, puis ajoutez les packages pip de CounterFit.
 
-    > ⚠️ Vous pouvez vous référer [aux instructions pour créer et configurer un projet Python CounterFit dans la leçon 1 si nécessaire](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Si nécessaire, vous pouvez consulter [les instructions de création et de configuration d'un projet Python CounterFit dans la leçon 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Installez un package Pip supplémentaire pour installer un shim CounterFit pour le capteur DHT11. Assurez-vous de l'installer depuis un terminal avec l'environnement virtuel activé.
+1. Installez un package Pip supplémentaire pour installer un shim CounterFit pour le capteur DHT11. Veillez à l'installer depuis un terminal où l'environnement virtuel est activé.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Assurez-vous que l'application web CounterFit est en cours d'exécution.
+1. Assurez-vous que l'application web CounterFit est en cours d'exécution
 
 1. Créez un capteur d'humidité :
 
-    1. Dans la boîte *Create sensor* du volet *Sensors*, déroulez la boîte *Sensor type* et sélectionnez *Humidity*.
+    1. Dans la zone *Créer un capteur* du volet *Capteurs* , déroulez la liste de la zone *Type de capteur* et sélectionnez *Humidité*.
 
-    1. Laissez les *Units* sur *Percentage*.
+    1. Laissez les *Unités* définies sur *Pourcentage*
 
-    1. Assurez-vous que le *Pin* est réglé sur *5*.
+    1. Vérifiez que la *Broche* est définie sur *5*
 
-    1. Sélectionnez le bouton **Add** pour créer le capteur d'humidité sur le Pin 5.
+    1. Sélectionnez le bouton **Ajouter** pour créer le capteur d'humidité sur la broche 5
 
-    ![Les paramètres du capteur d'humidité](../../../../../translated_images/fr/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
+    ![Paramètres du capteur d'humidité](../../../../../translated_images/fr/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
     Le capteur d'humidité sera créé et apparaîtra dans la liste des capteurs.
 
-    ![Le capteur d'humidité créé](../../../../../translated_images/fr/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
+    ![Capteur d'humidité créé](../../../../../translated_images/fr/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
 1. Créez un capteur de température :
 
-    1. Dans la boîte *Create sensor* du volet *Sensors*, déroulez la boîte *Sensor type* et sélectionnez *Temperature*.
+    1. Dans la zone *Créer un capteur* du volet *Capteurs* , déroulez la liste de la zone *Type de capteur* et sélectionnez *Température*.
 
-    1. Laissez les *Units* sur *Celsius*.
+    1. Laissez les *Unités* définies sur *Celsius*
 
-    1. Assurez-vous que le *Pin* est réglé sur *6*.
+    1. Vérifiez que la *Broche* est définie sur *6*
 
-    1. Sélectionnez le bouton **Add** pour créer le capteur de température sur le Pin 6.
+    1. Sélectionnez le bouton **Ajouter** pour créer le capteur de température sur la broche 6
 
-    ![Les paramètres du capteur de température](../../../../../translated_images/fr/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
+    ![Paramètres du capteur de température](../../../../../translated_images/fr/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
     Le capteur de température sera créé et apparaîtra dans la liste des capteurs.
 
-    ![Le capteur de température créé](../../../../../translated_images/fr/counterfit-temperature-sensor.f0560236c96a9016.webp)
+    ![Capteur de température créé](../../../../../translated_images/fr/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
 ## Programmer l'application du capteur de température
 
-L'application du capteur de température peut maintenant être programmée en utilisant les capteurs CounterFit.
+L'application du capteur de température peut maintenant être programmée à l'aide des capteurs CounterFit.
 
 ### Tâche - programmer l'application du capteur de température
 
 Programmez l'application du capteur de température.
 
-1. Assurez-vous que l'application `temperature-sensor` est ouverte dans VS Code.
+1. Assurez-vous que l'application `temperature-sensor` est ouverte dans VS Code
 
-1. Ouvrez le fichier `app.py`.
+1. Ouvrez le fichier `app.py` fichier
 
-1. Ajoutez le code suivant en haut de `app.py` pour connecter l'application à CounterFit :
+1. Ajoutez le code suivant au début de `app.py` pour connecter l'application à CounterFit :
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Ajoutez le code suivant au fichier `app.py` pour importer les bibliothèques nécessaires :
+1. Ajoutez le code suivant au fichier `app.py` pour importer les bibliothèques requises :
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    L'instruction `from seeed_dht import DHT` importe la classe `DHT` pour interagir avec un capteur virtuel Grove de température en utilisant un shim du module `counterfit_shims_seeed_python_dht`.
+    L'instruction `from seeed_dht import DHT` importe la classe `DHT` de capteur pour interagir avec un capteur de température Grove virtuel à l'aide d'un shim du `counterfit_shims_seeed_python_dht` module.
 
 1. Ajoutez le code suivant après le code ci-dessus pour créer une instance de la classe qui gère le capteur virtuel d'humidité et de température :
 
@@ -94,9 +94,9 @@ Programmez l'application du capteur de température.
     sensor = DHT("11", 5)
     ```
 
-    Cela déclare une instance de la classe `DHT` qui gère le capteur virtuel **D**igital **H**umidity and **T**emperature. Le premier paramètre indique au code que le capteur utilisé est un capteur virtuel *DHT11*. Le second paramètre indique au code que le capteur est connecté au port `5`.
+    Cela déclare une instance de la classe `DHT` qui gère le capteur virtuel **D**igital **H**umidity and **T**emperature. Le premier paramètre indique au code que le capteur utilisé est un capteur virtuel *DHT11* . Le deuxième paramètre indique au code que le capteur est connecté au port `5`.
 
-    > 💁 CounterFit simule ce capteur combiné d'humidité et de température en se connectant à 2 capteurs : un capteur d'humidité sur le pin donné lors de la création de la classe `DHT`, et un capteur de température qui fonctionne sur le pin suivant. Si le capteur d'humidité est sur le pin 5, le shim attend que le capteur de température soit sur le pin 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
 1. Ajoutez une boucle infinie après le code ci-dessus pour interroger la valeur du capteur de température et l'afficher dans la console :
 
@@ -106,27 +106,27 @@ Programmez l'application du capteur de température.
         print(f'Temperature {temp}°C')
     ```
 
-    L'appel à `sensor.read()` retourne un tuple contenant l'humidité et la température. Vous n'avez besoin que de la valeur de la température, donc l'humidité est ignorée. La valeur de la température est ensuite affichée dans la console.
+    L'appel à `sensor.read()` renvoie un tuple contenant l'humidité et la température. Vous n'avez besoin que de la valeur de température ; l'humidité est donc ignorée. La valeur de température est ensuite affichée dans la console.
 
-1. Ajoutez une petite pause de dix secondes à la fin de la boucle, car les niveaux de température n'ont pas besoin d'être vérifiés en continu. Une pause réduit la consommation d'énergie de l'appareil.
+1. Ajoutez une courte pause de dix secondes à la fin de `loop` car il n'est pas nécessaire de vérifier les niveaux de température en continu. Une pause réduit la consommation électrique de l'appareil.
 
     ```python
     time.sleep(10)
     ```
 
-1. Depuis le terminal de VS Code avec un environnement virtuel activé, exécutez la commande suivante pour lancer votre application Python :
+1. Dans le terminal de VS Code, avec l'environnement virtuel activé, exécutez la commande suivante pour lancer votre application Python :
 
     ```sh
     python app.py
     ```
 
-1. Depuis l'application CounterFit, modifiez la valeur du capteur de température qui sera lue par l'application. Vous pouvez le faire de deux manières :
+1. Dans l'application CounterFit, modifiez la valeur du capteur de température qui sera lue par l'application. Vous pouvez le faire de deux façons :
 
-    * Entrez un nombre dans la boîte *Value* du capteur de température, puis sélectionnez le bouton **Set**. Le nombre que vous entrez sera la valeur retournée par le capteur.
+    * Saisissez un nombre dans la zone *Valeur* du capteur de température, puis sélectionnez le bouton **Définir** . Le nombre saisi sera la valeur renvoyée par le capteur.
 
-    * Cochez la case *Random*, et entrez une valeur *Min* et *Max*, puis sélectionnez le bouton **Set**. Chaque fois que le capteur lit une valeur, il lira un nombre aléatoire entre *Min* et *Max*.
+    * Cochez la case *Aléatoire* et saisissez une valeur *Min* et une valeur *Max* , puis sélectionnez le bouton **Définir** . À chaque lecture du capteur, une valeur aléatoire comprise entre *Min* et *Max*.
 
-    Vous devriez voir les valeurs que vous avez définies apparaître dans la console. Modifiez la *Value* ou les paramètres *Random* pour voir les valeurs changer.
+    Vous devriez voir les valeurs que vous avez définies apparaître dans la console. Modifiez les paramètres *Valeur* ou *Aléatoire* pour voir la valeur changer.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,9 +135,13 @@ Programmez l'application du capteur de température.
     Temperature 25.17°C
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device).
+> 💁 Vous trouverez ce code dans le dossier [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) .
 
-😀 Votre programme de capteur de température a été un succès !
+😀 Votre programme de capteur de température a fonctionné!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,7 +4,7 @@
 
 > Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click the image for a larger version.
 
-This video provides an overview of the Azure Custom Vision service, which will be explored in this lesson.
+This video gives an overview of the Azure Custom Vision service, a service that will be covered in this lesson.
 
 [![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
@@ -16,93 +16,93 @@ This video provides an overview of the Azure Custom Vision service, which will b
 
 ## Introduction
 
-The recent advancements in Artificial Intelligence (AI) and Machine Learning (ML) are equipping developers with powerful tools. ML models can be trained to identify various objects in images, such as unripe fruit, which can then be used in IoT devices to sort produce during harvesting or processing in factories and warehouses.
+The recent rise in Artificial Intelligence (AI) and Machine Learning (ML) is providing a wide range of capabilities to todays developers. ML models can be trained to recognize different things in images, including unripe fruit, and this can be used in IoT devices to help sort produce either as it is being harvested, or during processing in factories or warehouses.
 
-In this lesson, you'll learn about image classification—using ML models to differentiate between images of various objects. Specifically, you'll train an image classifier to distinguish between good and bad fruit, such as under-ripe, overripe, bruised, or rotten produce.
+In this lesson you will learn about image classification - using ML models to distinguish between images of different things. You will learn how to train an image classifier to distinguish between fruit that is good, and fruit that is bad, either under or over ripe, bruised, or rotten.
 
-This lesson will cover:
+In this lesson we'll cover:
 
-* [Using AI and ML to sort food](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Image classification via Machine Learning](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Train an image classifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Test your image classifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Retrain your image classifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Using AI and ML to sort food](#using-ai-and-ml-to-sort-food)
+* [Image classification via Machine Learning](#image-classification-via-machine-learning)
+* [Train an image classifier](#train-an-image-classifier)
+* [Test your image classifier](#test-your-image-classifier)
+* [Retrain your image classifier](#retrain-your-image-classifier)
 
 ## Using AI and ML to sort food
 
-Feeding the global population is a challenging task, especially at a cost that ensures food remains affordable for everyone. One of the biggest expenses is labor, which is why farmers are increasingly adopting automation and IoT tools to reduce these costs. Harvesting by hand is labor-intensive (and often physically demanding), so machinery is replacing manual labor, particularly in wealthier countries. However, while machinery reduces harvesting costs, it comes with a drawback—the inability to sort food during the harvest.
+Feeding the global population is hard, especially at a price that makes food affordable for all. One of the largest costs is labor, so farmers are increasingly turning to automation and tools like IoT to reduce their labor costs. Harvesting by hand is labor intensive (and often backbreaking work), and is being replaced by machinery, especially in richer nations. Despite the savings in cost of using machinery to harvest, there is a downside - the ability to sort food as it is being harvested.
 
-Not all crops ripen uniformly. For instance, tomatoes on the same vine may vary in ripeness, with some still green while others are ready for harvest. Although harvesting unripe produce is wasteful, it is often more cost-effective for farmers to harvest everything at once using machinery and discard the unripe produce later.
+Not all crops ripen evenly. Tomatoes, for example, can still have some green fruits on the vine when the majority is ready for harvest. Although it is a waste to harvest these early, it is cheaper and easier for the farmer to harvest everything using machinery and dispose of the unripe produce later.
 
-✅ Take a look at fruits or vegetables near you—whether in farms, gardens, or stores. Are they all at the same stage of ripeness, or do you notice variations?
+✅ Have a look at different fruits or vegetables, either growing near you in farms or in your garden, or in shops, Are they all the same ripeness, or do you see variation?
 
-The shift to automated harvesting moved the sorting process from the field to the factory. In factories, food travels along conveyor belts, where teams of workers manually remove produce that doesn't meet quality standards. While machinery made harvesting cheaper, manual sorting still incurred significant costs.
+The rise of automated harvesting moved the sorting of produce from the harvest to the factory. Food would travel on long conveyer belts with teams of people picking over the produce removing anything that wasn't up to the required quality standard. Harvesting was cheaper thanks to machinery, but there was still a cost to manually sort food.
 
 ![If a red tomato is detected it continues its journey uninterrupted. If a green tomato is detected it is flicked into a waste bin by a lever](../../../../../translated_images/en/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-The next step in evolution was the use of machines for sorting, either integrated into harvesters or located in processing plants. Early machines relied on optical sensors to detect colors, using actuators to push green tomatoes into waste bins with levers or air puffs, while allowing red tomatoes to continue along the conveyor belts.
+The next evolution was to use machines to sort, either built into the harvester, or in the processing plants. The first generation of these machines used optical sensors to detect colors, controlling actuators to push green tomatoes into a waste bin using levers or puffs of air, leaving red tomatoes to continue on a network of conveyor belts.
 
-In this video, as tomatoes fall from one conveyor belt to another, green tomatoes are identified and flicked into a bin using levers.
+In this video, as tomatoes fall from one conveyer belt to another, green tomatoes are detected and flicked into a bin using levers.
 
-✅ What conditions would be necessary in a factory or field for these optical sensors to function effectively?
+✅ What conditions would you need in a factory or in a field for these optical sensors to work correctly?
 
-The latest advancements in sorting machines leverage AI and ML. These systems use models trained to differentiate good produce from bad, not just based on obvious color differences (e.g., green vs. red tomatoes) but also on subtle visual cues that indicate bruising or disease.
+The latest evolutions of these sorting machines take advantage of AI and ML, using models trained to distinguish good produce from bad, not just by obvious color differences such as green tomatoes vs red, but by more subtle differences in appearance that can indicate disease or bruising.
 
 ## Image classification via Machine Learning
 
-Traditional programming involves taking data, applying an algorithm, and producing an output. For example, in the previous project, you used GPS coordinates and a geofence, applied an algorithm provided by Azure Maps, and determined whether the point was inside or outside the geofence. More data input results in more output.
+Traditional programming is where you take data, apply an algorithm to the data, and get output. For example, in the last project you took GPS coordinates and a geofence, applied an algorithm that was provided by Azure Maps, and got back a result of if the point was inside or outside the geofence. You input more data, you get more output.
 
 ![Traditional development takes input and an algorithm and gives output. Machine learning uses input and output data to train a model, and this model can take new input data to generate new output](../../../../../translated_images/en/traditional-vs-ml.5c20c169621fa539.webp)
 
-Machine learning flips this process—you start with data and known outputs, and the machine learning algorithm learns from the data. The trained algorithm, called a *machine learning model* or simply *model*, can then process new data to generate new outputs.
+Machine learning turns this around - you start with data and known outputs, and the machine learning algorithm learns from the data. You can then take that trained algorithm, called a *machine learning model* or *model*, and input new data and get new output.
 
-> 🎓 The process of a machine learning algorithm learning from data is called *training*. The inputs and known outputs are referred to as *training data*.
+> 🎓 The process of a machine learning algorithm learning from the data is called *training*. The inputs and known outputs are called *training data*.
 
-For example, you could provide a model with millions of images of unripe bananas labeled as `unripe` and millions of images of ripe bananas labeled as `ripe`. The ML algorithm would then create a model based on this data. When given a new image of a banana, the model would predict whether it is ripe or unripe.
+For example, you could give a model millions of pictures of unripe bananas as input training data, with the training output set as `unripe`, and millions of ripe banana pictures as training data with the output set as `ripe`. The ML algorithm will then create a model based off this data. You then give this model a new picture of a banana and it will predict if the new picture is a ripe or an unripe banana.
 
-> 🎓 The results produced by ML models are called *predictions*.
+> 🎓 The results of ML models are called *predictions*
 
 ![2 bananas, a ripe one with a prediction of 99.7% ripe, 0.3% unripe, and an unripe one with a prediction of 1.4% ripe, 98.6% unripe](../../../../../translated_images/en/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML models don't provide binary answers; instead, they generate probabilities. For instance, a model might analyze a banana image and predict it is 99.7% ripe and 0.3% unripe. Your code would then select the most likely prediction and classify the banana as ripe.
+ML models don't give a binary answer, instead they give probabilities. For example, a model may be given a picture of a banana and predict `ripe` at 99.7% and `unripe` at 0.3%. Your code would then pick the best prediction and decide the banana is ripe.
 
-The ML model used for image recognition is called an *image classifier*. It is trained with labeled images and then classifies new images based on those labels.
+The ML model used to detect images like this is called an *image classifier* - it is given labelled images, and then classifies new images based off these labels.
 
-> 💁 This explanation is simplified. There are other ways to train models, such as unsupervised learning, which doesn't require labeled outputs. If you're interested in learning more about ML, check out [ML for beginners, a 24-lesson curriculum on Machine Learning](https://aka.ms/ML-beginners).
+> 💁 This is an over-simplification, and there are many other ways to train models that don't always need labelled outputs, such as unsupervised learning. If you want to learn more about ML, check out [ML for beginners, a 24 lesson curriculum on Machine Learning](https://aka.ms/ML-beginners).
 
 ## Train an image classifier
 
-Training an image classifier typically requires millions of images. However, once an image classifier has been trained on a large dataset, it can be re-trained with a smaller set of images to achieve excellent results. This process is called *transfer learning*.
+To successfully train an image classifier you need millions of images. As it turns out, once you have an image classifier trained on millions or billions of assorted images, you can re-use it and re-train it using a small set of images and get great results, using a process called *transfer learning*.
 
-> 🎓 Transfer learning involves transferring knowledge from an existing ML model to a new model using new data.
+> 🎓 Transfer learning is where you transfer the learning from an existing ML model to a new model based off new data.
 
-A pre-trained image classifier is already adept at recognizing shapes, colors, and patterns. Transfer learning allows the model to apply this knowledge to identify new objects.
+Once an image classifier has been trained for a wide variety of images, it's internals are great at recognizing shapes, colors and patterns. Transfer learning allows the model to take what it has already learned in recognizing image parts, and use that to recognize new images.
 
 ![Once you can recognize shapes, they can be put into different configurations to make a boat or a cat](../../../../../translated_images/en/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Think of it like children's shape books—once you can identify a semi-circle, rectangle, and triangle, you can recognize a sailboat or a cat based on how the shapes are arranged. Similarly, an image classifier recognizes shapes, and transfer learning teaches it how these shapes combine to form objects like a ripe banana.
+You can think of this as a bit like children's shape books, where once you can recognize a semi-circle, a rectangle and a triangle, you can recognize a sailboat or a cat depending on the configuration of these shapes. The image classifier can recognize the shapes, and the transfer learning teaches it what combination makes a boat or a cat - or a ripe banana.
 
-There are many tools available to help with this process, including cloud-based services that allow you to train models and use them via web APIs.
+There are a wide range of tools that can help you do this, including cloud-based services that can help you train your model, then use it via web APIs.
 
-> 💁 Training models requires significant computational power, often provided by Graphics Processing Units (GPUs). The same hardware that enhances gaming experiences on devices like Xbox can also train ML models. Cloud services allow you to rent powerful GPUs for the time you need them.
+> 💁 Training these models takes a lot of computer power, usually via Graphics Processing Units, or GPUs. The same specialized hardware that makes games on your Xbox look amazing can also be used to train machine learning models. By using the cloud you can rent time on powerful computers with GPUs to train these models, getting access to the computing power you need, just for the time you need it.
 
 ## Custom Vision
 
-Custom Vision is a cloud-based tool for training image classifiers. It enables you to train a classifier with a relatively small number of images. You can upload images via a web portal, API, or SDK, tagging each image with its classification. After training the model, you can test its performance and publish it for use through a web API or SDK.
+Custom Vision is a cloud based tool for training image classifiers. It allows you to train a classifier using only a small number of images. You can upload images through a web portal, web API or an SDK, giving each image a *tag* that has the classification of that image. You then train the model, and test it out to see how well it performs. Once you are happy with the model, you can publish versions of it that can be accessed through a web API or an SDK.
 
 ![The Azure Custom Vision logo](../../../../../translated_images/en/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 You can train a Custom Vision model with as few as 5 images per classification, but more images yield better results. Aim for at least 30 images for improved accuracy.
+> 💁 You can train a custom vision model with as little as 5 images per classification, but more is better. You can get better results with at least 30 images.
 
-Custom Vision is part of Microsoft's Cognitive Services, a suite of AI tools that require little or no training. These services include speech recognition, language understanding, and image analysis, and they are available with a free tier in Azure.
+Custom Vision is part of a range of AI tools from Microsoft called Cognitive Services. These are AI tools that can be used either without any training, or with a small amount of training. They include speech recognition and translation, language understanding and image analysis. These are available with a free tier as services in Azure.
 
-> 💁 The free tier is sufficient for creating, training, and using a model during development. Learn more about the free tier's limits on the [Custom Vision Limits and Quotas page](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 The free tier is more than enough to create a model, train it, then use it for development work. You can read about the limits of the free tier on the [Custom Vision Limits and quotas page on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
 ### Task - create a cognitive services resource
 
-To use Custom Vision, you'll first need to create two cognitive services resources in Azure using the Azure CLI: one for training and one for prediction.
+To use Custom Vision, you first need to create two cognitive services resources in Azure using the Azure CLI, one for Custom Vision training and one for Custom Vision prediction.
 
-1. Create a Resource Group for this project called `fruit-quality-detector`.
+1. Create a Resource Group for this project called `fruit-quality-detector`
 
 1. Use the following command to create a free Custom Vision training resource:
 
@@ -117,9 +117,9 @@ To use Custom Vision, you'll first need to create two cognitive services resourc
 
     Replace `<location>` with the location you used when creating the Resource Group.
 
-    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` SKU, which is the free tier. The `--yes` option indicates your agreement to the cognitive services terms and conditions.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Use the `S0` SKU if you already have a free account for any Cognitive Services.
+> 💁 Use `S0` sku if you already have a free account using any of the Cognitive Services.
 
 1. Use the following command to create a free Custom Vision prediction resource:
 
@@ -134,17 +134,17 @@ To use Custom Vision, you'll first need to create two cognitive services resourc
 
     Replace `<location>` with the location you used when creating the Resource Group.
 
-    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` SKU, which is the free tier. The `--yes` option indicates your agreement to the cognitive services terms and conditions.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
 ### Task - create an image classifier project
 
-1. Open the Custom Vision portal at [CustomVision.ai](https://customvision.ai) and sign in with the Microsoft account linked to your Azure account.
+1. Launch the Custom Vision portal at [CustomVision.ai](https://customvision.ai), and sign in with the Microsoft account you used for your Azure account.
 
-1. Follow the [Create a new Project section of the Build a Classifier Quickstart](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) to create a new Custom Vision project. The UI may change, so refer to the documentation for the most up-to-date instructions.
+1. Follow the [create a new Project section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) to create a new Custom Vision project. The UI may change and these docs are always the most up to date reference.
 
-    Name your project `fruit-quality-detector`.
+    Call your project `fruit-quality-detector`.
 
-    When creating your project, select the `fruit-quality-detector-training` resource you created earlier. Choose a *Classification* project type, a *Multiclass* classification type, and the *Food* domain.
+    When you create your project, make sure to use the `fruit-quality-detector-training` resource you created earlier. Use a *Classification* project type, a *Multiclass* classification type, and the *Food* domain.
 
     ![The settings for the custom vision project with the name set to fruit-quality-detector, no description, the resource set to fruit-quality-detector-training, the project type set to classification, the classification types set to multi class and the domains set to food](../../../../../translated_images/en/custom-vision-create-project.cf46325b92d8b131.webp)
 
@@ -152,61 +152,63 @@ To use Custom Vision, you'll first need to create two cognitive services resourc
 
 ### Task - train your image classifier project
 
-To train an image classifier, you'll need multiple images of fruit, both good and bad quality, to tag as good or bad—for example, ripe and overripe bananas.
-💁 These classifiers can categorize images of anything, so if you don't have fruits of varying quality available, you can use two different types of fruit, or even cats and dogs!
-Ideally, each picture should only show the fruit, either with a consistent background or a variety of backgrounds. Make sure there’s nothing in the background that indicates whether the fruit is ripe or unripe.
+To train an image classifier, you will need multiple pictures of fruit, both good and bad quality to tag as good and bad, such as an ripe and an overripe banana.
 
-> 💁 It’s crucial to avoid specific backgrounds or unrelated items in the images for each tag. Otherwise, the classifier might focus on the background instead of the object being classified. For example, there was a skin cancer classifier trained on images of moles, both normal and cancerous. The cancerous moles were often photographed with rulers to measure their size. The classifier ended up being almost 100% accurate at identifying rulers in pictures, not cancerous moles.
+> 💁 These classifiers can classify images of anything, so if you don't have fruit to hand of differing quality, you can use two different types of fruit, or cats and dogs!
 
-Image classifiers operate at very low resolutions. For instance, Custom Vision can handle training and prediction images up to 10240x10240, but the model itself trains and runs on images at 227x227. Larger images are resized to this smaller resolution, so make sure the object you’re classifying occupies a significant portion of the image. Otherwise, it might be too small in the resized version used by the classifier.
+Ideally each picture should be just the fruit, with either a consistent background, or a wide variety of backgrounds. Ensure there's nothing in the background that is specific to ripe vs unripe fruit.
 
-1. Collect images for your classifier. You’ll need at least 5 images per label to train the classifier, but the more, the better. Additionally, you’ll need a few extra images to test the classifier. These images should all depict the same object but from different perspectives. For example:
+> 💁 It's important not to have specific backgrounds, or specific items that are not related to the thing being classified for each tag, otherwise the classifier may just classify based on the background. There was a classifier for skin cancer that was trained on moles both normal and cancerous, and the cancerous ones all had rulers against them to measure the size. It turned out the classifier was almost 100% accurate at identifying rulers in pictures, not cancerous moles.
 
-    * Using 2 ripe bananas, take several pictures of each one from different angles, capturing at least 7 images (5 for training, 2 for testing), but ideally more.
+Image classifiers run at very low resolution. For example Custom Vision can take training and prediction images up to 10240x10240, but trains and runs the model on images at 227x227. Larger images are shrunk to this size, so ensure the thing you are classifying takes up a large part of the image otherwise it may be too small in the smaller image used by the classifier.
+
+1. Gather pictures for your classifier. You will need at least 5 pictures for each label to train the classifier, but the more the better. You will also need a few additional images to test the classifier. These images should all be different images of the same thing. For example:
+
+    * Using 2 ripe bananas, take some pictures of each one from a few different angles, taking at least 7 pictures (5 to train, 2 to test), but ideally more.
 
         ![Photos of 2 different bananas](../../../../../translated_images/en/banana-training-images.530eb203346d73bc.webp)
 
-    * Repeat the same process with 2 unripe bananas.
+    * Repeat the same process using 2 unripe bananas
 
-    You should end up with at least 10 training images—5 ripe and 5 unripe—and 4 testing images, 2 ripe and 2 unripe. The images should be in PNG or JPEG format and smaller than 6MB. If you use an iPhone, for example, the images might be high-resolution HEIC files, which will need to be converted and possibly resized. The more images you have, the better, and you should aim for a balanced number of ripe and unripe images.
+    You should have at least 10 training images, with at least 5 ripe and 5 unripe, and 4 testing images, 2 ripe, 2 unripe. Your images should be png or jpegs, small than 6MB. If you create them with an iPhone for example they may be high-resolution HEIC images, so will need to be converted and possibly shrunk. The more images the better, and you should have a similar number of ripe and unripe.
 
-    If you don’t have both ripe and unripe fruit, you can use different fruits or any two objects you have available. Alternatively, you can find example images of ripe and unripe bananas in the [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) folder.
+    If you don't have both ripe and unripe fruit, you can use different fruits, or any two objects you have available. You can also find some example images in the [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) folder of ripe and unripe bananas that you can use.
 
-1. Follow the [upload and tag images section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) to upload your training images. Tag the ripe fruit as `ripe` and the unripe fruit as `unripe`.
+1. Follow the [upload and tag images section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) to upload your training images. Tag the ripe fruit as `ripe`, and the unripe fruit as `unripe`.
 
     ![The upload dialogs showing the upload of ripe and unripe banana pictures](../../../../../translated_images/en/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Follow the [train the classifier section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) to train the image classifier using your uploaded images.
+1. Follow the [train the classifier section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) to train the image classifier on your uploaded images.
 
-    You’ll be given a choice of training type. Select **Quick Training**.
+    You will be given a choice of training type. Select **Quick Training**.
 
-The classifier will then begin training. It will take a few minutes to complete.
+The classifier will then train. It will take a few minutes for the training to complete.
 
-> 🍌 If you decide to eat your fruit while the classifier is training, make sure you’ve already taken enough images for testing!
+> 🍌 If you decide to eat your fruit whilst the classifier is training, make sure you have enough images to test with first!
 
 ## Test your image classifier
 
-Once your classifier is trained, you can test it by providing a new image for classification.
+Once your classifier is trained, you can test it by giving it a new image to classify.
 
-### Task - Test your image classifier
+### Task - test your image classifier
 
-1. Follow the [test your model documentation on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) to test your image classifier. Use the testing images you created earlier, not the ones used for training.
+1. Follow the [test your model documentation on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) to test your image classifier. Use the testing images you created earlier, not any of the images you used for training.
 
     ![A unripe banana predicted as unripe with a 98.9% probability, ripe with a 1.1% probability](../../../../../translated_images/en/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Test all the images you have for testing and observe the probabilities.
+1. Try all the testing images you have access to and observe the probabilities.
 
 ## Retrain your image classifier
 
-When testing your classifier, it might not produce the results you expect. Image classifiers use machine learning to predict what’s in an image based on probabilities that certain features match a specific label. They don’t actually understand the content of the image—they don’t know what a banana is or what makes a banana different from a boat. You can improve your classifier by retraining it with images it misclassifies.
+When you test your classifier, it may not give the results you expect. Image classifiers use machine learning to make predictions about what is in an image, based of probabilities that particular features of an image mean that it matches a particular label. It doesn't understand what is in the image - it doesn't know what a banana is or understand what makes a banana a banana instead of a boat. You can improve your classifier by retraining it with images it gets wrong.
 
-Every time you make a prediction using the quick test option, the image and its results are stored. You can use these images to retrain your model.
+Every time you make a prediction using the quick test option, the image and results are stored. You can use these images to retrain your model.
 
-### Task - Retrain your image classifier
+### Task - retrain your image classifier
 
-1. Follow the [use the predicted image for training documentation on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) to retrain your model, assigning the correct tag to each image.
+1. Follow the [use the predicted image for training documentation on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) to retrain your model, using the correct tag for each image.
 
-1. Once your model has been retrained, test it with new images.
+1. Once you model has been retrained, test on new images.
 
 ---
 
@@ -214,7 +216,7 @@ Every time you make a prediction using the quick test option, the image and its 
 
 What do you think would happen if you used a picture of a strawberry with a model trained on bananas, or a picture of an inflatable banana, or a person in a banana suit, or even a yellow cartoon character like someone from the Simpsons?
 
-Try it out and see what the predictions are. You can find images to experiment with using [Bing Image search](https://www.bing.com/images/trending).
+Try it out and see what the predictions are. You can find images to try with using [Bing Image search](https://www.bing.com/images/trending).
 
 ## Post-lecture quiz
 
@@ -222,14 +224,9 @@ Try it out and see what the predictions are. You can find images to experiment w
 
 ## Review & Self Study
 
-* When you trained your classifier, you would have seen values for *Precision*, *Recall*, and *AP* that evaluate the model. Learn more about these metrics by reading [the evaluate the classifier section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier).
-* Explore ways to improve your classifier by reading [how to improve your Custom Vision model on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn).
+* When you trained your classifier, you would have seen values for *Precision*, *Recall*, and *AP* that rate the model that was created. Read up on what these values are using [the evaluate the classifier section of the build a classifier quickstart on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Read up on how to improve your classifier from the [how to improve your Custom Vision model on the Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Assignment
 
 [Train your classifier for multiple fruits and vegetables](assignment.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

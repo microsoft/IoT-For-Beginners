@@ -1,14 +1,14 @@
 # Medir la humedad del suelo - Raspberry Pi
 
-En esta parte de la lección, añadirás un sensor capacitivo de humedad del suelo a tu Raspberry Pi y leerás sus valores.
+En esta parte de la lección, añadirás un sensor capacitivo de humedad del suelo a tu Raspberry Pi y leerás los valores que proporciona.
 
 ## Hardware
 
 La Raspberry Pi necesita un sensor capacitivo de humedad del suelo.
 
-El sensor que usarás es un [sensor capacitivo de humedad del suelo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), que mide la humedad del suelo detectando su capacitancia, una propiedad que cambia a medida que cambia la humedad del suelo. A medida que aumenta la humedad del suelo, disminuye el voltaje.
+El sensor que usarás es un [Sensor capacitivo de humedad del suelo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), que mide la humedad del suelo detectando su capacitancia, una propiedad que cambia a medida que cambia la humedad del suelo. A medida que aumenta la humedad del suelo, disminuye el voltaje.
 
-Este es un sensor analógico, por lo que utiliza un pin analógico y el ADC de 10 bits del Grove Base Hat en la Pi para convertir el voltaje en una señal digital de 1 a 1.023. Luego, esta se envía mediante I<sup>2</sup>C a través de los pines GPIO de la Pi.
+Este es un sensor analógico, por lo que usa un pin analógico y el ADC de 10 bits del Grove Base Hat de la Pi para convertir el voltaje en una señal digital de 1 a 1.023. Luego, se envía por I<sup>2</sup>C a través de los pines GPIO de la Pi.
 
 ### Conectar el sensor de humedad del suelo
 
@@ -20,13 +20,13 @@ Conecta el sensor de humedad del suelo.
 
 ![Un sensor de humedad del suelo Grove](../../../../../translated_images/es/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Inserta un extremo de un cable Grove en el conector del sensor de humedad del suelo. Solo encaja en una orientación.
+1. Inserta un extremo de un cable Grove en el conector del sensor de humedad del suelo. Solo se puede insertar en una orientación.
 
 1. Con la Raspberry Pi apagada, conecta el otro extremo del cable Grove al conector analógico marcado **A0** en el Grove Base Hat conectado a la Pi. Este conector es el segundo desde la derecha, en la fila de conectores junto a los pines GPIO.
 
 ![El sensor de humedad del suelo Grove conectado al conector A0](../../../../../translated_images/es/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. Inserta el sensor de humedad del suelo en la tierra. Tiene una «línea de posición máxima»: una línea blanca que cruza el sensor. Inserta el sensor hasta esta línea, pero no la sobrepases.
+1. Inserta el sensor de humedad del suelo en la tierra. Tiene una «línea de posición máxima»: una línea blanca que cruza el sensor. Inserta el sensor hasta esta línea, pero no más allá.
 
 ![El sensor de humedad del suelo Grove en la tierra](../../../../../translated_images/es/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
@@ -40,11 +40,11 @@ Programa el dispositivo.
 
 1. Enciende la Pi y espera a que arranque
 
-1. Inicia VS Code, directamente en la Pi o conectándote mediante la extensión Remote SSH.
+1. Inicia VS Code directamente en la Pi o conéctate mediante la extensión Remote SSH.
 
-    > ⚠️ Puedes consultar [las instrucciones para configurar e iniciar VS Code en la lección 1 de nightlight si lo necesitas](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Puedes consultar [las instrucciones para configurar e iniciar VS Code en nightlight - lección 1, si lo necesitas](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. En la terminal, crea una carpeta nueva en el `pi` directorio de inicio del usuario llamada `soil-moisture-sensor`. Crea un archivo en esta carpeta llamado `app.py`.
+1. Desde la terminal, crea una carpeta nueva en el `pi` directorio de inicio del usuario llamada `soil-moisture-sensor`. Crea un archivo en esta carpeta llamado `app.py`.
 
 1. Abre esta carpeta en VS Code
 
@@ -55,7 +55,7 @@ Programa el dispositivo.
     from grove.adc import ADC
     ```
 
-    La `import time` instrucción importa el `time` módulo que se usará más adelante en esta tarea.
+    La `import time` es una instrucción que importa el `time` módulo que se usará más adelante en esta tarea.
 
     The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
@@ -65,7 +65,7 @@ Programa el dispositivo.
     adc = ADC()
     ```
 
-1. Añade un bucle infinito que lea datos de este ADC en el pin A0 y escriba el resultado en la consola. Después, este bucle puede esperar 10 segundos entre lecturas.
+1. Añade un bucle infinito que lea desde este ADC en el pin A0 y escriba el resultado en la consola. Después, el bucle puede esperar 10 segundos entre lecturas.
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Programa el dispositivo.
         time.sleep(10)
     ```
 
-1. Ejecuta la aplicación de Python. Verás las mediciones de humedad del suelo escritas en la consola. Añade agua a la tierra o retira el sensor de ella y observa cómo cambia el valor.
+1. Ejecuta la aplicación Python. Verás las mediciones de humedad del suelo en la consola. Añade agua a la tierra o saca el sensor de la tierra y observa cómo cambia el valor.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -87,11 +87,11 @@ Programa el dispositivo.
     Soil Moisture: 388
     ```
 
-    En el resultado de ejemplo anterior, puedes ver cómo disminuye el voltaje al añadir agua.
+    En el ejemplo de salida anterior, puedes ver cómo disminuye el voltaje al añadir agua.
 
 > 💁 Puedes encontrar este código en la carpeta [de código/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) .
 
-😀 El programa del sensor de humedad del suelo funcionó correctamente!
+😀 ¡El programa del sensor de humedad del suelo funcionó correctamente!
 
 ---
 

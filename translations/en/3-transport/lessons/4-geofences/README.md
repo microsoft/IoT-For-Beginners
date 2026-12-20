@@ -4,11 +4,11 @@
 
 > Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click the image for a larger version.
 
-This video provides an introduction to geofences and their application in Azure Maps, which will be explored in this lesson:
+This video gives an overview of geofences and how to use them in Azure Maps, topics that will be covered in this lesson:
 
 [![Geofencing with Azure Maps from the Microsoft Developer IoT show](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Click the image above to watch the video
+> 🎥 Click the image above to watch a video
 
 ## Pre-lecture quiz
 
@@ -16,43 +16,43 @@ This video provides an introduction to geofences and their application in Azure 
 
 ## Introduction
 
-In the last three lessons, you used IoT to track the trucks transporting your farm produce to a processing hub. You collected GPS data, sent it to the cloud for storage, and displayed it on a map. The next step in optimizing your supply chain is to receive an alert when a truck is nearing the processing hub. This allows the unloading crew to be ready with forklifts and other equipment as soon as the truck arrives, minimizing waiting time and costs.
+In the last 3 lessons, you have used IoT to locate the trucks carrying your produce from your farm to a processing hub. You've captured GPS data, sent it to the cloud to store, and visualized it on a map. The next step in increasing the efficiency of your supply chain is to get an alert when a truck is about to arrive at the processing hub, so that the crew needed to unload can be ready with forklifts and other equipment as soon as the vehicle arrives. This way they can unload quickly, and you are not paying for a truck and driver to wait.
 
-In this lesson, you'll learn about geofences—defined geospatial areas, such as a region within a 2km drive of a processing hub—and how to determine whether GPS coordinates are inside or outside a geofence. This will help you track whether your GPS sensor has entered or exited a specific area.
+In this lesson you will learn about geofences - defined geospatial regions such as an area within a 2km minute drive of a processing hub, and how to test if GPS coordinates are inside or outside a geofence, so you can see if your GPS sensor has arrived or left an area.
 
-This lesson will cover:
+In this lesson we'll cover:
 
-* [What are geofences](../../../../../3-transport/lessons/4-geofences)
-* [Define a geofence](../../../../../3-transport/lessons/4-geofences)
-* [Test points against a geofence](../../../../../3-transport/lessons/4-geofences)
-* [Use geofences from serverless code](../../../../../3-transport/lessons/4-geofences)
+* [What are geofences](#what-are-geofences)
+* [Define a geofence](#defining-a-geofence)
+* [Test points against a geofence](#testing-points-against-a-geofence)
+* [Use geofences from serverless code](#use-geofences-from-serverless-code)
 
-> 🗑 This is the final lesson in this project. After completing this lesson and the assignment, remember to clean up your cloud services. You'll need these services to finish the assignment, so ensure you complete it first.
+> 🗑 This is the last lesson in this project, so after completing this lesson and the assignment, don't forget to clean up your cloud services. You will need the services to complete the assignment, so make sure to complete that first.
 >
-> Refer to [the clean up your project guide](../../../clean-up.md) if needed for instructions.
+> Refer to [the clean up your project guide](../../../clean-up.md) if necessary for instructions on how to do this.
 
 ## What are Geofences
 
-A geofence is a virtual boundary for a real-world geographic area. Geofences can be circular, defined by a center point and radius (e.g., a 100m circle around a building), or polygonal, covering areas like school zones, city limits, or university campuses.
+A geofence is a virtual perimeter for a real-world geographic region. Geofences can be circles defined as a point and a radius (for example a circle 100m wide around a building), or a polygon covering an area such as a school zone, city limits, or university or office campus.
 
 ![Some geofence examples showing a circular geofence around the Microsoft company store, and a polygon geofence around the Microsoft west campus](../../../../../translated_images/en/geofence-examples.172fbc534665769f.webp)
 
-> 💁 You might have used geofences without realizing it. If you've set a location-based reminder using the iOS Reminders app or Google Keep, you've interacted with geofences. These apps create geofences based on the location you provide and notify you when your phone enters the geofence.
+> 💁 You may have already used geofences without knowing. If you've set a reminder using the iOS reminders app or Google Keep based off a location, you have used a geofence. These apps will set up a geofence based off the location given and alert you when your phone enters the geofence.
 
-There are many reasons to track whether a vehicle is inside or outside a geofence:
+There are many reasons why you would want to know that a vehicle is inside or outside a geofence:
 
-* **Unloading preparation**: Receiving a notification when a vehicle arrives on-site allows the crew to prepare for unloading, reducing waiting time. This enables drivers to complete more deliveries in a day.
-* **Tax compliance**: In some countries, like New Zealand, road taxes for diesel vehicles are calculated based on mileage driven on public roads. Geofences can help differentiate between public and private roads, such as those on farms or logging sites.
-* **Theft monitoring**: If a vehicle is supposed to stay within a specific area, like a farm, leaving the geofence could indicate theft.
-* **Location compliance**: Certain areas of a worksite, farm, or factory may be restricted for specific vehicles. For example, vehicles carrying artificial fertilizers and pesticides might need to avoid fields growing organic produce. Entering a geofence could signal non-compliance, prompting a notification to the driver.
+* Preparation for unloading - getting a notification that a vehicle has arrived on-site allows a crew to be prepared to unload the vehicle, reducing vehicle waiting time. This can allow a driver to make more deliveries in a day with less waiting time.
+* Tax compliance - some countries, such as New Zealand, charge road taxes for diesel vehicles based on the vehicle weight when driving on public roads only. Using geofences allows you to track the mileage driven on public roads as opposed to private roads on sites such as farms or logging areas.
+* Monitoring theft - if a vehicle should only remain in a certain area such as on a farm, and it leaves the geofence, it might have been stolen.
+* Location compliance - some parts of a work site, farm or factory may be off-limits to certain vehicles, such as keeping vehicles that carry artificial fertilizers and pesticides away from fields growing organic produce. If a geofence is entered, then a vehicle is outside of compliance and the driver can be notified.
 
-✅ Can you think of other applications for geofences?
+✅ Can you think of other uses for geofences?
 
-Azure Maps, the service used in the previous lesson to visualize GPS data, allows you to define geofences and test whether a point is inside or outside them.
+Azure Maps, the service you used in the last lesson to visualize GPS data, allows you to define geofences, then test to see if a point is inside or outside of the geofence.
 
 ## Define a geofence
 
-Geofences are defined using GeoJSON, similar to the points added to the map in the previous lesson. Instead of a `FeatureCollection` of `Point` values, geofences use a `FeatureCollection` containing a `Polygon`.
+Geofences are defined using GeoJSON, the same as the points that were added to the map in the previous lesson. In this case, instead of being a `FeatureCollection` of `Point` values, it is a `FeatureCollection` containing a `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geofences are defined using GeoJSON, similar to the points added to the map in t
 }
 ```
 
-Each point in the polygon is represented as a longitude-latitude pair in an array, and these points are grouped into an array set as the `coordinates`. In the previous lesson, a `Point` had `coordinates` as an array with two values (latitude and longitude). For a `Polygon`, `coordinates` is an array of arrays, each containing two values (longitude and latitude).
+Each point on the polygon is defined as a longitude, latitude pair in an array, and these points are in an array that is set as the `coordinates`. In a `Point` in the last lesson, the `coordinates` was an array containing 2 values, latitude and longitude, for a `Polygon` it is an array of arrays containing 2 values, longitude, latitude.
 
-> 💁 Remember, GeoJSON uses `longitude, latitude` for points, not `latitude, longitude`.
+> 💁 Remember, GeoJSON uses `longitude, latitude` for points, not `latitude, longitude`
 
-The polygon's coordinates array always includes one extra entry to close the shape, with the last point being the same as the first. For example, a rectangle would have five points.
+The polygon coordinates array always has 1 more entry than the number of points on the polygon, with the last entry being the same as the first, closing the polygon. For example, for a rectangle there would be 5 points.
 
 ![A rectangle with coordinates](../../../../../translated_images/en/polygon-points.302193da381cb415.webp)
 
-In the image above, the rectangle's polygon coordinates start at the top-left corner (47,-122), move to the top-right (47,-121), then to the bottom-right (46,-121), bottom-left (46,-122), and finally back to the top-left (47,-122) to close the shape. This results in five points.
+In the image above, there is a rectangle. The polygon coordinates starts at the top-left at 47,-122, then moves right to 47,-121, then down to 46,-121, then right to 46, -122, then back up to the start point at 47, -122. This gives the polygon 5 points - top-left, top-right, bottom-right, bottom-left, then top-left to close it out.
 
-✅ Try creating a GeoJSON polygon around your home or school using a tool like [GeoJSON.io](https://geojson.io/).
+✅ Try creating a GeoJSON polygon around your home or school. Use a tool like [GeoJSON.io](https://geojson.io/).
 
 ### Task - define a geofence
 
-To use a geofence in Azure Maps, you first need to upload it to your Azure Maps account. Once uploaded, you'll receive a unique ID to test points against the geofence. Uploading geofences to Azure Maps requires using the maps web API, which can be accessed with a tool like [curl](https://curl.se).
+To use a geofence in Azure maps, first it has to be uploaded to your Azure Maps account. Once uploaded, you will get a unique ID that you can use to test a point against the geofence. To upload geofences to Azure Maps, you need to use the maps web API. You can call the Azure Maps web API using a tool called [curl](https://curl.se).
 
-> 🎓 Curl is a command-line tool for making requests to web endpoints.
+> 🎓 Curl is a command line tool to make requests against web endpoints
 
-1. If you're using Linux, macOS, or a recent version of Windows 10, curl is likely already installed. Run the following command in your terminal or command line to check:
+1. If you are using Linux, macOS, or a recent version of Windows 10 you probably have curl installed already. Run the following from your terminal or command line to check:
 
     ```sh
     curl --version
     ```
 
-    If curl isn't installed, download it from the [curl downloads page](https://curl.se/download.html).
+    If you don't see version information for curl, you will need to install it from the [curl downloads page](https://curl.se/download.html).
 
-    > 💁 If you're familiar with Postman, you can use it instead.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Create a GeoJSON file containing a polygon around your current location. You can manually edit the GeoJSON example above or use a tool like [GeoJSON.io](https://geojson.io).
+1. Create a GeoJSON file containing a polygon. You will be testing this using your GPS sensor, so create a polygon around your current location. You can either create one manually by editing the GeoJSON example given above, or use a tool like [GeoJSON.io](https://geojson.io/).
 
-    The GeoJSON must include a `FeatureCollection` containing a `Feature` with a `geometry` of type `Polygon`.
+    The GeoJSON will need to contain a `FeatureCollection`, containing a `Feature` with a `geometry` of type `Polygon`.
 
-    Additionally, you **MUST** add a `properties` element at the same level as the `geometry` element, containing a `geometryId`:
+    You **MUST** also add a `properties` element at the same level as the `geometry` element, and this has to contain a `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ To use a geofence in Azure Maps, you first need to upload it to your Azure Maps 
     }
     ```
 
-    If you use [GeoJSON.io](https://geojson.io), you'll need to manually add this item to the empty `properties` element, either after downloading the JSON file or in the app's JSON editor.
+    If you use [GeoJSON.io](https://geojson.io/), then you will manually have to add this item to the empty `properties` element, either after downloading the JSON file, or in the JSON editor in the app.
 
-    The `geometryId` must be unique within the file. You can upload multiple geofences as separate `Features` in the same `FeatureCollection`, as long as each has a distinct `geometryId`. Polygons can share the same `geometryId` if uploaded from different files at different times.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Save the file as `geofence.json` and navigate to its location in your terminal or console.
+1. Save this file as `geofence.json`, and navigate to where it is saved in your terminal or console.
 
-1. Run the following curl command to upload the geofence:
+1. Run the following curl command to create the GeoFence:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ To use a geofence in Azure Maps, you first need to upload it to your Azure Maps 
          --data @geofence.json
     ```
 
-    Replace `<subscription_key>` in the URL with your Azure Maps account's API key.
+    Replace `<subscription_key>` in the URL with the API key for your Azure Maps account.
 
-    The URL uploads map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify the Azure Maps API version, ensuring backward compatibility. The uploaded data format is set to `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    This POST request returns response headers, including a `location` header:
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ To use a geofence in Azure Maps, you first need to upload it to your Azure Maps 
     content-length: 0
     ```
 
-    > 🎓 Web endpoint calls can include parameters by appending `?` followed by key-value pairs (`key=value`), separated by `&`.
+    > 🎓 When calling a web endpoint, you can pass parameters to the call by adding a `?` followed by key value pairs as `key=value`, separating the key value pairs by a `&`.
 
-1. Azure Maps processes the upload asynchronously. Check the upload status using the URL in the `location` header. Add your subscription key to the end of the `location` URL by appending `&subscription-key=<subscription_key>`, replacing `<subscription_key>` with your Azure Maps account's API key. Run the following command:
+1. Azure Maps doesn't process this immediately, so you will need to check to see if the upload request has finished by using the URL given in the `location` header. Make a GET request to this location to see the status. You will need to add your subscription key to the end of the `location` URL by adding `&subscription-key=<subscription_key>` to the end, replacing `<subscription_key>` with the API key for your Azure Maps account. Run the following command:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Replace `<location>` with the `location` header value and `<subscription_key>` with your API key.
+    Replace `<location>` with the value of the `location` header, and `<subscription_key>` with the API key for your Azure Maps account.
 
-1. Check the `status` value in the response. If it's not `Succeeded`, wait a minute and try again.
+1. Check the value of `status` in the response. If it is not `Succeeded`, then wait a minute and try again.
 
-1. Once the status is `Succeeded`, check the `resourceLocation` in the response. This contains the unique ID (UDID) for the GeoJSON object. The UDID is the value after `metadata/`, excluding the `api-version`. For example, if the `resourceLocation` is:
+1. Once the status comes back as `Succeeded`, look at the `resourceLocation` from the response. This contains details on the unique ID (known as a UDID) for the GeoJSON object. The UDID is the value after `metadata/`, and not including the `api-version`. For example, if the `resourceLocation` was:
 
     ```json
     {
@@ -187,39 +187,40 @@ To use a geofence in Azure Maps, you first need to upload it to your Azure Maps 
     }
     ```
 
-    The UDID would be `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    Then the UDID would be `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Save this UDID for testing the geofence.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
 ## Test points against a geofence
 
-After uploading the polygon to Azure Maps, you can test whether a point is inside or outside the geofence. This requires making a web API request with the geofence's UDID and the point's latitude and longitude.
+Once the polygon has been uploaded to Azure Maps, you can test a point to see if it is inside or outside the geofence. You do this by making a web API request, passing in the UDID of the geofence, and the latitude and longitude of the point to test.
 
-You can also specify a `searchBuffer` value, which determines the accuracy of the results. GPS isn't perfectly precise, and locations can be off by several meters. The default search buffer is 50m, but you can set it between 0m and 500m.
+When you make this request, you can also pass a value called the `searchBuffer`. This tells the Maps API how accurate to be when returning results. The reason for this is GPS is not perfectly accurate, and sometimes locations can be out by meters if not more. The default for the search buffer is 50m, but you can set values from 0m to 500m.
 
-The API response includes a `distance` value indicating the proximity to the geofence's edge. Positive values mean the point is outside the geofence, while negative values mean it's inside. If the distance is less than the search buffer, the actual distance (in meters) is returned. Otherwise, the value is 999 (outside) or -999 (inside).
+When results are returned from the API call, one of the parts of the result is a `distance` measured to the closest point on the edge of the geofence, with a positive value if the point is outside the geofence, negative if it is inside the geofence. If this distance is less than the search buffer, the actual distance is returned in meters, otherwise the value is 999 or -999. 999 means that the point is outside the geofence by more than the search buffer, -999 means it is inside the geofence by more than the search buffer.
 
-![A geofence with a 50m search buffer around it](../../../../../translated_images/en/search-buffer-and-distance.e6a79af3898183c7.webp)
+![A geofence with a 50m search buffer around in](../../../../../translated_images/en/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-In the image above, the geofence has a 50m search buffer:
+In the image above, the geofence has a 50m search buffer.
 
-* A point well inside the geofence and buffer has a distance of **-999**.
-* A point far outside the buffer has a distance of **999**.
-* A point inside the geofence but near the edge has a distance of **6m**.
-* A point outside the geofence but within the buffer has a distance of **39m**.
+* A point in the center of the geofence, well inside the search buffer has a distance of **-999**
+* A point well outside the search buffer has a distance of **999**
+* A point inside the geofence and inside the search buffer, 6m from the geofence, has a distance of **6m**
+* A point outside the geofence and inside the search buffer, 39m from the geofence, has a distance of **39m**
 
-Knowing the distance to the geofence's edge, combined with other data like GPS readings, speed, and road information, helps make informed decisions about a vehicle's location.
+It is important to know the distance to the edge of the geofence, and combine this with other information such as other GPS readings, speed and road data when making decisions based off a vehicle location.
 
-For example, imagine GPS readings showing a vehicle driving along a road near a geofence. If one GPS reading inaccurately places the vehicle inside the geofence, despite no access, it can be disregarded.
+For example, imagine GPS readings showing a vehicle was driving along a road that ends up running next to a geofence. If a single GPS value is inaccurate and places the vehicle inside the geofence, despite there being no vehicular access, then it can be ignored.
 
 ![A GPS trail showing a vehicle passing the Microsoft campus on the 520, with GPS readings along the road except for one on the campus, inside a geofence](../../../../../translated_images/en/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-In the above image, there is a geofence covering part of the Microsoft campus. The red line represents a truck driving along Highway 520, with circles indicating the GPS readings. Most of these readings are accurate and align with the highway, but one inaccurate reading appears inside the geofence. This reading cannot be correct—there are no roads that would allow the truck to suddenly divert from the highway onto the campus and then back onto the highway. The code that evaluates this geofence will need to consider previous readings before acting on the results of the geofence test.
 
-✅ What additional data would you need to verify whether a GPS reading is accurate?
+In the above image, there is a geofence over part of the Microsoft campus. The red line shows a truck driving along the 520, with circles to show the GPS readings. Most of these are accurate and along the 520, with one inaccurate reading inside the geofence. There is no way that reading can be correct - there are no roads for the truck to suddenly divert from the 520 onto campus, then back onto the 520. The code that checks this geofence will need to take the previous readings into consideration before acting on the results of the geofence test.
 
-### Task - Test points against a geofence
+✅ What additional data would you need to check to see if a GPS reading could be considered correct?
 
-1. Start by constructing the URL for the web API query. The format is:
+### Task - test points against a geofence
+
+1. Start by building the URL for the web API query. The format is:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
@@ -229,11 +230,11 @@ In the above image, there is a geofence covering part of the Microsoft campus. T
 
     Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Replace `<lat>` and `<lon>` with the latitude and longitude you want to test.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` API version. The `deviceId` parameter is required and should be the name of the device from which the latitude and longitude are derived.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    The default search buffer is 50 meters, but you can modify this by adding the parameter `searchBuffer=<distance>`, where `<distance>` is the search buffer distance in meters, ranging from 0 to 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
 1. Use curl to make a GET request to this URL:
 
@@ -241,15 +242,15 @@ In the above image, there is a geofence covering part of the Microsoft campus. T
     curl --request GET '<URL>'
     ```
 
-    > 💁 If you receive a `BadRequest` response code with the following error:
+    > 💁 If you get a response code of `BadRequest`, with an error of:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > it means your GeoJSON is missing the `properties` section with the `geometryId`. You will need to fix your GeoJSON, then repeat the steps above to re-upload it and obtain a new UDID.
+    > then your GeoJSON is missing the `properties` section with the `geometryId`. You will need to fix up your GeoJSON, then repeat the steps above to re-upload and get a new UDID.
 
-1. The response will include a list of `geometries`, one for each polygon defined in the GeoJSON used to create the geofence. Each geometry contains three fields of interest: `distance`, `nearestLat`, and `nearestLon`.
+1. The response will contain a list of `geometries`, one for each polygon defined in the GeoJSON used to create the geofence. Each geometry has 3 fields of interest, `distance`, `nearestLat` and `nearestLon`.
 
     ```output
     {
@@ -268,37 +269,37 @@ In the above image, there is a geofence covering part of the Microsoft campus. T
     }
     ```
 
-    * `nearestLat` and `nearestLon` represent the latitude and longitude of the point on the edge of the geofence that is closest to the location being tested.
+    * `nearestLat` and `nearestLon` are the latitude and longitude of a point on the edge of the geofence that is closest to the location being tested.
 
-    * `distance` indicates the distance from the tested location to the nearest point on the edge of the geofence. Negative values mean the location is inside the geofence, while positive values mean it is outside. This value will be less than 50 (the default search buffer) or 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Repeat this process multiple times with locations both inside and outside the geofence.
+1. Repeat this multiple times with locations inside and outside the geofence.
 
 ## Use geofences from serverless code
 
-You can now add a new trigger to your Functions app to test IoT Hub GPS event data against the geofence.
+You can now add a new trigger to your Functions app to test the IoT Hub GPS event data against the geofence.
 
 ### Consumer groups
 
-As you may recall from earlier lessons, IoT Hub allows you to replay events that have been received but not yet processed. But what happens if multiple triggers are connected? How does it know which trigger has processed which events?
+As you will remember from previous lessons, the IoT Hub will allow you to replay events that have been received by the hub but not processed. But what would happen if multiple triggers connected? How will it know which one has processed which events.
 
-The answer is that it doesn’t! Instead, you can define multiple separate connections to read events, with each connection managing the replay of unread messages. These are called *consumer groups*. When connecting to the endpoint, you specify which consumer group to use. Each component of your application connects to a different consumer group.
+The answer is it can't! Instead you can define multiple separate connections to read off events, and each one can manage the replay of unread messages. These are called *consumer groups*. When you connect to the endpoint, you can specify which consumer group you want to connect to. Each component of your application will connect to a different consumer group
 
 ![One IoT Hub with 3 consumer groups distributing the same messages to 3 different functions apps](../../../../../translated_images/en/consumer-groups.a3262e26fc27ba20.webp)
 
-In theory, up to five applications can connect to each consumer group, and all will receive messages as they arrive. However, it’s best practice to have only one application access each consumer group to avoid duplicate message processing and ensure that all queued messages are processed correctly when restarting. For example, if you run your Functions app locally while it’s also running in the cloud, both instances would process messages, leading to duplicate blobs in the storage account.
+In theory up to 5 applications can connect to each consumer group, and they will all receive messages when they arrive. It's best practice to have only one application access each consumer group to avoid duplicate message processing, and ensure when restarting all queued messages are processed correctly. For example, if you launched your Functions app locally as well as running it in the cloud, they would both process messages, leading to duplicate blobs stored in the storage account.
 
-If you review the `function.json` file for the IoT Hub trigger you created earlier, you’ll see the consumer group in the event hub trigger binding section:
+If you review the `function.json` file for the IoT Hub trigger you created in an earlier lesson, you will see the consumer group in the event hub trigger binding section:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-When you create an IoT Hub, the `$Default` consumer group is created by default. If you want to add another trigger, you can do so using a new consumer group.
+When you create an IoT Hub, you get the `$Default` consumer group created by default. If you want to add an additional trigger, you can add this using a new consumer group.
 
-> 💁 In this lesson, you’ll use a different function to test the geofence than the one used to store GPS data. This demonstrates how to use consumer groups and separate code for better readability and understanding. In a production application, there are many ways to architect this—combining both in one function, using a trigger on the storage account to run a function to check the geofence, or using multiple functions. There’s no single "right way"; it depends on your application and its requirements.
+> 💁 In this lesson, you will use a different function to test the geofence to the one used to store the GPS data. This is to show how to use consumer groups and separate the code to make it easier to read and understand. In a production application there are many ways you might architect this - putting both on one function, using a trigger on the storage account to run a function to check the geofence, or using multiple functions. There is no 'right way', it depends on the rest of your application and your needs.
 
-### Task - Create a new consumer group
+### Task - create a new consumer group
 
 1. Run the following command to create a new consumer group called `geofence` for your IoT Hub:
 
@@ -307,16 +308,16 @@ When you create an IoT Hub, the `$Default` consumer group is created by default.
                                      --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with the name of your IoT Hub.
+    Replace `<hub_name>` with the name you used for your IoT Hub.
 
-1. To view all consumer groups for an IoT Hub, run the following command:
+1. If you want to see all the consumer groups for an IoT Hub, run the following command:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with the name of your IoT Hub. This will list all consumer groups.
+    Replace `<hub_name>` with the name you used for your IoT Hub. This will list all the consumer groups.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ When you create an IoT Hub, the `$Default` consumer group is created by default.
     geofence  gps-sensor
     ```
 
-> 💁 In an earlier lesson, the IoT Hub event monitor connected to the `$Default` consumer group. This is why you couldn’t run the event monitor and an event trigger simultaneously. To run both, use other consumer groups for all your function apps and reserve `$Default` for the event monitor.
+> 💁 When you ran the IoT Hub event monitor in an earlier lesson, it connected to the `$Default` consumer group. This was why you can't run the event monitor and an event trigger. If you want to run both, then you can use other consumer groups for all your function apps, and keep `$Default` for the event monitor.
 
-### Task - Create a new IoT Hub trigger
+### Task - create a new IoT Hub trigger
 
-1. Add a new IoT Hub event trigger to your `gps-trigger` function app from an earlier lesson. Name this function `geofence-trigger`.
+1. Add a new IoT Hub event trigger to your `gps-trigger` function app that you created in an earlier lesson. Call this function `geofence-trigger`.
 
-    > ⚠️ Refer to [the instructions for creating an IoT Hub event trigger from project 2, lesson 5 if needed](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ You can refer to [the instructions for creating an IoT Hub event trigger from project 2, lesson 5 if needed](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Configure the IoT Hub connection string in the `function.json` file. The `local.settings.json` file is shared among all triggers in the Function App.
+1. Configure the IoT Hub connection string in the `function.json` file. The `local.settings.json` is shared between all triggers in the Function App.
 
-1. Update the `consumerGroup` value in the `function.json` file to reference the new `geofence` consumer group:
+1. Update the value of the `consumerGroup` in the `function.json` file to reference the new `geofence` consumer group:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Add the subscription key for your Azure Maps account to the `local.settings.json` file as a new entry called `MAPS_KEY`.
+1. You will need to use the subscription key for your Azure Maps account in this trigger, so add a new entry to the `local.settings.json` file called `MAPS_KEY`.
 
-1. Run the Functions App to ensure it connects and processes messages. The `iot-hub-trigger` from the earlier lesson will also run and upload blobs to storage.
+1. Run the Functions App to ensure it is connecting and processing messages. The `iot-hub-trigger` from the earlier lesson will also run and upload blobs to storage.
 
-    > To avoid duplicate GPS readings in blob storage, stop the Functions App running in the cloud. Use the following command:
+    > To avoid duplicate GPS readings in blob storage, you can stop the Functions App you have running in the cloud. To do this, use the following command:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Replace `<functions_app_name>` with the name of your Functions App.
+    > Replace `<functions_app_name>` with the name you used for your Functions App.
     >
-    > Restart it later with the following command:
+    > You can restart it later with the following command:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Replace `<functions_app_name>` with the name of your Functions App.
+    > Replace `<functions_app_name>` with the name you used for your Functions App.
 
-### Task - Test the geofence from the trigger
+### Task - test the geofence from the trigger
 
-Earlier, you used curl to query a geofence to determine if a point was inside or outside. You can make a similar web request from within your trigger.
+Earlier in this lesson you used curl to query a geofence to see if a point was located inside or outside. You can make a similar web request from inside your trigger.
 
 1. To query the geofence, you need its UDID. Add a new entry to the `local.settings.json` file called `GEOFENCE_UDID` with this value.
 
 1. Open the `__init__.py` file from the new `geofence-trigger` trigger.
 
-1. Add the following import at the top of the file:
+1. Add the following import to the top of the file:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Earlier, you used curl to query a geofence to determine if a point was inside or
     import requests
     ```
 
-    The `requests` package allows you to make web API calls. Since Azure Maps doesn’t have a Python SDK, you’ll need to use web API calls in your Python code.
+    The `requests` package allows you to make web API calls. Azure Maps doesn't have a Python SDK, you need to make web API calls to use it from Python code.
 
-1. Add the following two lines at the start of the `main` method to retrieve the Maps subscription key:
+1. Add the following 2 lines to the start of the `main` method to get the Maps subscription key:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Inside the `for event in events` loop, add the following code to extract the latitude and longitude from each event:
+1. Inside the `for event in events` loop, add the following to get the latitude and longitude from each event:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Earlier, you used curl to query a geofence to determine if a point was inside or
     lon = event_body['gps']['lon']
     ```
 
-    This code converts the JSON from the event body into a dictionary and extracts the `lat` and `lon` from the `gps` field.
+    This code converts the JSON from the event body to a dictionary, then extracts the `lat` and `lon` from the `gps` field.
 
-1. Instead of building a long URL as you did with curl, use the URL and pass the parameters as a dictionary. Add the following code to define the URL and configure the parameters:
+1. When using `requests`, rather than building up a long URL as you did with curl, you can use just the URL part and pass the parameters as a dictionary. Add the following code to define the URL to call and configure the parameters:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,7 +414,7 @@ Earlier, you used curl to query a geofence to determine if a point was inside or
     }
     ```
 
-    The items in the `params` dictionary correspond to the key-value pairs used when calling the web API via curl.
+    The items in the `params` dictionary will match the key value pairs you used when calling the web API via curl.
 
 1. Add the following lines of code to call the web API:
 
@@ -422,7 +423,7 @@ Earlier, you used curl to query a geofence to determine if a point was inside or
     response_body = json.loads(response.text)
     ```
 
-    This calls the URL with the parameters and retrieves a response object.
+    This calls the URL with the parameters, and gets back a response object.
 
 1. Add the following code below this:
 
@@ -439,15 +440,15 @@ Earlier, you used curl to query a geofence to determine if a point was inside or
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    This code assumes there is one geometry and extracts the distance from it. It logs different messages based on the distance.
+    This code assumes 1 geometry, and extracts the distance from that single geometry. It then logs different messages based off the distance.
 
-1. Run this code. The logging output will indicate whether the GPS coordinates are inside or outside the geofence, along with the distance if the point is within 50 meters. Test this code with different geofences based on your GPS sensor’s location. Try moving the sensor (e.g., tethered to WiFi from a mobile phone or with different coordinates on the virtual IoT device) to observe changes.
+1. Run this code. You will see in the logging output if the GPS coordinates are inside or outside the geofence, with a distance if the point is within 50m. Try this code with different geofences based off the location of your GPS sensor, try moving the sensor (for example tethered to WiFi from a mobile phone, or with different coordinates on the virtual IoT device) to see this change.
 
-1. When ready, deploy this code to your Functions app in the cloud. Don’t forget to deploy the new Application Settings.
+1. When you are ready, deploy this code to your Functions app in the cloud. Don't forget to deploy the new Application Settings.
 
-    > ⚠️ Refer to [the instructions for uploading Application Settings from project 2, lesson 5 if needed](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ You can refer to [the instructions for uploading Application Settings from project 2, lesson 5 if needed](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Refer to [the instructions for deploying your Functions app from project 2, lesson 5 if needed](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ You can refer to [the instructions for deploying your Functions app from project 2, lesson 5 if needed](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
 > 💁 You can find this code in the [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) folder.
 
@@ -455,9 +456,9 @@ Earlier, you used curl to query a geofence to determine if a point was inside or
 
 ## 🚀 Challenge
 
-In this lesson, you added one geofence using a GeoJSON file with a single polygon. You can upload multiple polygons simultaneously, as long as they have different `geometryId` values in the `properties` section.
+In this lesson you added one geofence using a GeoJSON file with a single polygon. You can upload multiple polygons at the same time, as long as they have different `geometryId` values in the `properties` section.
 
-Try uploading a GeoJSON file with multiple polygons and modify your code to determine which polygon the GPS coordinates are closest to or inside.
+Try uploading a GeoJSON file with multiple polygons and adjust your code to find which polygon the GPS coordinates are closest to or in.
 
 ## Post-lecture quiz
 
@@ -465,15 +466,10 @@ Try uploading a GeoJSON file with multiple polygons and modify your code to dete
 
 ## Review & Self Study
 
-* Learn more about geofences and their use cases on the [Geofencing page on Wikipedia](https://en.wikipedia.org/wiki/Geo-fence).
-* Explore the Azure Maps geofencing API in the [Microsoft Azure Maps Spatial - Get Geofence documentation](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Read about consumer groups in the [Features and terminology in Azure Event Hubs - Event consumers documentation on Microsoft Docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Read more on geofences and some of their use cases on the [Geofencing page on Wikipedia](https://en.wikipedia.org/wiki/Geo-fence).
+* Read more on Azure Maps geofencing API on the [Microsoft Azure Maps Spatial - Get Geofence documentation](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Read more on consumer groups in the [Features and terminology in Azure Event Hubs - Event consumers documentation on Microsoft docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Assignment
 
 [Send notifications using Twilio](assignment.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

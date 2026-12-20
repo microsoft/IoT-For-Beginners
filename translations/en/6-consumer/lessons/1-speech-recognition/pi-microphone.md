@@ -1,58 +1,58 @@
 # Configure your microphone and speakers - Raspberry Pi
 
-In this part of the lesson, you will set up a microphone and speakers for your Raspberry Pi.
+In this part of the lesson, you will add a microphone and speakers to your Raspberry Pi.
 
 ## Hardware
 
-The Raspberry Pi requires a microphone.
+The Raspberry Pi needs a microphone.
 
-Since the Pi doesn't have a built-in microphone, you'll need to connect an external one. There are several options for this:
+The Pi doesn't have a microphone built in, you will need to add an external microphone. There are multiple ways to do this:
 
 * USB microphone
 * USB headset
-* USB all-in-one speakerphone
-* USB audio adapter with a microphone that uses a 3.5mm jack
+* USB all in one speakerphone
+* USB audio adapter and microphone with a 3.5mm jack
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth microphones are not fully supported on the Raspberry Pi. If you have a Bluetooth microphone or headset, you may encounter issues with pairing or recording audio.
+> 💁 Bluetooth microphones are not all supported on the Raspberry Pi, so if you have a bluetooth microphone or headset, you may have issues pairing or capturing audio.
 
-Raspberry Pis come with a 3.5mm headphone jack, which can be used to connect headphones, a headset, or a speaker. Alternatively, you can add speakers using:
+Raspberry Pis come with a 3.5mm headphone jack. You can use this to connect headphones, a headset or a speaker. You can also add speakers using:
 
 * HDMI audio through a monitor or TV
 * USB speakers
 * USB headset
-* USB all-in-one speakerphone
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) with a speaker connected either to the 3.5mm jack or the JST port
+* USB all in one speakerphone
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) with a speaker attached, either to the 3.5mm jack or to the JST port
 
 ## Connect and configure the microphone and speakers
 
-You'll need to connect and configure both the microphone and speakers.
+The microphone and speakers need to be connected, and configured.
 
-### Task - Connect and configure the microphone
+### Task - connect and configure the microphone
 
-1. Connect the microphone using the appropriate method, such as plugging it into one of the USB ports.
+1. Connect the microphone using the appropriate method. For example, connect it via one of the USB ports.
 
-1. If you're using the ReSpeaker 2-Mics Pi HAT, remove the Grove base hat and attach the ReSpeaker hat in its place.
+1. If you are using the ReSpeaker 2-Mics Pi HAT, you can remove the Grove base hat, then fit the ReSpeaker hat in it's place.
 
-    ![A Raspberry Pi with a ReSpeaker hat](../../../../../translated_images/en/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![A raspberry pi with a ReSpeaker hat](../../../../../translated_images/en/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    You'll need a Grove button later in this lesson, but since the ReSpeaker hat has a built-in Grove button, the Grove base hat is unnecessary.
+    You will need a Grove button later in this lesson, but one is built into this hat, so the Grove base hat is not needed.
 
-    After attaching the hat, you'll need to install some drivers. Follow the [Seeed getting started instructions](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) for driver installation.
+    Once the hat is fitted, you will need to install some drivers. Refer to the [Seeed getting started instructions](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) for driver installation instructions.
 
-    > ⚠️ The instructions use `git` to clone a repository. If `git` isn't installed on your Pi, you can install it by running the following command:
+    > ⚠️ The instructions use `git` to clone a repository. If you don't have `git` installed on your Pi, you can install it by running the following command:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Run the following command in your Terminal (either directly on the Pi or via VS Code with a remote SSH session) to view information about the connected microphone:
+1. Run the following command in your Terminal either on the Pi, or connected using VS Code and a remote SSH session to see information about the connected microphone:
 
     ```sh
     arecord -l
     ```
 
-    This will display a list of connected microphones, similar to the following:
+    You will see a list of connected microphones. It will be something like the following:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ You'll need to connect and configure both the microphone and speakers.
       Subdevice #0: subdevice #0
     ```
 
-    If you only have one microphone connected, you should see just one entry. Configuring microphones on Linux can be challenging, so it's best to use only one microphone and disconnect any others.
+    Assuming you only have one microphone, you should only see one entry. Configuration of mics can be tricky on Linux, so it is easiest to only use one microphone and unplug any others.
 
-    Note down the card number, as you'll need it later. In the example above, the card number is 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Task - Connect and configure the speaker
+### Task - connect and configure the speaker
 
 1. Connect the speakers using the appropriate method.
 
-1. Run the following command in your Terminal (either directly on the Pi or via VS Code with a remote SSH session) to view information about the connected speakers:
+1. Run the following command in your Terminal either on the Pi, or connected using VS Code and a remote SSH session to see information about the connected speakers:
 
     ```sh
     aplay -l
     ```
 
-    This will display a list of connected speakers, similar to the following:
+    You will see a list of connected speakers. It will be something like the following:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,39 +96,39 @@ You'll need to connect and configure both the microphone and speakers.
       Subdevice #0: subdevice #0
     ```
 
-    You'll always see `card 0: Headphones`, which corresponds to the built-in headphone jack. If you've added additional speakers, such as a USB speaker, they will also appear in the list.
+    You will always see `card 0: Headphones` as this is the built-in headphone jack. If you have added additional speakers, such as a USB speaker, you will see this listed as well.
 
-1. If you're using an external speaker (not connected to the built-in headphone jack), you'll need to set it as the default. To do this, run the following command:
+1. If you are using an additional speaker, and not a speaker or headphones connected to the built-in headphone jack, you need to configure it as the default. To do this run the following command:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    This will open a configuration file in `nano`, a terminal-based text editor. Use the arrow keys on your keyboard to scroll down until you find the following line:
+    This will open a configuration file in `nano`, a terminal-based text editor. Scroll down using the arrow keys on your keyboard until you find the following line:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Change the value from `0` to the card number of the speaker you want to use, as shown in the output from the `aplay -l` command. For example, in the output above, there's a second sound card labeled `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`. To use this card, update the line to:
+    Change the value from `0` to the card number of the card you want to use from the list that came back from the call to `aplay -l`. For example, in the output above there is a second sound card called `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, using card 1. To use this, I would update the line to be:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Replace the value with the appropriate card number. Use the arrow keys to navigate, then delete and type the new number as you would in any text editor.
+    Set this value to the appropriate card number. You can navigate to the number using the arrow keys on your keyboard, then delete and type the new number as normal when editing text files.
 
-1. Save the changes and close the file by pressing `Ctrl+x`. Press `y` to confirm saving, then `return` to finalize the file name.
+1. Save the changes and close the file by pressing `Ctrl+x`. Press `y` to save the file, then `return` to select the file name.
 
-### Task - Test the microphone and speaker
+### Task - test the microphone and speaker
 
-1. Run the following command to record 5 seconds of audio using the microphone:
+1. Run the following command to record 5 seconds of audio through the microphone:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    While the command is running, make noise into the microphone—speak, sing, beatbox, play an instrument, or anything else you'd like.
+    Whilst this command is running, make noise into the microphone such as by speaking, singing, beat boxing, playing an instrument or whatever takes your fancy.
 
 1. After 5 seconds, the recording will stop. Run the following command to play back the audio:
 
@@ -136,13 +136,8 @@ You'll need to connect and configure both the microphone and speakers.
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    You should hear the audio played back through the speakers. Adjust the speaker's volume as needed.
+    You will hear the audio bing played back through the speakers. Adjust the output volume on your speaker as necessary.
 
-1. If you need to adjust the volume of the built-in microphone port or the microphone's gain, you can use the `alsamixer` utility. Learn more about this tool on the [Linux alsamixer man page](https://linux.die.net/man/1/alsamixer).
+1. If you need to adjust the volume of the built-in microphone port, or adjust the gain of the microphone, you can use the `alsamixer` utility. You can read more on this utility on the [Linux alsamixer man page](https://linux.die.net/man/1/alsamixer)
 
-1. If you encounter errors during playback, double-check the card number you set as `defaults.pcm.card` in the `alsa.conf` file.
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+1. If you get errors playing back the audio, check the card you set as the `defaults.pcm.card` in the `alsa.conf` file.

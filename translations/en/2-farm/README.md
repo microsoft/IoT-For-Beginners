@@ -1,10 +1,10 @@
 # Farming with IoT
 
-As the global population increases, so does the pressure on agriculture. While the amount of available land remains constant, the changing climate adds further challenges for farmers, particularly the 2 billion [subsistence farmers](https://wikipedia.org/wiki/Subsistence_agriculture) who depend on their crops for food and to support their families. IoT can assist farmers in making smarter decisions about what to grow and when to harvest, boost crop yields, reduce manual labor, and identify and address pest issues.
+As the population grows, so does the demand on agriculture. The amount of land available doesn't change, but the climate does - giving even more challenges to farmers, especially the 2 billion [subsistence farmers](https://wikipedia.org/wiki/Subsistence_agriculture) who rely on what they grow to be able to eat and feed their families. IoT can help farmers make smarter decisions on what to grow and when to harvest, increase yields, reduce the amount of manual labor, and detect and deal with pests.
 
-In these six lessons, you'll explore how to leverage the Internet of Things to enhance and automate farming practices.
+In these 6 lessons you'll learn how to apply the Internet of Things to improve and automate farming.
 
-> 💁 These lessons will utilize some cloud resources. If you don't complete all the lessons in this project, make sure you [Clean up your project](../clean-up.md).
+> 💁 These lessons will use some cloud resources. If you don't complete all the lessons in this project, make sure you [Clean up your project](../clean-up.md).
 
 ## Topics
 
@@ -17,9 +17,4 @@ In these six lessons, you'll explore how to leverage the Internet of Things to e
 
 ## Credits
 
-All lessons were created with ♥️ by [Jim Bennett](https://GitHub.com/JimBobBennett)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+All the lessons were written with ♥️ by [Jim Bennett](https://GitHub.com/JimBobBennett)

@@ -1,46 +1,46 @@
-# Appelez votre détecteur d'objets depuis votre appareil IoT - Wio Terminal
+# Appelez votre détecteur d’objets depuis votre appareil IoT - Wio Terminal
 
-Une fois votre détecteur d'objets publié, vous pouvez l'utiliser depuis votre appareil IoT.
+Une fois votre détecteur d’objets publié, vous pouvez l’utiliser depuis votre appareil IoT.
 
-## Copier le projet de classificateur d'images
+## Copier le projet de classification d’images
 
-La majorité de votre détecteur de stock est identique au classificateur d'images que vous avez créé dans une leçon précédente.
+La majeure partie de votre détecteur de stock est identique au classificateur d’images que vous avez créé dans une leçon précédente.
 
-### Tâche - copier le projet de classificateur d'images
+### Tâche - copier le projet de classification d’images
 
-1. Connectez votre ArduCam à votre Wio Terminal, en suivant les étapes de la [leçon 2 du projet de fabrication](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Connectez votre ArduCam à votre Wio Terminal en suivant les étapes de la [leçon 2 du projet de fabrication](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Vous pourriez également vouloir fixer la caméra dans une position stable, par exemple, en suspendant le câble sur une boîte ou une boîte de conserve, ou en fixant la caméra à une boîte avec du ruban adhésif double face.
+    Vous pouvez également fixer la caméra dans une position unique, par exemple en faisant passer le câble au-dessus d’une boîte ou d’une boîte de conserve, ou en fixant la caméra à une boîte avec du ruban adhésif double face.
 
-1. Créez un tout nouveau projet Wio Terminal en utilisant PlatformIO. Appelez ce projet `stock-counter`.
+1. Créez un nouveau projet Wio Terminal avec PlatformIO. Appelez ce projet `stock-counter`.
 
-1. Reproduisez les étapes de la [leçon 2 du projet de fabrication](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) pour capturer des images depuis la caméra.
+1. Reproduisez les étapes de la [leçon 2 du projet de fabrication](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) pour capturer des images avec la caméra.
 
-1. Reproduisez les étapes de la [leçon 2 du projet de fabrication](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pour appeler le classificateur d'images. La majorité de ce code sera réutilisée pour détecter des objets.
+1. Reproduisez les étapes de la [leçon 2 du projet de fabrication](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pour appeler le classificateur d’images. La majeure partie de ce code sera réutilisée pour détecter des objets.
 
-## Modifier le code d'un classificateur à un détecteur d'images
+## Modifier le code d’un classificateur pour en faire un détecteur d’images
 
-Le code que vous avez utilisé pour classifier des images est très similaire à celui pour détecter des objets. La principale différence réside dans l'URL appelée, que vous avez obtenue depuis Custom Vision, et les résultats de cet appel.
+Le code utilisé pour classer les images est très similaire à celui utilisé pour détecter des objets. La principale différence concerne l’URL appelée, que vous avez obtenue de Custom Vision, ainsi que les résultats de l’appel.
 
-### Tâche - modifier le code d'un classificateur à un détecteur d'images
+### Tâche - modifier le code d’un classificateur pour en faire un détecteur d’images
 
-1. Ajoutez la directive d'inclusion suivante en haut du fichier `main.cpp` :
+1. Ajoutez la directive include suivante en haut du `main.cpp` fichier :
 
     ```cpp
     #include <vector>
     ```
 
-1. Renommez la fonction `classifyImage` en `detectStock`, à la fois le nom de la fonction et l'appel dans la fonction `buttonPressed`.
+1. Renommez la `classifyImage` fonction en `detectStock`, à la fois le nom de la fonction et l’appel dans la `buttonPressed` fonction.
 
-1. Au-dessus de la fonction `detectStock`, déclarez un seuil pour filtrer les détections ayant une faible probabilité :
+1. Au-dessus de la `detectStock` fonction, déclarez un seuil pour filtrer les détections dont la probabilité est faible :
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Contrairement à un classificateur d'images qui ne retourne qu'un seul résultat par étiquette, le détecteur d'objets renverra plusieurs résultats. Il est donc nécessaire de filtrer ceux ayant une faible probabilité.
+    Contrairement à un classificateur d’images qui ne renvoie qu’un seul résultat par étiquette, le détecteur d’objets renvoie plusieurs résultats. Il faut donc filtrer ceux dont la probabilité est faible.
 
-1. Au-dessus de la fonction `detectStock`, déclarez une fonction pour traiter les prédictions :
+1. Au-dessus de la `detectStock` fonction, déclarez une fonction pour traiter les prédictions :
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Le code que vous avez utilisé pour classifier des images est très similaire à
     }
     ```
 
-    Cette fonction prend une liste de prédictions et les affiche dans le moniteur série.
+    Elle prend une liste de prédictions et les affiche dans le moniteur série.
 
-1. Dans la fonction `detectStock`, remplacez le contenu de la boucle `for` qui parcourt les prédictions par ce qui suit :
+1. Dans la `detectStock` fonction, remplacez le contenu de la `for` boucle qui parcourt les prédictions par ce qui suit :
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Le code que vous avez utilisé pour classifier des images est très similaire à
     processPredictions(passed_predictions);
     ```
 
-    Cette boucle parcourt les prédictions, compare la probabilité au seuil, et ajoute toutes les prédictions ayant une probabilité supérieure au seuil à une `list`, qui est ensuite transmise à la fonction `processPredictions`.
+    Cette boucle parcourt les prédictions et compare leur probabilité au seuil. Toutes les prédictions dont la probabilité dépasse le seuil sont ajoutées à un `list` et transmises à la `processPredictions` fonction.
 
-1. Téléversez et exécutez votre code. Pointez la caméra vers des objets sur une étagère et appuyez sur le bouton C. Vous verrez la sortie dans le moniteur série :
+1. Téléversez et exécutez votre code. Dirigez la caméra vers des objets sur une étagère et appuyez sur le bouton C. Le résultat s’affichera dans le moniteur série :
 
     ```output
     Connecting to WiFi..
@@ -91,15 +91,19 @@ Le code que vous avez utilisé pour classifier des images est très similaire à
     tomato paste:   35.16%
     ```
 
-    > 💁 Vous devrez peut-être ajuster le `threshold` à une valeur appropriée pour vos images.
+    > 💁 Vous devrez peut-être ajuster le `threshold` à une valeur adaptée à vos images.
 
-    Vous pourrez voir l'image capturée, ainsi que ces valeurs dans l'onglet **Predictions** de Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 boîtes de concentré de tomate sur une étagère avec des prédictions pour les 4 détections de 35,8 %, 33,5 %, 25,7 % et 16,6 %](../../../../../translated_images/fr/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/fr/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Vous trouverez ce code dans le dossier [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Votre programme de compteur de stock est un succès !
+😀 Votre programme de comptage des stocks a fonctionné!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

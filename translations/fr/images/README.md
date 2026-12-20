@@ -1,8 +1,8 @@
 # Images
 
-Certains schémas utilisent des icônes du [Noun Project](https://thenounproject.com). Leurs créateurs et les crédits sont répertoriés dans [Attributions des images](../attributions.md). Il n’y a pas de répertoire distinct `icons` dans ce dépôt ; utilisez le fichier existant [Diagrams.sketch](../../../images/Diagrams.sketch) comme document de référence pour obtenir des images cohérentes, et conservez les crédits requis lorsque vous réutilisez une icône.
+Certaines illustrations utilisent des icônes provenant du [Noun Project](https://thenounproject.com). Les créateurs et les crédits sont indiqués dans [Crédits des images](../attributions.md)Il n’y a pas de dossier `icons` distinct dans ce dépôt ; utilisez le document existant [Diagrams.sketch](../../../images/Diagrams.sketch) comme point de départ pour obtenir des images cohérentes, et conservez les crédits requis lorsque vous réutilisez une icône.
 
-Le [Diagrams.sketch](../../../images/Diagrams.sketch) est un fichier [Sketch](https://www.sketch.com) contenant tous les schémas utilisés dans les leçons et les projets. Si vous participez à une traduction, veuillez également traduire ces schémas, soit en copiant et en mettant à jour le document, soit en fournissant la liste des mots à traduire dans un problème GitHub.
+Le fichier [Diagrams.sketch](../../../images/Diagrams.sketch) est un [Sketch](https://www.sketch.com) document contenant tous les schémas utilisés dans les leçons et les projets. Si vous participez à une traduction, veuillez également les traduire, soit en copiant et en mettant à jour le document, soit en fournissant une liste des mots à traduire dans un ticket GitHub.
 
 Les autres images sont utilisées dans les leçons et les projets.
 

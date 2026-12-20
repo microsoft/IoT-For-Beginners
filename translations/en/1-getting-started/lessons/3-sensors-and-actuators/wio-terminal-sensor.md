@@ -4,35 +4,35 @@ In this part of the lesson, you will use the light sensor on your Wio Terminal.
 
 ## Hardware
 
-The sensor for this lesson is a **light sensor** that uses a [photodiode](https://wikipedia.org/wiki/Photodiode) to convert light into an electrical signal. This is an analog sensor that provides an integer value between 0 and 1,023, representing a relative amount of light. However, this value does not correspond to any standard unit of measurement like [lux](https://wikipedia.org/wiki/Lux).
+The sensor for this lesson is a **light sensor** that uses a [photodiode](https://wikipedia.org/wiki/Photodiode) to convert light to an electrical signal. This is an analog sensor that sends an integer value from 0 to 1,023 indicating a relative amount of light that doesn't map to any standard unit of measurement such as [lux](https://wikipedia.org/wiki/Lux).
 
-The light sensor is integrated into the Wio Terminal and can be seen through the transparent plastic window on the back.
+The light sensor is built into the Wio Terminal and is visible through the clear plastic window on the back.
 
 ![The light sensor on the back of the Wio Terminal](../../../../../translated_images/en/wio-light-sensor.b1f529f3c95f5165.webp)
 
 ## Program the light sensor
 
-Now, you can program the device to use the built-in light sensor.
+The device can now be programmed to use the built in light sensor.
 
 ### Task
 
 Program the device.
 
-1. Open the nightlight project in VS Code that you created in the previous part of this assignment.
+1. Open the nightlight project in VS Code that you created in the previous part of this assignment
 
-1. Add the following line to the bottom of the `setup` function:
+1. Add the following  line to the bottom of the `setup` function:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    This line sets up the pins used to communicate with the sensor hardware.
+    This line configures the pins used to communicate with the sensor hardware.
 
-    The `WIO_LIGHT` pin represents the GPIO pin connected to the on-board light sensor. This pin is configured as `INPUT`, meaning it connects to a sensor and data will be read from it.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
 1. Delete the contents of the `loop` function.
 
-1. Add the following code to the now-empty `loop` function:
+1. Add the following code to the now empty `loop` function.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,9 +40,9 @@ Program the device.
     Serial.println(light);
     ```
 
-    This code reads an analog value from the `WIO_LIGHT` pin. It retrieves a value between 0 and 1,023 from the on-board light sensor. The value is then sent to the serial port, allowing you to view it in the Serial Monitor while the code is running. `Serial.print` writes the text without adding a new line at the end, so each line will start with `Light value:` and end with the actual light value.
+    This code reads an analog value from the `WIO_LIGHT` pin. This reads a value from 0-1,023 from the on-board light sensor. This value is then sent to the serial port so you can read it in the Serial Monitor when this code is running. `Serial.print` writes the text without a new line on the end, so each line will start with `Light value:` and end with the actual light value.
 
-1. Add a short delay of one second (1,000ms) at the end of the `loop`, as the light levels don't need to be checked continuously. Adding a delay also reduces the device's power consumption.
+1. Add a small delay of one second (1,000ms) at the end of the `loop` as the light levels don't need to be checked continuously. A delay reduces the power consumption of the device.
 
     ```cpp
     delay(1000);
@@ -50,7 +50,7 @@ Program the device.
 
 1. Reconnect the Wio Terminal to your computer, and upload the new code as you did before.
 
-1. Open the Serial Monitor. Light values will be displayed in the terminal. Cover and uncover the light sensor on the back of the Wio Terminal, and you will see the values change.
+1. Connect the Serial Monitor.Light values will be output to the terminal. Cover and uncover the light sensor on the back of the Wio Terminal, and the values will change.
 
     ```output
     > Executing task: platformio device monitor <
@@ -70,9 +70,4 @@ Program the device.
 
 > 💁 You can find this code in the [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) folder.
 
-😀 Congratulations! You successfully added a sensor to your nightlight program!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 Adding a sensor to your nightlight program was a success!

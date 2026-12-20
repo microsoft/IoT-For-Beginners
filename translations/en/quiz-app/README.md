@@ -55,10 +55,3 @@ Let Azure generate the deployment workflow and store its deployment token as a G
 The included `public/staticwebapp.config.json` rewrites client-side routes such as `/quiz/1` to `index.html`, so refreshing a quiz URL works. Other static hosts need the same history fallback. To deploy under a subdirectory, set Vite's `base` option in `vite.config.mjs`; the router uses that base automatically.
 
 Credits: Based on [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
-
----
-
-<!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
-<!-- CO-OP TRANSLATOR DISCLAIMER END -->
