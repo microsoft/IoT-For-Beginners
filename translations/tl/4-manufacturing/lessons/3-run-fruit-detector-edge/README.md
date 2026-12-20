@@ -1,121 +1,121 @@
 # Patakbuhin ang iyong fruit detector sa edge
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-17.bc333c3c35ba8e42.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-Ang video na ito ay nagbibigay ng overview kung paano patakbuhin ang image classifiers sa mga IoT device, ang paksang tatalakayin sa araling ito.
+Nagbibigay ang video na ito ng pangkalahatang-ideya tungkol sa pagpapatakbo ng mga image classifier sa mga IoT device, ang paksang tinatalakay sa araling ito.
 
 [![Custom Vision AI sa Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Panimula
 
-Sa nakaraang aralin, ginamit mo ang iyong image classifier upang tukuyin ang hinog at hilaw na prutas, gamit ang isang imahe na kinunan ng camera sa iyong IoT device at ipinadala ito sa internet patungo sa cloud service. Ang mga tawag na ito ay nangangailangan ng oras, may gastos, at depende sa uri ng data ng imahe na iyong ginagamit, maaaring may mga implikasyon sa privacy.
+Sa nakaraang aralin, ginamit mo ang iyong image classifier para uriin ang hinog at hilaw na prutas sa pamamagitan ng pagpapadala sa internet ng larawang kinunan ng camera sa iyong IoT device papunta sa isang cloud service. Matagal ang mga tawag na ito, may bayad, at depende sa uri ng data ng larawan na ginagamit mo, maaari rin itong magkaroon ng mga implikasyon sa privacy.
 
-Sa araling ito, matututuhan mo kung paano patakbuhin ang machine learning (ML) models sa edge - sa mga IoT device na tumatakbo sa iyong sariling network sa halip na sa cloud. Malalaman mo ang mga benepisyo at limitasyon ng edge computing kumpara sa cloud computing, kung paano i-deploy ang iyong AI model sa edge, at kung paano ito ma-access mula sa iyong IoT device.
+Sa araling ito, matututuhan mo kung paano patakbuhin ang mga (ML) model sa edge—sa mga IoT device na tumatakbo sa sarili mong network sa halip na sa cloud. Matututuhan mo ang mga pakinabang at disbentaha ng edge computing kumpara sa cloud computing, kung paano i-deploy ang iyong AI model sa edge, at kung paano ito i-access mula sa iyong IoT device.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Edge computing](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Magrehistro ng IoT Edge device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [I-set up ang IoT Edge device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [I-export ang iyong modelo](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Ihanda ang iyong container para sa deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [I-deploy ang iyong container](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Gamitin ang iyong IoT Edge device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Edge computing](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Magrehistro ng IoT Edge device](#register-an-iot-edge-device)
+* [Mag-set up ng IoT Edge device](#set-up-an-iot-edge-device)
+* [I-export ang iyong model](#export-your-model)
+* [Ihanda ang iyong container para sa deployment](#prepare-your-container-for-deployment)
+* [I-deploy ang iyong container](#deploy-your-container)
+* [Gamitin ang iyong IoT Edge device](#use-your-iot-edge-device)
 
 ## Edge computing
 
-Ang edge computing ay tumutukoy sa pagkakaroon ng mga computer na nagpoproseso ng IoT data nang mas malapit hangga't maaari sa lugar kung saan ito nabuo. Sa halip na gawin ang pagpoproseso sa cloud, ito ay inilipat sa edge ng cloud - sa iyong internal network.
+Sa edge computing, pinoproseso ng mga computer ang data ng IoT hangga't maaari malapit sa pinagmumulan ng data. Sa halip na isagawa ang pagpoprosesong ito sa cloud, inililipat ito sa gilid ng cloud—sa iyong panloob na network.
 
-![Isang diagram ng arkitektura na nagpapakita ng internet services sa cloud at IoT devices sa lokal na network](../../../../../translated_images/tl/cloud-without-edge.b4da641f6022c95e.webp)
+![Diagram ng arkitektura na nagpapakita ng mga serbisyo sa internet sa cloud at mga IoT device sa isang lokal na network](../../../../../translated_images/tl/cloud-without-edge.b4da641f6022c95e.webp)
 
-Sa mga nakaraang aralin, ang iyong mga device ay nangongolekta ng data at ipinapadala ito sa cloud upang ma-analisa, gamit ang serverless functions o AI models sa cloud.
+Sa mga aralin sa ngayon, mayroon kang mga device na nangangalap ng data at nagpapadala nito sa cloud para suriin, at nagpapatakbo ng mga serverless function o AI model sa cloud.
 
-![Isang diagram ng arkitektura na nagpapakita ng IoT devices sa lokal na network na kumokonekta sa edge devices, at ang mga edge devices na ito ay kumokonekta sa cloud](../../../../../translated_images/tl/cloud-with-edge.1e26462c62c126fe.webp)
+![Diagram ng arkitektura na nagpapakita ng mga IoT device sa isang lokal na network na kumokonekta sa mga edge device, at ng mga edge device na kumokonekta sa cloud](../../../../../translated_images/tl/cloud-with-edge.1e26462c62c126fe.webp)
 
-Ang edge computing ay naglalaman ng paglipat ng ilang cloud services mula sa cloud patungo sa mga computer na tumatakbo sa parehong network ng mga IoT device, at nakikipag-ugnayan lamang sa cloud kung kinakailangan. Halimbawa, maaari kang magpatakbo ng AI models sa edge devices upang suriin ang hinog na prutas, at ipadala lamang ang analytics pabalik sa cloud, tulad ng bilang ng hinog na prutas kumpara sa hilaw.
+Sa edge computing, inililipat ang ilan sa mga cloud service palabas ng cloud at papunta sa mga computer na tumatakbo sa parehong network ng mga IoT device, at sa cloud lamang nakikipag-ugnayan kung kinakailangan. Halimbawa, maaari kang magpatakbo ng mga AI model sa mga edge device para suriin kung hinog na ang prutas, at magpadala lamang ng analytics pabalik sa cloud, gaya ng bilang ng hinog kumpara sa hilaw na piraso ng prutas.
 
-✅ Pag-isipan ang mga IoT application na iyong nagawa sa ngayon. Alin sa mga bahagi nito ang maaaring ilipat sa edge?
+✅ Pag-isipan ang mga IoT application na nagawa mo na. Aling mga bahagi ng mga ito ang maaaring ilipat sa edge?
 
-### Mga Benepisyo
+### Mga pakinabang
 
-Ang mga benepisyo ng edge computing ay:
+Ang mga pakinabang ng edge computing ay:
 
-1. **Bilis** - ang edge computing ay perpekto para sa time-sensitive na data dahil ang mga aksyon ay ginagawa sa parehong network ng device, sa halip na magpadala ng tawag sa internet. Nagbibigay ito ng mas mataas na bilis dahil ang internal networks ay maaaring tumakbo nang mas mabilis kaysa sa internet connections, at ang data ay naglalakbay ng mas maikling distansya.
+1. **Bilis** - mainam ang edge computing para sa data na sensitibo sa oras dahil isinasagawa ang mga pagkilos sa parehong network ng device, sa halip na tumawag sa internet. Nagbibigay ito ng mas mataas na bilis dahil maaaring tumakbo nang mas mabilis ang mga panloob na network kaysa sa mga koneksyon sa internet, at mas maikli ang distansyang tinatahak ng data.
 
-    > 💁 Kahit na ang optical cables ay ginagamit para sa internet connections na nagpapahintulot sa data na maglakbay sa bilis ng liwanag, ang data ay maaaring tumagal ng oras upang maglakbay sa buong mundo patungo sa cloud providers. Halimbawa, kung nagpapadala ka ng data mula sa Europa patungo sa cloud services sa US, aabutin ng hindi bababa sa 28ms para sa data na tumawid sa Atlantic sa isang optical cable, at hindi pa kasama ang oras na kinakailangan upang makarating ang data sa transatlantic cable, mag-convert mula electrical patungo sa light signals at pabalik muli sa kabilang panig, at mula sa optical cable patungo sa cloud provider.
+    > 💁 Bagama't ginagamit ang mga optical cable para sa mga koneksyon sa internet at nagbibigay-daan ang mga ito sa data na maglakbay sa bilis ng liwanag, maaari pa ring magtagal ang data sa paglalakbay sa buong mundo papunta sa mga cloud provider. Halimbawa, kung nagpapadala ka ng data mula Europa papunta sa mga cloud service sa US, aabutin nang hindi bababa sa 28ms ang data para matawid ang Atlantiko sa isang optical cable. Hindi pa kasama rito ang oras para makarating ang data sa transatlantic cable, ma-convert mula sa mga electrical signal tungo sa mga light signal at pabalik sa kabilang panig, at pagkatapos ay mula sa optical cable papunta sa cloud provider.
 
-    Ang edge computing ay nangangailangan din ng mas kaunting network traffic, na binabawasan ang panganib ng pagbagal ng data dahil sa congestion sa limitadong bandwidth ng internet connection.
+    Mas kaunti rin ang trapiko sa network kapag gumagamit ng edge computing, kaya nababawasan ang panganib na bumagal ang data mo dahil sa pagsisikip ng trapiko sa limitadong bandwidth ng koneksyon sa internet.
 
-1. **Remote accessibility** - ang edge compute ay gumagana kahit na may limitadong connectivity o walang connectivity, o kung ang connectivity ay masyadong mahal upang gamitin nang tuloy-tuloy. Halimbawa, sa mga lugar ng humanitarian disaster kung saan limitado ang imprastraktura, o sa mga umuunlad na bansa.
+1. **Malayuang paggamit** - gumagana ang edge computing kapag limitado o walang koneksyon, o kapag napakamahal para gamitin nang tuluy-tuloy ang koneksyon. Halimbawa, kapag nagtatrabaho sa mga lugar na sinalanta ng sakuna at limitado ang imprastraktura, o sa mga umuunlad na bansa.
 
-1. **Mas mababang gastos** - ang paggawa ng data collection, storage, analysis, at pag-trigger ng actions sa edge device ay binabawasan ang paggamit ng cloud services na maaaring magpababa ng kabuuang gastos ng iyong IoT application. Kamakailan lamang, tumaas ang mga device na idinisenyo para sa edge computing, tulad ng AI accelerator boards gaya ng [Jetson Nano mula sa NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), na maaaring magpatakbo ng AI workloads gamit ang GPU-based hardware sa mga device na mas mababa sa US$100 ang halaga.
+1. **Mas mababang gastos** - kapag isinasagawa ang pangongolekta, pag-iimbak at pagsusuri ng data, at pagpapasimula ng mga pagkilos sa edge device, nababawasan ang paggamit ng mga cloud service at maaaring bumaba ang kabuuang gastos ng iyong IoT application. Kamakailan ay dumami ang mga device na idinisenyo para sa edge computing, gaya ng mga AI accelerator board tulad ng [Jetson Nano mula sa NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), na kayang magpatakbo ng mga AI workload gamit ang hardware na nakabatay sa GPU sa mga device na nagkakahalaga nang mas mababa sa US$100.
 
-1. **Privacy at seguridad** - sa edge compute, ang data ay nananatili sa iyong network at hindi ina-upload sa cloud. Mas pinipili ito para sa sensitibo at personal na impormasyon, lalo na dahil ang data ay hindi kailangang iimbak pagkatapos ma-analisa, na lubos na binabawasan ang panganib ng data leaks. Halimbawa nito ay ang medical data at security camera footage.
+1. **Privacy at seguridad** - sa edge computing, nananatili sa iyong network ang data at hindi ito ina-upload sa cloud. Madalas itong piliin para sa sensitibo at personal na makikilalang impormasyon, lalo na dahil hindi kailangang iimbak ang data pagkatapos itong suriin, kaya malaki ang nababawas sa panganib ng pagtagas ng data. Kabilang sa mga halimbawa ang medikal na data at kuha ng security camera.
 
-1. **Pag-handle ng insecure devices** - kung mayroon kang mga device na may kilalang security flaws na ayaw mong direktang ikonekta sa iyong network o sa internet, maaari mo itong ikonekta sa isang hiwalay na network patungo sa isang gateway IoT Edge device. Ang edge device na ito ay maaari ring magkaroon ng koneksyon sa iyong mas malawak na network o sa internet, at pamahalaan ang daloy ng data pabalik at pasulong.
+1. **Pangangasiwa sa mga hindi ligtas na device** - kung mayroon kang mga device na may kilalang kahinaan sa seguridad at ayaw mong direktang ikonekta ang mga ito sa iyong network o sa internet, maaari mong ikonekta ang mga ito sa hiwalay na network kasama ng IoT Edge gateway device. Maaari ding ikonekta ang edge device na ito sa mas malawak mong network o sa internet, at pamahalaan ang daloy ng data papunta at pabalik.
 
-1. **Suporta para sa mga hindi compatible na device** - kung mayroon kang mga device na hindi maaaring kumonekta sa IoT Hub, halimbawa mga device na maaari lamang kumonekta gamit ang HTTP connections o mga device na may Bluetooth lamang, maaari mong gamitin ang isang IoT edge device bilang isang gateway device, na nagpapasa ng mga mensahe patungo sa IoT Hub.
+1. **Suporta para sa mga hindi tugmang device** - kung mayroon kang mga device na hindi makakonekta sa IoT Hub, halimbawa, mga device na HTTP connection lang ang magagamit o mga device na Bluetooth lang ang koneksyon, maaari kang gumamit ng IoT edge device bilang gateway device na nagpapasa ng mga mensahe sa IoT Hub.
 
-✅ Mag-research: Ano pang ibang benepisyo ang maaaring mayroon sa edge computing?
+✅ Magsaliksik: Ano pa ang maaaring maging pakinabang ng edge computing?
 
-### Mga Limitasyon
+### Mga disbentaha
 
-May mga limitasyon ang edge computing, kung saan maaaring mas mainam ang cloud:
+May mga disbentaha ang edge computing, kaya maaaring mas mainam ang cloud:
 
-1. **Saklaw at flexibility** - ang cloud computing ay maaaring mag-adjust sa network at data needs sa real-time sa pamamagitan ng pagdaragdag o pagbawas ng mga server at iba pang resources. Ang pagdaragdag ng mas maraming edge computers ay nangangailangan ng manual na pagdaragdag ng mga device.
+1. **Pagpapalawak at kakayahang umangkop** - kayang iakma ng cloud computing ang mga pangangailangan sa network at data nang real-time sa pamamagitan ng pagdaragdag o pagbabawas ng mga server at iba pang resource. Para magdagdag ng mas maraming edge computer, kailangang magdagdag ng mga device nang mano-mano.
 
-1. **Reliability at resiliency** - ang cloud computing ay nagbibigay ng maraming server na madalas nasa iba't ibang lokasyon para sa redundancy at disaster recovery. Ang pagkakaroon ng parehong antas ng redundancy sa edge ay nangangailangan ng malaking investment at maraming configuration work.
+1. **Pagiging maaasahan at katatagan** - nagbibigay ang cloud computing ng maraming server, na kadalasang nasa iba't ibang lokasyon, para sa redundancy at pagbangon mula sa sakuna. Para magkaroon ng kapantay na redundancy sa edge, kailangan ng malaking puhunan at maraming gawaing pangkonpigurasyon.
 
-1. **Maintenance** - ang mga cloud service provider ay nagbibigay ng system maintenance at updates.
+1. **Pagpapanatili** - ang mga cloud service provider ang nagsasagawa ng pagpapanatili at pag-update ng system.
 
-✅ Mag-research: Ano pang ibang limitasyon ang maaaring mayroon sa edge computing?
+✅ Magsaliksik: Ano pa ang maaaring maging disbentaha ng edge computing?
 
-Ang mga limitasyon ay karaniwang kabaligtaran ng mga benepisyo ng paggamit ng cloud - kailangan mong bumuo at pamahalaan ang mga device na ito nang mag-isa, sa halip na umasa sa expertise at saklaw ng cloud providers.
+Kabaligtaran talaga ng mga pakinabang ng paggamit ng cloud ang mga disbentaha nito—kailangan mong ikaw mismo ang gumawa at mamahala sa mga device na ito sa halip na umasa sa kadalubhasaan at lawak ng mga cloud provider.
 
-Ang ilan sa mga panganib ay nababawasan dahil sa mismong kalikasan ng edge computing. Halimbawa, kung mayroon kang edge device na tumatakbo sa isang pabrika na nangongolekta ng data mula sa mga makina, hindi mo kailangang mag-isip tungkol sa ilang disaster recovery scenarios. Kung mawalan ng kuryente ang pabrika, hindi mo na kailangan ng backup edge device dahil ang mga makina na gumagawa ng data na pinoproseso ng edge device ay mawawalan din ng kuryente.
+Nababawasan ang ilan sa mga panganib dahil sa mismong katangian ng edge computing. Halimbawa, kung may edge device kang nangangalap ng data mula sa mga makina sa isang pabrika, hindi mo kailangang alalahanin ang ilang sitwasyon ng pagbangon mula sa sakuna. Kung mawalan ng kuryente ang pabrika, hindi mo kailangan ng backup na edge device dahil mawawalan din ng kuryente ang mga makinang lumilikha ng data na pinoproseso ng edge device.
 
-Para sa mga IoT system, madalas mong gugustuhin ang kumbinasyon ng cloud at edge computing, gamit ang bawat serbisyo batay sa pangangailangan ng sistema, ng mga customer nito, at ng mga tagapamahala nito.
+Para sa mga IoT system, kadalasan ay gugustuhin mong pagsamahin ang cloud at edge computing, at gamitin ang bawat serbisyo ayon sa mga pangangailangan ng system, mga customer nito, at mga namamahala rito.
 
 ## Azure IoT Edge
 
-![Ang Azure IoT Edge logo](../../../../../translated_images/tl/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Logo ng Azure IoT Edge](../../../../../translated_images/tl/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Ang Azure IoT Edge ay isang serbisyo na makakatulong sa iyo na ilipat ang workloads mula sa cloud patungo sa edge. Maaari kang mag-set up ng isang device bilang edge device, at mula sa cloud maaari kang mag-deploy ng code sa edge device na iyon. Pinapayagan ka nitong pagsamahin ang mga kakayahan ng cloud at edge.
+Serbisyo ang Azure IoT Edge na makatutulong sa iyong ilipat ang mga workload mula sa cloud papunta sa edge. Magse-set up ka ng device bilang edge device, at mula sa cloud ay makakapag-deploy ka ng code papunta rito. Nagbibigay-daan ito sa iyong pagsamahin ang mga kakayahan ng cloud at edge.
 
-> 🎓 *Workloads* ay isang termino para sa anumang serbisyo na gumagawa ng isang uri ng trabaho, tulad ng AI models, applications, o serverless functions.
+> 🎓 *Ang mga workload* ay tumutukoy sa anumang serbisyong gumagawa ng isang uri ng gawain, gaya ng mga AI model, application, o serverless function.
 
-Halimbawa, maaari kang mag-train ng isang image classifier sa cloud, pagkatapos mula sa cloud i-deploy ito sa isang edge device. Ang iyong IoT device ay magpapadala ng mga imahe sa edge device para sa classification, sa halip na ipadala ang mga imahe sa internet. Kung kailangan mong mag-deploy ng bagong bersyon ng modelo, maaari mo itong i-train sa cloud at gamitin ang IoT Edge upang i-update ang modelo sa edge device sa iyong bagong bersyon.
+Halimbawa, maaari kang magsanay ng image classifier sa cloud, at pagkatapos ay i-deploy ito mula sa cloud papunta sa edge device. Magpapadala ang iyong IoT device ng mga larawan sa edge device para uriin ang mga ito, sa halip na ipadala ang mga larawan sa internet. Kung kailangan mong mag-deploy ng bagong bersyon ng model, maaari mo itong sanayin sa cloud at gamitin ang IoT Edge para i-update ang model sa edge device gamit ang bagong bersyon.
 
-> 🎓 Ang software na na-deploy sa IoT Edge ay kilala bilang *modules*. Sa default, ang IoT Edge ay nagpapatakbo ng mga modules na nakikipag-ugnayan sa IoT Hub, tulad ng `edgeAgent` at `edgeHub` modules. Kapag nag-deploy ka ng isang image classifier, ito ay na-deploy bilang karagdagang module.
+> 🎓 Ang software na dine-deploy sa IoT Edge ay tinatawag na *mga module*. Bilang default, nagpapatakbo ang IoT Edge ng mga module na nakikipag-ugnayan sa IoT Hub, gaya ng `edgeAgent` at `edgeHub` mga module. Kapag nag-deploy ka ng image classifier, idinedeploy ito bilang karagdagang module.
 
-Ang IoT Edge ay naka-built-in sa IoT Hub, kaya maaari mong pamahalaan ang mga edge device gamit ang parehong serbisyo na ginagamit mo upang pamahalaan ang mga IoT device, na may parehong antas ng seguridad.
+Bahagi na ng IoT Hub ang IoT Edge, kaya maaari mong pamahalaan ang mga edge device gamit ang parehong serbisyong ginagamit mo sa pamamahala ng mga IoT device, at may kaparehong antas ng seguridad.
 
-Ang IoT Edge ay nagpapatakbo ng code mula sa *containers* - mga self-contained applications na tumatakbo nang hiwalay mula sa iba pang mga application sa iyong computer. Kapag nagpapatakbo ka ng container, ito ay parang isang hiwalay na computer na tumatakbo sa loob ng iyong computer, na may sariling software, serbisyo, at mga application. Kadalasan, ang mga container ay hindi maaaring ma-access ang anumang bagay sa iyong computer maliban kung pipiliin mong ibahagi ang mga bagay tulad ng isang folder sa container. Ang container ay naglalabas ng mga serbisyo sa pamamagitan ng isang open port na maaari mong i-connect o i-expose sa iyong network.
+Nagpapatakbo ang IoT Edge ng code mula sa mga *container* - mga nakapag-iisang application na tumatakbo nang hiwalay sa iba pang application sa iyong computer. Kapag nagpatakbo ka ng container, kumikilos ito na parang hiwalay na computer sa loob ng iyong computer, na may sarili nitong software, serbisyo at application. Kadalasan, hindi maa-access ng mga container ang anumang nasa computer mo maliban kung pipiliin mong magbahagi ng mga bagay gaya ng folder sa container. Pagkatapos ay inilalantad ng container ang mga serbisyo sa pamamagitan ng bukas na port na maaari mong konektahan o ilantad sa iyong network.
 
-![Isang web request na na-redirect sa isang container](../../../../../translated_images/tl/container-web-browser.4ee81dd4f0d8838c.webp)
+![Kahilingan sa web na nire-redirect sa isang container](../../../../../translated_images/tl/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Halimbawa, maaari kang magkaroon ng isang container na may web site na tumatakbo sa port 80, ang default na HTTP port, at maaari mo itong i-expose mula sa iyong computer din sa port 80.
+Halimbawa, maaari kang magkaroon ng container na nagpapatakbo ng website sa port 80, ang default na HTTP port, at pagkatapos ay maaari mo rin itong ilantad mula sa iyong computer sa port 80.
 
-✅ Mag-research: Magbasa tungkol sa containers at mga serbisyo tulad ng Docker o Moby.
+✅ Magsaliksik: Magbasa tungkol sa mga container at serbisyo gaya ng Docker o Moby.
 
-Maaari mong gamitin ang Custom Vision upang i-download ang mga image classifiers at i-deploy ang mga ito bilang containers, alinman sa direktang pagpapatakbo sa isang device o pag-deploy sa pamamagitan ng IoT Edge. Kapag tumatakbo na ang mga ito sa isang container, maaari silang ma-access gamit ang parehong REST API tulad ng cloud version, ngunit ang endpoint ay tumutukoy sa Edge device na nagpapatakbo ng container.
+Magagamit mo ang Custom Vision para mag-download ng mga image classifier at i-deploy ang mga ito bilang mga container, na maaaring direktang patakbuhin sa isang device o i-deploy sa pamamagitan ng IoT Edge. Kapag tumatakbo na ang mga ito sa isang container, maa-access ang mga ito gamit ang parehong REST API gaya ng bersyon sa cloud, ngunit nakaturo ang endpoint sa Edge device na nagpapatakbo ng container.
 
 ## Magrehistro ng IoT Edge device
 
-Upang magamit ang isang IoT Edge device, kailangan itong mairehistro sa IoT Hub.
+Para gumamit ng IoT Edge device, kailangan itong irehistro sa IoT Hub.
 
 ### Gawain - magrehistro ng IoT Edge device
 
-1. Gumawa ng IoT Hub sa `fruit-quality-detector` resource group. Bigyan ito ng natatanging pangalan na may kaugnayan sa `fruit-quality-detector`.
+1. Gumawa ng IoT Hub sa `fruit-quality-detector` resource group. Bigyan ito ng natatanging pangalan batay sa `fruit-quality-detector`.
 
-1. Magrehistro ng IoT Edge device na tinatawag na `fruit-quality-detector-edge` sa iyong IoT Hub. Ang command upang gawin ito ay katulad ng ginamit upang magrehistro ng non-edge device, maliban na kailangan mong ipasa ang `--edge-enabled` flag.
+1. Magrehistro ng IoT Edge device na tinatawag na `fruit-quality-detector-edge` sa iyong IoT Hub. Katulad ng ginagamit sa pagpaparehistro ng device na hindi edge ang command para gawin ito, maliban sa kailangan mong ipasa ang `--edge-enabled` flag.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ Upang magamit ang isang IoT Edge device, kailangan itong mairehistro sa IoT Hub.
 
     Palitan ang `<hub_name>` ng pangalan ng iyong IoT Hub.
 
-1. Kunin ang connection string para sa iyong device gamit ang sumusunod na command:
+1. Kunin ang connection string ng iyong device gamit ang sumusunod na command:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,83 +135,84 @@ Upang magamit ang isang IoT Edge device, kailangan itong mairehistro sa IoT Hub.
 
     Palitan ang `<hub_name>` ng pangalan ng iyong IoT Hub.
 
-    Kopyahin ang connection string na ipinapakita sa output.
+    Take a copy of the connection string that is shown in the output.
 
-## I-set up ang IoT Edge device
+## Mag-set up ng IoT Edge device
 
-Kapag nagawa mo na ang edge device registration sa iyong IoT Hub, maaari mo nang i-set up ang edge device.
+Pagkatapos mong gumawa ng pagpaparehistro ng edge device sa iyong IoT Hub, maaari mo nang i-set up ang edge device.
 
-### Gawain - I-install at simulan ang IoT Edge Runtime
+### Gawain - I-install at patakbuhin ang IoT Edge Runtime
 
-**Ang IoT Edge runtime ay tumatakbo lamang sa Linux containers.** Maaari itong patakbuhin sa Linux, o sa Windows gamit ang Linux Virtual Machines.
+**Mga Linux container lang ang pinapatakbo ng IoT Edge runtime.** Maaari itong patakbuhin sa Linux o sa Windows gamit ang mga Linux Virtual Machine.
 
-* Kung gumagamit ka ng Raspberry Pi bilang iyong IoT device, ito ay tumatakbo sa isang suportadong bersyon ng Linux at maaaring mag-host ng IoT Edge runtime. Sundin ang [install Azure IoT Edge for Linux guide sa Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) upang i-install ang IoT Edge at i-set ang connection string.
+* Kung Raspberry Pi ang ginagamit mo bilang IoT device, nagpapatakbo ito ng sinusuportahang bersyon ng Linux at maaari nitong patakbuhin ang IoT Edge runtime. Sundin ang gabay na [mag-install ng Azure IoT Edge para sa Linux sa Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) para i-install ang IoT Edge at itakda ang connection string.
 
-    > 💁 Tandaan, ang Raspberry Pi OS ay isang variant ng Debian Linux.
+    > 💁 Tandaan, baryante ng Debian Linux ang Raspberry Pi OS.
 
-* Kung hindi ka gumagamit ng Raspberry Pi, ngunit may Linux computer, maaari mong patakbuhin ang IoT Edge runtime. Sundin ang [install Azure IoT Edge for Linux guide sa Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) upang i-install ang IoT Edge at i-set ang connection string.
+* Kung hindi Raspberry Pi ang ginagamit mo pero mayroon kang Linux computer, maaari mong patakbuhin ang IoT Edge runtime. Sundin ang gabay na [mag-install ng Azure IoT Edge para sa Linux sa Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) para i-install ang IoT Edge at itakda ang connection string.
 
-* Kung gumagamit ka ng Windows, maaari mong i-install ang IoT Edge runtime sa isang Linux Virtual Machine sa pamamagitan ng pagsunod sa [install and start the IoT Edge runtime section ng deploy your first IoT Edge module to a Windows device quickstart sa Microsoft docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Maaari kang huminto kapag naabot mo na ang *Deploy a module* section.
+* Kung Windows ang ginagamit mo, maaari mong i-install ang IoT Edge runtime sa isang Linux Virtual Machine sa pamamagitan ng pagsunod sa seksyong [i-install at patakbuhin ang IoT Edge runtime ng gabay na quickstart na i-deploy ang iyong unang IoT Edge module sa Windows device sa Microsoft docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Maaari kang huminto kapag narating mo na ang seksyong *Mag-deploy ng module* .
 
-* Kung gumagamit ka ng macOS, maaari kang lumikha ng virtual machine (VM) sa cloud upang magamit bilang iyong IoT Edge device. Ang mga ito ay mga computer na maaari mong likhain sa cloud at ma-access sa internet. Maaari kang lumikha ng Linux VM na may naka-install na IoT Edge. Sundin ang [create a virtual machine running IoT Edge guide](vm-iotedge.md) para sa mga tagubilin kung paano ito gawin.
+* Kung macOS ang ginagamit mo, maaari kang gumawa ng virtual machine (VM) sa cloud na gagamitin bilang IoT Edge device mo. Mga computer ang mga ito na maaari mong gawin sa cloud at i-access sa internet. Maaari kang gumawa ng Linux VM na may naka-install na IoT Edge. Sundin ang gabay na [gumawa ng virtual machine na nagpapatakbo ng IoT Edge](vm-iotedge.md) para sa mga tagubilin kung paano ito gawin.
 
-## I-export ang iyong modelo
+## I-export ang iyong model
 
-Upang patakbuhin ang classifier sa edge, kailangan itong i-export mula sa Custom Vision. Ang Custom Vision ay maaaring lumikha ng dalawang uri ng mga modelo - standard models at compact models. Ang compact models ay gumagamit ng iba't ibang teknolohiya upang mabawasan ang laki ng modelo, ginagawa itong sapat na maliit upang ma-download at ma-deploy sa mga IoT device.
+Para patakbuhin ang classifier sa edge, kailangan itong i-export mula sa Custom Vision. Kayang bumuo ng Custom Vision ng dalawang uri ng model—mga standard model at mga compact model. Gumagamit ang mga compact model ng iba't ibang pamamaraan para paliitin ang laki ng model, nang sa gayon ay sapat itong liit para ma-download at ma-deploy sa mga IoT device.
 
-Kapag nilikha mo ang image classifier, ginamit mo ang *Food* domain, isang bersyon ng modelo na na-optimize para sa training sa mga food images. Sa Custom Vision, maaari mong baguhin ang domain ng iyong proyekto, gamit ang iyong training data upang mag-train ng bagong modelo gamit ang bagong domain. Lahat ng domain na sinusuportahan ng Custom Vision ay available bilang standard at compact.
+Noong ginawa mo ang image classifier, ginamit mo ang *Food* domain, isang bersyon ng model na na-optimize para sanayin gamit ang mga larawan ng pagkain. Sa Custom Vision, maaari mong baguhin ang domain ng iyong proyekto at gamitin ang iyong training data para magsanay ng bagong model gamit ang bagong domain. Available ang lahat ng domain na sinusuportahan ng Custom Vision bilang standard at compact.
 
-### Gawain - i-train ang iyong modelo gamit ang Food (compact) domain
-1. Buksan ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai) at mag-sign in kung hindi pa ito bukas. Pagkatapos, buksan ang iyong proyekto na `fruit-quality-detector`.
+### Gawain - sanayin ang iyong model gamit ang Food (compact) domain
 
-1. Piliin ang **Settings** button (ang ⚙ icon).
+1. Buksan ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai) at mag-sign in kung hindi mo pa ito nabubuksan. Pagkatapos, buksan ang iyong `fruit-quality-detector` proyekto.
 
-1. Sa listahan ng *Domains*, piliin ang *Food (compact)*.
+1. Piliin ang **Settings** button (icon na ⚙)
 
-1. Sa ilalim ng *Export Capabilities*, tiyaking napili ang *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+1. Sa listahan ng *Domains* piliin ang *Food (compact)*
 
-1. Sa ibaba ng Settings page, piliin ang **Save Changes**.
+1. Sa ilalim ng *Mga Kakayahan sa Pag-export*, tiyaking *Mga pangunahing platform (Tensorflow, CoreML, ONNX, ...)* ang napili.
 
-1. I-retrain ang model gamit ang **Train** button, at piliin ang *Quick training*.
+1. Sa ibaba ng pahina ng Mga Setting, piliin ang **I-save ang mga Pagbabago**.
 
-### Gawain - i-export ang iyong model
+1. Sanayin muli ang modelo gamit ang button na **Sanayin** at piliin ang *Mabilisang pagsasanay*.
 
-Kapag na-train na ang model, kailangan itong i-export bilang isang container.
+### Gawain - i-export ang iyong modelo
 
-1. Piliin ang **Performance** tab, at hanapin ang pinakabagong iteration na na-train gamit ang compact domain.
+Kapag nasanay na ang modelo, kailangan itong i-export bilang container.
 
-1. Piliin ang **Export** button sa itaas.
+1. Piliin ang tab na **Pagganap** at hanapin ang pinakabagong pag-ulit ng modelo mo na sinanay gamit ang compact na domain.
 
-1. Piliin ang **DockerFile**, pagkatapos pumili ng bersyon na tugma sa iyong edge device:
+1. Piliin ang button na **I-export** sa itaas.
 
-    * Kung gumagamit ka ng IoT Edge sa isang Linux computer, Windows computer, o Virtual Machine, piliin ang bersyong *Linux*.
-    * Kung gumagamit ka ng IoT Edge sa isang Raspberry Pi, piliin ang bersyong *ARM (Raspberry Pi 3)*.
+1. Piliin ang **DockerFile**, pagkatapos ay pumili ng bersiyong tugma sa iyong edge device:
 
-> 🎓 Ang Docker ay isa sa mga pinakasikat na tool para sa pamamahala ng containers, at ang DockerFile ay isang set ng mga instruksyon kung paano i-set up ang container.
+    * Kung pinapatakbo mo ang IoT Edge sa Linux na computer, Windows na computer, o Virtual Machine, piliin ang bersiyong *Linux* .
+    * Kung pinapatakbo mo ang IoT Edge sa Raspberry Pi, piliin ang bersiyong *ARM (Raspberry Pi 3)* .
 
-1. Piliin ang **Export** para hayaan ang Custom Vision na gumawa ng mga kaukulang file, pagkatapos ay piliin ang **Download** para i-download ang mga ito bilang zip file.
+    > 🎓 Isa ang Docker sa mga pinakasikat na tool para sa pamamahala ng mga container, at ang DockerFile ay isang hanay ng mga tagubilin kung paano i-set up ang container.
 
-1. I-save ang mga file sa iyong computer, pagkatapos i-unzip ang folder.
+1. Piliin ang **I-export** para magawa ng Custom Vision ang mga kinakailangang file, pagkatapos ay piliin ang **I-download** para i-download ang mga ito bilang ZIP file.
+
+1. I-save ang mga file sa iyong computer, pagkatapos ay i-unzip ang folder.
 
 ## Ihanda ang iyong container para sa deployment
 
-![Ang mga containers ay binubuo, pagkatapos ay ipinapadala sa isang container registry, at pagkatapos ay dine-deploy mula sa container registry papunta sa edge device gamit ang IoT Edge](../../../../../translated_images/tl/container-edge-flow.c246050dd60ceefd.webp)
+![Binubuo ang mga container at ipinapadala sa container registry, pagkatapos ay dine-deploy mula sa container registry papunta sa edge device gamit ang IoT Edge](../../../../../translated_images/tl/container-edge-flow.c246050dd60ceefd.webp)
 
-Kapag na-download mo na ang iyong model, kailangan itong gawing container, pagkatapos ay i-push sa isang container registry - isang online na lokasyon kung saan maaari kang mag-imbak ng containers. Ang IoT Edge ay maaaring mag-download ng container mula sa registry at i-push ito sa iyong device.
+Pagkatapos mong i-download ang modelo mo, kailangan itong buuin bilang container at ipadala sa container registry — isang online na lokasyon kung saan maiimbak ang mga container. Pagkatapos, mada-download ng IoT Edge ang container mula sa registry at maipapadala ito sa iyong device.
 
-![Logo ng Azure Container Registry](../../../../../translated_images/tl/azure-container-registry-logo.09494206991d4b29.webp)
+![Ang logo ng Azure Container Registry](../../../../../translated_images/tl/azure-container-registry-logo.09494206991d4b29.webp)
 
-Ang container registry na gagamitin mo para sa araling ito ay Azure Container Registry. Hindi ito libreng serbisyo, kaya para makatipid, tiyaking [linisin ang iyong proyekto](../../../clean-up.md) kapag natapos ka na.
+Ang container registry na gagamitin mo sa araling ito ay Azure Container Registry. Hindi ito libreng serbisyo, kaya para makatipid, tiyaking [linisin ang iyong proyekto](../../../clean-up.md) kapag tapos ka na.
 
-> 💁 Makikita mo ang mga gastos sa paggamit ng Azure Container Registry sa [Azure Container Registry pricing page](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Makikita mo ang mga gastos sa paggamit ng Azure Container Registry sa [pahina ng pagpepresyo ng Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
 ### Gawain - i-install ang Docker
 
-Para mabuo at ma-deploy ang classifier, maaaring kailanganin mong i-install ang [Docker](https://www.docker.com/).
+Para buuin at i-deploy ang classifier, maaaring kailanganin mong i-install ang [Docker](https://www.docker.com/).
 
-Kailangan mo lang gawin ito kung plano mong buuin ang container mula sa ibang device kaysa sa device kung saan mo in-install ang IoT Edge - bilang bahagi ng pag-install ng IoT Edge, ang Docker ay naka-install na para sa iyo.
+Kailangan mo lang itong gawin kung balak mong buuin ang iyong container mula sa ibang device kaysa sa pinag-installan mo ng IoT Edge — kapag nag-install ka ng IoT Edge, mai-install na rin ang Docker.
 
-1. Kung binubuo mo ang docker container sa ibang device mula sa iyong IoT Edge device, sundin ang mga instruksyon sa pag-install ng Docker sa [Docker install page](https://www.docker.com/products/docker-desktop) para i-install ang Docker Desktop o ang Docker engine. Tiyaking tumatakbo ito pagkatapos ng pag-install.
+1. Kung bubuuin mo ang Docker container sa ibang device bukod sa IoT Edge device mo, sundin ang mga tagubilin sa pag-install ng Docker sa [pahina ng pag-install ng Docker](https://www.docker.com/products/docker-desktop) para i-install ang Docker Desktop o ang Docker engine. Tiyaking gumagana ito pagkatapos ng pag-install.
 
 ### Gawain - gumawa ng container registry resource
 
@@ -223,26 +224,26 @@ Kailangan mo lang gawin ito kung plano mong buuin ang container mula sa ibang de
                   --name <Container registry name>
     ```
 
-    Palitan ang `<Container registry name>` ng isang natatanging pangalan para sa iyong container registry, gamit ang mga letra at numero lamang. Basehan ito sa `fruitqualitydetector`. Ang pangalan na ito ay magiging bahagi ng URL para ma-access ang container registry, kaya kailangang globally unique.
+    Palitan ang `<Container registry name>` ng natatanging pangalan para sa iyong container registry, na mga letra at numero lang ang gagamitin. Ibatay ang pangalan sa `fruitqualitydetector`. Magiging bahagi ng URL para ma-access ang container registry ang pangalang ito, kaya dapat natatangi ito sa buong mundo.
 
-1. Mag-log in sa Azure Container Registry gamit ang sumusunod na command:
+1. Mag-sign in sa Azure Container Registry gamit ang sumusunod na command:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Palitan ang `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry.
+    Palitan ang `<Container registry name>` ng pangalang ginamit mo para sa iyong container registry.
 
-1. I-set ang container registry sa admin mode para makabuo ng password gamit ang sumusunod na command:
+1. Itakda ang container registry sa admin mode para makagawa ka ng password gamit ang sumusunod na command:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Palitan ang `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry.
+    Palitan ang `<Container registry name>` ng pangalang ginamit mo para sa iyong container registry.
 
-1. Bumuo ng mga password para sa iyong container registry gamit ang sumusunod na command:
+1. Gumawa ng mga password para sa iyong container registry gamit ang sumusunod na command:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Kailangan mo lang gawin ito kung plano mong buuin ang container mula sa ibang de
                              --name <Container registry name>
     ```
 
-    Palitan ang `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry.
+    Palitan ang `<Container registry name>` ng pangalang ginamit mo para sa iyong container registry.
 
-    Kopyahin ang halaga ng `PASSWORD`, dahil kakailanganin mo ito mamaya.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
 ### Gawain - buuin ang iyong container
 
-Ang na-download mo mula sa Custom Vision ay isang DockerFile na naglalaman ng mga instruksyon kung paano dapat buuin ang container, kasama ang application code na tatakbo sa loob ng container para i-host ang iyong custom vision model, kasama ang isang REST API para tawagin ito. Maaari mong gamitin ang Docker para bumuo ng isang tagged container mula sa DockerFile, pagkatapos ay i-push ito sa iyong container registry.
+Ang na-download mo mula sa Custom Vision ay isang DockerFile na naglalaman ng mga tagubilin kung paano buuin ang container, kasama ang application code na tatakbo sa loob ng container para patakbuhin ang iyong custom vision model at ang REST API para matawag ito. Maaari mong gamitin ang Docker para bumuo ng container na may tag mula sa DockerFile, pagkatapos ay ipadala ito sa iyong container registry.
 
-> 🎓 Ang mga containers ay binibigyan ng tag na tumutukoy sa pangalan at bersyon para sa kanila. Kapag kailangan mong i-update ang isang container, maaari mo itong buuin gamit ang parehong tag ngunit mas bagong bersyon.
+> 🎓 Binibigyan ng tag ang mga container na tumutukoy sa pangalan at bersiyon ng mga ito. Kapag kailangan mong i-update ang isang container, maaari mo itong buuin gamit ang parehong tag pero mas bagong bersiyon.
 
-1. Buksan ang iyong terminal o command prompt at mag-navigate sa unzipped model na na-download mo mula sa Custom Vision.
+1. Buksan ang iyong terminal o command prompt at pumunta sa na-unzip na modelo na na-download mo mula sa Custom Vision.
 
-1. Patakbuhin ang sumusunod na command para buuin at i-tag ang image:
+1. Patakbuhin ang sumusunod na command para buuin at lagyan ng tag ang image:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Palitan ang `<platform>` ng platform kung saan tatakbo ang container na ito. Kung gumagamit ka ng IoT Edge sa isang Raspberry Pi, itakda ito sa `linux/armhf`, kung hindi, itakda ito sa `linux/amd64`.
+    Palitan ang `<platform>` ng platform kung saan tatakbo ang container na ito. Kung pinapatakbo mo ang IoT Edge sa Raspberry Pi, itakda ito sa `linux/armhf`, kung hindi naman, itakda ito sa `linux/amd64`.
 
-    > 💁 Kung pinapatakbo mo ang command na ito mula sa device kung saan mo pinapatakbo ang IoT Edge, tulad ng Raspberry Pi, maaari mong alisin ang `--platform <platform>` na bahagi dahil default ito sa kasalukuyang platform.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Palitan ang `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Kung gumagamit ka ng Linux o Raspberry Pi OS, maaaring kailanganin mong gamitin ang `sudo` para patakbuhin ang command na ito.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Ang Docker ay bubuo ng image, na-configure ang lahat ng kinakailangang software. Ang image ay tatag bilang `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Ang na-download mo mula sa Custom Vision ay isang DockerFile na naglalaman ng mg
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Gawain - i-push ang iyong container sa iyong container registry
+### Gawain - ipadala ang iyong container sa container registry
 
-1. Gamitin ang sumusunod na command para i-push ang iyong container sa iyong container registry:
+1. Gamitin ang sumusunod na command para ipadala ang iyong container sa container registry:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Palitan ang `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry.
+    Palitan ang `<Container registry name>` ng pangalang ginamit mo para sa iyong container registry.
 
-    > 💁 Kung gumagamit ka ng Linux, maaaring kailanganin mong gamitin ang `sudo` para patakbuhin ang command na ito.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Ang container ay ipapadala sa container registry.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Ang na-download mo mula sa Custom Vision ay isang DockerFile na naglalaman ng mg
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Para i-verify ang push, maaari mong i-lista ang mga containers sa iyong registry gamit ang sumusunod na command:
+1. Para tiyaking naipadala ito, maaari mong ilista ang mga container sa registry mo gamit ang sumusunod na command:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Palitan ang `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry.
+    Palitan ang `<Container registry name>` ng pangalang ginamit mo para sa iyong container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,15 +361,15 @@ Ang na-download mo mula sa Custom Vision ay isang DockerFile na naglalaman ng mg
     classifier
     ```
 
-    Makikita mo ang iyong classifier na nakalista sa output.
+    Makikita sa output ang iyong classifier.
 
 ## I-deploy ang iyong container
 
-Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-deploy, kailangan mong gumawa ng deployment manifest - isang JSON document na naglilista ng mga modules na ide-deploy sa edge device.
+Maaari nang i-deploy ang container mo sa IoT Edge device mo. Para mag-deploy, kailangan mong tumukoy ng deployment manifest — isang JSON na dokumentong naglilista ng mga module na ide-deploy sa edge device.
 
 ### Gawain - gumawa ng deployment manifest
 
-1. Gumawa ng bagong file na tinatawag na `deployment.json` sa isang lugar sa iyong computer.
+1. Gumawa ng bagong file na pinangalanang `deployment.json` sa isang lugar sa iyong computer.
 
 1. Idagdag ang sumusunod sa file na ito:
 
@@ -441,13 +442,13 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
     }
     ```
 
-    > 💁 Makikita mo ang file na ito sa [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) folder.
+    > 💁 Makikita mo ang file na ito sa folder na [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Palitan ang tatlong instance ng `<Container registry name>` ng pangalan na ginamit mo para sa iyong container registry. Isa ay nasa `ImageClassifier` module section, ang dalawa pa ay nasa `registryCredentials` section.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Palitan ang `<Container registry password>` sa `registryCredentials` section ng iyong container registry password.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Mula sa folder na naglalaman ng iyong deployment manifest, patakbuhin ang sumusunod na command:
+1. Mula sa folder na naglalaman ng deployment manifest mo, patakbuhin ang sumusunod na command:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -457,15 +458,15 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
 
     Palitan ang `<hub_name>` ng pangalan ng iyong IoT Hub.
 
-    Ang image classifier module ay ide-deploy sa iyong edge device.
+    The image classifier module will be deployed to your edge device.
 
-### Gawain - i-verify na tumatakbo ang classifier
+### Gawain - tiyaking tumatakbo ang classifier
 
-1. Kumonekta sa IoT edge device:
+1. Kumonekta sa IoT Edge device:
 
-    * Kung gumagamit ka ng Raspberry Pi para patakbuhin ang IoT Edge, kumonekta gamit ang ssh mula sa iyong terminal, o sa pamamagitan ng remote SSH session sa VS Code.
-    * Kung pinapatakbo mo ang IoT Edge sa isang Linux container sa Windows, sundin ang mga hakbang sa [verify successful configuration guide](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) para kumonekta sa IoT Edge device.
-    * Kung pinapatakbo mo ang IoT Edge sa isang virtual machine, maaari kang mag-SSH sa machine gamit ang `adminUsername` at `password` na itinakda mo noong ginawa ang VM, at gamit ang IP address o DNS name:
+    * Kung Raspberry Pi ang ginagamit mo para patakbuhin ang IoT Edge, kumonekta gamit ang SSH mula sa iyong terminal o sa pamamagitan ng remote na SSH session sa VS Code
+    * Kung pinapatakbo mo ang IoT Edge sa Linux container sa Windows, sundin ang mga hakbang sa [gabay para tiyaking matagumpay ang configuration](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) upang kumonekta sa IoT Edge device.
+    * Kung pinapatakbo mo ang IoT Edge sa virtual machine, maaari kang mag-SSH sa machine gamit ang `adminUsername` at `password` na itinakda mo noong ginawa ang VM, at gamitin ang IP address o pangalan ng DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,9 +478,9 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Ipasok ang iyong password kapag na-prompt.
+        Ilagay ang iyong password kapag hiniling
 
-1. Kapag nakakonekta na, patakbuhin ang sumusunod na command para makuha ang listahan ng IoT Edge modules:
+1. Kapag nakakonekta ka na, patakbuhin ang sumusunod na command para makuha ang listahan ng mga IoT Edge module:
 
     ```sh
     iotedge list
@@ -487,7 +488,7 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
 
     > 💁 Maaaring kailanganin mong patakbuhin ang command na ito gamit ang `sudo`.
 
-    Makikita mo ang mga tumatakbong modules:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,7 +498,7 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Tingnan ang logs para sa Image classifier module gamit ang sumusunod na command:
+1. Suriin ang mga log para sa Image classifier module gamit ang sumusunod na command:
 
     ```sh
     iotedge logs ImageClassifier
@@ -523,16 +524,16 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
 
 ### Gawain - subukan ang image classifier
 
-1. Maaari mong gamitin ang CURL para subukan ang image classifier gamit ang IP address o host name ng computer na nagpapatakbo ng IoT Edge agent. Hanapin ang IP address:
+1. Maaari mong gamitin ang CURL para subukan ang image classifier gamit ang IP address o host name ng computer na nagpapatakbo sa IoT Edge agent. Hanapin ang IP address:
 
-    * Kung nasa parehong machine ka na nagpapatakbo ng IoT Edge, maaari mong gamitin ang `localhost` bilang host name.
-    * Kung gumagamit ka ng VM, maaari mong gamitin ang IP address o DNS name ng VM.
-    * Kung hindi, maaari mong makuha ang IP address ng machine na nagpapatakbo ng IoT Edge:
-      * Sa Windows 10, sundin ang [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Sa macOS, sundin ang [how to find your IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Sa Linux, sundin ang seksyon sa paghahanap ng iyong private IP address sa [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Kung nasa parehong machine ka kung saan tumatakbo ang IoT Edge, maaari mong gamitin ang `localhost` bilang host name.
+    * Kung VM ang ginagamit mo, maaari mong gamitin ang IP address o pangalan ng DNS ng VM
+    * Kung hindi, maaari mong kunin ang IP address ng machine na nagpapatakbo sa IoT Edge:
+      * Sa Windows 10, sundin ang [gabay sa paghahanap ng iyong IP address](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Sa macOS, sundin ang [gabay kung paano hanapin ang iyong IP address sa Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Sa Linux, sundin ang seksiyon tungkol sa paghahanap ng pribadong IP address mo sa [gabay kung paano hanapin ang iyong IP address sa Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Maaari mong subukan ang container gamit ang isang lokal na file sa pamamagitan ng pagpapatakbo ng sumusunod na curl command:
+1. Maaari mong subukan ang container gamit ang lokal na file sa pamamagitan ng pagpapatakbo ng sumusunod na curl command:
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
          --data-binary '@<file_Name>' 
     ```
 
-    Palitan ang `<IP address or name>` ng IP address o host name ng computer na nagpapatakbo ng IoT Edge. Palitan ang `<file_Name>` ng pangalan ng file na susubukan.
+    Palitan ang `<IP address or name>` ng IP address o host name ng computer na nagpapatakbo sa IoT Edge. Palitan ang `<file_Name>` ng pangalan ng file na susubukan.
 
-    Makikita mo ang prediction results sa output:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Ang iyong container ay maaari nang i-deploy sa iyong IoT Edge device. Para i-dep
     }
     ```
 
-    > 💁 Walang kailangang ibigay na prediction key dito, dahil hindi ito gumagamit ng Azure resource. Sa halip, ang seguridad ay iko-configure sa internal network base sa internal security needs, sa halip na umasa sa isang public endpoint at API key.
+    > 💁 Hindi kailangang magbigay ng prediction key dito dahil hindi ito gumagamit ng Azure resource. Sa halip, iko-configure ang seguridad sa internal na network batay sa mga pangangailangan nito sa seguridad, sa halip na umasa sa pampublikong endpoint at API key.
 
 ## Gamitin ang iyong IoT Edge device
 
-Ngayon na ang iyong Image Classifier ay na-deploy na sa isang IoT Edge device, maaari mo na itong gamitin mula sa iyong IoT device.
+Ngayong na-deploy na ang Image Classifier mo sa isang IoT Edge device, maaari mo itong gamitin mula sa iyong IoT device.
 
 ### Gawain - gamitin ang iyong IoT Edge device
 
-Sundin ang kaukulang gabay para mag-classify ng mga imahe gamit ang IoT Edge classifier:
+Sundin ang naaangkop na gabay para mag-classify ng mga larawan gamit ang IoT Edge classifier:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer.md)
+* [Single-board computer - Raspberry Pi/Virtual na IoT device](single-board-computer.md)
 
-### Model retraining
+### Muling pagsasanay sa modelo
 
-Isa sa mga downside ng pagpapatakbo ng image classifiers sa IoT Edge ay hindi sila konektado sa iyong Custom Vision project. Kung titingnan mo ang **Predictions** tab sa Custom Vision, hindi mo makikita ang mga imahe na na-classify gamit ang Edge-based classifier.
+Isa sa mga kahinaan ng pagpapatakbo ng mga image classifier sa IoT Edge ay hindi nakakonekta ang mga ito sa proyekto mo sa Custom Vision. Kung titingnan mo ang tab na **Mga Prediction** sa Custom Vision, hindi mo makikita ang mga larawang na-classify gamit ang classifier na nakabatay sa Edge.
 
-Ito ang inaasahang behavior - ang mga imahe ay hindi ipinapadala sa cloud para sa classification, kaya hindi sila magiging available sa cloud. Isa sa mga benepisyo ng paggamit ng IoT Edge ay privacy, na tinitiyak na ang mga imahe ay hindi umaalis sa iyong network, isa pa ay ang kakayahang magtrabaho offline, kaya hindi umaasa sa pag-upload ng mga imahe kapag ang device ay walang internet connection. Ang downside ay ang pagpapabuti ng iyong model - kailangan mong magpatupad ng ibang paraan ng pag-iimbak ng mga imahe na maaaring manu-manong ma-reclassify para mapabuti at ma-retrain ang image classifier.
+Inaasahan ang ganitong gawi — hindi ipinapadala sa cloud ang mga larawan para i-classify, kaya hindi magiging available ang mga ito doon. Isa sa mga pakinabang ng paggamit ng IoT Edge ay ang privacy, dahil hindi lumalabas sa iyong network ang mga larawan. Isa pa, maaari itong gumana offline, kaya hindi kailangang mag-upload ng mga larawan kapag walang koneksyon sa internet ang device. Ang kahinaan naman ay ang pagpapahusay sa iyong modelo — kakailanganin mong magpatupad ng ibang paraan ng pag-iimbak ng mga larawang maaaring i-classify muli nang mano-mano para mapahusay at masanay muli ang image classifier.
 
-✅ Mag-isip ng mga paraan para mag-upload ng mga imahe upang ma-retrain ang classifier.
+✅ Pag-isipan kung paano mag-upload ng mga larawan para sanayin muli ang classifier.
 
 ---
 
 ## 🚀 Hamon
 
-Ang pagpapatakbo ng AI models sa edge devices ay maaaring mas mabilis kaysa sa cloud - mas maikli ang network hop. Maaari rin itong mas mabagal dahil ang hardware na nagpapatakbo ng model ay maaaring hindi kasing lakas ng cloud.
+Maaaring mas mabilis ang pagpapatakbo ng mga AI model sa edge device kaysa sa cloud dahil mas maikli ang lundag sa network. Maaari rin itong maging mas mabagal dahil maaaring hindi kasinglakas ng cloud ang hardware na nagpapatakbo sa modelo.
 
-Gumawa ng mga timing at ikumpara kung ang tawag sa iyong edge device ay mas mabilis o mas mabagal kaysa sa tawag sa cloud? Mag-isip ng mga dahilan para ipaliwanag ang pagkakaiba, o kawalan ng pagkakaiba. Mag-research ng mga paraan para patakbuhin ang AI models nang mas mabilis sa edge gamit ang specialized hardware.
+Magtala ng mga oras at ihambing kung mas mabilis o mas mabagal ang pagtawag sa iyong edge device kaysa sa pagtawag sa cloud. Pag-isipan ang mga dahilan ng pagkakaiba o kawalan nito. Magsaliksik ng mga paraan para mas mabilis na magpatakbo ng mga AI model sa edge gamit ang espesyal na hardware.
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng leksiyon
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Pagsusulit pagkatapos ng leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-* Magbasa pa tungkol sa containers sa [OS-level virtualization page on Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Magbasa pa tungkol sa edge computing, na may diin sa kung paano makakatulong ang 5G sa pagpapalawak ng edge computing sa [ano ang edge computing at bakit ito mahalaga? artikulo sa NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Alamin pa ang tungkol sa pagpapatakbo ng AI services sa IoT Edge sa pamamagitan ng panonood ng [alamin kung paano gamitin ang Azure IoT Edge sa isang pre-built AI service sa Edge para sa language detection episode ng Learn Live sa Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Magbasa pa tungkol sa mga container sa [pahina tungkol sa virtualization sa antas ng OS sa Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization)
+* Magbasa pa tungkol sa edge computing, lalo na kung paano makatutulong ang 5G sa pagpapalawak nito, sa [artikulong “Ano ang edge computing at bakit ito mahalaga?” sa NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Matuto pa tungkol sa pagpapatakbo ng mga AI service sa IoT Edge sa pamamagitan ng panonood sa [episode ng Learn Live sa Microsoft Channel9 tungkol sa paggamit ng Azure IoT Edge sa isang paunang binuong AI service sa Edge para matukoy ang wika](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
-## Takdang-Aralin
+## Takdang-aralin
 
-[Patakbuhin ang iba pang mga serbisyo sa edge](assignment.md)
+[Magpatakbo ng iba pang serbisyo sa edge](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

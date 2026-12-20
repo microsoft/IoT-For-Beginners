@@ -1,22 +1,22 @@
-# Manufaktur dan Pemrosesan - menggunakan IoT untuk meningkatkan pemrosesan makanan
+# Manufaktur dan pemrosesan - menggunakan IoT untuk meningkatkan pemrosesan makanan
 
-Setelah makanan mencapai pusat distribusi atau pabrik pengolahan, makanan tersebut tidak selalu langsung dikirim ke supermarket. Sering kali, makanan melalui sejumlah langkah pemrosesan, seperti penyortiran berdasarkan kualitas. Ini adalah proses yang dulunya dilakukan secara manual - dimulai di ladang ketika para pemetik hanya memetik buah yang matang, lalu di pabrik buah tersebut akan berjalan di atas ban berjalan dan karyawan secara manual akan mengeluarkan buah yang memar atau busuk. Setelah pernah memetik dan menyortir stroberi sendiri sebagai pekerjaan musim panas saat sekolah, saya bisa bersaksi bahwa ini bukan pekerjaan yang menyenangkan.
+Setelah makanan tiba di pusat distribusi atau pabrik pengolahan, makanan tidak selalu langsung dikirim ke supermarket. Sering kali makanan melalui sejumlah tahap pemrosesan, seperti penyortiran berdasarkan kualitas. Proses ini dulunya dilakukan secara manual - prosesnya dimulai di ladang ketika para pemetik hanya memetik buah yang matang, lalu di pabrik buah-buahan itu berjalan di atas ban berjalan dan karyawan secara manual membuang buah yang memar atau busuk. Saya pernah memetik dan memilah stroberi sendiri saat bekerja paruh waktu di musim panas selama sekolah, jadi saya bisa memastikan bahwa ini bukan pekerjaan yang menyenangkan.
 
-Pengaturan yang lebih modern mengandalkan IoT untuk penyortiran. Beberapa perangkat paling awal seperti penyortir dari [Weco](https://wecotek.com) menggunakan sensor optik untuk mendeteksi kualitas hasil panen, misalnya menolak tomat hijau. Perangkat ini dapat digunakan di mesin pemanen di ladang itu sendiri, atau di pabrik pengolahan.
+Sistem yang lebih modern mengandalkan IoT untuk penyortiran. Beberapa perangkat paling awal, seperti mesin penyortir dari [Weco](https://wecotek.com) menggunakan sensor optik untuk mendeteksi kualitas hasil bumi, misalnya dengan menolak tomat yang masih hijau. Perangkat ini dapat dipasang pada mesin panen di lahan pertanian atau di pabrik pengolahan.
 
-Seiring dengan kemajuan dalam Kecerdasan Buatan (AI) dan Pembelajaran Mesin (ML), mesin-mesin ini dapat menjadi lebih canggih, menggunakan model ML yang dilatih untuk membedakan antara buah dan benda asing seperti batu, tanah, atau serangga. Model ini juga dapat dilatih untuk mendeteksi kualitas buah, tidak hanya buah yang memar tetapi juga deteksi dini penyakit atau masalah tanaman lainnya.
+Seiring dengan kemajuan dalam Kecerdasan Buatan (AI) dan Pembelajaran Mesin (ML), mesin-mesin ini dapat menjadi lebih canggih dengan menggunakan model ML yang dilatih untuk membedakan buah dari benda asing seperti batu, kotoran, atau serangga. Model ini juga dapat dilatih untuk mendeteksi kualitas buah, bukan hanya buah yang memar, tetapi juga tanda awal penyakit atau masalah tanaman lainnya.
 
-> 🎓 Istilah *model ML* mengacu pada hasil pelatihan perangkat lunak pembelajaran mesin pada satu set data. Sebagai contoh, Anda dapat melatih model ML untuk membedakan antara tomat matang dan belum matang, lalu menggunakan model tersebut pada gambar baru untuk melihat apakah tomat tersebut matang atau tidak.
+> 🎓 Istilah *model ML* merujuk pada hasil dari pelatihan perangkat lunak pembelajaran mesin menggunakan sekumpulan data. Misalnya, Anda dapat melatih model ML untuk membedakan tomat matang dan mentah, lalu menggunakan model tersebut pada gambar baru untuk mengetahui apakah tomatnya sudah matang atau belum.
 
-Dalam 4 pelajaran ini, Anda akan belajar cara melatih model AI berbasis gambar untuk mendeteksi kualitas buah, cara menggunakan model ini dari perangkat IoT, dan cara menjalankannya di edge - yaitu pada perangkat IoT daripada di cloud.
+Dalam 4 pelajaran ini, Anda akan mempelajari cara melatih model AI berbasis gambar untuk mendeteksi kualitas buah, cara menggunakannya dari perangkat IoT, dan cara menjalankannya di edge - yaitu di perangkat IoT, bukan di cloud.
 
-> 💁 Pelajaran ini akan menggunakan beberapa sumber daya cloud. Jika Anda tidak menyelesaikan semua pelajaran dalam proyek ini, pastikan Anda [membersihkan proyek Anda](../clean-up.md).
+> 💁 Pelajaran ini akan menggunakan sejumlah sumber daya cloud. Jika Anda tidak menyelesaikan semua pelajaran dalam proyek ini, pastikan Anda [membersihkan proyek Anda](../clean-up.md).
 
 ## Topik
 
-1. [Melatih detektor kualitas buah](./lessons/1-train-fruit-detector/README.md)
+1. [Melatih pendeteksi kualitas buah](./lessons/1-train-fruit-detector/README.md)
 1. [Memeriksa kualitas buah dari perangkat IoT](./lessons/2-check-fruit-from-device/README.md)
-1. [Menjalankan detektor buah Anda di edge](./lessons/3-run-fruit-detector-edge/README.md)
+1. [Menjalankan pendeteksi buah di edge](./lessons/3-run-fruit-detector-edge/README.md)
 1. [Memicu deteksi kualitas buah dari sensor](./lessons/4-trigger-fruit-detector/README.md)
 
 ## Kredit
@@ -25,5 +25,7 @@ Semua pelajaran ditulis dengan ♥️ oleh [Jen Fox](https://github.com/jenfoxbo
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

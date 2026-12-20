@@ -1,60 +1,60 @@
-# Membaca Data GPS - Perkakasan IoT Maya
+# Baca data GPS - Perkakasan IoT Maya
 
-Dalam bahagian pelajaran ini, anda akan menambah sensor GPS kepada peranti IoT maya anda, dan membaca nilai daripadanya.
+Dalam bahagian pelajaran ini, anda akan menambahkan sensor GPS pada peranti IoT maya anda dan membaca nilainya.
 
 ## Perkakasan Maya
 
-Peranti IoT maya akan menggunakan sensor GPS simulasi yang boleh diakses melalui UART melalui port serial.
+Peranti IoT maya akan menggunakan sensor GPS simulasi yang boleh diakses melalui UART menerusi port bersiri.
 
-Sensor GPS fizikal mempunyai antena untuk menerima gelombang radio daripada satelit GPS, dan menukar isyarat GPS kepada data GPS. Versi maya mensimulasikan ini dengan membolehkan anda sama ada menetapkan latitud dan longitud, menghantar ayat NMEA mentah, atau memuat naik fail GPX dengan pelbagai lokasi yang boleh dikembalikan secara berurutan.
+Sensor GPS fizikal mempunyai antena untuk menangkap gelombang radio daripada satelit GPS dan menukarkan isyarat GPS kepada data GPS. Versi maya mensimulasikannya dengan membolehkan anda menetapkan latitud dan longitud, menghantar ayat NMEA mentah, atau memuat naik fail GPX dengan berbilang lokasi yang boleh dikembalikan secara berurutan.
 
 > 🎓 Ayat NMEA akan dibincangkan kemudian dalam pelajaran ini
 
-### Menambah Sensor kepada CounterFit
+### Tambahkan sensor pada CounterFit
 
-Untuk menggunakan sensor GPS maya, anda perlu menambah satu kepada aplikasi CounterFit.
+Untuk menggunakan sensor GPS maya, anda perlu menambahkannya pada aplikasi CounterFit
 
-#### Tugasan - Menambah Sensor kepada CounterFit
+#### Tugas - tambahkan sensor pada CounterFit
 
-Tambah sensor GPS kepada aplikasi CounterFit.
+Tambahkan sensor GPS pada aplikasi CounterFit.
 
-1. Cipta aplikasi Python baharu pada komputer anda dalam folder bernama `gps-sensor` dengan satu fail bernama `app.py` dan persekitaran maya Python, serta tambahkan pakej pip CounterFit.
+1. Cipta aplikasi Python baharu pada komputer anda dalam folder bernama `gps-sensor` dengan satu fail bernama `app.py` serta persekitaran maya Python, dan tambahkan pakej pip CounterFit.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta dan menyediakan projek Python CounterFit dalam pelajaran 1 jika diperlukan](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta dan menyediakan projek Python CounterFit dalam pelajaran 1 jika perlu](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Pasang pakej Pip tambahan untuk memasang shim CounterFit yang boleh berkomunikasi dengan sensor berasaskan UART melalui sambungan serial. Pastikan anda memasangnya dari terminal dengan persekitaran maya diaktifkan.
+1. Pasang pakej Pip tambahan untuk memasang shim CounterFit yang boleh berkomunikasi dengan sensor berasaskan UART melalui sambungan bersiri. Pastikan anda memasangnya daripada terminal dengan persekitaran maya diaktifkan.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Pastikan aplikasi web CounterFit sedang berjalan.
+1. Pastikan aplikasi web CounterFit sedang berjalan
 
 1. Cipta sensor GPS:
 
-    1. Dalam kotak *Create sensor* di panel *Sensors*, klik menu drop-down *Sensor type* dan pilih *UART GPS*.
+    1. Dalam *kotak Cipta sensor* dalam *panel Sensor* buka menu lungsur *kotak Jenis sensor* dan pilih *UART GPS*.
 
-    1. Biarkan *Port* ditetapkan kepada */dev/ttyAMA0*.
+    1. Biarkan *Port* ditetapkan kepada */dev/ttyAMA0*
 
-    1. Pilih butang **Add** untuk mencipta sensor GPS pada port `/dev/ttyAMA0`.
+    1. Pilih butang **Tambah** untuk mencipta sensor GPS pada port `/dev/ttyAMA0`
 
     ![Tetapan sensor GPS](../../../../../translated_images/ms/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    Sensor GPS akan dicipta dan muncul dalam senarai sensor.
+    Sensor GPS akan dicipta dan dipaparkan dalam senarai sensor.
 
-    ![Sensor GPS yang telah dicipta](../../../../../translated_images/ms/counterfit-gps-sensor.3fbb15af0a536756.webp)
+    ![Sensor GPS yang dicipta](../../../../../translated_images/ms/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## Memprogram Sensor GPS
+## Atur cara sensor GPS
 
-Peranti IoT Maya kini boleh diprogramkan untuk menggunakan sensor GPS maya.
+Peranti IoT Maya kini boleh diatur cara untuk menggunakan sensor GPS maya.
 
-### Tugasan - Memprogram Sensor GPS
+### Tugas - atur cara sensor GPS
 
-Program aplikasi sensor GPS.
+Atur cara aplikasi sensor GPS.
 
-1. Pastikan aplikasi `gps-sensor` dibuka dalam VS Code.
+1. Pastikan `gps-sensor` aplikasi dibuka dalam VS Code
 
-1. Buka fail `app.py`.
+1. Buka fail `app.py` fail
 
 1. Tambahkan kod berikut di bahagian atas `app.py` untuk menyambungkan aplikasi kepada CounterFit:
 
@@ -63,7 +63,7 @@ Program aplikasi sensor GPS.
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Tambahkan kod berikut di bawah ini untuk mengimport beberapa pustaka yang diperlukan, termasuk pustaka untuk port serial CounterFit:
+1. Tambahkan kod berikut di bawah ini untuk mengimport beberapa pustaka yang diperlukan, termasuk pustaka untuk port bersiri CounterFit:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Program aplikasi sensor GPS.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Kod ini mengimport modul `serial` daripada pakej Pip `counterfit_shims_serial`. Ia kemudian menyambung kepada port serial `/dev/ttyAMA0` - ini adalah alamat port serial yang digunakan oleh sensor GPS maya untuk port UART-nya.
+    Kod ini mengimport modul `serial` daripada pakej `counterfit_shims_serial` Pip. Kemudian kod ini menyambung kepada port bersiri `/dev/ttyAMA0` - ini ialah alamat port bersiri yang digunakan oleh sensor GPS maya untuk port UART-nya.
 
-1. Tambahkan kod berikut di bawah ini untuk membaca daripada port serial dan mencetak nilai ke konsol:
+1. Tambahkan kod berikut di bawah ini untuk membaca daripada port bersiri dan mencetak nilai pada konsol:
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@ Program aplikasi sensor GPS.
         time.sleep(1)
     ```
 
-    Fungsi bernama `print_gps_data` didefinisikan untuk mencetak baris yang dihantar kepadanya ke konsol.
+    Fungsi bernama `print_gps_data` ditakrifkan untuk mencetak baris yang dihantar kepadanya pada konsol.
 
-    Seterusnya, kod ini melaksanakan gelung tanpa henti, membaca sebanyak mungkin baris teks daripada port serial dalam setiap gelung. Ia memanggil fungsi `print_gps_data` untuk setiap baris.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Selepas semua data dibaca, gelung akan tidur selama 1 saat, kemudian mencuba lagi.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Jalankan kod ini, pastikan anda menggunakan terminal yang berbeza daripada yang digunakan oleh aplikasi CounterFit, supaya aplikasi CounterFit kekal berjalan.
+1. Jalankan kod ini, pastikan anda menggunakan terminal yang berbeza daripada terminal tempat aplikasi CounterFit dijalankan, supaya aplikasi CounterFit terus berjalan.
 
-1. Dari aplikasi CounterFit, ubah nilai sensor GPS. Anda boleh melakukannya dengan salah satu cara berikut:
+1. Dalam aplikasi CounterFit, ubah nilai sensor GPS. Anda boleh melakukannya dengan salah satu cara berikut:
 
-    * Tetapkan **Source** kepada `Lat/Lon`, dan tetapkan latitud, longitud, dan bilangan satelit yang digunakan untuk mendapatkan GPS fix. Nilai ini akan dihantar hanya sekali, jadi tandakan kotak **Repeat** untuk menghantar data berulang setiap saat.
+    * Tetapkan **Sumber** kepada `Lat/Lon`, dan tetapkan latitud, longitud serta bilangan satelit yang digunakan untuk mendapatkan penetapan GPS secara khusus. Nilai ini hanya akan dihantar sekali, jadi tandakan kotak **Ulang** untuk mengulang penghantaran data setiap saat.
 
-      ![Sensor GPS dengan lat lon dipilih](../../../../../translated_images/ms/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![Sensor GPS dengan latitud dan longitud dipilih](../../../../../translated_images/ms/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Tetapkan **Source** kepada `NMEA` dan tambahkan beberapa ayat NMEA ke dalam kotak teks. Semua nilai ini akan dihantar, dengan kelewatan 1 saat sebelum setiap ayat GGA (position fix) baharu boleh dibaca.
+    * Tetapkan **Sumber** kepada `NMEA` dan tambahkan beberapa ayat NMEA ke dalam kotak teks. Semua nilai ini akan dihantar, dengan sela masa 1 saat sebelum setiap ayat GGA baharu (penetapan kedudukan) boleh dibaca.
 
       ![Sensor GPS dengan ayat NMEA ditetapkan](../../../../../translated_images/ms/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Anda boleh menggunakan alat seperti [nmeagen.org](https://www.nmeagen.org) untuk menjana ayat ini dengan melukis pada peta. Nilai ini akan dihantar hanya sekali, jadi tandakan kotak **Repeat** untuk menghantar data berulang satu saat selepas semuanya dihantar.
+      Anda boleh menggunakan alat seperti [nmeagen.org](https://www.nmeagen.org) untuk menjana ayat ini dengan melukis pada peta. Nilai ini hanya akan dihantar sekali, jadi tandakan kotak **Ulang** untuk mengulang penghantaran data satu saat selepas semua data dihantar.
 
-    * Tetapkan **Source** kepada fail GPX, dan muat naik fail GPX dengan lokasi trek. Anda boleh memuat turun fail GPX daripada beberapa laman web pemetaan dan pendakian popular, seperti [AllTrails](https://www.alltrails.com/). Fail ini mengandungi pelbagai lokasi GPS sebagai laluan, dan sensor GPS akan mengembalikan setiap lokasi baharu pada selang 1 saat.
+    * Tetapkan **Sumber** kepada fail GPX, dan muat naik fail GPX yang mengandungi lokasi laluan. Anda boleh memuat turun fail GPX daripada pelbagai laman pemetaan dan pendakian popular, seperti [AllTrails](https://www.alltrails.com/). Fail ini mengandungi berbilang lokasi GPS sebagai laluan, dan sensor GPS akan mengembalikan setiap lokasi baharu pada sela masa 1 saat.
 
       ![Sensor GPS dengan fail GPX ditetapkan](../../../../../translated_images/ms/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Nilai ini akan dihantar hanya sekali, jadi tandakan kotak **Repeat** untuk menghantar data berulang satu saat selepas semuanya dihantar.
+      Nilai ini hanya akan dihantar sekali, jadi tandakan kotak **Ulang** untuk mengulang penghantaran data satu saat selepas semua data dihantar.
 
-    Setelah anda mengkonfigurasi tetapan GPS, pilih butang **Set** untuk menetapkan nilai ini kepada sensor.
+    Setelah anda mengkonfigurasi tetapan GPS, pilih butang **Tetapkan** untuk menggunakan nilai ini pada sensor.
 
-1. Anda akan melihat output mentah daripada sensor GPS, sesuatu seperti berikut:
+1. Anda akan melihat output mentah daripada sensor GPS, lebih kurang seperti berikut:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Program sensor GPS anda berjaya!
+😀 Atur cara sensor GPS anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

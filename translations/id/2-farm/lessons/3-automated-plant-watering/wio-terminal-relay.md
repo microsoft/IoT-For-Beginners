@@ -1,36 +1,36 @@
-# Mengendalikan relai - Wio Terminal
+# Mengontrol relai - Wio Terminal
 
-Pada bagian pelajaran ini, Anda akan menambahkan relai ke Wio Terminal selain sensor kelembapan tanah, lalu mengendalikannya berdasarkan tingkat kelembapan tanah.
+Pada bagian pelajaran ini, Anda akan menambahkan relai ke Wio Terminal selain sensor kelembapan tanah, lalu mengontrolnya berdasarkan tingkat kelembapan tanah.
 
 ## Perangkat keras
 
 Wio Terminal memerlukan relai.
 
-Relai yang akan Anda gunakan adalah [relai Grove](https://www.seeedstudio.com/Grove-Relay.html), relai yang normalnya terbuka (artinya rangkaian output terbuka atau terputus saat tidak ada sinyal yang dikirim ke relai) yang dapat menangani rangkaian output hingga 250 V dan 10 A.
+Relai yang akan Anda gunakan adalah [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), relai yang biasanya terbuka (artinya rangkaian keluaran terbuka, atau terputus, saat tidak ada sinyal yang dikirim ke relai) yang mampu menangani rangkaian keluaran hingga 250 V dan 10 A.
 
-Ini adalah aktuator digital, jadi terhubung ke pin digital pada Wio Terminal. Port analog/digital gabungan sudah digunakan oleh sensor kelembapan tanah, jadi relai ini dipasang ke port lainnya, yaitu port gabungan I<sub>2</sub>C dan digital.
+Ini adalah aktuator digital, sehingga terhubung ke pin digital pada Wio Terminal. Port analog gabungan/dan digital<sub>2</sub>sudah digunakan oleh sensor kelembapan tanah, jadi relai ini dicolokkan ke port lainnya, yaitu port gabungan I
 
 ### Menghubungkan relai
 
-Relai Grove dapat dihubungkan ke port digital Wio Terminal.
+Grove relay dapat dihubungkan ke port digital Wio Terminal.
 
 #### Tugas
 
 Hubungkan relai.
 
-![Relai Grove](../../../../../translated_images/id/grove-relay.d426958ca210fbd0.webp)
+![Sebuah Grove relay](../../../../../translated_images/id/grove-relay.d426958ca210fbd0.webp)
 
-1. Masukkan salah satu ujung kabel Grove ke soket pada relai. Kabel hanya dapat dimasukkan dengan satu orientasi.
+1. Masukkan salah satu ujung kabel Grove ke soket pada relai. Kabel hanya dapat dimasukkan dengan satu arah.
 
-1. Saat Wio Terminal tidak terhubung ke komputer atau catu daya lainnya, hubungkan ujung kabel Grove yang lain ke soket Grove sebelah kiri pada Wio Terminal jika dilihat dari arah layar. Biarkan sensor kelembapan tanah tetap terhubung ke soket sebelah kanan.
+1. Saat Wio Terminal tidak terhubung ke komputer atau sumber daya lainnya, hubungkan ujung kabel Grove yang lain ke soket Grove sebelah kiri pada Wio Terminal jika dilihat dari arah layar. Biarkan sensor kelembapan tanah terhubung ke soket sebelah kanan.
 
-![Relai Grove terhubung ke soket sebelah kiri, dan sensor kelembapan tanah terhubung ke soket sebelah kanan](../../../../../translated_images/id/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Grove relay terhubung ke soket sebelah kiri, dan sensor kelembapan tanah terhubung ke soket sebelah kanan](../../../../../translated_images/id/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Tancapkan sensor kelembapan tanah ke tanah, jika belum dilakukan pada pelajaran sebelumnya.
+1. Tancapkan sensor kelembapan tanah ke tanah jika belum dilakukan pada pelajaran sebelumnya.
 
 ## Memprogram relai
 
-Wio Terminal sekarang dapat diprogram untuk menggunakan relai yang terpasang.
+Wio Terminal kini dapat diprogram untuk menggunakan relai yang terpasang.
 
 ### Tugas
 
@@ -38,15 +38,15 @@ Program perangkat.
 
 1. Buka `soil-moisture-sensor` proyek dari pelajaran sebelumnya di VS Code jika belum terbuka. Anda akan menambahkan sesuatu ke proyek ini.
 
-2. Tidak ada pustaka untuk aktuator ini—ini adalah aktuator digital yang dikendalikan oleh sinyal tinggi atau rendah. Untuk menyalakannya, kirim sinyal tinggi ke pin (3,3 V), dan untuk mematikannya, kirim sinyal rendah (0 V). Anda dapat melakukannya menggunakan fungsi bawaan Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) . Mulailah dengan menambahkan kode berikut di bagian bawah fungsi `setup` untuk mengatur port gabungan I<sub>2</sub>C/dan digital sebagai pin output untuk mengirim tegangan ke relai:
+2. Tidak ada pustaka untuk aktuator ini—ini adalah aktuator digital yang dikendalikan oleh sinyal tinggi atau rendah. Untuk menyalakannya, kirim sinyal tinggi ke pin (3,3 V), dan untuk mematikannya, kirim sinyal rendah (0 V). Anda dapat melakukannya menggunakan fungsi Arduino bawaan [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) . Mulailah dengan menambahkan kode berikut di bagian bawah fungsi `setup` untuk mengatur port I gabungan<sub>2</sub>C/dan digital sebagai pin keluaran untuk mengirim tegangan ke relai:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` adalah nomor port untuk port gabungan I<sub>2</sub>C/dan digital.
+    `PIN_WIRE_SCL` adalah nomor port untuk port I gabungan<sub>2</sub>C/dan digital.
 
-1. Untuk menguji apakah relai berfungsi, tambahkan kode berikut ke fungsi `loop` , di bawah kode terakhir `delay`:
+1. Untuk menguji apakah relai berfungsi, tambahkan kode berikut ke fungsi `loop` , di bawah bagian terakhir `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,21 +54,21 @@ Program perangkat.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Kode ini menulis sinyal tinggi ke pin yang terhubung ke relai untuk menyalakannya, lalu menunggu 500 ms (setengah detik), kemudian menulis sinyal rendah untuk mematikan relai.
+    Kode ini menulis sinyal tinggi ke pin tempat relai terhubung untuk menyalakannya, menunggu 500 ms (setengah detik), lalu menulis sinyal rendah untuk mematikan relai.
 
 1. Bangun dan unggah kode ke Wio Terminal.
 
-1. Setelah diunggah, relai akan menyala dan mati setiap 10 detik, dengan jeda setengah detik antara menyala dan mati. Anda akan mendengar relai berbunyi klik saat menyala, lalu berbunyi klik lagi saat mati. LED pada papan Grove akan menyala saat relai aktif, lalu padam saat relai mati.
+1. Setelah diunggah, relai akan menyala dan mati setiap 10 detik, dengan jeda setengah detik antara menyala dan mati. Anda akan mendengar relai berbunyi klik saat menyala, lalu klik lagi saat mati. LED pada papan Grove akan menyala saat relai menyala, lalu padam saat relai mati.
 
     ![Relai menyala dan mati](../../../../../images/relay-turn-on-off.gif)
 
-## Mengendalikan relai dari kelembapan tanah
+## Mengontrol relai berdasarkan kelembapan tanah
 
-Setelah relai berfungsi, relai dapat dikendalikan berdasarkan pembacaan kelembapan tanah.
+Setelah relai berfungsi, relai dapat dikontrol berdasarkan pembacaan kelembapan tanah.
 
 ### Tugas
 
-Kendalikan relai.
+Kontrol relai.
 
 1. Hapus 3 baris kode yang Anda tambahkan untuk menguji relai. Ganti dengan kode berikut:
 
@@ -85,7 +85,7 @@ Kendalikan relai.
     }
     ```
 
-    Kode ini memeriksa tingkat kelembapan tanah dari sensor kelembapan tanah. Jika nilainya di atas 450, relai akan menyala, dan akan mati saat nilainya turun di bawah 450.
+    Kode ini memeriksa tingkat kelembapan tanah dari sensor kelembapan tanah. Jika nilainya di atas 450, relai akan dinyalakan, dan akan dimatikan saat nilainya turun di bawah 450.
 
     > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
@@ -104,7 +104,7 @@ Kendalikan relai.
 
 > 💁 Anda dapat menemukan kode ini di folder [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Program sensor kelembapan tanah yang mengendalikan relai berhasil!
+😀 Program sensor kelembapan tanah Anda yang mengontrol relai berhasil!
 
 ---
 

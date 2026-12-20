@@ -1,18 +1,20 @@
-# Tumugon sa mga resulta ng klasipikasyon
+# Tumugon sa mga resulta ng pag-uuri
 
-## Mga Tagubilin
+## Mga tagubilin
 
-Ang iyong device ay nakapagklasipika ng mga imahe at may mga halaga para sa mga prediksyon. Maaaring gamitin ng iyong device ang impormasyong ito upang gumawa ng aksyon - maaaring ipadala ito sa IoT Hub para iproseso ng ibang mga sistema, o maaaring kontrolin ang isang actuator tulad ng isang LED na iilaw kapag ang prutas ay hilaw pa.
+Na-classify ng iyong device ang mga larawan at mayroon itong mga value para sa mga prediksyon. Maaaring gamitin ng iyong device ang impormasyong ito para gumawa ng isang bagay—maaari itong ipadala sa IoT Hub para maproseso ng ibang mga system, o maaari nitong kontrolin ang isang actuator gaya ng LED na iilaw kapag hilaw pa ang prutas.
 
-Magdagdag ng code sa iyong device upang tumugon sa paraang nais mo - maaaring magpadala ng data sa isang IoT Hub, kontrolin ang isang actuator, o pagsamahin ang dalawa at magpadala ng data sa isang IoT Hub gamit ang ilang serverless na code na tumutukoy kung ang prutas ay hinog na o hindi at magpapadala ng utos upang kontrolin ang isang actuator.
+Magdagdag ng code sa iyong device para tumugon sa paraang gusto mo—magpadala man ng data sa IoT Hub, kumontrol ng actuator, o pagsamahin ang dalawa at magpadala ng data sa IoT Hub gamit ang serverless code na tutukoy kung hinog na ang prutas o hindi at magpapadala ng command para kontrolin ang isang actuator.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Napakahusay | Katanggap-tanggap | Kailangan ng Pagbuti |
-| ---------- | ----------- | ----------------- | -------------------- |
-| Tumugon sa mga prediksyon | Nagawang mag-implementa ng tugon sa mga prediksyon na gumagana nang tuloy-tuloy sa mga prediksyon na may parehong halaga. | Nagawang mag-implementa ng tugon na hindi nakadepende sa mga prediksyon, tulad ng simpleng pagpapadala ng raw data sa isang IoT Hub. | Hindi nagawang i-program ang device upang tumugon sa mga prediksyon. |
+| Pamantayan | Napakahusay | Sapat | Kailangan pang pagbutihin |
+| -------- | --------- | -------- | ----------------- |
+| Tumugon sa mga prediksyon | Naipatupad ang isang tugon sa mga prediksyon na gumagana nang tuluy-tuloy para sa mga prediksyong may magkakaparehong value. | Naipatupad ang isang tugon na hindi nakadepende sa mga prediksyon, gaya ng pagpapadala lang ng raw data sa IoT Hub | Hindi na-program ang device para tumugon sa mga prediksyon |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

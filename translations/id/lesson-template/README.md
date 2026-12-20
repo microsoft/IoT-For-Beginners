@@ -1,20 +1,20 @@
-# [Topik Pelajaran]
+# [Lesson Topic]
 
-![Sematkan video di sini](../../../lesson-template/video-url)
+![Sisipkan video di sini](../../../lesson-template/video-url)
 
-## [Kuis Pra-Pelajaran](../../../lesson-template/quiz-url)
+## [Kuis prapelajaran](../../../lesson-template/quiz-url)
 
-[Deskripsikan apa yang akan kita pelajari]
+[Describe what we will learn]
 
 ### Pendahuluan
 
-Jelaskan apa yang akan dibahas
+Jelaskan materi yang akan dibahas
 
 > Catatan
 
 ### Prasyarat
 
-Langkah apa saja yang seharusnya sudah diselesaikan sebelum pelajaran ini?
+Langkah apa saja yang seharusnya sudah dibahas sebelum pelajaran ini?
 
 ### Persiapan
 
@@ -22,35 +22,37 @@ Langkah-langkah persiapan untuk memulai pelajaran ini
 
 ---
 
-[Langkah-langkah konten dalam blok]
+[Step through content in blocks]
 
-## [Topik 1]
+## [Topic 1]
 
 ### Tugas:
 
-Bekerja sama untuk secara bertahap meningkatkan basis kode Anda guna membangun proyek dengan kode bersama:
+Bekerja sama untuk menyempurnakan basis kode secara bertahap guna membangun proyek dengan kode bersama:
 
 ```html
 code blocks
 ```
 
-✅ Cek Pengetahuan - gunakan momen ini untuk memperluas pengetahuan siswa dengan pertanyaan terbuka
+✅ Cek Pemahaman - gunakan momen ini untuk memperluas pengetahuan siswa dengan pertanyaan terbuka
 
-## [Topik 2]
+## [Topic 2]
 
-## [Topik 3]
+## [Topic 3]
 
-🚀 Tantangan: Tambahkan tantangan bagi siswa untuk dikerjakan secara kolaboratif di kelas guna meningkatkan proyek
+🚀 Tantangan: Tambahkan tantangan yang dapat dikerjakan siswa secara kolaboratif di kelas untuk menyempurnakan proyek
 
-Opsional: tambahkan tangkapan layar dari antarmuka pelajaran yang telah selesai jika sesuai
+Opsional: tambahkan tangkapan layar antarmuka pengguna pelajaran yang telah selesai jika sesuai
 
-## [Kuis Pasca-Pelajaran](../../../lesson-template/quiz-url)
+## [Kuis pascapelajaran](../../../lesson-template/quiz-url)
 
 ## Tinjauan & Belajar Mandiri
 
-**Tugas Dikumpulkan [MM/YY]**: [Nama Tugas](assignment.md)
+**Tenggat Pengumpulan Tugas [MM/YY]**: [Nama Tugas](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,52 +1,52 @@
-# Kawal Relay - Wio Terminal
+# Kawal geganti - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan menambah relay pada Wio Terminal anda selain sensor kelembapan tanah, dan mengawalnya berdasarkan tahap kelembapan tanah.
+Dalam bahagian pelajaran ini, anda akan menambahkan geganti pada Wio Terminal selain sensor kelembapan tanah, kemudian mengawalnya berdasarkan tahap kelembapan tanah.
 
 ## Perkakasan
 
-Wio Terminal memerlukan relay.
+Wio Terminal memerlukan geganti.
 
-Relay yang akan digunakan ialah [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), relay jenis terbuka biasa (bermaksud litar output terbuka atau terputus apabila tiada isyarat dihantar ke relay) yang boleh mengendalikan litar output sehingga 250V dan 10A.
+Geganti yang akan anda gunakan ialah [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), geganti yang biasanya terbuka (yang bermaksud litar output terbuka, atau terputus apabila tiada isyarat dihantar kepada geganti) yang boleh mengendalikan litar output sehingga 250V dan 10A.
 
-Ini adalah penggerak digital, jadi ia disambungkan ke pin digital pada Wio Terminal. Port gabungan analog/digital sudah digunakan dengan sensor kelembapan tanah, jadi relay ini disambungkan ke port lain, iaitu port gabungan I2C dan digital.
+Ini ialah penggerak digital, jadi ia disambungkan kepada pin digital pada Wio Terminal. Port analog/digital gabungan sudah digunakan oleh sensor kelembapan tanah, jadi geganti ini disambungkan ke port yang satu lagi, iaitu port gabungan I<sub>2</sub>C dan digital.
 
-### Sambungkan relay
+### Sambungkan geganti
 
-Relay Grove boleh disambungkan ke port digital Wio Terminal.
+Grove relay boleh disambungkan ke port digital Wio Terminal.
 
 #### Tugasan
 
-Sambungkan relay.
+Sambungkan geganti.
 
-![Relay Grove](../../../../../translated_images/ms/grove-relay.d426958ca210fbd0.webp)
+![Geganti Grove](../../../../../translated_images/ms/grove-relay.d426958ca210fbd0.webp)
 
-1. Masukkan satu hujung kabel Grove ke soket pada relay. Ia hanya boleh dimasukkan dalam satu arah sahaja.
+1. Masukkan satu hujung kabel Grove ke dalam soket pada geganti. Kabel hanya boleh dimasukkan dalam satu arah.
 
-1. Dengan Wio Terminal tidak disambungkan ke komputer atau bekalan kuasa lain, sambungkan hujung lain kabel Grove ke soket Grove di sebelah kiri Wio Terminal seperti yang dilihat pada skrin. Biarkan sensor kelembapan tanah disambungkan ke soket sebelah kanan.
+1. Dengan Wio Terminal tidak disambungkan kepada komputer atau sumber kuasa lain, sambungkan hujung kabel Grove yang satu lagi ke soket Grove sebelah kiri pada Wio Terminal apabila anda melihat skrinnya. Biarkan sensor kelembapan tanah disambungkan ke soket sebelah kanan.
 
-![Relay Grove disambungkan ke soket kiri, dan sensor kelembapan tanah disambungkan ke soket kanan](../../../../../translated_images/ms/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Grove relay disambungkan ke soket sebelah kiri, dan sensor kelembapan tanah disambungkan ke soket sebelah kanan](../../../../../translated_images/ms/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Masukkan sensor kelembapan tanah ke dalam tanah, jika ia belum dimasukkan dari pelajaran sebelumnya.
+1. Masukkan sensor kelembapan tanah ke dalam tanah, jika belum berbuat demikian dalam pelajaran yang lalu.
 
-## Programkan relay
+## Programkan geganti
 
-Wio Terminal kini boleh diprogramkan untuk menggunakan relay yang disambungkan.
+Wio Terminal kini boleh diprogramkan untuk menggunakan geganti yang disambungkan.
 
 ### Tugasan
 
 Programkan peranti.
 
-1. Buka projek `soil-moisture-sensor` dari pelajaran sebelumnya dalam VS Code jika belum dibuka. Anda akan menambah kod pada projek ini.
+1. Buka `soil-moisture-sensor` projek daripada pelajaran yang lalu dalam VS Code jika belum dibuka. Anda akan menambah kod pada projek ini.
 
-2. Tiada perpustakaan untuk penggerak ini - ia adalah penggerak digital yang dikawal oleh isyarat tinggi atau rendah. Untuk menghidupkannya, anda menghantar isyarat tinggi ke pin (3.3V), untuk mematikannya anda menghantar isyarat rendah (0V). Anda boleh melakukannya menggunakan fungsi Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) terbina. Mulakan dengan menambah kod berikut di bahagian bawah fungsi `setup` untuk menetapkan port gabungan I2C/digital sebagai pin output untuk menghantar voltan ke relay:
+2. Tiada pustaka untuk penggerak ini — ia ialah penggerak digital yang dikawal dengan isyarat tinggi atau rendah. Untuk menghidupkannya, hantar isyarat tinggi ke pin (3.3V), dan untuk mematikannya, hantar isyarat rendah (0V). Anda boleh melakukannya menggunakan fungsi Arduino terbina dalam [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) . Mulakan dengan menambahkan kod berikut pada bahagian bawah fungsi `setup` untuk mengkonfigurasi port gabungan I<sub>2</sub>C/digital sebagai pin output untuk menghantar voltan kepada geganti:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` ialah nombor port untuk port gabungan I2C/digital.
+    `PIN_WIRE_SCL` ialah nombor port untuk port gabungan I<sub>2</sub>C/digital.
 
-1. Untuk menguji relay berfungsi, tambahkan kod berikut ke fungsi `loop`, di bawah `delay` terakhir:
+1. Untuk menguji sama ada geganti berfungsi, tambahkan kod berikut pada fungsi `loop` , di bawah kod terakhir `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,23 +54,23 @@ Programkan peranti.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Kod ini menghantar isyarat tinggi ke pin yang disambungkan ke relay untuk menghidupkannya, menunggu 500ms (setengah saat), kemudian menghantar isyarat rendah untuk mematikan relay.
+    Kod ini menulis isyarat tinggi kepada pin yang disambungkan kepada geganti untuk menghidupkannya, menunggu selama 500ms (setengah saat), kemudian menulis isyarat rendah untuk mematikan geganti.
 
 1. Bina dan muat naik kod ke Wio Terminal.
 
-1. Setelah dimuat naik, relay akan hidup dan mati setiap 10 saat, dengan kelewatan setengah saat antara hidup dan mati. Anda akan mendengar bunyi klik relay ketika hidup dan mati. LED pada papan Grove akan menyala apabila relay hidup, dan padam apabila relay mati.
+1. Selepas dimuat naik, geganti akan dihidupkan dan dimatikan setiap 10 saat, dengan kelewatan setengah saat antara menghidupkan dan mematikannya. Anda akan mendengar geganti berbunyi klik apabila dihidupkan, kemudian berbunyi klik sekali lagi apabila dimatikan. LED pada papan Grove akan menyala apabila geganti dihidupkan, kemudian padam apabila geganti dimatikan.
 
-    ![Relay hidup dan mati](../../../../../images/relay-turn-on-off.gif)
+    ![Geganti dihidupkan dan dimatikan](../../../../../images/relay-turn-on-off.gif)
 
-## Kawal relay berdasarkan kelembapan tanah
+## Kawal geganti berdasarkan kelembapan tanah
 
-Sekarang relay berfungsi, ia boleh dikawal sebagai tindak balas kepada bacaan kelembapan tanah.
+Kini geganti berfungsi dan boleh dikawal sebagai tindak balas kepada bacaan kelembapan tanah.
 
 ### Tugasan
 
-Kawal relay.
+Kawal geganti.
 
-1. Padamkan 3 baris kod yang anda tambahkan untuk menguji relay. Gantikan dengan kod berikut:
+1. Padamkan 3 baris kod yang anda tambahkan untuk menguji geganti. Gantikannya dengan kod berikut:
 
     ```cpp
     if (soil_moisture > 450)
@@ -85,13 +85,13 @@ Kawal relay.
     }
     ```
 
-    Kod ini memeriksa tahap kelembapan tanah dari sensor kelembapan tanah. Jika ia melebihi 450, relay akan dihidupkan, dan dimatikan apabila ia turun di bawah 450.
+    Kod ini memeriksa tahap kelembapan tanah daripada sensor kelembapan tanah. Jika nilainya melebihi 450, geganti akan dihidupkan, dan akan dimatikan apabila nilainya turun di bawah 450.
 
-    > 💁 Ingat bahawa sensor kelembapan tanah kapasitif membaca tahap kelembapan tanah yang lebih rendah, semakin banyak kelembapan dalam tanah dan sebaliknya.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
 1. Bina dan muat naik kod ke Wio Terminal.
 
-1. Pantau peranti melalui serial monitor. Anda akan melihat relay hidup atau mati bergantung pada tahap kelembapan tanah. Cuba pada tanah kering, kemudian tambahkan air.
+1. Pantau peranti melalui monitor bersiri. Anda akan melihat geganti dihidupkan atau dimatikan bergantung pada tahap kelembapan tanah. Cuba pada tanah kering, kemudian tambahkan air.
 
     ```output
     Soil Moisture: 638
@@ -102,11 +102,13 @@ Kawal relay.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Program sensor kelembapan tanah yang mengawal relay anda berjaya!
+😀 Program sensor kelembapan tanah anda yang mengawal geganti berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

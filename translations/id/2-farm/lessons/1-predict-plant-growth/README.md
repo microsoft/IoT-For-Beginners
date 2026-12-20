@@ -1,167 +1,167 @@
-# Prediksi Pertumbuhan Tanaman dengan IoT
+# Memprediksi pertumbuhan tanaman dengan IoT
 
-![Gambaran sketchnote dari pelajaran ini](../../../../../translated_images/id/lesson-5.42b234299279d263.webp)
+![Ikhtisar pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/id/lesson-5.42b234299279d263.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
+> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk melihat versi yang lebih besar.
 
-## Kuis Pra-Pelajaran
+## Kuis sebelum pelajaran
 
-[Kuis Pra-Pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Kuis sebelum pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Pendahuluan
 
-Tanaman membutuhkan beberapa hal untuk tumbuh - air, karbon dioksida, nutrisi, cahaya, dan panas. Dalam pelajaran ini, Anda akan belajar cara menghitung tingkat pertumbuhan dan kematangan tanaman dengan mengukur suhu udara.
+Tanaman membutuhkan beberapa hal untuk tumbuh—air, karbon dioksida, nutrisi, cahaya, dan panas. Dalam pelajaran ini, Anda akan mempelajari cara menghitung laju pertumbuhan dan kematangan tanaman dengan mengukur suhu udara.
 
 Dalam pelajaran ini kita akan membahas:
 
-* [Pertanian digital](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Mengapa suhu penting dalam pertanian?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Mengukur suhu sekitar](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Hari derajat pertumbuhan (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Menghitung GDD menggunakan data sensor suhu](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Pertanian digital](#digital-agriculture)
+* [Mengapa suhu penting dalam bertani?](#why-is-temperature-important-when-farming)
+* [Mengukur suhu lingkungan](#measure-ambient-temperature)
+* [Hari derajat pertumbuhan (GDD)](#growing-degree-days)
+* [Menghitung GDD menggunakan data sensor suhu](#calculate-gdd-using-temperature-sensor-data)
 
-## Pertanian Digital
+## Pertanian digital
 
-Pertanian Digital mengubah cara kita bertani, dengan menggunakan alat untuk mengumpulkan, menyimpan, dan menganalisis data dari kegiatan pertanian. Saat ini kita berada dalam periode yang disebut sebagai 'Revolusi Industri Keempat' oleh Forum Ekonomi Dunia, dan munculnya pertanian digital disebut sebagai 'Revolusi Pertanian Keempat', atau 'Pertanian 4.0'.
+Pertanian digital mengubah cara kita bertani dengan menggunakan alat untuk mengumpulkan, menyimpan, dan menganalisis data pertanian. Saat ini kita berada dalam periode yang disebut 'Revolusi Industri Keempat' oleh Forum Ekonomi Dunia, dan berkembangnya pertanian digital disebut sebagai 'Revolusi Pertanian Keempat', atau 'Pertanian 4.0'.
 
-> 🎓 Istilah Pertanian Digital juga mencakup seluruh 'rantai nilai pertanian', yaitu seluruh perjalanan dari ladang ke meja makan. Ini termasuk pelacakan kualitas hasil panen saat makanan dikirim dan diproses, sistem gudang dan e-commerce, bahkan aplikasi penyewaan traktor!
+> 🎓 Istilah Pertanian Digital juga mencakup seluruh 'rantai nilai pertanian', yaitu seluruh perjalanan dari ladang hingga meja makan. Ini mencakup pelacakan kualitas hasil panen selama pengiriman dan pemrosesan makanan, sistem pergudangan dan e-commerce, bahkan aplikasi penyewaan traktor!
 
-Perubahan ini memungkinkan petani untuk meningkatkan hasil panen, menggunakan lebih sedikit pupuk dan pestisida, serta menghemat air. Meskipun sebagian besar digunakan di negara-negara kaya, sensor dan perangkat lainnya perlahan-lahan menjadi lebih murah, sehingga lebih terjangkau di negara-negara berkembang.
+Perubahan ini memungkinkan petani meningkatkan hasil panen, menggunakan lebih sedikit pupuk dan pestisida, serta menghemat penggunaan air. Meskipun terutama digunakan di negara-negara yang lebih makmur, harga sensor dan perangkat lainnya perlahan turun sehingga semakin mudah dijangkau di negara berkembang.
 
 Beberapa teknik yang dimungkinkan oleh pertanian digital adalah:
 
 * Pengukuran suhu - mengukur suhu memungkinkan petani memprediksi pertumbuhan dan kematangan tanaman.
-* Penyiraman otomatis - mengukur kelembaban tanah dan menyalakan sistem irigasi saat tanah terlalu kering, daripada penyiraman berdasarkan waktu. Penyiraman berdasarkan waktu dapat menyebabkan tanaman kekurangan air selama musim panas yang kering, atau kelebihan air saat hujan. Dengan menyiram hanya saat tanah membutuhkannya, petani dapat mengoptimalkan penggunaan air mereka.
-* Pengendalian hama - petani dapat menggunakan kamera pada robot otomatis atau drone untuk memeriksa hama, lalu menerapkan pestisida hanya di tempat yang diperlukan, mengurangi jumlah pestisida yang digunakan dan mengurangi limpasan pestisida ke pasokan air lokal.
+* Penyiraman otomatis - mengukur kelembapan tanah dan menyalakan sistem irigasi saat tanah terlalu kering, alih-alih menyiram berdasarkan jadwal. Penyiraman terjadwal dapat menyebabkan tanaman kekurangan air selama periode panas dan kering, atau kelebihan air saat hujan. Dengan menyiram hanya saat tanah membutuhkannya, petani dapat mengoptimalkan penggunaan air.
+* Pengendalian hama - petani dapat menggunakan kamera pada robot otomatis atau drone untuk memeriksa hama, lalu mengaplikasikan pestisida hanya di area yang diperlukan. Dengan demikian, penggunaan pestisida berkurang dan aliran pestisida ke sumber air setempat dapat diminimalkan.
 
-✅ Lakukan penelitian. Teknik lain apa yang digunakan untuk meningkatkan hasil pertanian?
+✅ Lakukan riset. Teknik lain apa yang digunakan untuk meningkatkan hasil pertanian?
 
-> 🎓 Istilah 'Pertanian Presisi' digunakan untuk mendefinisikan pengamatan, pengukuran, dan respons terhadap tanaman berdasarkan per ladang, atau bahkan pada bagian tertentu dari ladang. Ini termasuk mengukur tingkat air, nutrisi, dan hama serta merespons secara akurat, seperti menyiram hanya sebagian kecil dari ladang.
+> 🎓 Istilah 'Pertanian Presisi' digunakan untuk menjelaskan pengamatan, pengukuran, dan penanganan tanaman per bidang, atau bahkan pada bagian-bagian bidang tertentu. Ini mencakup pengukuran tingkat air, nutrisi, dan hama, serta penanganan yang tepat, misalnya hanya menyiram sebagian kecil ladang.
 
-## Mengapa Suhu Penting dalam Pertanian?
+## Mengapa suhu penting dalam bertani?
 
-Saat belajar tentang tanaman, kebanyakan siswa diajarkan tentang pentingnya air, cahaya, karbon dioksida, dan nutrisi. Tanaman juga membutuhkan kehangatan untuk tumbuh - inilah mengapa tanaman berbunga di musim semi saat suhu meningkat, mengapa bunga salju atau daffodil dapat tumbuh lebih awal karena periode hangat yang singkat, dan mengapa rumah kaca sangat baik untuk menumbuhkan tanaman.
+Saat mempelajari tanaman, kebanyakan siswa diajarkan tentang pentingnya air, cahaya, karbon dioksida (CO<sub>2</sub>) dan nutrisi. Tanaman juga membutuhkan kehangatan untuk tumbuh—itulah sebabnya tanaman bermekaran pada musim semi saat suhu meningkat, mengapa bunga snowdrop atau daffodil dapat tumbuh lebih awal setelah periode hangat yang singkat, dan mengapa rumah kaca berpemanas dan rumah kaca sangat baik untuk membantu tanaman tumbuh.
 
-> 🎓 Rumah kaca dan rumah panas memiliki fungsi serupa, tetapi dengan perbedaan penting. Rumah panas dipanaskan secara buatan dan memungkinkan petani mengontrol suhu dengan lebih akurat, sedangkan rumah kaca mengandalkan matahari untuk kehangatan dan biasanya hanya memiliki kontrol berupa jendela atau bukaan lain untuk mengeluarkan panas.
+> 🎓 Rumah kaca berpemanas dan rumah kaca memiliki fungsi serupa, tetapi dengan perbedaan penting. Rumah kaca berpemanas menggunakan pemanas buatan dan memungkinkan petani mengendalikan suhu dengan lebih akurat, sedangkan rumah kaca mengandalkan matahari untuk menghangatkan dan biasanya hanya menggunakan jendela atau bukaan lain untuk mengeluarkan panas.
 
-Tanaman memiliki suhu dasar atau minimum, suhu optimal, dan suhu maksimum, semuanya berdasarkan suhu rata-rata harian.
+Tanaman memiliki suhu dasar atau minimum, suhu optimal, dan suhu maksimum, yang semuanya didasarkan pada suhu rata-rata harian.
 
-* Suhu dasar - ini adalah suhu rata-rata harian minimum yang dibutuhkan tanaman untuk tumbuh.
-* Suhu optimal - ini adalah suhu rata-rata harian terbaik untuk mendapatkan pertumbuhan maksimal.
-* Suhu maksimum - ini adalah suhu maksimum yang dapat ditoleransi tanaman. Di atas suhu ini, tanaman akan menghentikan pertumbuhannya untuk menghemat air dan bertahan hidup.
+* Suhu dasar - ini adalah suhu rata-rata harian minimum yang diperlukan agar tanaman tumbuh.
+* Suhu optimal - ini adalah suhu rata-rata harian terbaik untuk memperoleh pertumbuhan maksimal.
+* Suhu maksimum - ini adalah suhu tertinggi yang dapat ditahan tanaman. Di atas suhu ini, tanaman akan menghentikan pertumbuhannya untuk menghemat air dan tetap hidup.
 
-> 💁 Ini adalah suhu rata-rata, dihitung dari suhu siang dan malam. Tanaman juga membutuhkan suhu yang berbeda antara siang dan malam untuk membantu mereka berfotosintesis lebih efisien dan menghemat energi di malam hari.
+> 💁 Ini adalah suhu rata-rata yang dihitung dari suhu siang dan malam. Tanaman juga membutuhkan suhu yang berbeda pada siang dan malam hari agar dapat berfotosintesis dengan lebih efisien dan menghemat energi pada malam hari.
 
-Setiap spesies tanaman memiliki nilai yang berbeda untuk suhu dasar, optimal, dan maksimum. Inilah mengapa beberapa tanaman tumbuh subur di negara panas, dan lainnya di negara dingin.
+Setiap spesies tanaman memiliki nilai suhu dasar, optimal, dan maksimum yang berbeda. Itulah sebabnya beberapa tanaman tumbuh subur di negara yang panas, sedangkan yang lainnya di negara yang lebih dingin.
 
-✅ Lakukan penelitian. Untuk tanaman apa pun yang Anda miliki di taman, sekolah, atau taman lokal, coba cari tahu suhu dasarnya.
+✅ Lakukan riset. Cari tahu apakah Anda dapat menemukan suhu dasar untuk tanaman apa pun yang ada di kebun, sekolah, atau taman setempat.
 
-![Grafik yang menunjukkan tingkat pertumbuhan meningkat seiring suhu meningkat, lalu menurun saat suhu terlalu tinggi](../../../../../translated_images/id/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Grafik yang menunjukkan laju pertumbuhan meningkat seiring naiknya suhu, lalu menurun saat suhu terlalu tinggi](../../../../../translated_images/id/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Grafik di atas menunjukkan contoh grafik tingkat pertumbuhan terhadap suhu. Hingga suhu dasar, tidak ada pertumbuhan. Tingkat pertumbuhan meningkat hingga suhu optimal, lalu menurun setelah mencapai puncaknya. Pada suhu maksimum, pertumbuhan berhenti.
+Grafik di atas menunjukkan contoh grafik laju pertumbuhan terhadap suhu. Hingga mencapai suhu dasar, tidak ada pertumbuhan. Laju pertumbuhan meningkat hingga suhu optimal, lalu menurun setelah mencapai puncaknya. Pada suhu maksimum, pertumbuhan berhenti.
 
-Bentuk grafik ini bervariasi dari satu spesies tanaman ke spesies lainnya. Beberapa memiliki penurunan tajam di atas suhu optimal, beberapa memiliki peningkatan yang lebih lambat dari suhu dasar ke suhu optimal.
+Bentuk grafik ini berbeda-beda untuk setiap spesies tanaman. Beberapa tanaman mengalami penurunan yang lebih tajam di atas suhu optimal, sedangkan yang lain mengalami peningkatan yang lebih lambat dari suhu dasar hingga suhu optimal.
 
-> 💁 Agar petani mendapatkan pertumbuhan terbaik, mereka perlu mengetahui tiga nilai suhu ini dan memahami bentuk grafik untuk tanaman yang mereka tanam.
+> 💁 Agar tanaman tumbuh sebaik mungkin, petani perlu mengetahui ketiga nilai suhu tersebut dan memahami bentuk grafik untuk tanaman yang mereka tanam.
 
-Jika seorang petani dapat mengontrol suhu, misalnya di rumah panas komersial, maka mereka dapat mengoptimalkan untuk tanaman mereka. Sebuah rumah panas komersial yang menanam tomat, misalnya, akan mengatur suhu sekitar 25°C di siang hari dan 20°C di malam hari untuk mendapatkan pertumbuhan tercepat.
+Jika petani dapat mengendalikan suhu, misalnya di rumah kaca berpemanas komersial, mereka dapat menyesuaikannya agar optimal bagi tanaman. Misalnya, rumah kaca berpemanas komersial yang menanam tomat akan mengatur suhu sekitar 25°C pada siang hari dan 20°C pada malam hari untuk memperoleh pertumbuhan tercepat.
 
-> 🍅 Dengan menggabungkan suhu ini dengan lampu buatan, pupuk, dan kontrol tingkat CO2, petani komersial dapat menanam dan memanen sepanjang tahun.
+> 🍅 Dengan menggabungkan suhu ini dengan lampu buatan, pupuk, dan kadar CO<sub>2</sub> ₂, petani komersial dapat menanam dan memanen sepanjang tahun.
 
-## Mengukur Suhu Sekitar
+## Mengukur suhu lingkungan
 
-Sensor suhu dapat digunakan dengan perangkat IoT untuk mengukur suhu sekitar.
+Sensor suhu dapat digunakan dengan perangkat IoT untuk mengukur suhu lingkungan.
 
 ### Tugas - mengukur suhu
 
-Ikuti panduan yang relevan untuk memantau suhu menggunakan perangkat IoT Anda:
+Ikuti panduan yang sesuai untuk memantau suhu menggunakan perangkat IoT Anda:
 
 * [Arduino - Wio Terminal](wio-terminal-temp.md)
 * [Komputer papan tunggal - Raspberry Pi](pi-temp.md)
-* [Komputer papan tunggal - Perangkat virtual](virtual-device-temp.md)
+* [Komputer papan tunggal - perangkat virtual](virtual-device-temp.md)
 
-## Hari Derajat Pertumbuhan
+## Hari derajat pertumbuhan
 
-Hari derajat pertumbuhan (juga dikenal sebagai unit derajat pertumbuhan) adalah cara untuk mengukur pertumbuhan tanaman berdasarkan suhu. Dengan asumsi tanaman memiliki cukup air, nutrisi, dan CO2, suhu menentukan tingkat pertumbuhan.
+Hari derajat pertumbuhan (juga dikenal sebagai satuan derajat pertumbuhan) adalah cara untuk mengukur pertumbuhan tanaman berdasarkan suhu. Dengan asumsi tanaman mendapat cukup air, nutrisi, dan CO<sub>2</sub>, suhu menentukan laju pertumbuhan.
 
-Hari derajat pertumbuhan, atau GDD dihitung per hari sebagai suhu rata-rata dalam Celsius untuk satu hari di atas suhu dasar tanaman. Setiap tanaman membutuhkan sejumlah GDD tertentu untuk tumbuh, berbunga, atau menghasilkan dan mematangkan hasil panen. Semakin banyak GDD setiap hari, semakin cepat tanaman akan tumbuh.
+Hari derajat pertumbuhan, atau GDD, dihitung setiap hari sebagai suhu rata-rata dalam Celsius untuk satu hari, dikurangi suhu dasar tanaman. Setiap tanaman memerlukan jumlah GDD tertentu untuk tumbuh, berbunga, atau menghasilkan dan mematangkan panen. Semakin banyak GDD setiap hari, semakin cepat tanaman tumbuh.
 
-> 🇺🇸 Untuk orang Amerika, hari derajat pertumbuhan juga dapat dihitung menggunakan Fahrenheit. 5 GDD (dalam Celsius) setara dengan 9 GDD (dalam Fahrenheit).
+> 🇺🇸 Bagi warga Amerika, hari derajat pertumbuhan juga dapat dihitung menggunakan Fahrenheit. 5 GDD<sup>C</sup> (hari derajat pertumbuhan dalam Celsius) setara dengan 9 GDD<sup>F</sup> (hari derajat pertumbuhan dalam Fahrenheit).
 
-Rumus lengkap untuk GDD sedikit rumit, tetapi ada persamaan yang disederhanakan yang sering digunakan sebagai pendekatan yang baik:
+Rumus lengkap GDD agak rumit, tetapi ada persamaan sederhana yang sering digunakan sebagai perkiraan yang cukup baik:
 
-![GDD = T max + T min dibagi 2, semua dikurangi T base](../../../../../translated_images/id/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T maks + T min dibagi 2, lalu dikurangi T dasar](../../../../../translated_images/id/gdd-calculation.79b3660f9c5757aa.webp)
 
 * **GDD** - ini adalah jumlah hari derajat pertumbuhan
-* **T max** - ini adalah suhu maksimum harian dalam derajat Celsius
-* **T min** - ini adalah suhu minimum harian dalam derajat Celsius
-* **T base** - ini adalah suhu dasar tanaman dalam derajat Celsius
+* **T<sub>maks</sub>** - ini adalah suhu maksimum harian dalam derajat Celsius
+* **T<sub>min</sub>** - ini adalah suhu minimum harian dalam derajat Celsius
+* **T<sub>dasar</sub>** - ini adalah suhu dasar tanaman dalam derajat Celsius
 
-> 💁 Ada variasi yang menangani T max di atas 30°C atau T min di bawah T base, tetapi kita akan mengabaikannya untuk saat ini.
+> 💁 Ada beberapa variasi yang menangani T<sub>maks</sub> di atas 30°C atau T<sub>min</sub> di bawah T<sub>dasar</sub>, tetapi untuk saat ini kita akan mengabaikannya.
 
-### Contoh - Jagung 🌽
+### Contoh - jagung/Jagung 🌽
 
-Tergantung pada varietasnya, jagung membutuhkan antara 800 dan 2.700 GDD untuk matang, dengan suhu dasar 10°C.
+Tergantung varietasnya, jagung (atau maize) membutuhkan antara 800 dan 2.700 GDD untuk matang, dengan suhu dasar 10°C.
 
-Pada hari pertama di atas suhu dasar, suhu berikut diukur:
+Pada hari pertama saat suhu melebihi suhu dasar, suhu berikut diukur:
 
 | Pengukuran | Suhu °C |
-| :--------- | :-----: |
-| Maksimum   | 16      |
-| Minimum    | 12      |
+| :---------- | :-----: |
+| Maksimum     | 16      |
+| Minimum     | 12      |
 
-Memasukkan angka-angka ini ke dalam perhitungan kita:
+Memasukkan angka-angka ini ke dalam perhitungan:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>maks</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>dasar</sub> = 10
 
-Ini memberikan perhitungan:
+Hasil perhitungannya adalah:
 
-![GDD = 16 + 12 dibagi 2, semua dikurangi 10, memberikan jawaban 4](../../../../../translated_images/id/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 dibagi 2, lalu dikurangi 10, sehingga hasilnya 4](../../../../../translated_images/id/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-Jagung menerima 4 GDD pada hari itu. Dengan asumsi varietas jagung yang membutuhkan 800 GDD untuk matang, ia akan membutuhkan 796 GDD lagi untuk mencapai kematangan.
+Jagung memperoleh 4 GDD pada hari itu. Dengan asumsi varietas jagung tersebut membutuhkan 800 hari GDD untuk matang, masih diperlukan 796 GDD lagi hingga matang.
 
-✅ Lakukan penelitian. Untuk tanaman apa pun yang Anda miliki di taman, sekolah, atau taman lokal, coba cari tahu jumlah GDD yang diperlukan untuk mencapai kematangan atau menghasilkan hasil panen.
+✅ Lakukan riset. Cari tahu apakah Anda dapat menemukan jumlah GDD yang diperlukan agar tanaman apa pun yang ada di kebun, sekolah, atau taman setempat matang atau menghasilkan panen.
 
-## Menghitung GDD Menggunakan Data Sensor Suhu
+## Menghitung GDD menggunakan data sensor suhu
 
-Tanaman tidak tumbuh pada tanggal tetap - misalnya, Anda tidak bisa menanam benih dan tahu bahwa tanaman akan berbuah tepat 100 hari kemudian. Sebaliknya, sebagai petani, Anda dapat memiliki perkiraan kasar berapa lama tanaman membutuhkan waktu untuk tumbuh, lalu Anda akan memeriksa setiap hari untuk melihat kapan hasil panen siap.
+Tanaman tidak tumbuh berdasarkan tanggal yang pasti—misalnya, Anda tidak dapat menanam benih dan mengetahui bahwa tanaman itu akan berbuah tepat 100 hari kemudian. Sebagai gantinya, sebagai petani Anda dapat memperkirakan berapa lama tanaman akan tumbuh, lalu memeriksanya setiap hari untuk mengetahui kapan tanaman siap dipanen.
 
-Hal ini memiliki dampak besar pada tenaga kerja di ladang besar, dan berisiko petani melewatkan hasil panen yang siap lebih awal dari yang diharapkan. Dengan mengukur suhu, petani dapat menghitung GDD yang diterima tanaman, memungkinkan mereka hanya memeriksa saat mendekati kematangan yang diharapkan.
+Hal ini berdampak besar pada kebutuhan tenaga kerja di pertanian berskala besar dan berisiko membuat petani melewatkan panen yang matang lebih awal dari perkiraan. Dengan mengukur suhu, petani dapat menghitung GDD yang telah diterima tanaman sehingga mereka hanya perlu memeriksa tanaman saat waktu kematangannya sudah dekat.
 
-Dengan mengumpulkan data suhu menggunakan perangkat IoT, seorang petani dapat diberi tahu secara otomatis ketika tanaman mendekati kematangan. Arsitektur tipikal untuk ini adalah perangkat IoT mengukur suhu, lalu mengirimkan data telemetri ini melalui Internet menggunakan sesuatu seperti MQTT. Kode server kemudian mendengarkan data ini dan menyimpannya di suatu tempat, seperti ke dalam database. Ini berarti data dapat dianalisis nanti, seperti pekerjaan malam untuk menghitung GDD untuk hari itu, menjumlahkan GDD untuk setiap tanaman sejauh ini, dan memberi peringatan jika tanaman mendekati kematangan.
+Dengan mengumpulkan data suhu menggunakan perangkat IoT, petani dapat menerima pemberitahuan secara otomatis saat tanaman hampir matang. Arsitektur yang umum digunakan adalah perangkat IoT mengukur suhu, lalu mengirimkan data telemetri ini melalui Internet menggunakan sesuatu seperti MQTT. Kode server kemudian menerima data ini dan menyimpannya di suatu tempat, misalnya dalam basis data. Dengan demikian, data tersebut dapat dianalisis kemudian, misalnya melalui tugas malam hari untuk menghitung GDD hari itu, menjumlahkan GDD setiap tanaman hingga saat ini, dan memberikan peringatan jika tanaman hampir matang.
 
-![Data telemetri dikirim ke server dan kemudian disimpan ke database](../../../../../translated_images/id/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Data telemetri dikirim ke server lalu disimpan ke basis data](../../../../../translated_images/id/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-Kode server juga dapat menambahkan informasi tambahan ke data. Misalnya, perangkat IoT dapat mengirimkan pengenal untuk menunjukkan perangkat mana yang digunakan, dan kode server dapat menggunakan ini untuk mencari lokasi perangkat, serta tanaman apa yang sedang dipantau. Kode server juga dapat menambahkan data dasar seperti waktu saat ini karena beberapa perangkat IoT tidak memiliki perangkat keras yang diperlukan untuk melacak waktu yang akurat, atau memerlukan kode tambahan untuk membaca waktu saat ini melalui Internet.
+Kode server juga dapat menambahkan informasi tambahan ke data tersebut. Misalnya, perangkat IoT dapat mengirimkan pengenal untuk menunjukkan perangkat yang digunakan, lalu kode server dapat menggunakannya untuk mencari lokasi perangkat dan mengetahui tanaman apa yang dipantaunya. Kode tersebut juga dapat menambahkan data dasar seperti waktu saat ini, karena beberapa perangkat IoT tidak memiliki perangkat keras yang diperlukan untuk melacak waktu secara akurat, atau memerlukan kode tambahan untuk membaca waktu saat ini melalui Internet.
 
-✅ Mengapa menurut Anda ladang yang berbeda mungkin memiliki suhu yang berbeda?
+✅ Menurut Anda, mengapa suhu di setiap ladang mungkin berbeda?
 
 ### Tugas - mengirimkan informasi suhu
 
-Ikuti panduan yang relevan untuk mengirimkan data suhu melalui MQTT menggunakan perangkat IoT Anda sehingga dapat dianalisis nanti:
+Ikuti panduan yang sesuai untuk mengirimkan data suhu melalui MQTT menggunakan perangkat IoT Anda agar data tersebut dapat dianalisis kemudian:
 
 * [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
 * [Komputer papan tunggal - Raspberry Pi/Perangkat IoT virtual](single-board-computer-temp-publish.md)
 
 ### Tugas - menangkap dan menyimpan informasi suhu
 
-Setelah perangkat IoT mengirimkan telemetri, kode server dapat ditulis untuk berlangganan data ini dan menyimpannya. Alih-alih menyimpannya ke database, kode server akan menyimpannya ke file Comma Separated Values (CSV). File CSV menyimpan data sebagai baris nilai dalam bentuk teks, dengan setiap nilai dipisahkan oleh koma, dan setiap catatan pada baris baru. Ini adalah cara yang nyaman, dapat dibaca manusia, dan didukung dengan baik untuk menyimpan data sebagai file.
+Setelah perangkat IoT mengirimkan telemetri, kode server dapat dibuat untuk berlangganan data ini dan menyimpannya. Alih-alih menyimpannya ke basis data, kode server akan menyimpannya ke file Comma Separated Values (CSV) file. File CSV menyimpan data sebagai baris nilai dalam bentuk teks, dengan setiap nilai dipisahkan koma dan setiap rekaman berada di baris baru. File ini merupakan cara yang praktis, mudah dibaca manusia, dan didukung secara luas untuk menyimpan data sebagai berkas.
 
-File CSV akan memiliki dua kolom - *tanggal* dan *suhu*. Kolom *tanggal* diatur sebagai tanggal dan waktu saat pesan diterima oleh server, sedangkan *suhu* berasal dari pesan telemetri.
+File CSV akan memiliki dua kolom - *tanggal* dan *suhu*. Kolom *tanggal* diisi dengan tanggal dan waktu saat pesan diterima oleh server, sedangkan kolom *suhu* diisi dari pesan telemetri.
 
 1. Ulangi langkah-langkah dalam pelajaran 4 untuk membuat kode server yang berlangganan telemetri. Anda tidak perlu menambahkan kode untuk mengirimkan perintah.
 
-    Langkah-langkah untuk ini adalah:
+    Langkah-langkahnya adalah:
 
-    * Konfigurasikan dan aktifkan Lingkungan Virtual Python
+    * Mengonfigurasi dan mengaktifkan Lingkungan Virtual Python
 
-    * Instal paket pip paho-mqtt
+    * Memasang paket pip paho-mqtt
 
-    * Tulis kode untuk mendengarkan pesan MQTT yang diterbitkan pada topik telemetri
+    * Menulis kode untuk mendengarkan pesan MQTT yang dikirimkan pada topik telemetri
 
-      > ⚠️ Anda dapat merujuk ke [instruksi dalam pelajaran 4 untuk membuat aplikasi Python untuk menerima telemetri jika diperlukan](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ Jika perlu, Anda dapat merujuk ke [petunjuk dalam pelajaran 4 untuk membuat aplikasi Python yang menerima telemetri](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
     Beri nama folder untuk proyek ini `temperature-sensor-server`.
 
@@ -171,7 +171,7 @@ File CSV akan memiliki dua kolom - *tanggal* dan *suhu*. Kolom *tanggal* diatur 
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Tambahkan impor berikut di bagian atas file, di bawah impor yang sudah ada:
+1. Tambahkan impor berikut di bagian atas berkas, di bawah impor yang sudah ada:
 
     ```python
     from os import path
@@ -179,9 +179,9 @@ File CSV akan memiliki dua kolom - *tanggal* dan *suhu*. Kolom *tanggal* diatur 
     from datetime import datetime
     ```
 
-    Ini mengimpor pustaka untuk membaca file, pustaka untuk berinteraksi dengan file CSV, dan pustaka untuk membantu dengan tanggal dan waktu.
+    Ini mengimpor pustaka untuk membaca berkas, pustaka untuk berinteraksi dengan berkas CSV, dan pustaka untuk membantu menangani tanggal dan waktu.
 
-1. Tambahkan kode berikut sebelum fungsi `handle_telemetry`:
+1. Tambahkan kode berikut sebelum fungsi `handle_telemetry` :
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,20 +193,21 @@ File CSV akan memiliki dua kolom - *tanggal* dan *suhu*. Kolom *tanggal* diatur 
             writer.writeheader()
     ```
 
-    Kode ini mendeklarasikan beberapa konstanta untuk nama file yang akan ditulis, dan nama header kolom untuk file CSV. Baris pertama file CSV secara tradisional berisi header kolom yang dipisahkan oleh koma.
+    Kode ini mendeklarasikan beberapa konstanta untuk nama berkas yang akan ditulis dan nama header kolom untuk berkas CSV. Baris pertama berkas CSV biasanya berisi header kolom yang dipisahkan koma.
 
-    Kode kemudian memeriksa apakah file CSV sudah ada. Jika tidak ada, file tersebut dibuat dengan header kolom pada baris pertama.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Tambahkan kode berikut ke akhir fungsi `handle_telemetry`:
+1. Tambahkan kode berikut di akhir `handle_telemetry` fungsi:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Kode ini membuka file CSV, lalu menambahkan baris baru di akhir. Baris tersebut berisi data dan waktu saat ini yang diformat dalam format yang mudah dibaca manusia, diikuti oleh suhu yang diterima dari perangkat IoT. Data disimpan dalam [format ISO 8601](https://wikipedia.org/wiki/ISO_8601) dengan zona waktu, tetapi tanpa mikrodetik.
 
-1. Jalankan kode ini seperti sebelumnya, pastikan perangkat IoT Anda mengirimkan data. File CSV bernama `temperature.csv` akan dibuat di folder yang sama. Jika Anda melihatnya, Anda akan melihat tanggal/waktu dan pengukuran suhu:
+    Kode ini membuka file CSV, lalu menambahkan baris baru di bagian akhir. Baris tersebut berisi tanggal dan waktu saat ini dalam format yang mudah dibaca manusia, diikuti suhu yang diterima dari perangkat IoT. Data disimpan dalam [format ISO 8601](https://wikipedia.org/wiki/ISO_8601) dengan zona waktu, tetapi tanpa mikrodetik.
+
+1. Jalankan kode ini dengan cara yang sama seperti sebelumnya, pastikan perangkat IoT Anda mengirimkan data. File CSV bernama `temperature.csv` akan dibuat di folder yang sama. Jika Anda membukanya, Anda akan melihat tanggal/waktu dan pengukuran suhu:
 
     ```output
     date,temperature
@@ -215,55 +216,54 @@ Kode ini membuka file CSV, lalu menambahkan baris baru di akhir. Baris tersebut 
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Jalankan kode ini untuk beberapa waktu untuk menangkap data. Idealnya, Anda harus menjalankannya selama satu hari penuh untuk mengumpulkan cukup data untuk perhitungan GDD.
+1. Jalankan kode ini selama beberapa waktu untuk mengumpulkan data. Idealnya, jalankan selama satu hari penuh agar mendapatkan cukup data untuk penghitungan GDD.
 
+    > 💁 Jika Anda menggunakan Virtual IoT Device, pilih kotak centang acak dan atur rentang agar suhu yang sama tidak diperoleh setiap kali nilai suhu dikembalikan.
+    ![Pilih kotak centang acak dan atur rentang](../../../../../translated_images/id/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Jika Anda ingin menjalankan ini selama satu hari penuh, pastikan komputer yang menjalankan kode server Anda tidak masuk ke mode tidur, baik dengan mengubah pengaturan daya atau menjalankan sesuatu seperti [skrip Python ini untuk menjaga sistem tetap aktif](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Jika Anda menggunakan Perangkat IoT Virtual, pilih kotak centang acak dan tetapkan rentang untuk menghindari mendapatkan suhu yang sama setiap kali nilai suhu dikembalikan.
-    ![Pilih kotak centang acak dan tetapkan rentang](../../../../../translated_images/id/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 Anda dapat menemukan kode ini di folder [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Jika Anda ingin menjalankan ini selama satu hari penuh, maka Anda perlu memastikan komputer tempat kode server Anda berjalan tidak akan tidur, baik dengan mengubah pengaturan daya Anda, atau menjalankan sesuatu seperti [skrip Python untuk menjaga sistem tetap aktif](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 Anda dapat menemukan kode ini di folder [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Tugas - menghitung GDD menggunakan data yang tersimpan
 
-### Tugas - menghitung GDD menggunakan data yang disimpan
-
-Setelah server menangkap data suhu, GDD untuk tanaman dapat dihitung.
+Setelah server mengumpulkan data suhu, GDD untuk suatu tanaman dapat dihitung.
 
 Langkah-langkah untuk melakukannya secara manual adalah:
 
-1. Temukan suhu dasar untuk tanaman. Misalnya, untuk stroberi suhu dasarnya adalah 10°C.
+1. Cari suhu dasar tanaman tersebut. Sebagai contoh, suhu dasar stroberi adalah 10°C.
 
-1. Dari `temperature.csv`, temukan suhu tertinggi dan terendah untuk hari itu.
+1. Dari `temperature.csv`, cari suhu tertinggi dan terendah untuk hari tersebut
 
-1. Gunakan perhitungan GDD yang diberikan sebelumnya untuk menghitung GDD.
+1. Gunakan penghitungan GDD yang dijelaskan sebelumnya untuk menghitung GDD
 
-Sebagai contoh, jika suhu tertinggi untuk hari itu adalah 25°C, dan terendah adalah 12°C:
+Sebagai contoh, jika suhu tertinggi hari itu adalah 25°C dan suhu terendahnya 12°C:
 
-![GDD = 25 + 12 dibagi 2, lalu kurangi 10 dari hasilnya sehingga menghasilkan 8.5](../../../../../translated_images/id/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = 25 ditambah 12, lalu dibagi 2, kemudian kurangi hasilnya dengan 10 sehingga diperoleh 8,5](../../../../../translated_images/id/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Oleh karena itu, stroberi telah menerima **8.5** GDD. Stroberi membutuhkan sekitar 250 GDD untuk berbuah, jadi masih perlu waktu.
+Dengan demikian, stroberi telah menerima **8.5** GDD. Stroberi membutuhkan sekitar 250 GDD untuk berbuah, jadi masih perlu waktu cukup lama.
 
 ---
 
 ## 🚀 Tantangan
 
-Tanaman membutuhkan lebih dari sekadar panas untuk tumbuh. Apa hal lain yang dibutuhkan?
+Tanaman membutuhkan lebih dari sekadar panas untuk tumbuh. Apa lagi yang dibutuhkan?
 
-Untuk hal-hal ini, cari tahu apakah ada sensor yang dapat mengukurnya. Bagaimana dengan aktuator untuk mengontrol tingkat tersebut? Bagaimana Anda akan merancang satu atau lebih perangkat IoT untuk mengoptimalkan pertumbuhan tanaman?
+Untuk hal-hal tersebut, cari tahu apakah ada sensor yang dapat mengukurnya. Bagaimana dengan aktuator untuk mengendalikan tingkatnya? Bagaimana Anda akan merangkai satu atau lebih perangkat IoT untuk mengoptimalkan pertumbuhan tanaman?
 
-## Kuis Pasca-Pelajaran
+## Kuis pascakuliahan
 
-[Kuis Pasca-Pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
+[Kuis pascakuliahan](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-* Baca lebih lanjut tentang pertanian digital di [halaman Wikipedia Pertanian Digital](https://wikipedia.org/wiki/Digital_agriculture). Juga baca lebih lanjut tentang pertanian presisi di [halaman Wikipedia Pertanian Presisi](https://wikipedia.org/wiki/Precision_agriculture).
-* Perhitungan hari derajat tumbuh (Growing Degree Days) yang lengkap lebih rumit daripada yang disederhanakan di sini. Baca lebih lanjut tentang persamaan yang lebih rumit dan cara menangani suhu di bawah baseline di [halaman Wikipedia Growing Degree Day](https://wikipedia.org/wiki/Growing_degree-day).
-* Makanan mungkin langka di masa depan jika kita masih menggunakan metode yang sama untuk bertani. Pelajari lebih lanjut tentang teknik bertani berteknologi tinggi dalam [video Hi-Tech Farms of Future di YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Baca lebih lanjut tentang pertanian digital di [halaman Wikipedia Pertanian Digital](https://wikipedia.org/wiki/Digital_agriculture). Baca juga lebih lanjut tentang pertanian presisi di [halaman Wikipedia Pertanian Presisi](https://wikipedia.org/wiki/Precision_agriculture).
+* Penghitungan hari derajat tumbuh secara lengkap lebih rumit daripada versi sederhana yang diberikan di sini. Baca lebih lanjut tentang persamaan yang lebih rumit dan cara menangani suhu di bawah batas dasar di [halaman Wikipedia Growing Degree Day](https://wikipedia.org/wiki/Growing_degree-day).
+* Makanan mungkin akan langka di masa depan meskipun kita masih menggunakan metode pertanian yang sama. Pelajari lebih lanjut tentang teknik pertanian berteknologi tinggi dalam [video Hi-Tech Farms of Future di YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Tugas
 
@@ -271,5 +271,7 @@ Untuk hal-hal ini, cari tahu apakah ada sensor yang dapat mengukurnya. Bagaimana
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

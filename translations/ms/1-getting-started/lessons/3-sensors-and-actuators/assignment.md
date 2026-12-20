@@ -1,22 +1,24 @@
-# Sensor dan Aktuator Penyelidikan
+# Sensor dan penggerak untuk penyelidikan
 
 ## Arahan
 
-Pelajaran ini membincangkan sensor dan aktuator. Lakukan penyelidikan dan terangkan satu sensor dan satu aktuator yang boleh digunakan dengan kit pembangunan IoT, termasuk:
+Dalam pelajaran ini, kita telah membincangkan sensor dan penggerak. Kaji dan huraikan satu sensor dan satu penggerak yang boleh digunakan dengan kit pembangunan IoT, termasuk:
 
-* Apa fungsinya
-* Elektronik/perkakasan yang digunakan di dalamnya
-* Adakah ia analog atau digital
-* Apakah unit dan julat input atau pengukurannya
+* Fungsinya
+* Perkakasan elektronik/yang digunakan di dalamnya
+* Sama ada ia analog atau digital
+* Unit dan julat input atau ukuran
 
 ## Rubrik
 
 | Kriteria | Cemerlang | Memadai | Perlu Penambahbaikan |
-| -------- | --------- | -------- | -------------------- |
-| Terangkan sensor | Sensor diterangkan dengan butiran untuk semua 4 bahagian yang disenaraikan di atas. | Sensor diterangkan, tetapi hanya dapat menyediakan 2-3 bahagian di atas | Sensor diterangkan, tetapi hanya dapat menyediakan 1 bahagian di atas |
-| Terangkan aktuator | Aktuator diterangkan dengan butiran untuk semua 4 bahagian yang disenaraikan di atas. | Aktuator diterangkan, tetapi hanya dapat menyediakan 2-3 bahagian di atas | Aktuator diterangkan, tetapi hanya dapat menyediakan 1 bahagian di atas |
+| -------- | --------- | -------- | ----------------- |
+| Huraikan satu sensor | Menghuraikan satu sensor dengan butiran untuk semua 4 bahagian yang disenaraikan di atas. | Menghuraikan satu sensor, tetapi hanya dapat memberikan 2–3 daripada bahagian di atas | Menghuraikan satu sensor, tetapi hanya dapat memberikan 1 daripada bahagian di atas |
+| Huraikan satu penggerak | Menghuraikan satu penggerak dengan butiran untuk semua 4 bahagian yang disenaraikan di atas. | Menghuraikan satu penggerak, tetapi hanya dapat memberikan 2–3 daripada bahagian di atas | Menghuraikan satu penggerak, tetapi hanya dapat memberikan 1 daripada bahagian di atas |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

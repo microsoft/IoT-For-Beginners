@@ -1,35 +1,35 @@
-# Ucapan ke Teks - Perangkat IoT Virtual
+# Ucapan ke teks - perangkat IoT virtual
 
-Dalam bagian pelajaran ini, Anda akan menulis kode untuk mengonversi ucapan yang ditangkap dari mikrofon Anda menjadi teks menggunakan layanan ucapan.
+Pada bagian pelajaran ini, Anda akan menulis kode untuk mengubah ucapan yang ditangkap dari mikrofon menjadi teks menggunakan layanan ucapan.
 
-## Mengonversi Ucapan ke Teks
+## Mengubah ucapan menjadi teks
 
-Di Windows, Linux, dan macOS, Python SDK dari layanan ucapan dapat digunakan untuk mendengarkan mikrofon Anda dan mengonversi ucapan yang terdeteksi menjadi teks. SDK ini akan mendengarkan secara terus-menerus, mendeteksi tingkat audio, dan mengirimkan ucapan untuk dikonversi menjadi teks ketika tingkat audio menurun, seperti di akhir sebuah blok ucapan.
+Di Windows, Linux, dan macOS, SDK Python layanan ucapan dapat digunakan untuk mendengarkan mikrofon dan mengubah ucapan yang terdeteksi menjadi teks. SDK ini akan terus mendengarkan, mendeteksi tingkat audio, dan mengirim ucapan untuk diubah menjadi teks saat tingkat audio turun, misalnya di akhir suatu bagian ucapan.
 
-### Tugas - Mengonversi Ucapan ke Teks
+### Tugas - mengubah ucapan menjadi teks
 
 1. Buat aplikasi Python baru di komputer Anda dalam folder bernama `smart-timer` dengan satu file bernama `app.py` dan lingkungan virtual Python.
 
-1. Instal paket Pip untuk layanan ucapan. Pastikan Anda menginstalnya dari terminal dengan lingkungan virtual yang sudah diaktifkan.
+1. Instal paket Pip untuk layanan ucapan. Pastikan Anda menginstalnya dari terminal dengan lingkungan virtual yang telah diaktifkan.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Jika Anda mendapatkan error berikut:
+    > ⚠️ Jika Anda mendapatkan kesalahan berikut:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Anda perlu memperbarui Pip. Lakukan ini dengan perintah berikut, lalu coba instal paket lagi:
+    > Anda perlu memperbarui Pip. Jalankan perintah berikut, lalu coba instal paket tersebut lagi
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Tambahkan impor berikut ke file `app.py`:
+1. Tambahkan impor berikut ke file `app.py` :
 
     ```python
     import requests
@@ -53,9 +53,9 @@ Di Windows, Linux, dan macOS, Python SDK dari layanan ucapan dapat digunakan unt
 
     Ganti `<key>` dengan kunci API untuk layanan ucapan Anda. Ganti `<location>` dengan lokasi yang Anda gunakan saat membuat sumber daya layanan ucapan.
 
-    Ganti `<language>` dengan nama lokal untuk bahasa yang akan Anda gunakan saat berbicara, misalnya `en-GB` untuk Bahasa Inggris, atau `zn-HK` untuk Bahasa Kanton. Anda dapat menemukan daftar bahasa yang didukung dan nama lokalnya di [dokumentasi dukungan bahasa dan suara di Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konfigurasi ini kemudian digunakan untuk membuat objek `SpeechConfig` yang akan digunakan untuk mengonfigurasi layanan ucapan.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
 1. Tambahkan kode berikut untuk membuat pengenal ucapan:
 
@@ -63,7 +63,7 @@ Di Windows, Linux, dan macOS, Python SDK dari layanan ucapan dapat digunakan unt
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Pengenal ucapan berjalan di thread latar belakang, mendengarkan audio dan mengonversi ucapan yang ada di dalamnya menjadi teks. Anda dapat mengambil teks tersebut menggunakan fungsi callback - fungsi yang Anda definisikan dan berikan ke pengenal. Setiap kali ucapan terdeteksi, callback akan dipanggil. Tambahkan kode berikut untuk mendefinisikan callback, dan berikan callback ini ke pengenal, serta mendefinisikan fungsi untuk memproses teks, menuliskannya ke konsol:
+1. Pengenal ucapan berjalan di thread latar belakang, mendengarkan audio dan mengubah ucapan di dalamnya menjadi teks. Anda bisa mendapatkan teks menggunakan fungsi callback—fungsi yang Anda definisikan dan teruskan ke pengenal. Setiap kali ucapan terdeteksi, callback akan dipanggil. Tambahkan kode berikut untuk mendefinisikan callback dan meneruskannya ke pengenal, serta mendefinisikan fungsi untuk memproses teks dan menuliskannya ke konsol:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Di Windows, Linux, dan macOS, Python SDK dari layanan ucapan dapat digunakan unt
     recognizer.recognized.connect(recognized)
     ```
 
-1. Pengenal hanya mulai mendengarkan ketika Anda secara eksplisit memulainya. Tambahkan kode berikut untuk memulai pengenalan. Ini berjalan di latar belakang, jadi aplikasi Anda juga memerlukan loop tak terbatas yang tidur untuk menjaga aplikasi tetap berjalan.
+1. Pengenal hanya mulai mendengarkan saat Anda memulainya secara eksplisit. Tambahkan kode berikut untuk memulai pengenalan. Proses ini berjalan di latar belakang, jadi aplikasi Anda juga memerlukan loop tanpa akhir yang melakukan jeda agar aplikasi tetap berjalan.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Di Windows, Linux, dan macOS, Python SDK dari layanan ucapan dapat digunakan unt
         time.sleep(1)
     ```
 
-1. Jalankan aplikasi ini. Berbicaralah ke mikrofon Anda dan audio yang dikonversi menjadi teks akan ditampilkan di konsol.
+1. Jalankan aplikasi ini. Bicaralah ke mikrofon Anda, dan audio yang diubah menjadi teks akan ditampilkan di konsol.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Di Windows, Linux, dan macOS, Python SDK dari layanan ucapan dapat digunakan unt
     Welcome to IoT for beginners.
     ```
 
-    Cobalah berbagai jenis kalimat, termasuk kalimat di mana kata-kata terdengar sama tetapi memiliki arti yang berbeda. Misalnya, jika Anda berbicara dalam Bahasa Inggris, katakan 'I want to buy two bananas and an apple too', dan perhatikan bagaimana aplikasi akan menggunakan kata to, two, dan too yang benar berdasarkan konteks kata, bukan hanya berdasarkan bunyinya.
+    Cobalah berbagai jenis kalimat, termasuk kalimat yang kata-katanya terdengar sama tetapi memiliki arti berbeda. Misalnya, jika Anda berbicara dalam bahasa Inggris, ucapkan 'I want to buy two bananas and an apple too', lalu perhatikan bahwa sistem akan menggunakan to, two, dan too yang tepat berdasarkan konteks kata, bukan hanya bunyinya.
 
-> 💁 Anda dapat menemukan kode ini di folder [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Anda dapat menemukan kode ini di folder [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
 😀 Program ucapan ke teks Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

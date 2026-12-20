@@ -1,70 +1,70 @@
 # Ukur suhu - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan menambah sensor suhu pada Wio Terminal anda, dan membaca nilai suhu daripadanya.
+Dalam bahagian pelajaran ini, anda akan menambahkan penderia suhu pada Wio Terminal anda dan membaca nilai suhu daripadanya.
 
 ## Perkakasan
 
-Wio Terminal memerlukan sensor suhu.
+Wio Terminal memerlukan penderia suhu.
 
-Sensor yang akan anda gunakan ialah [sensor kelembapan dan suhu DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), yang menggabungkan 2 sensor dalam satu pakej. Sensor ini agak popular, dengan beberapa sensor yang tersedia secara komersial menggabungkan suhu, kelembapan, dan kadangkala tekanan atmosfera. Komponen sensor suhu adalah termistor koefisien suhu negatif (NTC), iaitu termistor di mana rintangan berkurang apabila suhu meningkat.
+Penderia yang akan anda gunakan ialah [penderia kelembapan dan suhu DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), yang menggabungkan 2 penderia dalam satu pakej. Penderia ini agak popular, dengan beberapa penderia yang tersedia secara komersial menggabungkan suhu, kelembapan dan kadangkala tekanan atmosfera. Komponen penderia suhu ini ialah pekali suhu negatif (NTC) termistor, iaitu termistor yang rintangannya berkurang apabila suhu meningkat.
 
-Ini adalah sensor digital, jadi ia mempunyai ADC onboard untuk menghasilkan isyarat digital yang mengandungi data suhu dan kelembapan yang boleh dibaca oleh mikrokontroler.
+Ini ialah penderia digital, jadi ia mempunyai ADC terbina dalam untuk menghasilkan isyarat digital yang mengandungi data suhu dan kelembapan yang boleh dibaca oleh mikropengawal.
 
-### Sambungkan sensor suhu
+### Sambungkan penderia suhu
 
-Sensor suhu Grove boleh disambungkan ke port digital Wio Terminal.
+Penderia suhu Grove boleh disambungkan ke port digital Wio Terminal.
 
-#### Tugasan - sambungkan sensor suhu
+#### Tugasan - sambungkan penderia suhu
 
-Sambungkan sensor suhu.
+Sambungkan penderia suhu.
 
-![Sensor suhu Grove](../../../../../translated_images/ms/grove-dht11.07f8eafceee17004.webp)
+![Penderia suhu Grove](../../../../../translated_images/ms/grove-dht11.07f8eafceee17004.webp)
 
-1. Masukkan satu hujung kabel Grove ke soket pada sensor kelembapan dan suhu. Ia hanya boleh dimasukkan dalam satu arah sahaja.
+1. Masukkan satu hujung kabel Grove ke dalam soket pada penderia kelembapan dan suhu. Kabel hanya boleh dimasukkan dalam satu arah.
 
-1. Dengan Wio Terminal tidak disambungkan ke komputer atau bekalan kuasa lain, sambungkan hujung kabel Grove yang lain ke soket Grove di sebelah kanan Wio Terminal apabila anda melihat skrin. Ini adalah soket yang paling jauh dari butang kuasa.
+1. Dengan Wio Terminal tidak disambungkan kepada komputer atau bekalan kuasa lain, sambungkan hujung kabel Grove yang satu lagi ke soket Grove sebelah kanan pada Wio Terminal apabila anda menghadap skrin. Soket ini ialah soket yang paling jauh daripada butang kuasa.
 
-![Sensor suhu Grove disambungkan ke soket sebelah kanan](../../../../../translated_images/ms/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Penderia suhu Grove disambungkan ke soket sebelah kanan](../../../../../translated_images/ms/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Programkan sensor suhu
+## Atur cara penderia suhu
 
-Wio Terminal kini boleh diprogramkan untuk menggunakan sensor suhu yang disambungkan.
+Wio Terminal kini boleh diatur cara untuk menggunakan penderia suhu yang disambungkan.
 
-### Tugasan - programkan sensor suhu
+### Tugasan: atur cara penderia suhu
 
-Programkan peranti.
+Atur cara peranti.
 
-1. Buat projek Wio Terminal baru menggunakan PlatformIO. Namakan projek ini `temperature-sensor`. Tambahkan kod dalam fungsi `setup` untuk mengkonfigurasi port serial.
+1. Cipta projek Wio Terminal baharu menggunakan PlatformIO. Namakan projek ini `temperature-sensor`. Tambahkan kod dalam fungsi `setup` untuk mengkonfigurasi port bersiri.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk membuat projek PlatformIO dalam projek 1, pelajaran 1 jika diperlukan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta projek PlatformIO dalam projek 1, pelajaran 1 jika perlu](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Tambahkan kebergantungan perpustakaan untuk perpustakaan Seeed Grove Humidity and Temperature sensor ke fail `platformio.ini` projek:
+1. Tambahkan kebergantungan pustaka untuk pustaka penderia Kelembapan dan Suhu Seeed Grove pada fail `platformio.ini` projek:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk menambah perpustakaan ke projek PlatformIO dalam projek 1, pelajaran 4 jika diperlukan](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk menambahkan pustaka pada projek PlatformIO dalam projek 1, pelajaran 4 jika perlu](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Tambahkan arahan `#include` berikut ke bahagian atas fail, di bawah `#include <Arduino.h>` yang sedia ada:
+1. Tambahkan arahan `#include` berikut pada bahagian atas fail, di bawah arahan sedia ada `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Ini mengimport fail yang diperlukan untuk berinteraksi dengan sensor. Fail header `DHT.h` mengandungi kod untuk sensor itu sendiri, dan menambahkan header `SPI.h` memastikan kod yang diperlukan untuk berkomunikasi dengan sensor disertakan semasa aplikasi dikompilasi.
+    Ini mengimport fail yang diperlukan untuk berinteraksi dengan penderia. Fail pengepala `DHT.h` mengandungi kod untuk penderia itu sendiri, dan penambahan fail pengepala `SPI.h` memastikan kod yang diperlukan untuk berkomunikasi dengan penderia dipautkan apabila aplikasi dikompil.
 
-1. Sebelum fungsi `setup`, isytiharkan sensor DHT:
+1. Sebelum fungsi`setup` , isytiharkan penderia DHT:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Ini mengisytiharkan satu instance kelas `DHT` yang menguruskan sensor **D**igital **H**umidity dan **T**emperature. Sensor ini disambungkan ke port `D0`, iaitu soket Grove di sebelah kanan Wio Terminal. Parameter kedua memberitahu kod bahawa sensor yang digunakan ialah sensor *DHT11* - perpustakaan yang anda gunakan menyokong varian lain sensor ini.
+    Ini mengisytiharkan satu tika kelas `DHT` yang mengurus penderia **D**igital **H**umidity dan **T**emperature. Penderia ini disambungkan ke port `D0`, iaitu soket Grove sebelah kanan pada Wio Terminal. Parameter kedua memberitahu kod jenis penderia yang digunakan, iaitu penderia *DHT11* - pustaka yang anda gunakan menyokong varian penderia ini yang lain.
 
-1. Dalam fungsi `setup`, tambahkan kod untuk menyediakan sambungan serial:
+1. Dalam fungsi `setup` , tambahkan kod untuk menyediakan sambungan bersiri:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programkan peranti.
     }
     ```
 
-1. Di akhir fungsi `setup`, selepas `delay` terakhir, tambahkan panggilan untuk memulakan sensor DHT:
+1. Pada penghujung fungsi `setup` , selepas arahan terakhir `delay`, tambahkan panggilan untuk memulakan penderia DHT:
 
     ```cpp
     dht.begin();
     ```
 
-1. Dalam fungsi `loop`, tambahkan kod untuk memanggil sensor dan mencetak suhu ke port serial:
+1. Dalam fungsi `loop` , tambahkan kod untuk memanggil penderia dan mencetak suhu ke port bersiri:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programkan peranti.
     }
     ```
 
-    Kod ini mengisytiharkan array kosong yang mengandungi 2 float, dan menghantar array ini kepada panggilan `readTempAndHumidity` pada instance `DHT`. Panggilan ini mengisi array dengan 2 nilai - kelembapan dimasukkan ke item ke-0 dalam array (ingat dalam C++ array adalah berasaskan 0, jadi item ke-0 adalah 'item pertama' dalam array), dan suhu dimasukkan ke item ke-1.
+    Kod ini mengisytiharkan tatasusunan kosong yang mengandungi 2 nombor apung dan menghantarnya kepada panggilan untuk `readTempAndHumidity` pada tika `DHT` . Panggilan ini mengisi tatasusunan dengan 2 nilai - kelembapan dimasukkan ke dalam item ke-0 dalam tatasusunan (ingat bahawa tatasusunan dalam C++ bermula dari 0, jadi item ke-0 ialah item 'pertama' dalam tatasusunan), manakala suhu dimasukkan ke dalam item ke-1.
 
-    Suhu dibaca dari item ke-1 dalam array, dan dicetak ke port serial.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Suhu dibaca dalam Celsius. Untuk orang Amerika, untuk menukar ini kepada Fahrenheit, bahagikan nilai Celsius yang dibaca dengan 5, kemudian darabkan dengan 9, kemudian tambah 32. Sebagai contoh, bacaan suhu 20°C menjadi ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
 1. Bina dan muat naik kod ke Wio Terminal.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk membuat projek PlatformIO dalam projek 1, pelajaran 1 jika diperlukan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta projek PlatformIO dalam projek 1, pelajaran 1 jika perlu](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Setelah dimuat naik, anda boleh memantau suhu menggunakan serial monitor:
+1. Selepas dimuat naik, anda boleh memantau suhu menggunakan monitor bersiri:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Programkan peranti.
     Temperature: 24.00°C
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Program sensor suhu anda berjaya!
+😀 Program penderia suhu anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

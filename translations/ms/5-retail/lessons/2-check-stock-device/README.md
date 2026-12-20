@@ -1,8 +1,8 @@
-# Periksa stok menggunakan peranti IoT
+# Semak stok daripada peranti IoT
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-20.0211df9551a8abb3.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk nota sketsa](../../../../../translated_images/ms/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
+> Nota sketsa oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk melihat versi yang lebih besar.
 
 ## Kuiz sebelum kuliah
 
@@ -10,147 +10,147 @@
 
 ## Pengenalan
 
-Dalam pelajaran sebelum ini, anda telah mempelajari pelbagai kegunaan pengesanan objek dalam runcit. Anda juga telah belajar cara melatih pengesan objek untuk mengenal pasti stok. Dalam pelajaran ini, anda akan belajar cara menggunakan pengesan objek anda daripada peranti IoT untuk mengira stok.
+Dalam pelajaran sebelumnya, anda telah mempelajari pelbagai kegunaan pengesanan objek dalam peruncitan. Anda juga telah mempelajari cara melatih pengesan objek untuk mengenal pasti stok. Dalam pelajaran ini, anda akan mempelajari cara menggunakan pengesan objek daripada peranti IoT anda untuk mengira stok.
 
 Dalam pelajaran ini, kita akan membincangkan:
 
-* [Pengiraan stok](../../../../../5-retail/lessons/2-check-stock-device)
-* [Memanggil pengesan objek anda daripada peranti IoT](../../../../../5-retail/lessons/2-check-stock-device)
-* [Kotak sempadan](../../../../../5-retail/lessons/2-check-stock-device)
-* [Melatih semula model](../../../../../5-retail/lessons/2-check-stock-device)
-* [Mengira stok](../../../../../5-retail/lessons/2-check-stock-device)
+* [Pengiraan stok](#stock-counting)
+* [Panggil pengesan objek anda daripada peranti IoT](#call-your-object-detector-from-your-iot-device)
+* [Kotak pembatas](#bounding-boxes)
+* [Latih semula model](#retrain-the-model)
+* [Kira stok](#count-stock)
 
-> 🗑 Ini adalah pelajaran terakhir dalam projek ini, jadi selepas menyelesaikan pelajaran ini dan tugasan, jangan lupa untuk membersihkan perkhidmatan awan anda. Anda akan memerlukan perkhidmatan tersebut untuk menyelesaikan tugasan, jadi pastikan anda menyelesaikannya terlebih dahulu.
+> 🗑 Ini ialah pelajaran terakhir dalam projek ini. Jadi, selepas menyelesaikan pelajaran dan tugasan, jangan lupa untuk membersihkan perkhidmatan awan anda. Anda memerlukan perkhidmatan ini untuk menyelesaikan tugasan, jadi pastikan anda menyelesaikannya terlebih dahulu.
 >
-> Rujuk [panduan membersihkan projek anda](../../../clean-up.md) jika perlu untuk arahan tentang cara melakukannya.
+> Rujuk [panduan membersihkan projek anda](../../../clean-up.md) jika perlu untuk mendapatkan arahan tentang cara melakukannya.
 
 ## Pengiraan stok
 
-Pengesan objek boleh digunakan untuk memeriksa stok, sama ada mengira stok atau memastikan stok berada di tempat yang sepatutnya. Peranti IoT dengan kamera boleh diletakkan di seluruh kedai untuk memantau stok, bermula dengan kawasan panas di mana pengisian semula barang adalah penting, seperti kawasan yang menyimpan barang bernilai tinggi dalam jumlah kecil.
+Pengesan objek boleh digunakan untuk memeriksa stok, sama ada dengan mengira stok atau memastikan stok berada di tempat yang sepatutnya. Peranti IoT dengan kamera boleh digunakan di seluruh kedai untuk memantau stok, bermula dengan kawasan tumpuan yang penting untuk mengisi semula barang, seperti kawasan yang menyimpan sejumlah kecil barang bernilai tinggi.
 
-Sebagai contoh, jika kamera menghala ke rak yang boleh memuatkan 8 tin pes tomato, dan pengesan objek hanya mengesan 7 tin, maka satu tin hilang dan perlu diisi semula.
+Sebagai contoh, jika kamera menghala ke satu set rak yang boleh memuatkan 8 tin pes tomato, tetapi pengesan objek hanya mengesan 7 tin, bermakna satu tin tiada dan stok perlu diisi semula.
 
-![7 tin pes tomato di rak, 4 di baris atas, 3 di bawah](../../../../../translated_images/ms/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 tin pes tomato di atas rak, 4 di baris atas, 3 di atas](../../../../../translated_images/ms/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Dalam gambar di atas, pengesan objek telah mengesan 7 tin pes tomato di rak yang boleh memuatkan 8 tin. Bukan sahaja peranti IoT boleh menghantar pemberitahuan tentang keperluan untuk mengisi semula, tetapi ia juga boleh memberikan petunjuk tentang lokasi barang yang hilang, data penting jika anda menggunakan robot untuk mengisi semula rak.
+Dalam imej di atas, pengesan objek telah mengesan 7 tin pes tomato di atas rak yang boleh memuatkan 8 tin. Peranti IoT bukan sahaja boleh menghantar pemberitahuan bahawa stok perlu diisi semula, malah boleh menunjukkan lokasi barang yang tiada. Maklumat ini penting jika anda menggunakan robot untuk mengisi semula rak.
 
-> 💁 Bergantung pada kedai dan populariti barang, pengisian semula mungkin tidak dilakukan jika hanya satu tin yang hilang. Anda perlu membina algoritma yang menentukan bila untuk mengisi semula berdasarkan produk, pelanggan, dan kriteria lain.
+> 💁 Bergantung pada kedai dan populariti barang tersebut, stok mungkin tidak akan diisi semula jika hanya 1 tin yang tiada. Anda perlu membina algoritma yang menentukan masa untuk mengisi semula stok berdasarkan hasil keluaran anda, pelanggan dan kriteria lain.
 
-✅ Dalam senario lain, bagaimana anda boleh menggabungkan pengesanan objek dan robot?
+✅ Dalam senario lain yang manakah anda boleh menggabungkan pengesanan objek dengan robot?
 
-Kadang-kadang stok yang salah boleh berada di rak. Ini mungkin disebabkan oleh kesilapan manusia semasa mengisi semula, atau pelanggan yang berubah fikiran tentang pembelian dan meletakkan barang di ruang pertama yang tersedia. Apabila ini melibatkan barang tidak mudah rosak seperti barang dalam tin, ini adalah satu gangguan. Jika ia melibatkan barang mudah rosak seperti barang beku atau sejuk, ini boleh menyebabkan produk tidak lagi boleh dijual kerana mungkin mustahil untuk mengetahui berapa lama barang itu berada di luar peti sejuk.
+Ada kalanya stok yang salah berada di rak. Hal ini mungkin disebabkan kesilapan manusia semasa mengisi semula stok, atau pelanggan yang berubah fikiran tentang pembelian lalu meletakkan barang di ruang kosong yang pertama ditemuinya. Jika barang itu tidak mudah rosak seperti makanan dalam tin, keadaan ini hanya menyusahkan. Namun, jika barang itu mudah rosak seperti makanan sejuk beku atau dingin, barang itu mungkin tidak lagi boleh dijual kerana tempoh barang tersebut berada di luar peti sejuk beku mungkin tidak dapat diketahui.
 
-Pengesanan objek boleh digunakan untuk mengesan barang yang tidak dijangka, sekali lagi memberi amaran kepada manusia atau robot untuk mengembalikan barang tersebut sebaik sahaja ia dikesan.
+Pengesanan objek boleh digunakan untuk mengesan barang yang tidak dijangka dan sekali lagi memberikan amaran kepada manusia atau robot supaya mengembalikan barang itu sebaik sahaja dikesan.
 
-![Satu tin jagung bayi yang salah di rak pes tomato](../../../../../translated_images/ms/stock-rogue-corn.be1f3ada8c457854.webp)
+![Satu tin jagung muda tersalah letak di rak pes tomato](../../../../../translated_images/ms/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Dalam gambar di atas, satu tin jagung bayi telah diletakkan di rak sebelah pes tomato. Pengesan objek telah mengesan ini, membolehkan peranti IoT memberitahu manusia atau robot untuk mengembalikan tin tersebut ke lokasi yang betul.
+Dalam imej di atas, satu tin jagung muda telah diletakkan di rak bersebelahan pes tomato. Pengesan objek telah mengesannya, membolehkan peranti IoT memaklumkan manusia atau robot untuk mengembalikan tin itu ke lokasi yang betul.
 
-## Memanggil pengesan objek anda daripada peranti IoT
+## Panggil pengesan objek anda daripada peranti IoT
 
-Pengesan objek yang anda latih dalam pelajaran sebelum ini boleh dipanggil daripada peranti IoT anda.
+Pengesan objek yang anda latih dalam pelajaran sebelumnya boleh dipanggil daripada peranti IoT anda.
 
-### Tugasan - menerbitkan iterasi pengesan objek anda
+### Tugas - terbitkan satu lelaran pengesan objek anda
 
-Iterasi diterbitkan daripada portal Custom Vision.
+Lelaran diterbitkan melalui portal Custom Vision.
 
-1. Lancarkan portal Custom Vision di [CustomVision.ai](https://customvision.ai) dan log masuk jika anda belum membukanya. Kemudian buka projek `stock-detector` anda.
+1. Buka portal Custom Vision di [CustomVision.ai](https://customvision.ai) dan log masuk jika portal itu belum dibuka. Kemudian buka `stock-detector` projek anda.
 
-1. Pilih tab **Performance** daripada pilihan di bahagian atas.
+1. Pilih tab **Prestasi** daripada pilihan di bahagian atas
 
-1. Pilih iterasi terkini daripada senarai *Iterations* di sisi.
+1. Pilih lelaran terkini daripada senarai *Lelaran* di sisi
 
-1. Pilih butang **Publish** untuk iterasi tersebut.
+1. Pilih butang **Terbitkan** untuk lelaran tersebut
 
-    ![Butang publish](../../../../../translated_images/ms/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Butang terbitkan](../../../../../translated_images/ms/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. Dalam dialog *Publish Model*, tetapkan *Prediction resource* kepada sumber `stock-detector-prediction` yang anda buat dalam pelajaran sebelum ini. Biarkan nama sebagai `Iteration2`, dan pilih butang **Publish**.
+1. Dalam dialog *Terbitkan Model* tetapkan *Sumber ramalan* kepada `stock-detector-prediction` sumber yang anda cipta dalam pelajaran sebelumnya. Biarkan nama seperti sedia ada `Iteration2`, kemudian pilih butang **Terbitkan** .
 
-1. Setelah diterbitkan, pilih butang **Prediction URL**. Ini akan menunjukkan butiran API ramalan, dan anda akan memerlukan ini untuk memanggil model daripada peranti IoT anda. Bahagian bawah dilabelkan *If you have an image file*, dan ini adalah butiran yang anda perlukan. Salin URL yang ditunjukkan, yang akan kelihatan seperti:
+1. Selepas diterbitkan, pilih butang **URL Ramalan** . Butang ini akan memaparkan butiran API ramalan yang anda perlukan untuk memanggil model daripada peranti IoT anda. Bahagian bawah berlabel *Jika anda mempunyai fail imej*, dan inilah butiran yang anda perlukan. Salin URL yang dipaparkan; URL itu lebih kurang seperti:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Di mana `<location>` adalah lokasi yang anda gunakan semasa membuat sumber Custom Vision anda, dan `<id>` adalah ID panjang yang terdiri daripada huruf dan nombor.
+    Dengan `<location>` ialah lokasi yang anda gunakan semasa mencipta sumber Custom Vision anda, manakala `<id>` ialah ID panjang yang terdiri daripada huruf dan nombor.
 
-    Juga salin nilai *Prediction-Key*. Ini adalah kunci selamat yang perlu anda sertakan semasa memanggil model. Hanya aplikasi yang menyertakan kunci ini dibenarkan menggunakan model, aplikasi lain akan ditolak.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Dialog API ramalan menunjukkan URL dan kunci](../../../../../translated_images/ms/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/ms/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Apabila iterasi baru diterbitkan, ia akan mempunyai nama yang berbeza. Bagaimana anda fikir anda akan menukar iterasi yang digunakan oleh peranti IoT?
+✅ Apabila lelaran baharu diterbitkan, lelaran itu akan mempunyai nama yang berbeza. Pada pendapat anda, bagaimanakah anda boleh menukar lelaran yang digunakan oleh peranti IoT?
 
-### Tugasan - memanggil pengesan objek anda daripada peranti IoT
+### Tugas - panggil pengesan objek anda daripada peranti IoT
 
 Ikuti panduan yang berkaitan di bawah untuk menggunakan pengesan objek daripada peranti IoT anda:
 
 * [Arduino - Wio Terminal](wio-terminal-object-detector.md)
 * [Komputer papan tunggal - Raspberry Pi/Peranti maya](single-board-computer-object-detector.md)
 
-## Kotak sempadan
+## Kotak pembatas
 
-Apabila anda menggunakan pengesan objek, anda bukan sahaja mendapat kembali objek yang dikesan dengan tag dan kebarangkalian mereka, tetapi anda juga mendapat kotak sempadan objek tersebut. Kotak ini menentukan di mana pengesan objek mengesan objek dengan kebarangkalian tertentu.
+Apabila menggunakan pengesan objek, anda bukan sahaja menerima objek yang dikesan berserta teg dan kebarangkaliannya, malah turut menerima kotak pembatas objek tersebut. Kotak ini menentukan lokasi objek yang dikesan oleh pengesan objek dengan kebarangkalian yang diberikan.
 
-> 💁 Kotak sempadan adalah kotak yang menentukan kawasan yang mengandungi objek yang dikesan, kotak yang menentukan sempadan untuk objek tersebut.
+> 💁 Kotak pembatas ialah kotak yang menentukan kawasan yang mengandungi objek yang dikesan, iaitu kotak yang menunjukkan sempadan objek tersebut.
 
-Hasil ramalan dalam tab **Predictions** di Custom Vision mempunyai kotak sempadan yang dilukis pada imej yang dihantar untuk ramalan.
+Hasil ramalan dalam tab **Ramalan** dalam Custom Vision memaparkan kotak pembatas pada imej yang dihantar untuk ramalan.
 
-![4 tin pes tomato di rak dengan ramalan untuk 4 pengesanan masing-masing 35.8%, 33.5%, 25.7% dan 16.6%](../../../../../translated_images/ms/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 tin pes tomato di atas rak dengan ramalan bagi 4 objek yang dikesan: 35.8%, 33.5%, 25.7% dan 16.6%](../../../../../translated_images/ms/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Dalam gambar di atas, 4 tin pes tomato telah dikesan. Dalam hasilnya, kotak merah dilapisi untuk setiap objek yang dikesan dalam imej, menunjukkan kotak sempadan untuk imej tersebut.
+Dalam imej di atas, 4 tin pes tomato telah dikesan. Dalam hasilnya, petak merah dilapiskan pada setiap objek yang dikesan dalam imej untuk menunjukkan kotak pembatasnya.
 
-✅ Buka ramalan dalam Custom Vision dan periksa kotak sempadan.
+✅ Buka ramalan dalam Custom Vision dan lihat kotak pembatasnya.
 
-Kotak sempadan ditentukan dengan 4 nilai - atas, kiri, tinggi, dan lebar. Nilai-nilai ini berada pada skala 0-1, mewakili kedudukan sebagai peratusan daripada saiz imej. Asal (kedudukan 0,0) adalah bahagian atas kiri imej, jadi nilai atas adalah jarak dari atas, dan bahagian bawah kotak sempadan adalah atas ditambah tinggi.
+Kotak pembatas ditakrifkan menggunakan 4 nilai - atas, kiri, tinggi dan lebar. Nilai ini menggunakan skala 0-1, yang mewakili kedudukan sebagai peratusan saiz imej. Titik asal (kedudukan 0,0) terletak di penjuru kiri atas imej. Oleh itu, nilai atas ialah jarak dari bahagian atas, dan bahagian bawah kotak pembatas ialah nilai atas ditambah tinggi.
 
-![Kotak sempadan di sekitar satu tin pes tomato](../../../../../translated_images/ms/bounding-box.1420a7ea0d3d15f7.webp)
+![Kotak pembatas di sekeliling tin pes tomato](../../../../../translated_images/ms/bounding-box.1420a7ea0d3d15f7.webp)
 
-Imej di atas adalah 600 piksel lebar dan 800 piksel tinggi. Kotak sempadan bermula pada 320 piksel ke bawah, memberikan koordinat atas 0.4 (800 x 0.4 = 320). Dari kiri, kotak sempadan bermula pada 240 piksel ke tepi, memberikan koordinat kiri 0.4 (600 x 0.4 = 240). Tinggi kotak sempadan adalah 240 piksel, memberikan nilai tinggi 0.3 (800 x 0.3 = 240). Lebar kotak sempadan adalah 120 piksel, memberikan nilai lebar 0.2 (600 x 0.2 = 120).
+Imej di atas berukuran 600 piksel lebar dan 800 piksel tinggi. Kotak pembatas bermula 320 piksel dari atas, menjadikan koordinat atasnya 0.4 (800 x 0.4 = 320). Dari kiri, kotak pembatas bermula 240 piksel ke kanan, menjadikan koordinat kirinya 0.4 (600 x 0.4 = 240). Ketinggian kotak pembatas ialah 240 piksel, menjadikan nilai tingginya 0.3 (800 x 0.3 = 240). Lebar kotak pembatas ialah 120 piksel, menjadikan nilai lebarnya 0.2 (600 x 0.2 = 120).
 
 | Koordinat | Nilai |
 | ---------- | ----: |
-| Atas       | 0.4   |
+| Atas        | 0.4   |
 | Kiri       | 0.4   |
 | Tinggi     | 0.3   |
 | Lebar      | 0.2   |
 
-Menggunakan nilai peratusan dari 0-1 bermaksud tidak kira saiz imej, kotak sempadan bermula 0.4 dari atas dan ke tepi, dan mempunyai tinggi 0.3 dan lebar 0.2.
+Penggunaan nilai peratusan dari 0-1 bermakna tidak kira apa pun saiz imej, kotak pembatas bermula pada 0.4 dari tepi dan bahagian atas, serta berukuran 0.3 daripada tinggi dan 0.2 daripada lebar imej.
 
-Anda boleh menggunakan kotak sempadan bersama kebarangkalian untuk menilai sejauh mana ketepatan pengesanan. Sebagai contoh, pengesan objek boleh mengesan beberapa objek yang bertindih, contohnya mengesan satu tin di dalam tin lain. Kod anda boleh melihat kotak sempadan, memahami bahawa ini mustahil, dan mengabaikan mana-mana objek yang mempunyai pertindihan ketara dengan objek lain.
+Anda boleh menggunakan kotak pembatas bersama kebarangkalian untuk menilai ketepatan pengesanan. Sebagai contoh, pengesan objek boleh mengesan beberapa objek yang bertindih, seperti mengesan satu tin di dalam tin yang lain. Kod anda boleh memeriksa kotak pembatas, memahami bahawa keadaan ini mustahil dan mengabaikan mana-mana objek yang bertindih dengan ketara dengan objek lain.
 
-![Dua kotak sempadan bertindih pada satu tin pes tomato](../../../../../translated_images/ms/overlap-object-detection.d431e03cae75072a.webp)
+![Dua kotak pembatas bertindih pada tin pes tomato](../../../../../translated_images/ms/overlap-object-detection.d431e03cae75072a.webp)
 
-Dalam contoh di atas, satu kotak sempadan menunjukkan satu tin pes tomato dengan kebarangkalian 78.3%. Kotak sempadan kedua sedikit lebih kecil, dan berada di dalam kotak sempadan pertama dengan kebarangkalian 64.3%. Kod anda boleh memeriksa kotak sempadan, melihat bahawa ia bertindih sepenuhnya, dan mengabaikan kebarangkalian yang lebih rendah kerana tidak mungkin satu tin berada di dalam tin lain.
+Dalam contoh di atas, satu kotak pembatas menunjukkan tin pes tomato yang diramalkan dengan kebarangkalian 78.3%. Kotak pembatas kedua sedikit lebih kecil dan berada di dalam kotak pertama dengan kebarangkalian 64.3%. Kod anda boleh memeriksa kotak pembatas, melihat bahawa kotak-kotak itu bertindih sepenuhnya dan mengabaikan kebarangkalian yang lebih rendah kerana satu tin tidak mungkin berada di dalam tin yang lain.
 
-✅ Bolehkah anda memikirkan situasi di mana sah untuk mengesan satu objek di dalam objek lain?
+✅ Bolehkah anda fikirkan situasi yang membolehkan satu objek dikesan di dalam objek yang lain?
 
-## Melatih semula model
+## Latih semula model
 
-Seperti dengan pengelas imej, anda boleh melatih semula model anda menggunakan data yang ditangkap oleh peranti IoT anda. Menggunakan data dunia sebenar ini akan memastikan model anda berfungsi dengan baik apabila digunakan daripada peranti IoT anda.
+Seperti pengelas imej, anda boleh melatih semula model menggunakan data yang dirakam oleh peranti IoT anda. Penggunaan data dunia sebenar ini akan memastikan model anda berfungsi dengan baik apabila digunakan daripada peranti IoT anda.
 
-Tidak seperti pengelas imej, anda tidak boleh hanya menandai imej. Sebaliknya, anda perlu menyemak setiap kotak sempadan yang dikesan oleh model. Jika kotak berada di sekitar perkara yang salah, ia perlu dipadamkan; jika ia berada di lokasi yang salah, ia perlu disesuaikan.
+Tidak seperti pengelas imej, anda tidak boleh sekadar menandai imej. Sebaliknya, anda perlu menyemak setiap kotak pembatas yang dikesan oleh model. Jika kotak itu mengelilingi objek yang salah, kotak itu perlu dipadamkan. Jika lokasinya salah, kotak itu perlu dilaraskan.
 
-### Tugasan - melatih semula model
+### Tugas - latih semula model
 
-1. Pastikan anda telah menangkap pelbagai imej menggunakan peranti IoT anda.
+1. Pastikan anda telah merakam pelbagai imej menggunakan peranti IoT anda.
 
-1. Dari tab **Predictions**, pilih satu imej. Anda akan melihat kotak merah yang menunjukkan kotak sempadan objek yang dikesan.
+1. Daripada tab **Ramalan** , pilih imej. Anda akan melihat kotak merah yang menunjukkan kotak pembatas objek yang dikesan.
 
-1. Kerjakan setiap kotak sempadan. Pilih kotak terlebih dahulu, dan anda akan melihat pop-up yang menunjukkan tag. Gunakan pemegang di sudut kotak sempadan untuk menyesuaikan saiz jika perlu. Jika tag salah, keluarkan dengan butang **X** dan tambahkan tag yang betul. Jika kotak sempadan tidak mengandungi objek, padamkan dengan butang tong sampah.
+1. Semak setiap kotak pembatas. Pilih kotak itu terlebih dahulu dan tetingkap timbul yang menunjukkan teg akan dipaparkan. Gunakan pemegang di penjuru kotak pembatas untuk melaraskan saiznya jika perlu. Jika teg itu salah, alih keluarkannya menggunakan butang **X** dan tambahkan teg yang betul. Jika kotak pembatas tidak mengandungi objek, padamkannya menggunakan butang tong sampah.
 
-1. Tutup editor apabila selesai, dan imej akan berpindah dari tab **Predictions** ke tab **Training Images**. Ulangi proses untuk semua ramalan.
+1. Tutup editor setelah selesai dan imej itu akan berpindah daripada tab **Ramalan** ke tab **Imej Latihan** . Ulangi proses ini untuk semua ramalan.
 
-1. Gunakan butang **Train** untuk melatih semula model anda. Setelah ia dilatih, terbitkan iterasi dan kemas kini peranti IoT anda untuk menggunakan URL iterasi baru.
+1. Gunakan butang **Latih** untuk melatih semula model anda. Setelah model dilatih, terbitkan lelaran tersebut dan kemas kini peranti IoT anda supaya menggunakan URL lelaran baharu itu.
 
-1. Susun semula kod anda dan uji peranti IoT anda.
+1. Sebarkan semula kod anda dan uji peranti IoT anda.
 
-## Mengira stok
+## Kira stok
 
-Menggunakan gabungan bilangan objek yang dikesan dan kotak sempadan, anda boleh mengira stok di rak.
+Dengan menggabungkan bilangan objek yang dikesan dengan kotak pembatas, anda boleh mengira stok di atas rak.
 
-### Tugasan - mengira stok
+### Tugas - kira stok
 
-Ikuti panduan yang berkaitan di bawah untuk mengira stok menggunakan hasil daripada pengesan objek daripada peranti IoT anda:
+Ikuti panduan yang berkaitan di bawah untuk mengira stok menggunakan hasil pengesan objek daripada peranti IoT anda:
 
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
 * [Komputer papan tunggal - Raspberry Pi/Peranti maya](single-board-computer-count-stock.md)
@@ -159,24 +159,26 @@ Ikuti panduan yang berkaitan di bawah untuk mengira stok menggunakan hasil darip
 
 ## 🚀 Cabaran
 
-Bolehkah anda mengesan stok yang salah? Latih model anda pada pelbagai objek, kemudian kemas kini aplikasi anda untuk memberi amaran jika stok yang salah dikesan.
+Bolehkah anda mengesan stok yang salah? Latih model anda menggunakan berbilang objek, kemudian kemas kini aplikasi anda supaya memberikan amaran jika stok yang salah dikesan.
 
-Mungkin juga bawa ini lebih jauh dan kesan stok yang diletakkan bersebelahan di rak yang sama, dan lihat jika sesuatu telah diletakkan di tempat yang salah dengan menentukan had pada kotak sempadan.
+Anda juga boleh melangkah lebih jauh dengan mengesan stok yang disusun bersebelahan di rak yang sama, dan melihat sama ada sesuatu barang telah diletakkan di tempat yang salah dengan menentukan had pada kotak pembatas.
 
 ## Kuiz selepas kuliah
 
 [Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-* Ketahui lebih lanjut tentang cara merangka sistem pengesanan stok hujung ke hujung daripada [panduan corak pengesanan kehabisan stok di tepi pada Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Ketahui cara lain untuk membina penyelesaian runcit hujung ke hujung yang menggabungkan pelbagai perkhidmatan IoT dan awan dengan menonton [video Hands On! di YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Ketahui lebih lanjut tentang cara mereka bentuk sistem pengesanan stok hujung ke hujung melalui [panduan corak pengesanan kehabisan stok pada peranti tepi di Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Ketahui cara lain untuk membina penyelesaian peruncitan hujung ke hujung dengan menggabungkan pelbagai perkhidmatan IoT dan awan dengan menonton [Di Sebalik Tabir Penyelesaian Peruncitan - Amali! video di YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Tugasan
 
-[Gunakan pengesan objek anda di tepi](assignment.md)
+[Gunakan pengesan objek anda pada peranti tepi](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,26 @@
 # Hitung stok dari perangkat IoT Anda - Wio Terminal
 
-Kombinasi prediksi dan kotak pembatas dapat digunakan untuk menghitung stok dalam sebuah gambar.
+Kombinasi prediksi dan kotak pembatasnya dapat digunakan untuk menghitung stok dalam gambar.
 
 ## Hitung stok
 
-![4 kaleng pasta tomat dengan kotak pembatas di sekitar setiap kaleng](../../../../../translated_images/id/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 kaleng pasta tomat dengan kotak pembatas di sekeliling setiap kaleng](../../../../../translated_images/id/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpang tindih ini jauh lebih besar, maka kotak pembatas mungkin menunjukkan objek yang sama. Untuk menghitung objek dengan benar, Anda perlu mengabaikan kotak dengan tumpang tindih yang signifikan.
+Pada gambar di atas, kotak pembatas sedikit bertumpang tindih. Jika tumpang tindih ini jauh lebih besar, kotak pembatas mungkin menunjukkan objek yang sama. Untuk menghitung objek dengan benar, Anda perlu mengabaikan kotak yang banyak bertumpang tindih.
 
 ### Tugas - hitung stok dengan mengabaikan tumpang tindih
 
-1. Buka proyek `stock-counter` Anda jika belum terbuka.
+1. Buka `stock-counter` proyek Anda jika belum terbuka.
 
-1. Di atas fungsi `processPredictions`, tambahkan kode berikut:
+1. Di atas `processPredictions` fungsi, tambahkan kode berikut:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Ini mendefinisikan persentase tumpang tindih yang diizinkan sebelum kotak pembatas dianggap sebagai objek yang sama. 0.20 mendefinisikan tumpang tindih sebesar 20%.
+    Ini menetapkan persentase tumpang tindih yang diizinkan sebelum kotak pembatas dianggap sebagai objek yang sama. 0.20 menetapkan tumpang tindih sebesar 20%.
 
-1. Di bawah ini, dan di atas fungsi `processPredictions`, tambahkan kode berikut untuk menghitung tumpang tindih antara dua persegi panjang:
+1. Di bawah ini, dan di atas `processPredictions` fungsi, tambahkan kode berikut untuk menghitung tumpang tindih antara dua persegi panjang:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpan
     }
     ```
 
-    Kode ini mendefinisikan struct `Point` untuk menyimpan titik-titik pada gambar, dan struct `Rect` untuk mendefinisikan persegi panjang menggunakan koordinat kiri atas dan kanan bawah. Kemudian mendefinisikan fungsi `area` yang menghitung luas persegi panjang dari koordinat kiri atas dan kanan bawah.
+    Kode ini mendefinisikan sebuah `Point` struct untuk menyimpan titik pada gambar, dan sebuah `Rect` struct untuk mendefinisikan persegi panjang menggunakan koordinat kiri atas dan kanan bawah. Kode ini kemudian mendefinisikan sebuah `area` fungsi yang menghitung luas persegi panjang dari koordinat kiri atas dan kanan bawah.
 
-    Selanjutnya, kode ini mendefinisikan fungsi `overlappingArea` yang menghitung luas tumpang tindih dari 2 persegi panjang. Jika tidak ada tumpang tindih, fungsi ini mengembalikan nilai 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Di bawah fungsi `overlappingArea`, deklarasikan fungsi untuk mengonversi kotak pembatas menjadi `Rect`:
+1. Di bawah `overlappingArea` fungsi, deklarasikan fungsi untuk mengonversi kotak pembatas menjadi sebuah `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpan
     }
     ```
 
-    Fungsi ini mengambil prediksi dari pendeteksi objek, mengekstrak kotak pembatas, dan menggunakan nilai-nilai pada kotak pembatas untuk mendefinisikan persegi panjang. Sisi kanan dihitung dari sisi kiri ditambah lebar. Bagian bawah dihitung sebagai bagian atas ditambah tinggi.
+    Fungsi ini mengambil prediksi dari detektor objek, mengekstrak kotak pembatas, lalu menggunakan nilai pada kotak pembatas untuk mendefinisikan persegi panjang. Sisi kanan dihitung dari sisi kiri ditambah lebar. Bagian bawah dihitung dari bagian atas ditambah tinggi.
 
-1. Prediksi perlu dibandingkan satu sama lain, dan jika 2 prediksi memiliki tumpang tindih lebih dari ambang batas, salah satu dari mereka perlu dihapus. Ambang batas tumpang tindih adalah persentase, sehingga perlu dikalikan dengan ukuran kotak pembatas terkecil untuk memeriksa apakah tumpang tindih melebihi persentase tertentu dari kotak pembatas, bukan persentase tertentu dari seluruh gambar. Mulailah dengan menghapus konten fungsi `processPredictions`.
+1. Prediksi perlu dibandingkan satu sama lain, dan jika 2 prediksi memiliki tumpang tindih yang melebihi ambang batas, salah satunya perlu dihapus. Ambang batas tumpang tindih berupa persentase, jadi perlu dikalikan dengan ukuran kotak pembatas terkecil untuk memeriksa apakah tumpang tindih melebihi persentase kotak pembatas yang ditentukan, bukan persentase seluruh gambar. Mulailah dengan menghapus isi `processPredictions` fungsi.
 
-1. Tambahkan berikut ini ke fungsi `processPredictions` yang kosong:
+1. Tambahkan kode berikut ke dalam `processPredictions` fungsi yang kosong:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpan
     }
     ```
 
-    Kode ini mendeklarasikan vektor untuk menyimpan prediksi yang tidak tumpang tindih. Kemudian kode ini melakukan iterasi melalui semua prediksi, membuat `Rect` dari kotak pembatas.
+    Kode ini mendeklarasikan vektor untuk menyimpan prediksi yang tidak bertumpang tindih. Kode ini kemudian mengulang semua prediksi, membuat sebuah `Rect` dari kotak pembatas.
 
-    Selanjutnya, kode ini melakukan iterasi melalui prediksi yang tersisa, dimulai dari prediksi setelah prediksi saat ini. Ini mencegah prediksi dibandingkan lebih dari sekali - setelah 1 dan 2 dibandingkan, tidak perlu membandingkan 2 dengan 1, hanya dengan 3, 4, dan seterusnya.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Untuk setiap pasangan prediksi, luas tumpang tindih dihitung. Ini kemudian dibandingkan dengan luas kotak pembatas terkecil - jika tumpang tindih melebihi persentase ambang batas dari kotak pembatas terkecil, prediksi ditandai sebagai tidak lolos. Jika setelah membandingkan semua tumpang tindih, prediksi lolos pemeriksaan, prediksi tersebut ditambahkan ke koleksi `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Ini adalah cara yang sangat sederhana untuk menghapus tumpang tindih, hanya menghapus yang pertama dalam pasangan yang tumpang tindih. Untuk kode produksi, Anda mungkin ingin menambahkan lebih banyak logika di sini, seperti mempertimbangkan tumpang tindih antara beberapa objek, atau jika satu kotak pembatas berada di dalam kotak pembatas lainnya.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Setelah ini, tambahkan kode berikut untuk mengirimkan detail prediksi yang lolos ke monitor serial:
+1. Setelah itu, tambahkan kode berikut untuk mengirim detail prediksi yang lolos ke monitor serial:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,7 +136,7 @@ Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpan
     }
     ```
 
-    Kode ini melakukan iterasi melalui prediksi yang lolos dan mencetak detailnya ke monitor serial.
+    Kode ini mengulang prediksi yang lolos dan mencetak detailnya ke monitor serial.
 
 1. Di bawah ini, tambahkan kode untuk mencetak jumlah item yang dihitung ke monitor serial:
 
@@ -146,9 +146,9 @@ Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpan
     Serial.println(" stock items.");
     ```
 
-    Ini kemudian dapat dikirim ke layanan IoT untuk memberikan peringatan jika tingkat stok rendah.
+    Selanjutnya, hasil ini dapat dikirim ke layanan IoT untuk memberi peringatan jika tingkat stok rendah.
 
-1. Unggah dan jalankan kode Anda. Arahkan kamera ke objek di rak dan tekan tombol C. Cobalah menyesuaikan nilai `overlap_threshold` untuk melihat prediksi yang diabaikan.
+1. Unggah dan jalankan kode Anda. Arahkan kamera ke objek di rak dan tekan tombol C. Coba sesuaikan nilai `overlap_threshold` untuk melihat prediksi yang diabaikan.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Pada gambar di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpan
     Counted 4 stock items.
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
 😀 Program penghitung stok Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

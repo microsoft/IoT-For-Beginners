@@ -1,60 +1,60 @@
-# Membaca Data GPS - Wio Terminal
+# Membaca data GPS - Wio Terminal
 
-Dalam bagian pelajaran ini, Anda akan menambahkan sensor GPS ke Wio Terminal Anda, dan membaca nilai-nilainya.
+Pada bagian pelajaran ini, Anda akan menambahkan sensor GPS ke Wio Terminal, lalu membaca nilainya.
 
-## Perangkat Keras
+## Perangkat keras
 
-Wio Terminal membutuhkan sensor GPS.
+Wio Terminal memerlukan sensor GPS.
 
-Sensor yang akan Anda gunakan adalah [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Sensor ini dapat terhubung ke beberapa sistem GPS untuk mendapatkan posisi yang cepat dan akurat. Sensor ini terdiri dari 2 bagian - komponen inti elektronik sensor, dan antena eksternal yang terhubung dengan kabel tipis untuk menangkap gelombang radio dari satelit.
+Sensor yang akan Anda gunakan adalah [sensor Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Sensor ini dapat terhubung ke beberapa sistem GPS untuk mendapatkan lokasi dengan cepat dan akurat. Sensor ini terdiri dari 2 bagian: komponen elektronik inti sensor dan antena eksternal yang terhubung dengan kabel tipis untuk menangkap gelombang radio dari satelit.
 
-Ini adalah sensor UART, sehingga mengirimkan data GPS melalui UART.
+Ini adalah sensor UART, jadi sensor ini mengirimkan data GPS melalui UART.
 
-### Hubungkan Sensor GPS
+### Menghubungkan sensor GPS
 
-Sensor GPS Grove dapat dihubungkan ke Wio Terminal.
+Sensor Grove GPS dapat dihubungkan ke Wio Terminal.
 
-#### Tugas - hubungkan sensor GPS
+#### Tugas - menghubungkan sensor GPS
 
 Hubungkan sensor GPS.
 
 ![Sensor GPS Grove](../../../../../translated_images/id/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Masukkan salah satu ujung kabel Grove ke soket pada sensor GPS. Kabel ini hanya dapat dimasukkan dengan satu arah.
+1. Masukkan salah satu ujung kabel Grove ke soket pada sensor GPS. Kabel hanya dapat dimasukkan dengan satu orientasi.
 
-1. Dengan Wio Terminal tidak terhubung ke komputer atau sumber daya lainnya, hubungkan ujung lain kabel Grove ke soket Grove di sisi kiri Wio Terminal saat Anda melihat layar. Soket ini adalah yang paling dekat dengan tombol daya.
+1. Saat Wio Terminal tidak terhubung ke komputer atau sumber daya lainnya, sambungkan ujung kabel Grove yang lain ke soket Grove di sisi kiri Wio Terminal jika dilihat dari sisi layar. Soket ini adalah soket yang paling dekat dengan tombol daya.
 
-    ![Sensor GPS Grove terhubung ke soket kiri](../../../../../translated_images/id/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Sensor GPS Grove yang terhubung ke soket kiri](../../../../../translated_images/id/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Posisikan sensor GPS sehingga antena yang terpasang memiliki visibilitas ke langit - idealnya di dekat jendela yang terbuka atau di luar ruangan. Sinyal akan lebih jelas jika tidak ada penghalang di sekitar antena.
+1. Posisikan sensor GPS agar antena yang terpasang dapat menghadap langit—idealnya di dekat jendela terbuka atau di luar ruangan. Sinyal yang lebih jelas lebih mudah diperoleh jika tidak ada penghalang di depan antena.
 
-1. Sekarang Anda dapat menghubungkan Wio Terminal ke komputer Anda.
+1. Sekarang Anda dapat menghubungkan Wio Terminal ke komputer.
 
-1. Sensor GPS memiliki 2 LED - LED biru yang berkedip saat data dikirimkan, dan LED hijau yang berkedip setiap detik saat menerima data dari satelit. Pastikan LED biru berkedip saat Anda menyalakan Wio Terminal. Setelah beberapa menit, LED hijau akan berkedip - jika tidak, Anda mungkin perlu memposisikan ulang antena.
+1. Sensor GPS memiliki 2 LED: LED biru yang berkedip saat data dikirim, dan LED hijau yang berkedip setiap detik saat menerima data dari satelit. Pastikan LED biru berkedip saat Anda menyalakan Wio Terminal. Setelah beberapa menit, LED hijau akan berkedip. Jika tidak, Anda mungkin perlu mengubah posisi antena.
 
-## Program Sensor GPS
+## Memprogram sensor GPS
 
-Wio Terminal sekarang dapat diprogram untuk menggunakan sensor GPS yang terhubung.
+Sekarang Wio Terminal dapat diprogram untuk menggunakan sensor GPS yang terpasang.
 
-### Tugas - program sensor GPS
+### Tugas - memprogram sensor GPS
 
 Program perangkat.
 
-1. Buat proyek baru untuk Wio Terminal menggunakan PlatformIO. Beri nama proyek ini `gps-sensor`. Tambahkan kode dalam fungsi `setup` untuk mengonfigurasi port serial.
+1. Buat proyek Wio Terminal baru menggunakan PlatformIO. Beri nama proyek ini `gps-sensor`gps-sensor `setup` fungsi
 
-1. Tambahkan directive include berikut di bagian atas file `main.cpp`. Directive ini menyertakan file header dengan fungsi untuk mengonfigurasi port Grove di sisi kiri untuk UART.
+1. Tambahkan direktif include berikut di bagian atas `main.cpp` file. Ini menyertakan file header yang berisi fungsi untuk mengonfigurasi port Grove sisi kiri untuk UART.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Di bawah ini, tambahkan baris kode berikut untuk mendeklarasikan koneksi port serial ke port UART:
+1. Di bawahnya, tambahkan baris kode berikut untuk mendeklarasikan koneksi port serial ke port UART:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Anda perlu menambahkan beberapa kode untuk mengarahkan beberapa pengendali sinyal internal ke port serial ini. Tambahkan kode berikut di bawah deklarasi `Serial3`:
+1. Anda perlu menambahkan kode untuk mengalihkan beberapa penangan sinyal internal ke port serial ini. Tambahkan kode berikut di bawah deklarasi `Serial3` :
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Program perangkat.
     }
     ```
 
-1. Dalam fungsi `setup` di bawah tempat port `Serial` dikonfigurasi, konfigurasikan port serial UART dengan kode berikut:
+1. Di dalam fungsi `setup` di bawah, tempat port `Serial` dikonfigurasi, konfigurasikan port serial UART dengan kode berikut:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,7 +89,7 @@ Program perangkat.
     delay(1000);
     ```
 
-1. Di bawah kode ini dalam fungsi `setup`, tambahkan kode berikut untuk menghubungkan pin Grove ke port serial:
+1. Di bawah kode ini, di dalam fungsi `setup` , tambahkan kode berikut untuk menghubungkan pin Grove ke port serial:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
@@ -104,7 +104,7 @@ Program perangkat.
     }
     ```
 
-1. Dalam fungsi `loop`, tambahkan kode berikut untuk membaca dari port serial UART dan mencetak output ke monitor serial:
+1. Di dalam fungsi `loop` , tambahkan kode berikut untuk membaca dari port serial UART dan mencetak hasilnya ke monitor serial:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,7 +115,7 @@ Program perangkat.
     delay(1000);
     ```
 
-    Kode ini membaca dari port serial UART. Fungsi `readStringUntil` membaca hingga karakter terminator, dalam hal ini karakter baris baru. Ini akan membaca seluruh kalimat NMEA (kalimat NMEA diakhiri dengan karakter baris baru). Selama data dapat dibaca dari port serial UART, data tersebut akan dibaca dan dikirim ke monitor serial melalui fungsi `printGPSData`. Setelah tidak ada lagi data yang dapat dibaca, fungsi `loop` akan menunda selama 1 detik (1.000ms).
+    Kode ini membaca dari port serial UART. Fungsi `readStringUntil` membaca hingga karakter terminator, dalam hal ini baris baru. Ini akan membaca satu kalimat NMEA secara utuh (Kalimat NMEA diakhiri dengan karakter baris baru). Selama data masih dapat dibaca dari port serial UART, data dibaca dan dikirim ke monitor serial melalui fungsi `printGPSData` . Setelah tidak ada lagi data yang dapat dibaca, fungsi `loop` menunggu selama 1 detik (1.000 ms).
 
 1. Bangun dan unggah kode ke Wio Terminal.
 
@@ -135,11 +135,13 @@ Program perangkat.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
 😀 Program sensor GPS Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,113 +1,113 @@
-# Lokasyon ng Tindahan ng Data
+# Mag-imbak ng data ng lokasyon
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-12.ca7f53039712a3ec.webp)
+![Isang pangkalahatang sketchnote ng araling ito](../../../../../translated_images/tl/lesson-12.ca7f53039712a3ec.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-## Pre-lecture Quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture Quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Panimula
 
-Sa nakaraang aralin, natutunan mo kung paano gamitin ang GPS sensor upang makuha ang data ng lokasyon. Upang magamit ang data na ito para maipakita ang lokasyon ng isang trak na may kargang pagkain, at ang paglalakbay nito, kailangang ipadala ito sa isang IoT service sa cloud, at pagkatapos ay itago sa isang lugar.
+Sa nakaraang aralin, natutuhan mo kung paano gumamit ng GPS sensor para kumuha ng data ng lokasyon. Para magamit ang data na ito sa pag-visualize ng lokasyon ng trak na may kargang pagkain at ng ruta nito, kailangan itong ipadala sa isang IoT service sa cloud at pagkatapos ay iimbak sa isang lugar.
 
-Sa araling ito, matutunan mo ang iba't ibang paraan ng pag-iimbak ng IoT data, at kung paano mag-imbak ng data mula sa iyong IoT service gamit ang serverless code.
+Sa araling ito, malalaman mo ang tungkol sa iba't ibang paraan ng pag-iimbak ng IoT data at matututuhan mong mag-imbak ng data mula sa iyong IoT service gamit ang serverless code.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Structured at unstructured na data](../../../../../3-transport/lessons/2-store-location-data)
-* [Magpadala ng GPS data sa isang IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Hot, warm, at cold paths](../../../../../3-transport/lessons/2-store-location-data)
-* [I-handle ang GPS events gamit ang serverless code](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage Accounts](../../../../../3-transport/lessons/2-store-location-data)
-* [Ikonekta ang iyong serverless code sa storage](../../../../../3-transport/lessons/2-store-location-data)
+* [Structured at unstructured na data](#structured-and-unstructured-data)
+* [Magpadala ng GPS data sa isang IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Mga hot, warm, at cold path](#hot-warm-and-cold-paths)
+* [Pangasiwaan ang mga GPS event gamit ang serverless code](#handle-gps-events-using-serverless-code)
+* [Mga Azure Storage Account](#azure-storage-accounts)
+* [Ikonekta ang iyong serverless code sa storage](#connect-your-serverless-code-to-storage)
 
-## Structured at Unstructured na Data
+## Structured at unstructured na data
 
-Ang mga computer system ay humahawak ng data, at ang data na ito ay may iba't ibang anyo at laki. Maaaring mag-iba ito mula sa simpleng numero, sa malalaking dami ng teksto, sa mga video at imahe, at sa IoT data. Ang data ay karaniwang nahahati sa dalawang kategorya - *structured* na data at *unstructured* na data.
+Humahawak ng data ang mga computer system, at nagmumula ang data na ito sa iba't ibang hugis at laki. Maaari itong mula sa mga iisang numero hanggang sa napakaraming teksto, video at larawan, at IoT data. Karaniwang nahahati ang data sa dalawang kategorya — *structured* na data at *unstructured* na data.
 
-* **Structured na data** ay data na may malinaw na tinukoy, matibay na istruktura na hindi nagbabago at karaniwang tumutugma sa mga talahanayan ng data na may mga relasyon. Isang halimbawa nito ay ang mga detalye ng isang tao kabilang ang kanilang pangalan, petsa ng kapanganakan, at address.
+* **Structured na data** ay data na may malinaw at mahigpit na estrukturang hindi nagbabago at karaniwang nakaayos sa mga talahanayan ng data na may mga ugnayan. Halimbawa nito ang mga detalye ng isang tao, kabilang ang pangalan, petsa ng kapanganakan at address.
 
-* **Unstructured na data** ay data na walang malinaw na tinukoy, matibay na istruktura, kabilang ang data na maaaring magbago ng istruktura nang madalas. Isang halimbawa nito ay mga dokumento tulad ng mga nakasulat na dokumento o spreadsheet.
+* **Unstructured na data** ay data na walang malinaw at mahigpit na estruktura, kabilang ang data na maaaring madalas magbago ng estruktura. Halimbawa nito ang mga dokumento, gaya ng mga nakasulat na dokumento o spreadsheet.
 
-✅ Mag-research: Makakaisip ka ba ng iba pang halimbawa ng structured at unstructured na data?
+✅ Magsaliksik: May naiisip ka bang iba pang halimbawa ng structured at unstructured na data?
 
-> 💁 Mayroon ding semi-structured na data na structured ngunit hindi akma sa mga fixed na talahanayan ng data.
+> 💁 Mayroon ding semi-structured na data na may estruktura ngunit hindi umaakma sa mga nakapirming talahanayan ng data
 
-Ang IoT data ay karaniwang itinuturing na unstructured na data.
+Karaniwang itinuturing na unstructured na data ang IoT data.
 
-Isipin na nagdadagdag ka ng mga IoT device sa isang fleet ng mga sasakyan para sa isang malaking komersyal na sakahan. Maaaring gusto mong gumamit ng iba't ibang device para sa iba't ibang uri ng sasakyan. Halimbawa:
+Isipin na nagdaragdag ka ng mga IoT device sa isang pangkat ng mga sasakyan para sa isang malaking komersyal na sakahan. Maaaring gusto mong gumamit ng iba't ibang device para sa iba't ibang uri ng sasakyan. Halimbawa:
 
-* Para sa mga sasakyang pang-sakahan tulad ng mga traktora, gusto mo ng GPS data upang matiyak na nagtatrabaho sila sa tamang mga bukid.
-* Para sa mga delivery truck na nagdadala ng pagkain sa mga warehouse, gusto mo ng GPS data pati na rin ang bilis at acceleration data upang matiyak na ligtas ang pagmamaneho ng driver, at drive identity at start/stop data upang matiyak ang pagsunod ng driver sa mga lokal na batas sa oras ng trabaho.
-* Para sa mga refrigerated truck, gusto mo rin ng temperature data upang matiyak na ang pagkain ay hindi masyadong mainit o malamig at masira sa biyahe.
+* Para sa mga sasakyang pangsakahan gaya ng mga traktora, kailangan mo ng GPS data para matiyak na nagtatrabaho ang mga ito sa tamang mga bukid
+* Para sa mga delivery truck na nagdadala ng pagkain sa mga bodega, kailangan mo ng GPS data pati na rin ng data tungkol sa bilis at pagbilis para matiyak na ligtas magmaneho ang drayber, at ng pagkakakilanlan ng drayber at data ng pagsisimula at/paghinto para matiyak ang pagsunod ng drayber sa mga lokal na batas sa oras ng pagtatrabaho
+* Para sa mga refrigerated truck, kailangan mo rin ng data ng temperatura para matiyak na hindi masyadong iinit o lalamig ang pagkain at masisira habang dinadala
 
-Ang data na ito ay maaaring magbago nang patuloy. Halimbawa, kung ang IoT device ay nasa cab ng trak, maaaring magbago ang data na ipinapadala nito habang nagbabago ang trailer, halimbawa ay magpadala lamang ng temperature data kapag ginagamit ang isang refrigerated trailer.
+Maaaring patuloy na magbago ang data na ito. Halimbawa, kung nasa cab ng trak ang IoT device, maaaring magbago ang ipinapadala nitong data kapag nagpapalit ng trailer; halimbawa, temperatura lang ang ipapadala kapag gumagamit ng refrigerated trailer.
 
-✅ Anong iba pang IoT data ang maaaring makuha? Isipin ang mga uri ng kargamento na maaaring dalhin ng mga trak, pati na rin ang data ng maintenance.
+✅ Anong iba pang IoT data kaya ang maaaring makuha? Isipin ang mga uri ng kargang maaaring dalhin ng mga trak, pati na rin ang data sa pagpapanatili.
 
-Ang data na ito ay nag-iiba mula sa sasakyan patungo sa sasakyan, ngunit lahat ito ay ipinapadala sa parehong IoT service para sa pagproseso. Ang IoT service ay kailangang magproseso ng unstructured na data na ito, iniimbak ito sa isang paraan na maaaring hanapin o suriin, ngunit gumagana sa iba't ibang istruktura ng data na ito.
+Nagkakaiba-iba ang data na ito sa bawat sasakyan, ngunit ipinapadala ang lahat ng ito sa iisang IoT service para maproseso. Kailangang maproseso ng IoT service ang unstructured na data na ito at maiimbak ito sa paraang mahahanap o masusuri, habang sinusuportahan ang iba't ibang estruktura ng data na ito.
 
-### SQL vs NoSQL Storage
+### SQL kumpara sa NoSQL storage
 
-Ang mga database ay mga serbisyo na nagbibigay-daan sa iyo upang mag-imbak at mag-query ng data. Ang mga database ay may dalawang uri - SQL at NoSQL.
+Mga service ang database na nagbibigay-daan sa pag-iimbak at pagtatanong sa data. May dalawang uri ang mga database — SQL at NoSQL
 
-#### SQL Databases
+#### Mga SQL database
 
-Ang mga unang database ay Relational Database Management Systems (RDBMS), o relational database. Kilala rin ang mga ito bilang SQL databases dahil sa Structured Query Language (SQL) na ginagamit upang makipag-ugnayan sa mga ito upang magdagdag, mag-alis, mag-update, o mag-query ng data. Ang mga database na ito ay binubuo ng isang schema - isang malinaw na tinukoy na hanay ng mga talahanayan ng data, katulad ng isang spreadsheet. Ang bawat talahanayan ay may maraming pinangalanang mga column. Kapag nagpasok ka ng data, nagdaragdag ka ng isang row sa talahanayan, inilalagay ang mga halaga sa bawat column. Pinapanatili nito ang data sa isang napakatibay na istruktura - bagaman maaari mong iwanang walang laman ang mga column, kung nais mong magdagdag ng bagong column, kailangan mong gawin ito sa database, pinupunan ang mga halaga para sa mga umiiral na row. Ang mga database na ito ay relational - kung saan ang isang talahanayan ay maaaring magkaroon ng relasyon sa isa pa.
+Ang mga unang database ay mga Relational Database Management System (RDBMS), o mga relational database. Kilala rin ang mga ito bilang SQL database, batay sa Structured Query Language (SQL) na ginagamit para makipag-ugnayan sa mga ito upang magdagdag, mag-alis, mag-update o mag-query ng data. Binubuo ang mga database na ito ng schema — isang malinaw na tinukoy na pangkat ng mga talahanayan ng data, katulad ng spreadsheet. Maraming pinangalanang column ang bawat talahanayan. Kapag nagpasok ka ng data, nagdaragdag ka ng row sa talahanayan at naglalagay ng mga value sa bawat column. Dahil dito, nananatili ang data sa isang napakahigpit na estruktura — maaari mong iwang walang laman ang mga column kung gusto mo, ngunit kung magdaragdag ka ng bagong column, kailangan mo itong gawin sa database at lagyan ng mga value ang mga umiiral nang row. Relational ang mga database na ito dahil maaaring magkaroon ng ugnayan ang isang talahanayan sa isa pa.
 
-![Isang relational database kung saan ang ID ng User table ay nauugnay sa user ID column ng purchases table, at ang ID ng products table ay nauugnay sa product ID ng purchases table](../../../../../translated_images/tl/sql-database.be160f12bfccefd3.webp)
+![Isang relational database kung saan iniuugnay ang ID ng talahanayang User sa column ng user ID ng talahanayang purchases, at iniuugnay ang ID ng talahanayang products sa product ID ng talahanayang purchases](../../../../../translated_images/tl/sql-database.be160f12bfccefd3.webp)
 
-Halimbawa, kung iniimbak mo ang mga personal na detalye ng isang user sa isang talahanayan, magkakaroon ka ng isang uri ng internal unique ID bawat user na ginagamit sa isang row sa isang talahanayan na naglalaman ng pangalan at address ng user. Kung nais mong mag-imbak ng iba pang detalye tungkol sa user na iyon, tulad ng kanilang mga binili, sa isa pang talahanayan, magkakaroon ka ng isang column sa bagong talahanayan para sa ID ng user na iyon. Kapag hinanap mo ang isang user, maaari mong gamitin ang kanilang ID upang makuha ang kanilang personal na detalye mula sa isang talahanayan, at ang kanilang mga binili mula sa isa pa.
+Halimbawa, kung mag-iimbak ka ng mga personal na detalye ng mga user sa isang talahanayan, magkakaroon ka ng natatanging panloob na ID para sa bawat user na ginagamit sa isang row sa talahanayang naglalaman ng pangalan at address ng mga user. Kung gusto mong mag-imbak ng iba pang detalye tungkol sa user na iyon, gaya ng mga binili niya, sa isa pang talahanayan, magkakaroon ka ng isang column sa bagong talahanayan para sa ID ng user na iyon. Kapag hinanap mo ang isang user, magagamit mo ang ID niya para makuha ang mga personal niyang detalye mula sa isang talahanayan at ang mga binili niya mula sa isa pa.
 
-Ang SQL databases ay perpekto para sa pag-iimbak ng structured na data, at para sa kapag nais mong tiyakin na ang data ay tumutugma sa iyong schema.
+Mainam ang mga SQL database sa pag-iimbak ng structured na data at kapag gusto mong matiyak na tumutugma ang data sa iyong schema.
 
-✅ Kung hindi mo pa nagagamit ang SQL dati, maglaan ng oras upang basahin ito sa [SQL page sa Wikipedia](https://wikipedia.org/wiki/SQL).
+✅ Kung hindi ka pa nakagamit ng SQL, maglaan ng sandali para magbasa tungkol dito sa [pahina ng SQL sa Wikipedia](https://wikipedia.org/wiki/SQL).
 
-Ang ilang kilalang SQL databases ay Microsoft SQL Server, MySQL, at PostgreSQL.
+Kabilang sa mga kilalang SQL database ang Microsoft SQL Server, MySQL, at PostgreSQL.
 
-✅ Mag-research: Basahin ang tungkol sa ilan sa mga SQL databases na ito at ang kanilang mga kakayahan.
+✅ Magsaliksik: Magbasa tungkol sa ilan sa mga SQL database na ito at sa mga kakayahan ng mga ito.
 
-#### NoSQL Databases
+#### NoSQL database
 
-Ang NoSQL databases ay tinatawag na NoSQL dahil wala silang parehong matibay na istruktura ng SQL databases. Kilala rin ang mga ito bilang document databases dahil maaari silang mag-imbak ng unstructured na data tulad ng mga dokumento.
+Tinatawag na NoSQL ang mga NoSQL database dahil wala ang mga ito ng kaparehong mahigpit na estruktura ng mga SQL database. Kilala rin ang mga ito bilang mga document database dahil nakakapag-imbak ang mga ito ng unstructured na data gaya ng mga dokumento.
 
-> 💁 Sa kabila ng kanilang pangalan, ang ilang NoSQL databases ay nagbibigay-daan sa iyo na gumamit ng SQL upang mag-query ng data.
+> 💁 Sa kabila ng pangalan ng mga ito, pinapayagan ng ilang NoSQL database ang paggamit ng SQL para mag-query ng data.
 
 ![Mga dokumento sa mga folder sa isang NoSQL database](../../../../../translated_images/tl/noqsl-database.62d24ccf5b73f60d.webp)
 
-Ang NoSQL databases ay walang pre-defined na schema na naglilimita kung paano iniimbak ang data, sa halip maaari kang magpasok ng anumang unstructured na data, karaniwang gamit ang JSON documents. Ang mga dokumentong ito ay maaaring ayusin sa mga folder, katulad ng mga file sa iyong computer. Ang bawat dokumento ay maaaring magkaroon ng iba't ibang mga field mula sa ibang mga dokumento - halimbawa kung iniimbak mo ang IoT data mula sa iyong mga sasakyang pang-sakahan, ang ilan ay maaaring magkaroon ng mga field para sa accelerometer at speed data, ang iba ay maaaring magkaroon ng mga field para sa temperatura sa trailer. Kung magdadagdag ka ng bagong uri ng trak, tulad ng isa na may built-in na timbangan upang subaybayan ang timbang ng kargamento, ang iyong IoT device ay maaaring magdagdag ng bagong field na ito at maaari itong maimbak nang walang anumang pagbabago sa database.
+Walang paunang itinakdang schema ang mga NoSQL database na naglilimita sa paraan ng pag-iimbak ng data. Sa halip, maaari kang magpasok ng anumang unstructured na data, karaniwan gamit ang mga JSON document. Maaaring ayusin ang mga dokumentong ito sa mga folder, gaya ng mga file sa iyong computer. Maaaring magkaiba ang mga field ng bawat dokumento — halimbawa, kung nag-iimbak ka ng IoT data mula sa mga sasakyang pangsakahan, maaaring may field ang ilan para sa data ng accelerometer at bilis, samantalang ang iba naman ay may field para sa temperatura sa trailer. Kung magdaragdag ka ng bagong uri ng trak, gaya ng trak na may nakapaloob na timbangan para subaybayan ang bigat ng mga ani, maaaring idagdag ng IoT device mo ang bagong field na ito at maiimbak ito nang hindi binabago ang database.
 
-Ang ilang kilalang NoSQL databases ay Azure CosmosDB, MongoDB, at CouchDB.
+Kabilang sa mga kilalang NoSQL database ang Azure CosmosDB, MongoDB, at CouchDB.
 
-✅ Mag-research: Basahin ang tungkol sa ilan sa mga NoSQL databases na ito at ang kanilang mga kakayahan.
+✅ Magsaliksik: Magbasa tungkol sa ilan sa mga NoSQL database na ito at sa mga kakayahan ng mga ito.
 
-Sa araling ito, gagamit ka ng NoSQL storage upang mag-imbak ng IoT data.
+Sa araling ito, gagamit ka ng NoSQL storage para mag-imbak ng IoT data.
 
-## Magpadala ng GPS Data sa isang IoT Hub
+## Magpadala ng GPS data sa isang IoT Hub
 
-Sa nakaraang aralin, nakakuha ka ng GPS data mula sa isang GPS sensor na nakakonekta sa iyong IoT device. Upang maimbak ang IoT data na ito sa cloud, kailangan mo itong ipadala sa isang IoT service. Muli, gagamitin mo ang Azure IoT Hub, ang parehong IoT cloud service na ginamit mo sa nakaraang proyekto.
+Sa nakaraang aralin, kumuha ka ng GPS data mula sa GPS sensor na nakakonekta sa iyong IoT device. Para maiimbak ang IoT data na ito sa cloud, kailangan mo itong ipadala sa isang IoT service. Gagamitin mo ulit ang Azure IoT Hub, ang kaparehong IoT cloud service na ginamit mo sa nakaraang proyekto.
 
-![Pagpapadala ng GPS telemetry mula sa isang IoT device patungo sa IoT Hub](../../../../../translated_images/tl/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![Pagpapadala ng GPS telemetry mula sa IoT device papunta sa IoT Hub](../../../../../translated_images/tl/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Gawain - Magpadala ng GPS Data sa isang IoT Hub
+### Gawain — magpadala ng GPS data sa isang IoT Hub
 
-1. Gumawa ng bagong IoT Hub gamit ang free tier.
+1. Gumawa ng bagong IoT Hub gamit ang libreng tier.
 
-    > ⚠️ Maaari mong tingnan ang [mga tagubilin para sa paggawa ng IoT Hub mula sa proyekto 2, aralin 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) kung kinakailangan.
+    > ⚠️ Maaari mong sanggunian ang [mga tagubilin sa paggawa ng IoT Hub mula sa proyekto 2, aralin 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) kung kinakailangan.
 
-    Tandaan na gumawa ng bagong Resource Group. Pangalanan ang bagong Resource Group na `gps-sensor`, at ang bagong IoT Hub ng isang natatanging pangalan batay sa `gps-sensor`, tulad ng `gps-sensor-<iyong pangalan>`.
+    Tandaang gumawa ng bagong Resource Group. Pangalanan ang bagong Resource Group na `gps-sensor`, at bigyan ang bagong IoT Hub ng natatanging pangalan batay sa `gps-sensor`, gaya ng `gps-sensor-<your name>`.
 
-    > 💁 Kung mayroon ka pa ring IoT Hub mula sa nakaraang proyekto, maaari mo itong muling gamitin. Tandaan na gamitin ang pangalan ng IoT Hub na ito at ang Resource Group kung saan ito naroroon kapag gumagawa ng iba pang mga serbisyo.
+    > 💁 Kung mayroon ka pa ng IoT Hub mula sa nakaraang proyekto, maaari mo itong gamitin muli. Tandaang gamitin ang pangalan ng IoT Hub na ito at ang Resource Group kung saan ito naroroon kapag gumagawa ng iba pang service.
 
-1. Magdagdag ng bagong device sa IoT Hub. Tawagin ang device na ito na `gps-sensor`. Kunin ang connection string para sa device.
+1. Magdagdag ng bagong device sa IoT Hub. Pangalanan ang device na ito ng `gps-sensor`. Kunin ang connection string ng device.
 
-1. I-update ang iyong device code upang ipadala ang GPS data sa bagong IoT Hub gamit ang device connection string mula sa nakaraang hakbang.
+1. I-update ang code ng iyong device para ipadala ang GPS data sa bagong IoT Hub gamit ang connection string ng device mula sa naunang hakbang.
 
-    > ⚠️ Maaari mong tingnan ang [mga tagubilin para sa pagkonekta ng iyong device sa IoT mula sa proyekto 2, aralin 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) kung kinakailangan.
+    > ⚠️ Maaari mong sanggunian ang [mga tagubilin sa pagkonekta ng iyong device sa isang IoT mula sa proyekto 2, aralin 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) kung kinakailangan.
 
-1. Kapag nagpapadala ng GPS data, gawin ito bilang JSON sa sumusunod na format:
+1. Kapag ipinapadala ang GPS data, ipadala ito bilang JSON sa sumusunod na format:
 
     ```json
     {
@@ -119,9 +119,9 @@ Sa nakaraang aralin, nakakuha ka ng GPS data mula sa isang GPS sensor na nakakon
     }
     ```
 
-1. Magpadala ng GPS data bawat minuto upang hindi maubos ang iyong daily message allocation.
+1. Ipadala ang GPS data kada minuto para hindi maubos ang pang-araw-araw mong nakalaang mensahe.
 
-Kung gumagamit ka ng Wio Terminal, tandaan na idagdag ang lahat ng kinakailangang libraries, at itakda ang oras gamit ang isang NTP server. Ang iyong code ay kailangan ding tiyakin na nabasa nito ang lahat ng data mula sa serial port bago ipadala ang GPS location, gamit ang umiiral na code mula sa nakaraang aralin. Gamitin ang sumusunod na code upang buuin ang JSON document:
+Kung gumagamit ka ng Wio Terminal, tandaan na idagdag ang lahat ng kinakailangang library at itakda ang oras gamit ang NTP server. Kailangan ding tiyakin ng code mo na nabasa na nito ang lahat ng data mula sa serial port bago ipadala ang lokasyon ng GPS, gamit ang umiiral na code mula sa nakaraang aralin. Gamitin ang sumusunod na code para buuin ang JSON document:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Kung gumagamit ka ng Virtual IoT device, tandaan na i-install ang lahat ng kinakailangang libraries gamit ang virtual environment.
+Kung gumagamit ka ng Virtual IoT device, tandaan na i-install ang lahat ng kinakailangang library gamit ang virtual environment.
 
-Para sa parehong Raspberry Pi at Virtual IoT device, gamitin ang umiiral na code mula sa nakaraang aralin upang makuha ang latitude at longitude values, pagkatapos ay ipadala ang mga ito sa tamang JSON format gamit ang sumusunod na code:
+Para sa Raspberry Pi at Virtual IoT device, gamitin ang umiiral na code mula sa nakaraang aralin para kunin ang mga value ng latitude at longitude, at pagkatapos ay ipadala ang mga ito sa tamang JSON format gamit ang sumusunod na code:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,102 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Maaari mong makita ang code na ito sa [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) o [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) folder.
+> 💁 Makikita mo ang code na ito sa [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) o [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) folder.
 
-Patakbuhin ang iyong device code at tiyakin na ang mga mensahe ay dumadaloy sa IoT Hub gamit ang `az iot hub monitor-events` CLI command.
+Patakbuhin ang code ng iyong device at tiyaking pumapasok ang mga mensahe sa IoT Hub gamit ang `az iot hub monitor-events` CLI command.
 
-## Hot, Warm, at Cold Paths
+## Mga hot, warm, at cold path
 
-Ang data na dumadaloy mula sa isang IoT device patungo sa cloud ay hindi palaging napoproseso nang real time. Ang ilang data ay kailangang iproseso nang real time, ang iba ay maaaring iproseso nang kaunti pagkatapos, at ang iba ay maaaring iproseso nang mas matagal pa. Ang daloy ng data sa iba't ibang serbisyo na nagpoproseso ng data sa iba't ibang oras ay tinutukoy bilang hot, warm, at cold paths.
+Hindi palaging napoproseso nang real time ang data na dumadaloy mula sa IoT device papunta sa cloud. May data na kailangang iproseso nang real time, may ibang data na maaaring iproseso pagkaraan ng maikling panahon, at may data namang maaaring iproseso nang mas matagal pa. Ang daloy ng data papunta sa iba't ibang service na nagpoproseso nito sa magkakaibang panahon ay tinatawag na hot, warm, at cold path.
 
-### Hot Path
+### Hot path
 
-Ang hot path ay tumutukoy sa data na kailangang iproseso nang real time o malapit sa real time. Gagamitin mo ang hot path data para sa mga alerto, tulad ng pagkuha ng alerto na ang isang sasakyan ay papalapit sa depot, o na ang temperatura sa isang refrigerated truck ay masyadong mataas.
+Tumutukoy ang hot path sa data na kailangang iproseso nang real time o halos real time. Gagamitin mo ang hot path data para sa mga alerto, gaya ng pag-alerto kapag papalapit na ang sasakyan sa depot o kapag masyadong mataas ang temperatura sa refrigerated truck.
 
-Upang magamit ang hot path data, ang iyong code ay tutugon sa mga event sa sandaling matanggap ang mga ito ng iyong cloud services.
+Para magamit ang hot path data, tutugon ang code mo sa mga event sa sandaling matanggap ang mga ito ng iyong cloud service.
 
-### Warm Path
+### Warm path
 
-Ang warm path ay tumutukoy sa data na maaaring iproseso nang kaunti pagkatapos matanggap, halimbawa para sa pag-uulat o short-term analytics. Gagamitin mo ang warm path data para sa mga daily report sa mileage ng sasakyan, gamit ang data na nakolekta noong nakaraang araw.
+Tumutukoy ang warm path sa data na maaaring iproseso ilang sandali matapos matanggap, halimbawa para sa pag-uulat o panandaliang analytics. Gagamitin mo ang warm path data para sa pang-araw-araw na ulat tungkol sa milyaheng tinakbo ng sasakyan, batay sa data na nakalap noong nakaraang araw.
 
-Ang warm path data ay iniimbak sa sandaling matanggap ito ng cloud service sa loob ng isang uri ng storage na maaaring mabilis na ma-access.
+Iniimbak ang warm path data kapag natanggap na ito ng cloud service, sa isang uri ng storage na mabilis ma-access.
 
-### Cold Path
+### Cold path
 
-Ang cold path ay tumutukoy sa historical data, iniimbak ang data para sa pangmatagalang paggamit upang iproseso kung kailan kinakailangan. Halimbawa, maaari mong gamitin ang cold path upang makakuha ng taunang mileage reports para sa mga sasakyan, o magsagawa ng analytics sa mga ruta upang mahanap ang pinaka-optimal na ruta upang mabawasan ang gastos sa gasolina.
+Tumutukoy ang cold path sa makasaysayang data, na iniimbak nang pangmatagalan at pinoproseso kung kinakailangan. Halimbawa, maaari mong gamitin ang cold path para gumawa ng taunang ulat tungkol sa milyaheng tinakbo ng mga sasakyan o magpatakbo ng analytics sa mga ruta para mahanap ang pinakamainam na rutang makababawas sa gastos sa gasolina.
 
-Ang cold path data ay iniimbak sa mga data warehouses - mga database na idinisenyo para sa pag-iimbak ng malaking dami ng data na hindi magbabago at maaaring ma-query nang mabilis at madali. Karaniwan kang magkakaroon ng regular na trabaho sa iyong cloud application na tatakbo sa regular na oras bawat araw, linggo, o buwan upang ilipat ang data mula sa warm path storage patungo sa data warehouse.
+Iniimbak ang cold path data sa mga data warehouse — mga database na idinisenyo para mag-imbak ng malalaking dami ng data na hindi kailanman magbabago at maaaring i-query nang mabilis at madali. Karaniwang may regular na job sa iyong cloud application na tumatakbo sa takdang oras araw-araw, linggo-linggo o buwan-buwan para ilipat ang data mula sa warm path storage papunta sa data warehouse.
 
-✅ Isipin ang data na nakolekta mo sa mga araling ito. Ito ba ay hot, warm, o cold path data?
+✅ Pag-isipan ang data na nakalap mo sa mga araling ito hanggang ngayon. Hot, warm, o cold path data ba ito?
 
-## I-handle ang GPS Events Gamit ang Serverless Code
+## Pangasiwaan ang mga GPS event gamit ang serverless code
 
-Kapag ang data ay dumadaloy na sa iyong IoT Hub, maaari kang magsulat ng serverless code upang makinig sa mga event na inilathala sa Event-Hub compatible endpoint. Ito ang warm path - ang data na ito ay maiimbak at gagamitin sa susunod na aralin para sa pag-uulat sa paglalakbay.
+Kapag dumadaloy na ang data papasok sa iyong IoT Hub, maaari kang sumulat ng serverless code para makinig sa mga event na inilalathala sa endpoint na tugma sa Event Hub. Ito ang warm path — iimbak ang data na ito at gagamitin sa susunod na aralin para mag-ulat tungkol sa ruta.
 
-![Pagpapadala ng GPS telemetry mula sa isang IoT device patungo sa IoT Hub, pagkatapos sa Azure Functions sa pamamagitan ng event hub trigger](../../../../../translated_images/tl/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![Pagpapadala ng GPS telemetry mula sa IoT device papunta sa IoT Hub, at pagkatapos ay sa Azure Functions sa pamamagitan ng event hub trigger](../../../../../translated_images/tl/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Gawain - I-handle ang GPS Events Gamit ang Serverless Code
+### Gawain — pangasiwaan ang mga GPS event gamit ang serverless code
 
-1. Gumawa ng Azure Functions app gamit ang Azure Functions CLI. Gamitin ang Python runtime, at gawin ito sa isang folder na tinatawag na `gps-trigger`, at gamitin ang parehong pangalan para sa Functions App project name. Siguraduhing gumawa ng virtual environment para dito.
-> ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa paglikha ng isang Azure Functions Project mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) kung kinakailangan.
-1. Magdagdag ng IoT Hub event trigger na gumagamit ng Event Hub compatible endpoint ng IoT Hub.
+1. Gumawa ng Azure Functions app gamit ang Azure Functions CLI. Gamitin ang Python runtime at gawin ito sa isang folder na tinatawag na `gps-trigger`, at gamitin ang parehong pangalan bilang pangalan ng proyekto ng Functions App. Tiyaking gagawa ka ng virtual environment na gagamitin dito.
 
-   > ⚠️ Maaari mong tingnan ang [mga tagubilin para sa paglikha ng IoT Hub event trigger mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) kung kinakailangan.
+    > ⚠️ Maaari mong sanggunian ang [mga tagubilin sa paggawa ng Azure Functions Project mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) kung kinakailangan.
 
-1. Itakda ang Event Hub compatible endpoint connection string sa `local.settings.json` file, at gamitin ang key para sa entry na iyon sa `function.json` file.
+1. Magdagdag ng IoT Hub event trigger na gumagamit ng endpoint ng IoT Hub na tugma sa Event Hub.
 
-1. Gamitin ang Azurite app bilang isang local storage emulator.
+    > ⚠️ Maaari mong sanggunian ang [mga tagubilin sa paggawa ng IoT Hub event trigger mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) kung kinakailangan.
 
-1. Patakbuhin ang iyong functions app upang tiyakin na ito ay tumatanggap ng mga event mula sa iyong GPS device. Siguraduhin na ang iyong IoT device ay tumatakbo rin at nagpapadala ng GPS data.
+1. Itakda ang connection string ng endpoint na tugma sa Event Hub sa `local.settings.json` file, at gamitin ang key para sa entry na iyon sa `function.json` file.
 
-   ```output
+1. Gamitin ang Azurite app bilang lokal na storage emulator
+
+1. Patakbuhin ang iyong functions app para matiyak na tumatanggap ito ng mga event mula sa GPS device mo. Tiyaking tumatakbo rin ang IoT device mo at nagpapadala ito ng GPS data.
+
+    ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure Storage Accounts
+## Mga Azure Storage Account
 
 ![Ang logo ng Azure Storage](../../../../../translated_images/tl/azure-storage-logo.605c0f602c640d48.webp)
 
-Ang Azure Storage Accounts ay isang pangkalahatang serbisyo sa imbakan na maaaring mag-imbak ng data sa iba't ibang paraan. Maaari kang mag-imbak ng data bilang blobs, sa queues, sa tables, o bilang mga files, at lahat ng ito ay sabay-sabay.
+Pangkalahatang serbisyo sa pag-iimbak ang Azure Storage Accounts na makakapag-imbak ng data sa iba't ibang paraan. Maaari kang mag-imbak ng data bilang mga blob, sa mga queue, sa mga table, o bilang mga file, at magamit ang lahat ng paraang ito nang sabay-sabay.
 
-### Blob storage
+### Imbakan ng blob
 
-Ang salitang *Blob* ay nangangahulugang binary large objects, ngunit naging termino na ito para sa anumang unstructured data. Maaari kang mag-imbak ng anumang data sa blob storage, mula sa mga JSON document na naglalaman ng IoT data, hanggang sa mga larawan at video files. Ang Blob storage ay may konsepto ng *containers*, mga pinangalanang bucket kung saan maaari kang mag-imbak ng data, na katulad ng mga table sa relational database. Ang mga container na ito ay maaaring magkaroon ng isa o higit pang mga folder upang mag-imbak ng blobs, at bawat folder ay maaaring maglaman ng iba pang mga folder, katulad ng kung paano naka-imbak ang mga file sa iyong computer hard disk.
+Ang salitang *Blob* ay nangangahulugang binary large object, pero naging tawag na ito sa anumang hindi nakabalangkas na data. Maaari kang mag-imbak ng anumang data sa blob storage, mula sa mga JSON na dokumentong naglalaman ng data ng IoT hanggang sa mga image at movie file. Ginagamit sa blob storage ang konsepto ng *mga container*, na pinangalanang mga bucket kung saan ka makakapag-imbak ng data, katulad ng mga table sa relational database. Maaaring maglaman ang mga container na ito ng isa o higit pang folder para sa pag-iimbak ng mga blob, at maaaring maglaman ang bawat folder ng iba pang folder, katulad ng pag-iimbak ng mga file sa hard disk ng iyong computer.
 
-Gagamitin mo ang blob storage sa araling ito upang mag-imbak ng IoT data.
+Gagamit ka ng blob storage sa araling ito para mag-imbak ng data ng IoT.
 
-✅ Mag-research: Basahin ang tungkol sa [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Magsaliksik: Magbasa tungkol sa [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Table storage
+### Imbakan ng table
 
-Ang Table storage ay nagbibigay-daan sa iyo na mag-imbak ng semi-structured data. Ang Table storage ay isang NoSQL database, kaya hindi nito kinakailangan ang isang pre-defined na set ng mga table, ngunit ito ay idinisenyo upang mag-imbak ng data sa isa o higit pang mga table, na may mga unique key upang tukuyin ang bawat row.
+Nagbibigay-daan sa iyo ang table storage na mag-imbak ng bahagyang nakabalangkas na data. NoSQL database talaga ang table storage, kaya hindi nito kailangan ng paunang itinakdang hanay ng mga table. Gayunman, idinisenyo ito para mag-imbak ng data sa isa o higit pang table, na may mga natatanging key para matukoy ang bawat row.
 
-✅ Mag-research: Basahin ang tungkol sa [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Magsaliksik: Magbasa tungkol sa [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Queue storage
+### Imbakan ng queue
 
-Ang Queue storage ay nagbibigay-daan sa iyo na mag-imbak ng mga mensahe na hanggang 64KB ang laki sa isang queue. Maaari kang magdagdag ng mga mensahe sa likod ng queue, at basahin ang mga ito mula sa harapan. Ang mga queue ay nag-iimbak ng mga mensahe nang walang hangganan hangga't may natitirang espasyo sa imbakan, kaya't pinapayagan nitong maimbak ang mga mensahe nang pangmatagalan at mabasa kapag kinakailangan. Halimbawa, kung nais mong magpatakbo ng buwanang trabaho upang iproseso ang GPS data, maaari kang magdagdag nito sa isang queue araw-araw sa loob ng isang buwan, at pagkatapos ay iproseso ang lahat ng mga mensahe mula sa queue sa katapusan ng buwan.
+Nagbibigay-daan sa iyo ang queue storage na mag-imbak ng mga mensaheng hanggang 64 KB ang laki sa isang queue. Maaari kang magdagdag ng mga mensahe sa hulihan ng queue at magbasa ng mga ito mula sa unahan. Iniimbak ng mga queue ang mga mensahe nang walang takdang panahon hangga't may natitirang espasyo sa storage, kaya nagbibigay-daan itong mag-imbak ng mga mensahe nang pangmatagalan at basahin ang mga ito kapag kailangan. Halimbawa, kung gusto mong magpatakbo ng buwanang trabaho para iproseso ang data ng GPS, maaari mo itong idagdag sa isang queue araw-araw sa loob ng isang buwan, at pagkatapos ay iproseso ang lahat ng mensahe mula sa queue sa katapusan ng buwan.
 
-✅ Mag-research: Basahin ang tungkol sa [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Magsaliksik: Magbasa tungkol sa [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### File storage
+### Imbakan ng file
 
-Ang File storage ay imbakan ng mga file sa cloud, at anumang apps o device ay maaaring kumonekta gamit ang mga industry standard protocols. Maaari kang magsulat ng mga file sa file storage, pagkatapos ay i-mount ito bilang isang drive sa iyong PC o Mac.
+Ang file storage ay pag-iimbak ng mga file sa cloud, at maaaring kumonekta rito ang anumang app o device gamit ang mga pamantayang protocol ng industriya. Maaari kang magsulat ng mga file sa file storage at pagkatapos ay i-mount ito bilang drive sa iyong PC o Mac.
 
-✅ Mag-research: Basahin ang tungkol sa [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Magsaliksik: Magbasa tungkol sa [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
 ## Ikonekta ang iyong serverless code sa storage
 
-Ang iyong function app ay kailangang kumonekta sa blob storage upang mag-imbak ng mga mensahe mula sa IoT Hub. Mayroong dalawang paraan upang gawin ito:
+Kailangan nang kumonekta ng iyong function app sa blob storage para maimbak ang mga mensahe mula sa IoT Hub. May 2 paraan para gawin ito:
 
-* Sa loob ng function code, kumonekta sa blob storage gamit ang blob storage Python SDK at isulat ang data bilang blobs.
-* Gumamit ng output function binding upang i-bind ang return value ng function sa blob storage at awtomatikong mai-save ang blob.
+* Sa loob ng function code, kumonekta sa blob storage gamit ang blob storage Python SDK at isulat ang data bilang mga blob
+* Gumamit ng output function binding para itali ang return value ng function sa blob storage at awtomatikong ma-save ang blob
 
-Sa araling ito, gagamitin mo ang Python SDK upang makita kung paano makipag-ugnayan sa blob storage.
+Sa araling ito, gagamitin mo ang Python SDK para makita kung paano makipag-ugnayan sa blob storage.
 
-![Pagpapadala ng GPS telemetry mula sa isang IoT device papunta sa IoT Hub, pagkatapos sa Azure Functions sa pamamagitan ng isang event hub trigger, pagkatapos ay sine-save ito sa blob storage](../../../../../translated_images/tl/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Pagpapadala ng telemetry ng GPS mula sa isang IoT device papunta sa IoT Hub, at pagkatapos ay sa Azure Functions sa pamamagitan ng event hub trigger, bago ito i-save sa blob storage](../../../../../translated_images/tl/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Ang data ay mase-save bilang isang JSON blob na may sumusunod na format:
+Isi-save ang data bilang JSON blob na may sumusunod na format:
 
 ```json
 {
@@ -250,55 +252,55 @@ Ang data ay mase-save bilang isang JSON blob na may sumusunod na format:
 
 ### Gawain - ikonekta ang iyong serverless code sa storage
 
-1. Gumawa ng isang Azure Storage account. Pangalanan ito ng tulad ng `gps<iyong pangalan>`.
+1. Gumawa ng Azure Storage account. Pangalanan ito ng tulad ng `gps<your name>`.
 
-   > ⚠️ Maaari mong tingnan ang [mga tagubilin para sa paglikha ng storage account mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) kung kinakailangan.
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa paggawa ng storage account mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  kung kinakailangan.
 
-   Kung mayroon ka pang storage account mula sa nakaraang proyekto, maaari mo itong muling gamitin.
+    Kung mayroon ka pa ring storage account mula sa nakaraang proyekto, maaari mo itong gamitin muli.
 
-   > 💁 Magagamit mo ang parehong storage account upang i-deploy ang iyong Azure Functions app mamaya sa araling ito.
+    > 💁 Magagamit mo rin ang storage account na ito para i-deploy ang iyong Azure Functions app sa susunod sa araling ito.
 
-1. Patakbuhin ang sumusunod na command upang makuha ang connection string para sa storage account:
+1. Patakbuhin ang sumusunod na command para makuha ang connection string ng storage account:
 
-   ```sh
+    ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-   Palitan ang `<storage_name>` ng pangalan ng storage account na ginawa mo sa nakaraang hakbang.
+    Palitan ang `<storage_name>` ng pangalan ng storage account na ginawa mo sa nakaraang hakbang.
 
-1. Magdagdag ng bagong entry sa `local.settings.json` file para sa iyong storage account connection string, gamit ang value mula sa nakaraang hakbang. Pangalanan ito bilang `STORAGE_CONNECTION_STRING`.
+1. Magdagdag ng bagong entry sa `local.settings.json` file para sa connection string ng iyong storage account, gamit ang value mula sa nakaraang hakbang. Pangalanan ito ng `STORAGE_CONNECTION_STRING`
 
-1. Idagdag ang sumusunod sa `requirements.txt` file upang i-install ang Azure storage Pip packages:
+1. Idagdag ang sumusunod sa `requirements.txt` file para i-install ang mga Azure storage Pip package:
 
-   ```sh
+    ```sh
     azure-storage-blob
     ```
 
-   I-install ang mga package mula sa file na ito sa iyong virtual environment.
+    I-install ang mga package mula sa file na ito sa iyong virtual environment.
 
-   > Kung makakakuha ka ng error, i-upgrade ang iyong Pip version sa iyong virtual environment sa pinakabagong bersyon gamit ang sumusunod na command, pagkatapos ay subukang muli:
-   >
-   > ```sh
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
+    >
+    > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Sa `__init__.py` file para sa `iot-hub-trigger`, idagdag ang sumusunod na import statements:
+1. Sa `__init__.py` file para sa `iot-hub-trigger`, idagdag ang sumusunod na mga pahayag na import:
 
-   ```python
+    ```python
     import json
     import os
     import uuid
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-   Ang `json` system module ay gagamitin upang magbasa at magsulat ng JSON, ang `os` system module ay gagamitin upang basahin ang connection string, ang `uuid` system module ay gagamitin upang bumuo ng unique ID para sa GPS reading.
+    Gagamitin ang `json` system module para magbasa at magsulat ng JSON, gagamitin ang `os` system module para basahin ang connection string, at gagamitin ang `uuid` system module para gumawa ng natatanging ID para sa GPS reading.
 
-   Ang `azure.storage.blob` package ay naglalaman ng Python SDK upang makipag-ugnayan sa blob storage.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
 1. Bago ang `main` method, idagdag ang sumusunod na helper function:
 
-   ```python
+    ```python
     def get_or_create_container(name):
         connection_str = os.environ['STORAGE_CONNECTION_STRING']
         blob_service_client = BlobServiceClient.from_connection_string(connection_str)
@@ -310,33 +312,33 @@ Ang data ay mase-save bilang isang JSON blob na may sumusunod na format:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-   Ang Python blob SDK ay walang helper method upang lumikha ng container kung wala ito. Ang code na ito ay maglo-load ng connection string mula sa `local.settings.json` file (o mula sa Application Settings kapag na-deploy na sa cloud), pagkatapos ay lilikha ng isang `BlobServiceClient` class mula rito upang makipag-ugnayan sa blob storage account. Pagkatapos ay iikot nito ang lahat ng mga container para sa blob storage account, hinahanap ang isa na may ibinigay na pangalan - kung makakahanap ito, ibabalik nito ang isang `ContainerClient` class na maaaring makipag-ugnayan sa container upang lumikha ng blobs. Kung wala itong makita, lilikha ito ng bagong container at ibabalik ang client para sa bagong container.
+    Walang helper method ang Python blob SDK para gumawa ng container kung wala pa ito. Ilo-load ng code na ito ang connection string mula sa `local.settings.json` file (o mula sa Application Settings kapag na-deploy na sa cloud), at pagkatapos ay gagawa ng `BlobServiceClient` class mula rito para makipag-ugnayan sa blob storage account. Pagkatapos, iikot ito sa lahat ng container ng blob storage account at hahanapin ang may ibinigay na pangalan. Kung makita nito ang isa, magbabalik ito ng `ContainerClient` class na makakaugnayan sa container para gumawa ng mga blob. Kung hindi nito makita ang container, gagawin ito at ibabalik ang client para sa bagong container.
 
-   Kapag ang bagong container ay nilikha, bibigyan ito ng public access upang ma-query ang mga blobs sa container. Gagamitin ito sa susunod na aralin upang ma-visualize ang GPS data sa isang mapa.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Hindi tulad ng sa soil moisture, sa code na ito nais nating i-save ang bawat event, kaya idagdag ang sumusunod na code sa loob ng `for event in events:` loop sa `main` function, sa ibaba ng `logging` statement:
+1. Di tulad ng ginawa natin sa soil moisture, gusto nating iimbak ang bawat event gamit ang code na ito, kaya idagdag ang sumusunod na code sa loob ng `for event in events:` loop sa `main` function, sa ibaba ng `logging` statement:
 
-   ```python
+    ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-   Ang code na ito ay kinukuha ang device ID mula sa event metadata, pagkatapos ay ginagamit ito upang lumikha ng blob name. Ang mga blob ay maaaring maimbak sa mga folder, at ang device ID ay gagamitin bilang pangalan ng folder, kaya ang bawat device ay magkakaroon ng lahat ng GPS events nito sa isang folder. Ang blob name ay ang folder na ito, kasunod ng pangalan ng dokumento, na pinaghihiwalay ng forward slashes, katulad ng Linux at macOS paths (katulad din ng Windows, ngunit ang Windows ay gumagamit ng back slashes). Ang pangalan ng dokumento ay isang unique ID na nabuo gamit ang Python `uuid` module, na may file type na `json`.
+    Kinukuha ng code na ito ang device ID mula sa event metadata, at ginagamit ito para gumawa ng pangalan ng blob. Maaaring iimbak ang mga blob sa mga folder, at gagamitin ang device ID bilang pangalan ng folder para mapunta sa iisang folder ang lahat ng GPS event ng bawat device. Binubuo ang pangalan ng blob ng folder na ito at ng pangalan ng dokumento, na pinaghihiwalay ng mga forward slash, katulad ng mga path sa Linux at macOS (at pati sa Windows, bagaman back slash ang ginagamit ng Windows). Natatanging ID ang pangalan ng dokumento na ginawa gamit ang Python `uuid` module, at ang uri ng file nito ay `json`.
 
-   Halimbawa, para sa `gps-sensor` device ID, ang blob name ay maaaring `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
 1. Idagdag ang sumusunod na code sa ibaba nito:
 
-   ```python
+    ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-   Ang code na ito ay kumukuha ng container client gamit ang `get_or_create_container` helper class, at pagkatapos ay kumukuha ng blob client object gamit ang blob name. Ang mga blob client ay maaaring tumukoy sa mga umiiral na blob, o tulad ng sa kasong ito, sa bagong blob.
+    Kinukuha ng code na ito ang container client gamit ang `get_or_create_container` helper class, at pagkatapos ay kumukuha ng blob client object gamit ang pangalan ng blob. Maaaring tumukoy ang mga blob client na ito sa mga umiiral na blob o, gaya sa kasong ito, sa isang bagong blob.
 
 1. Idagdag ang sumusunod na code pagkatapos nito:
 
-   ```python
+    ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
     blob_body = {
         'device_id' : device_id,
@@ -345,60 +347,60 @@ Ang data ay mase-save bilang isang JSON blob na may sumusunod na format:
     }
     ```
 
-   Ito ay bumubuo ng katawan ng blob na isusulat sa blob storage. Ito ay isang JSON document na naglalaman ng device ID, ang oras na ang telemetry ay ipinadala sa IoT Hub, at ang GPS coordinates mula sa telemetry.
+    Binubuo nito ang body ng blob na isusulat sa blob storage. Isa itong JSON na dokumentong naglalaman ng device ID, oras kung kailan ipinadala ang telemetry sa IoT Hub, at mga coordinate ng GPS mula sa telemetry.
 
-   > 💁 Mahalagang gamitin ang enqueued time ng mensahe sa halip na ang kasalukuyang oras upang makuha ang oras na ang mensahe ay ipinadala. Maaaring ito ay nasa hub nang matagal bago makuha kung ang Functions App ay hindi tumatakbo.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
 1. Idagdag ang sumusunod sa ibaba ng code na ito:
 
-   ```python
+    ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-   Ang code na ito ay naglo-log na ang isang blob ay isusulat kasama ang mga detalye nito, pagkatapos ay ina-upload ang blob body bilang nilalaman ng bagong blob.
+    Itinatala ng code na ito na isusulat na ang isang blob, kasama ang mga detalye nito, at pagkatapos ay ina-upload ang body ng blob bilang nilalaman ng bagong blob.
 
-1. Patakbuhin ang Functions app. Makikita mo ang mga blob na isinusulat para sa lahat ng GPS events sa output:
+1. Patakbuhin ang Functions app. Makikita mo sa output na isinusulat ang mga blob para sa lahat ng GPS event:
 
-   ```output
+    ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
     ...
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-   > 💁 Siguraduhin na hindi mo pinapatakbo ang IoT Hub event monitor nang sabay.
+    > 💁 Tiyaking hindi mo pinapatakbo nang sabay ang IoT Hub event monitor.
 
-> 💁 Maaari mong mahanap ang code na ito sa [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) folder.
+> 💁 Makikita mo ang code na ito sa [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) folder.
 
-### Gawain - i-verify ang mga na-upload na blob
+### Gawain - tiyaking na-upload ang mga blob
 
-1. Upang makita ang mga blob na nilikha, maaari mong gamitin ang [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), isang libreng tool na nagbibigay-daan sa iyo upang tingnan at pamahalaan ang iyong mga storage account, o mula sa CLI.
+1. Para makita ang mga nagawang blob, maaari mong gamitin ang [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), isang libreng tool na nagbibigay-daan sa iyong tingnan at pamahalaan ang mga storage account, o gamitin ang CLI.
 
-   1. Upang gamitin ang CLI, una mong kakailanganin ang account key. Patakbuhin ang sumusunod na command upang makuha ang key na ito:
+    1. Para gamitin ang CLI, kakailanganin mo muna ng account key. Patakbuhin ang sumusunod na command para makuha ang key na ito:
 
-      ```sh
+        ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-      Palitan ang `<storage_name>` ng pangalan ng storage account.
+        Palitan ang `<storage_name>` ng pangalan ng storage account.
 
-      Kopyahin ang value ng `key1`.
+        Copy the value of `key1`.
 
-   1. Patakbuhin ang sumusunod na command upang ilista ang mga blob sa container:
+    1. Run the following command to list the blobs in the container:
 
-      ```sh
+        ```sh
         az storage blob list --container-name gps-data \
                              --output table \
                              --account-name <storage_name> \
                              --account-key <key1>
         ```
 
-      Palitan ang `<storage_name>` ng pangalan ng storage account, at `<key1>` ng value ng `key1` na kinopya mo sa nakaraang hakbang.
+        Palitan ang `<storage_name>` ng pangalan ng storage account, at ang `<key1>` ng value ng `key1` na kinopya mo sa nakaraang hakbang.
 
-      Ipapakita nito ang lahat ng blob sa container:
+        This will list out all the blobs in the container:
 
-      ```output
+        ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
         ----------------------------------------------------  -----------  -----------  --------  ------------------------  -------------------------  ----------
         gps-sensor/1810d55e-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:27+00:00
@@ -407,9 +409,9 @@ Ang data ay mase-save bilang isang JSON blob na may sumusunod na format:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-   1. I-download ang isa sa mga blob gamit ang sumusunod na command:
+    1. Mag-download ng isa sa mga blob gamit ang sumusunod na command:
 
-      ```sh
+        ```sh
         az storage blob download --container-name gps-data \
                                  --account-name <storage_name> \
                                  --account-key <key1> \
@@ -417,52 +419,58 @@ Ang data ay mase-save bilang isang JSON blob na may sumusunod na format:
                                  --file <file_name>
         ```
 
-      Palitan ang `<storage_name>` ng pangalan ng storage account, at `<key1>` ng value ng `key1` na kinopya mo sa naunang hakbang.
+        Palitan ang `<storage_name>` ng pangalan ng storage account, at ang `<key1>` ng value ng `key1` na kinopya mo sa naunang hakbang.
 
-      Palitan ang `<blob_name>` ng buong pangalan mula sa `Name` column ng output ng huling hakbang, kabilang ang pangalan ng folder. Palitan ang `<file_name>` ng pangalan ng isang lokal na file upang i-save ang blob.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-   Kapag na-download, maaari mong buksan ang JSON file sa VS Code, at makikita mo ang blob na naglalaman ng mga detalye ng GPS location:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
-   ```json
+    ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
 ### Gawain - i-deploy ang iyong Functions App sa cloud
 
-Ngayon na gumagana na ang iyong Function app, maaari mo na itong i-deploy sa cloud.
+Ngayong gumagana na ang iyong Function app, maaari mo na itong i-deploy sa cloud.
 
-1. Gumawa ng bagong Azure Functions app, gamit ang storage account na ginawa mo kanina. Pangalanan ito ng tulad ng `gps-sensor-` at magdagdag ng unique identifier sa dulo, tulad ng ilang random na salita o ang iyong pangalan.
+1. Gumawa ng bagong Azure Functions app gamit ang storage account na ginawa mo kanina. Pangalanan ito ng tulad ng `gps-sensor-` at magdagdag ng natatanging identifier sa dulo, gaya ng ilang salitang pinili nang sapalaran o ng iyong pangalan.
 
-   > ⚠️ Maaari mong tingnan ang [mga tagubilin para sa paglikha ng Functions app mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) kung kinakailangan.
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa paggawa ng Functions app mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) kung kinakailangan.
 
-1. I-upload ang `IOT_HUB_CONNECTION_STRING` at `STORAGE_CONNECTION_STRING` values sa Application Settings.
+1. I-upload ang `IOT_HUB_CONNECTION_STRING` at ang `STORAGE_CONNECTION_STRING` mga value sa Application Settings
 
-   > ⚠️ Maaari mong tingnan ang [mga tagubilin para sa pag-upload ng Application Settings mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) kung kinakailangan.
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa pag-upload ng Application Settings mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) kung kinakailangan.
 
 1. I-deploy ang iyong lokal na Functions app sa cloud.
-> ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa pag-deploy ng iyong Functions app mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) kung kinakailangan.
-## 🚀 Hamon
 
-Ang GPS data ay hindi palaging eksaktong tama, at ang mga lokasyong natutukoy nito ay maaaring may pagkakaiba ng ilang metro, lalo na sa mga lagusan at lugar na may matataas na gusali.
-
-Pag-isipan kung paano maaaring malampasan ng satellite navigation ang problemang ito? Anong mga datos ang mayroon ang iyong sat-nav na makakatulong upang makagawa ng mas mahusay na prediksyon sa iyong lokasyon?
-
-## Post-lecture quiz
-
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
-
-## Review at Pag-aaral sa Sarili
-
-* Magbasa tungkol sa structured data sa [Data model page sa Wikipedia](https://wikipedia.org/wiki/Data_model)
-* Magbasa tungkol sa semi-structured data sa [Semi-structured data page sa Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
-* Magbasa tungkol sa unstructured data sa [Unstructured data page sa Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
-* Magbasa pa tungkol sa Azure Storage at ang iba't ibang uri ng storage sa [Azure Storage documentation](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
-
-## Gawain
-
-[Imbestigahan ang function bindings](assignment.md)
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa pag-deploy ng iyong Functions app mula sa proyekto 2, aralin 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) kung kinakailangan.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+## 🚀 Hamon
+
+Hindi ganap na tumpak ang data ng GPS, at maaaring magkamali nang ilang metro o higit pa ang mga natutukoy na lokasyon, lalo na sa mga tunnel at lugar na maraming matataas na gusali.
+
+Pag-isipan kung paano ito malalampasan ng satellite navigation. Anong data ang mayroon ang iyong sat-nav na makatutulong para mas mahusay nitong mahulaan ang lokasyon mo?
+
+## Pagsusulit pagkatapos ng lektura
+
+[Pagsusulit pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+
+## Pagbabalik-aral at Sariling Pag-aaral
+
+* Magbasa tungkol sa structured data sa [pahina ng Data model sa Wikipedia](https://wikipedia.org/wiki/Data_model)
+* Magbasa tungkol sa semi-structured data sa [pahina ng Semi-structured data sa Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
+* Magbasa tungkol sa unstructured data sa [pahina ng Unstructured data sa Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
+* Magbasa pa tungkol sa Azure Storage at sa iba't ibang uri ng storage sa [dokumentasyon ng Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+
+## Takdang-aralin
+
+[Siyasatin ang mga function binding](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
 # Speech to text - Wio Terminal
 
-Sa bahaging ito ng aralin, magsusulat ka ng code upang i-convert ang boses mula sa na-capture na audio patungo sa text gamit ang speech service.
+Sa bahaging ito ng aralin, susulat ka ng code para gawing text ang pananalita sa nakuhang audio gamit ang speech service.
 
 ## Ipadala ang audio sa speech service
 
-Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit ang speech service, kailangan mo munang humiling ng access token, pagkatapos ay gamitin ang token na iyon upang ma-access ang REST API. Ang mga access token na ito ay nag-e-expire pagkatapos ng 10 minuto, kaya ang iyong code ay dapat regular na humiling ng mga bagong token upang masigurong laging up-to-date ang mga ito.
+Maaaring ipadala ang audio sa speech service gamit ang REST API. Para magamit ang speech service, kailangan mo munang humiling ng access token, at pagkatapos ay gamitin ang token na iyon para ma-access ang REST API. Nag-e-expire ang mga access token na ito pagkalipas ng 10 minuto, kaya dapat regular na humiling ng mga ito ang code mo upang matiyak na laging napapanahon ang mga ito.
 
 ### Gawain - kumuha ng access token
 
-1. Buksan ang proyekto na `smart-timer` kung hindi pa ito bukas.
+1. Buksan ang `smart-timer` proyekto kung hindi pa ito nakabukas.
 
-1. Idagdag ang sumusunod na mga library dependency sa `platformio.ini` file upang ma-access ang WiFi at ma-handle ang JSON:
+1. Idagdag ang mga sumusunod na dependency ng library sa `platformio.ini` file para ma-access ang WiFi at mapangasiwaan ang JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -33,15 +33,15 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Palitan ang `<SSID>` at `<PASSWORD>` ng mga kaukulang halaga para sa iyong WiFi.
+    Palitan ang `<SSID>` at ang `<PASSWORD>` ng mga naaangkop na value para sa iyong WiFi.
 
-    Palitan ang `<API_KEY>` ng API key para sa iyong speech service resource. Palitan ang `<LOCATION>` ng lokasyon na ginamit mo noong nilikha mo ang speech service resource.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Palitan ang `<LANGUAGE>` ng locale name para sa wika na iyong gagamitin, halimbawa `en-GB` para sa English, o `zn-HK` para sa Cantonese. Makikita mo ang listahan ng mga suportadong wika at kanilang mga locale name sa [Language and voice support documentation sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Ang `TOKEN_URL` constant ay ang URL ng token issuer na walang lokasyon. Ito ay pagsasamahin sa lokasyon mamaya upang makuha ang buong URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Katulad ng pagkonekta sa Custom Vision, kakailanganin mong gumamit ng HTTPS connection upang kumonekta sa token issuing service. Sa dulo ng `config.h`, idagdag ang sumusunod na code:
+1. Tulad ng pagkonekta sa Custom Vision, kakailanganin mong gumamit ng HTTPS connection para kumonekta sa serbisyo ng pag-isyu ng token. Sa dulo ng `config.h`, idagdag ang sumusunod na code:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Ito ay ang parehong certificate na ginamit mo noong kumokonekta sa Custom Vision.
+    Ito ang parehong certificate na ginamit mo noong kumonekta ka sa Custom Vision.
 
-1. Idagdag ang include para sa WiFi header file at ang config header file sa itaas ng `main.cpp` file:
+1. Magdagdag ng include para sa WiFi header file at config header file sa itaas ng `main.cpp` file:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     #include "config.h"
     ```
 
-1. Idagdag ang code upang kumonekta sa WiFi sa `main.cpp` sa itaas ng `setup` function:
+1. Magdagdag ng code para kumonekta sa WiFi sa `main.cpp` sa unahan ng `setup` function:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-1. Tawagin ang function na ito mula sa `setup` function pagkatapos ma-establish ang serial connection:
+1. Tawagin ang function na ito mula sa `setup` function kapag naitatag na ang serial connection:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Gumawa ng bagong header file sa `src` folder na tinatawag na `speech_to_text.h`. Sa header file na ito, idagdag ang sumusunod na code:
+1. Gumawa ng bagong header file sa `src` folder na pinangalanang `speech_to_text.h`. Sa header file na ito, idagdag ang sumusunod na code:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     SpeechToText speechToText;
     ```
 
-    Kasama dito ang ilang kinakailangang header file para sa HTTP connection, configuration, at ang `mic.h` header file, at nagde-define ng isang klase na tinatawag na `SpeechToText`, bago ideklara ang isang instance ng klase na maaaring gamitin mamaya.
+    Naglalaman ito ng ilang kinakailangang header file para sa HTTP connection, configuration at sa `mic.h` header file, at nagdedeklara ng class na tinatawag na `SpeechToText`, bago magdeklara ng instance ng class na iyon na magagamit sa susunod.
 
-1. Idagdag ang sumusunod na 2 field sa `private` section ng klase:
+1. Idagdag ang sumusunod na 2 field sa `private` seksyon ng class na ito:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    Ang `_token_client` ay isang WiFi Client na gumagamit ng HTTPS at gagamitin upang makuha ang access token. Ang token na ito ay itatabi sa `_access_token`.
+    Ang `_token_client` ay isang WiFi Client na gumagamit ng HTTPS at gagamitin para kumuha ng access token. Pagkatapos ay iimbak ang token na ito sa `_access_token`.
 
-1. Idagdag ang sumusunod na method sa `private` section:
+1. Idagdag ang sumusunod na method sa `private` seksyon:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-    Ang code na ito ay bumubuo ng URL para sa token issuer API gamit ang lokasyon ng speech resource. Gumagawa ito ng `HTTPClient` upang magawa ang web request, na naka-set up upang gamitin ang WiFi client na naka-configure gamit ang certificate ng token endpoint. Sinet nito ang API key bilang header para sa tawag. Gumagawa ito ng POST request upang makuha ang certificate, at inuulit ang proseso kung may error. Sa huli, ang access token ay ibinabalik.
+    Binubuo ng code na ito ang URL para sa token issuer API gamit ang lokasyon ng speech resource. Pagkatapos, gumagawa ito ng `HTTPClient` para magpadala ng web request, at kino-configure ito upang gamitin ang WiFi client na may certificate ng mga token endpoint. Itinatakda nito ang API key bilang header para sa tawag. Pagkatapos, nagpapadala ito ng POST request para kunin ang certificate, at inuulit ang pagtatangka kapag nagkaroon ng error. Sa huli, ibinabalik ang access token.
 
-1. Sa `public` section, magdagdag ng method upang makuha ang access token. Kakailanganin ito sa mga susunod na aralin upang i-convert ang text patungo sa speech.
+1. Sa `public` seksyon, magdagdag ng method para kumuha ng access token. Kakailanganin ito sa mga susunod na aralin para gawing speech ang text.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-1. Sa `public` section, magdagdag ng `init` method na nagse-set up ng token client:
+1. Sa `public` seksyon, magdagdag ng `init` method na nagse-set up sa token client:
 
     ```cpp
     void init()
@@ -199,15 +199,15 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-    Sinet nito ang certificate sa WiFi client, pagkatapos ay kinukuha ang access token.
+    Itinatakda nito ang certificate sa WiFi client, at pagkatapos ay kinukuha ang access token.
 
-1. Sa `main.cpp`, idagdag ang bagong header file na ito sa include directives:
+1. Sa `main.cpp`, idagdag ang bagong header file na ito sa mga include directive:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. I-initialize ang `SpeechToText` class sa dulo ng `setup` function, pagkatapos ng `mic.init` call ngunit bago isulat ang `Ready` sa serial monitor:
+1. I-initialize ang `SpeechToText` class sa dulo ng `setup` function, pagkatapos ng tawag na `mic.init` ngunit bago isulat ang `Ready` sa serial monitor:
 
     ```cpp
     speechToText.init();
@@ -215,7 +215,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
 
 ### Gawain - basahin ang audio mula sa flash memory
 
-1. Sa naunang bahagi ng aralin, ang audio ay na-record sa flash memory. Ang audio na ito ay kailangang ipadala sa Speech Services REST API, kaya kailangang basahin ito mula sa flash memory. Hindi ito maaaring i-load sa isang in-memory buffer dahil masyado itong malaki. Ang `HTTPClient` class na gumagawa ng REST calls ay maaaring mag-stream ng data gamit ang Arduino Stream - isang klase na maaaring mag-load ng data sa maliliit na bahagi, na ipinapadala ang mga bahagi isa-isa bilang bahagi ng request. Tuwing tatawagin mo ang `read` sa isang stream, ibinabalik nito ang susunod na bahagi ng data. Maaaring gumawa ng Arduino stream na maaaring magbasa mula sa flash memory. Gumawa ng bagong file na tinatawag na `flash_stream.h` sa `src` folder, at idagdag ang sumusunod na code dito:
+1. Sa naunang bahagi ng araling ito, naitala ang audio sa flash memory. Kailangang ipadala ang audio na ito sa Speech Services REST API, kaya dapat itong basahin mula sa flash memory. Hindi ito maaaring i-load sa buffer na nasa memory dahil magiging napakalaki nito. Ang `HTTPClient` class na nagpapadala ng mga REST call ay maaaring mag-stream ng data gamit ang Arduino Stream — isang class na naglo-load ng data nang paunti-unting bahagi at nagpapadala ng mga ito nang paisa-isa bilang bahagi ng request. Sa tuwing tatawagin mo ang `read` sa isang stream, ibinabalik nito ang susunod na bloke ng data. Maaaring gumawa ng Arduino stream na bumabasa mula sa flash memory. Gumawa ng bagong file na tinatawag na `flash_stream.h` sa `src` folder, at idagdag dito ang sumusunod na code:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     };
     ```
 
-    Ipinapahayag nito ang `FlashStream` class, na nagmula sa Arduino `Stream` class. Ito ay isang abstract class - ang mga derived class ay kailangang mag-implement ng ilang method bago ma-instantiate ang klase, at ang mga method na ito ay dine-define sa klase.
+    Idinedeklara nito ang `FlashStream` class, na nagmula sa Arduino `Stream` class. Isa itong abstract class — kailangang magpatupad ng ilang method ang mga derived class bago ma-instantiate ang mga ito, at tinutukoy ang mga method na ito sa class na ito.
 
-    ✅ Basahin pa ang tungkol sa Arduino Streams sa [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Idagdag ang sumusunod na mga field sa `private` section:
+1. Idagdag ang sumusunod na mga field sa `private` seksyon:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Ito ay nagde-define ng isang temporary buffer upang mag-imbak ng data na nabasa mula sa flash memory, kasama ang mga field upang mag-imbak ng kasalukuyang posisyon kapag nagbabasa mula sa buffer, ang kasalukuyang address upang magbasa mula sa flash memory, at ang flash memory device.
+    Itinatakda nito ang pansamantalang buffer para mag-imbak ng data na binasa mula sa flash memory, kasama ang mga field para itala ang kasalukuyang posisyon sa pagbasa mula sa buffer, ang kasalukuyang address na babasahin sa flash memory, at ang flash memory device.
 
-1. Sa `private` section, idagdag ang sumusunod na method:
+1. Sa `private` seksyon, idagdag ang sumusunod na method:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-    Ang code na ito ay nagbabasa mula sa flash memory sa kasalukuyang address at iniimbak ang data sa buffer. Pagkatapos nito, ini-increment ang address, kaya ang susunod na tawag ay magbabasa ng susunod na bahagi ng memory. Ang buffer ay naka-size base sa pinakamalaking chunk na ipapadala ng `HTTPClient` sa REST API sa isang pagkakataon.
+    Binabasa ng code na ito ang data mula sa flash memory sa kasalukuyang address at iniimbak ito sa buffer. Pagkatapos, dinaragdagan nito ang address upang mabasa ng susunod na tawag ang kasunod na bloke ng memory. Itinatakda ang laki ng buffer batay sa pinakamalaking bloke na `HTTPClient` ipapadala sa REST API sa bawat pagkakataon.
 
-    > 💁 Ang pag-erase ng flash memory ay kailangang gawin gamit ang grain size, ngunit ang pagbabasa ay hindi.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Sa `public` section ng klase, magdagdag ng constructor:
+1. Sa `public` seksyon ng class na ito, magdagdag ng constructor:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-    Ang constructor na ito ay nagse-set up ng lahat ng field upang magsimulang magbasa mula sa simula ng flash memory block, at naglo-load ng unang bahagi ng data sa buffer.
+    Inihahanda ng constructor na ito ang lahat ng field para magsimulang magbasa mula sa simula ng bloke ng flash memory, at nilo-load nito ang unang bloke ng data sa buffer.
 
-1. I-implement ang `write` method. Ang stream na ito ay magbabasa lamang ng data, kaya wala itong gagawin at magbabalik ng 0:
+1. Ipatupad ang `write` method. Data lang ang babasahin ng stream na ito, kaya wala itong kailangang gawin at dapat itong magbalik ng 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-1. I-implement ang `peek` method. Ibinabalik nito ang data sa kasalukuyang posisyon nang hindi ginagalaw ang stream. Ang pagtawag sa `peek` nang maraming beses ay palaging magbabalik ng parehong data hangga't walang data na nababasa mula sa stream.
+1. Ipatupad ang `peek` method. Ibinabalik nito ang data sa kasalukuyang posisyon nang hindi inaabante ang stream. Ang pagtawag sa `peek` nang maraming beses ay palaging magbabalik ng parehong data hangga't walang binabasang data mula sa stream.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-1. I-implement ang `available` function. Ibinabalik nito kung ilang byte ang maaaring basahin mula sa stream, o -1 kung tapos na ang stream. Para sa klase na ito, ang maximum na available ay hindi lalampas sa chunk size ng HTTPClient. Kapag ginamit ang stream na ito sa HTTP client, tinatawag nito ang function na ito upang makita kung gaano karaming data ang available, pagkatapos ay humihiling ng ganoong karaming data upang ipadala sa REST API. Ayaw nating ang bawat chunk ay mas malaki kaysa sa chunk size ng HTTP client, kaya kung higit pa ang available, ang chunk size ang ibinabalik. Kung mas kaunti, kung ano ang available ang ibinabalik. Kapag na-stream na ang lahat ng data, -1 ang ibinabalik.
+1. Ipatupad ang `available` function. Ibinabalik nito kung ilang byte ang maaaring basahin mula sa stream, o -1 kung kumpleto na ang stream. Para sa class na ito, hindi lalampas sa laki ng bloke ng HTTPClient ang maximum na magagamit. Kapag ginamit ang stream na ito sa HTTP client, tinatawag nito ang function na ito para malaman kung gaano karaming data ang magagamit, at pagkatapos ay hinihiling ang ganoong dami ng data na ipapadala sa REST API. Ayaw nating lumampas ang bawat bloke sa laki ng bloke ng HTTP client, kaya ibinabalik ang laki ng bloke kung mas marami pa rito ang available. Kung mas kaunti, ibinabalik ang dami ng available. Kapag na-stream na ang lahat ng data, ibinabalik ang -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-1. I-implement ang `read` method upang ibalik ang susunod na byte mula sa buffer, na ini-increment ang posisyon. Kung ang posisyon ay lumampas sa laki ng buffer, pinupunan nito ang buffer ng susunod na bahagi mula sa flash memory at nire-reset ang posisyon.
+1. Ipatupad ang `read` method para ibalik ang susunod na byte mula sa buffer, habang dinaragdagan ang posisyon. Kung lumampas ang posisyon sa laki ng buffer, pupunuin nito ang buffer ng susunod na bloke mula sa flash memory at ire-reset ang posisyon.
 
     ```cpp
     virtual int read()
@@ -352,9 +352,9 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     #include "flash_stream.h"
     ```
 
-### Gawain - i-convert ang speech sa text
+### Gawain - gawing text ang speech
 
-1. Ang speech ay maaaring i-convert sa text sa pamamagitan ng pagpapadala ng audio sa Speech Service gamit ang REST API. Ang REST API na ito ay may ibang certificate kaysa sa token issuer, kaya idagdag ang sumusunod na code sa `config.h` header file upang i-define ang certificate na ito:
+1. Maaaring gawing text ang speech sa pamamagitan ng pagpapadala ng audio sa Speech Service gamit ang REST API. Iba ang certificate ng REST API na ito sa certificate ng token issuer, kaya idagdag ang sumusunod na code sa `config.h` header file para itakda ang certificate na ito:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Magdagdag ng constant sa file na ito para sa speech URL na walang lokasyon. Ito ay pagsasamahin sa lokasyon at wika mamaya upang makuha ang buong URL.
+1. Magdagdag ng constant sa file na ito para sa speech URL na walang lokasyon. Pagsasamahin ito sa lokasyon at wika sa susunod upang makuha ang buong URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Sa `speech_to_text.h` header file, sa `private` section ng `SpeechToText` class, mag-define ng field para sa WiFi Client gamit ang speech certificate:
+1. Sa `speech_to_text.h` header file, sa `private` seksyon ng `SpeechToText` class, magtakda ng field para sa WiFi Client na gumagamit ng speech certificate:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Sa `init` method, i-set ang certificate sa WiFi Client na ito:
+1. Sa `init` method, itakda ang certificate sa WiFi Client na ito:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Idagdag ang sumusunod na code sa `public` section ng `SpeechToText` class upang mag-define ng method upang i-convert ang speech sa text:
+1. Idagdag ang sumusunod na code sa `public` seksyon ng `SpeechToText` class para magtakda ng method na gagawing text ang speech:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-1. Idagdag ang sumusunod na code sa method na ito upang gumawa ng HTTP client gamit ang WiFi client na naka-configure gamit ang speech certificate, at gamit ang speech URL na naka-set sa lokasyon at wika:
+1. Idagdag ang sumusunod na code sa method na ito para gumawa ng HTTP client gamit ang WiFi client na naka-configure sa speech certificate, at gamit ang speech URL na itinakda kasama ang lokasyon at wika:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     httpClient.begin(_speech_client, url);
     ```
 
-1. Kailangan mag-set ng ilang headers sa koneksyon:
+1. May ilang header na kailangang itakda sa connection:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Sinet nito ang headers para sa authorization gamit ang access token, ang audio format gamit ang sample rate, at sinet na ang client ay inaasahan ang resulta bilang JSON.
+    Itinatakda nito ang mga header para sa authorization gamit ang access token at para sa format ng audio gamit ang sample rate, at itinatakda rin na JSON ang inaasahang resulta ng client.
 
-1. Pagkatapos nito, idagdag ang sumusunod na code upang gawin ang REST API call:
+1. Pagkatapos nito, idagdag ang sumusunod na code para gawin ang REST API call:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,7 +452,7 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     Serial.println("Speech sent!");
     ```
 
-    Gumagawa ito ng `FlashStream` at ginagamit ito upang i-stream ang data sa REST API.
+    Lumilikha ito ng `FlashStream` at ginagamit ito para mag-stream ng data papunta sa REST API.
 
 1. Sa ibaba nito, idagdag ang sumusunod na code:
 
@@ -483,15 +483,15 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     }
     ```
 
-    Ang code na ito ay nagche-check ng response code.
+    Sinusuri ng code na ito ang response code.
 
-    Kung ito ay 200, ang code para sa tagumpay, ang resulta ay kinukuha, dine-decode mula sa JSON, at ang `DisplayText` property ay sinet sa `text` variable. Ito ang property kung saan ibinabalik ang text na bersyon ng speech.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Kung ang response code ay 401, ang access token ay nag-expire na (ang mga token na ito ay tumatagal lamang ng 10 minuto). Humihiling ng bagong access token, at inuulit ang tawag.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Kung hindi, isang error ang ipinapadala sa serial monitor, at ang `text` ay iniiwang blangko.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Idagdag ang sumusunod na code sa dulo ng method na ito upang isara ang HTTP client at ibalik ang text:
+1. Idagdag ang sumusunod na code sa dulo ng method na ito para isara ang HTTP client at ibalik ang text:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
     return text;
     ```
 
-1. Sa `main.cpp`, tawagin ang bagong `convertSpeechToText` method sa `processAudio` function, pagkatapos ay i-log ang speech sa serial monitor:
+1. Sa `main.cpp` tawagin ang bagong `convertSpeechToText` method na ito sa `processAudio` function, at pagkatapos ay i-print ang speech sa serial monitor:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. I-build ang code na ito, i-upload ito sa iyong Wio Terminal at subukan ito sa pamamagitan ng serial monitor. Kapag nakita mo ang `Ready` sa serial monitor, pindutin ang C button (ang nasa kaliwang bahagi, pinakamalapit sa power switch), at magsalita. 4 na segundo ng audio ang ma-ca-capture, pagkatapos ay iko-convert sa text.
+1. Buuin ang code na ito, i-upload ito sa iyong Wio Terminal at subukan ito sa serial monitor. Kapag nakita mo ang `Ready` sa serial monitor, pindutin ang C button (ang nasa kaliwang bahagi, pinakamalapit sa power switch), at magsalita. Kukuha ito ng 4 na segundong audio, at pagkatapos ay gagawing text.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -527,9 +527,11 @@ Maaaring ipadala ang audio sa speech service gamit ang REST API. Upang magamit a
 
 > 💁 Makikita mo ang code na ito sa [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) folder.
 
-😀 Tagumpay ang iyong speech to text program!
+😀 Matagumpay ang iyong speech-to-text program!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

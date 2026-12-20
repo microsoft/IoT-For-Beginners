@@ -1,24 +1,26 @@
-# Alamin ang tungkol sa mga serbisyo ng cloud
+# Matuto tungkol sa mga serbisyo sa cloud
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Ang mga cloud, tulad ng Azure mula sa Microsoft, ay nag-aalok ng higit pa sa simpleng pag-upa ng compute. Ang pangunahing uri ng mga alok sa cloud ay kinabibilangan ng:
+Nag-aalok ang mga cloud service, gaya ng Azure ng Microsoft, ng higit pa sa mga compute resource na maaaring arkilahin. Kabilang sa mga pangunahing uri ng alok sa cloud ang:
 
-* Infrastructure as a service (IaaS)
-* Platform as a service (PaaS)
+* Imprastraktura bilang serbisyo (IaaS)
+* Plataporma bilang serbisyo (PaaS)
 * Serverless
-* Software as a service (SaaS)
+* Software bilang serbisyo (SaaS)
 
-Alamin ang tungkol sa iba't ibang uri ng mga alok na ito, at ipaliwanag kung ano ang mga ito at paano sila nagkakaiba. Ipaliwanag kung aling mga alok ang mahalaga para sa mga IoT developer.
+Alamin ang tungkol sa iba't ibang uri ng alok na ito, at ipaliwanag kung ano ang mga ito at kung paano nagkakaiba. Ipaliwanag kung aling mga alok ang angkop para sa mga developer ng IoT.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Napakahusay | Katamtaman | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ---------- | ------------------------ |
-| Ipaliwanag ang iba't ibang alok sa cloud | Nagbigay ng malinaw na paliwanag sa lahat ng 4 na uri ng alok | Naipaliwanag ang 3 uri ng alok | Naipaliwanag lamang ang 1 o 2 uri ng alok |
-| Ipaliwanag kung aling alok ang mahalaga para sa IoT | Nagbigay ng paliwanag kung aling mga alok ang mahalaga para sa mga IoT developer at kung bakit | Nagbigay ng paliwanag kung aling mga alok ang mahalaga para sa mga IoT developer ngunit hindi kung bakit | Hindi nagawang ipaliwanag kung aling mga alok ang mahalaga para sa mga IoT developer |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+| Ipaliwanag ang iba't ibang alok sa cloud | Nagbigay ng malinaw na paliwanag sa lahat ng 4 na uri ng alok | Naipaliwanag ang 3 uri ng alok | Naipaliwanag lamang ang 1 o 2 sa mga alok |
+| Ipaliwanag kung aling alok ang angkop para sa IoT | Nagbigay ng paliwanag kung aling mga alok ang angkop para sa mga developer ng IoT at kung bakit | Nagbigay ng paliwanag kung aling mga alok ang angkop para sa mga developer ng IoT, ngunit hindi kung bakit | Hindi naipaliwanag kung aling mga alok ang angkop para sa mga developer ng IoT |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

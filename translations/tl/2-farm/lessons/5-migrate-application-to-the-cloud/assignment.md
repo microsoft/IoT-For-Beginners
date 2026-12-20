@@ -1,32 +1,32 @@
-# Magdagdag ng manual na kontrol sa relay
+# Magdagdag ng manu-manong kontrol sa relay
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Ang serverless na code ay maaaring ma-trigger ng iba't ibang bagay, kabilang ang mga HTTP request. Maaari kang gumamit ng HTTP triggers upang magdagdag ng manual na override sa iyong relay control, na nagbibigay-daan sa isang tao na i-on o i-off ang relay gamit ang web request.
+Maaaring ma-trigger ang serverless na code ng maraming iba't ibang bagay, kabilang ang mga kahilingan sa HTTP. Maaari kang gumamit ng mga HTTP trigger para magdagdag ng manu-manong override sa kontrol ng relay mo, para may makapag-on o makapag-off nito sa pamamagitan ng kahilingan sa web.
 
-Para sa gawaing ito, kailangan mong magdagdag ng dalawang HTTP triggers sa iyong Functions App upang i-on at i-off ang relay, gamit ang natutunan mo mula sa araling ito upang magpadala ng mga command sa device.
+Para sa gawaing ito, kailangan mong magdagdag ng dalawang HTTP trigger sa Functions App mo para i-on at i-off ang relay. Gamitin muli ang mga natutuhan mo sa araling ito para magpadala ng mga command sa device.
 
-Ilang mga paalala:
+Ilang pahiwatig:
 
-* Maaari kang magdagdag ng HTTP trigger sa iyong umiiral na Functions App gamit ang sumusunod na command:
+* Maaari kang magdagdag ng HTTP trigger sa kasalukuyan mong Functions App gamit ang sumusunod na command:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Palitan ang `<trigger name>` ng pangalan para sa iyong HTTP trigger. Gumamit ng mga pangalan tulad ng `relay_on` at `relay_off`.
+    Palitan ang `<trigger name>` ng pangalan ng HTTP trigger mo. Gumamit ng gaya ng `relay_on` at `relay_off`
 
-* Ang HTTP triggers ay maaaring magkaroon ng access control. Sa default na setting, kailangan ng function-specific API key na ipasa kasama ng URL upang ma-trigger ito. Para sa gawaing ito, maaari mong alisin ang limitasyong ito upang kahit sino ay maaaring magpatakbo ng function. Upang gawin ito, i-update ang `authLevel` setting sa `function.json` file para sa HTTP triggers sa sumusunod:
+* Maaaring magkaroon ng access control ang mga HTTP trigger. Bilang default, kailangan ng mga ito ng API key na partikular sa function, na dapat isama sa URL para mapatakbo ang function. Para sa gawaing ito, maaari mong alisin ang paghihigpit na ito para mapatakbo ng sinuman ang function. Para gawin ito, i-update ang `authLevel` setting sa `function.json` file para sa mga HTTP trigger gaya ng sumusunod:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Maaari mong basahin ang higit pa tungkol sa access control sa [Function access keys documentation](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Mababasa mo ang higit pa tungkol sa access control na ito sa [dokumentasyon tungkol sa mga access key ng Function](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* Ang HTTP triggers ay default na sumusuporta sa GET at POST requests. Nangangahulugan ito na maaari mo itong tawagin gamit ang iyong web browser - ang mga web browser ay gumagawa ng GET requests.
+* Bilang default, sinusuportahan ng mga HTTP trigger ang mga kahilingan na GET at POST. Ibig sabihin, maaari mong tawagin ang mga ito gamit ang web browser mo—nagpapadala ng mga kahilingan na GET ang mga web browser.
 
-    Kapag pinatakbo mo ang iyong Functions App nang lokal, makikita mo ang URL ng trigger:
+    Kapag pinatakbo mo nang lokal ang Functions App mo, makikita mo ang URL ng trigger:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Ilang mga paalala:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    I-paste ang URL sa iyong browser at pindutin ang `return`, o `Ctrl+click` (`Cmd+click` sa macOS) ang link sa terminal window sa VS Code upang buksan ito sa iyong default na browser. Ito ay magpapatakbo ng trigger.
+    I-paste ang URL sa browser mo at pindutin ang `return`, o `Ctrl+click` (`Cmd+click` sa macOS) ang link sa terminal window sa VS Code para buksan ito sa default mong browser. Tatakbo nito ang trigger.
 
-    > 💁 Pansinin na ang URL ay may `/api` sa loob nito - ang HTTP triggers ay default na nasa `api` subdomain.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Kapag dineploy mo ang Functions App, ang HTTP trigger URL ay magiging:
+* Kapag na-deploy mo ang Functions App, ganito ang magiging URL ng HTTP trigger:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Kung saan ang `<functions app name>` ay ang pangalan ng iyong Functions App, at ang `<trigger name>` ay ang pangalan ng iyong trigger.
+    Kung saan `<functions app name>` ang pangalan ng Functions App mo, at `<trigger name>` ang pangalan ng trigger mo.
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan | Napakahusay | Katamtaman | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ---------- | ------------------------ |
-| Gumawa ng HTTP triggers | Nilikha ang 2 triggers upang i-on at i-off ang relay, na may angkop na mga pangalan | Nilikha ang isang trigger na may angkop na pangalan | Hindi nagawang lumikha ng anumang trigger |
-| Kontrolin ang relay mula sa HTTP triggers | Nagawang ikonekta ang parehong triggers sa IoT Hub at kontrolin ang relay nang maayos | Nagawang ikonekta ang isang trigger sa IoT Hub at kontrolin ang relay nang maayos | Hindi nagawang ikonekta ang mga triggers sa IoT Hub |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng pagpapabuti |
+| -------- | --------- | -------- | ----------------- |
+| Gumawa ng mga HTTP trigger | Gumawa ng 2 trigger para i-on at i-off ang relay, at gumamit ng mga angkop na pangalan | Gumawa ng isang trigger na may angkop na pangalan | Hindi nakagawa ng anumang trigger |
+| Kontrolin ang relay gamit ang mga HTTP trigger | Naikonekta ang dalawang trigger sa IoT Hub at nakontrol nang tama ang relay | Naikonekta ang isang trigger sa IoT Hub at nakontrol nang tama ang relay | Hindi naikonekta ang mga trigger sa IoT Hub |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

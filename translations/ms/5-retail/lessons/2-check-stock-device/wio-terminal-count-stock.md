@@ -1,26 +1,26 @@
-# Kira stok dari peranti IoT anda - Wio Terminal
+# Kira stok daripada peranti IoT anda - Wio Terminal
 
-Gabungan ramalan dan kotak sempadan mereka boleh digunakan untuk mengira stok dalam imej.
+Gabungan prediksi dan kotak pembatasnya boleh digunakan untuk mengira stok dalam imej.
 
 ## Kira stok
 
-![4 tin pes tomato dengan kotak sempadan di sekeliling setiap tin](../../../../../translated_images/ms/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 tin pes tomato dengan kotak pembatas di sekeliling setiap tin](../../../../../translated_images/ms/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindihan. Jika pertindihan ini jauh lebih besar, maka kotak sempadan mungkin menunjukkan objek yang sama. Untuk mengira objek dengan betul, anda perlu mengabaikan kotak dengan pertindihan yang ketara.
+Dalam imej di atas, kotak pembatas bertindih sedikit. Jika pertindihan ini jauh lebih besar, kotak pembatas itu mungkin menunjukkan objek yang sama. Untuk mengira objek dengan betul, anda perlu mengabaikan kotak yang bertindih dengan ketara.
 
 ### Tugasan - kira stok dengan mengabaikan pertindihan
 
-1. Buka projek `stock-counter` anda jika ia belum dibuka.
+1. Buka `stock-counter` projek anda jika belum dibuka.
 
-1. Di atas fungsi `processPredictions`, tambahkan kod berikut:
+1. Di atas `processPredictions` fungsi, tambahkan kod berikut:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Ini menentukan peratusan pertindihan yang dibenarkan sebelum kotak sempadan dianggap sebagai objek yang sama. 0.20 menentukan pertindihan sebanyak 20%.
+    Ini mentakrifkan peratusan pertindihan yang dibenarkan sebelum kotak pembatas dianggap sebagai objek yang sama. 0.20 mentakrifkan pertindihan sebanyak 20%.
 
-1. Di bawah ini, dan di atas fungsi `processPredictions`, tambahkan kod berikut untuk mengira pertindihan antara dua segi empat:
+1. Di bawah ini, dan di atas `processPredictions` fungsi, tambahkan kod berikut untuk mengira pertindihan antara dua segi empat tepat:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     }
     ```
 
-    Kod ini mentakrifkan struktur `Point` untuk menyimpan titik pada imej, dan struktur `Rect` untuk mentakrifkan segi empat menggunakan koordinat atas kiri dan bawah kanan. Ia kemudian mentakrifkan fungsi `area` yang mengira kawasan segi empat daripada koordinat atas kiri dan bawah kanan.
+    Kod ini mentakrifkan `Point` struct untuk menyimpan titik pada imej, dan satu `Rect` struct untuk mentakrifkan segi empat tepat menggunakan koordinat kiri atas dan kanan bawah. Kemudian, kod ini mentakrifkan satu `area` fungsi yang mengira luas segi empat tepat daripada koordinat kiri atas dan kanan bawah.
 
-    Seterusnya, ia mentakrifkan fungsi `overlappingArea` yang mengira kawasan pertindihan 2 segi empat. Jika mereka tidak bertindih, ia mengembalikan 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Di bawah fungsi `overlappingArea`, isytiharkan fungsi untuk menukar kotak sempadan kepada `Rect`:
+1. Di bawah `overlappingArea` fungsi, isytiharkan fungsi untuk menukar kotak pembatas kepada `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     }
     ```
 
-    Ini mengambil ramalan daripada pengesan objek, mengekstrak kotak sempadan dan menggunakan nilai pada kotak sempadan untuk mentakrifkan segi empat. Bahagian kanan dikira daripada kiri ditambah lebar. Bahagian bawah dikira sebagai atas ditambah tinggi.
+    Kod ini mengambil prediksi daripada pengesan objek, mengekstrak kotak pembatas dan menggunakan nilai dalam kotak pembatas itu untuk mentakrifkan segi empat tepat. Bahagian kanan dikira daripada bahagian kiri ditambah lebar. Bahagian bawah dikira daripada bahagian atas ditambah tinggi.
 
-1. Ramalan perlu dibandingkan antara satu sama lain, dan jika 2 ramalan mempunyai pertindihan lebih daripada ambang, salah satu daripadanya perlu dipadamkan. Ambang pertindihan adalah peratusan, jadi perlu didarabkan dengan saiz kotak sempadan terkecil untuk memeriksa bahawa pertindihan melebihi peratusan yang diberikan daripada kotak sempadan, bukan peratusan yang diberikan daripada keseluruhan imej. Mulakan dengan memadamkan kandungan fungsi `processPredictions`.
+1. Prediksi perlu dibandingkan antara satu sama lain, dan jika 2 prediksi bertindih melebihi ambang, salah satu daripadanya perlu dipadamkan. Ambang pertindihan ialah peratusan, jadi ia perlu didarab dengan saiz kotak pembatas yang paling kecil untuk memastikan pertindihan melebihi peratusan kotak pembatas yang ditetapkan, bukannya peratusan seluruh imej yang ditetapkan. Mula dengan memadamkan kandungan `processPredictions` fungsi.
 
-1. Tambahkan yang berikut kepada fungsi `processPredictions` yang kosong:
+1. Tambahkan kod berikut pada `processPredictions` fungsi yang kosong:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     }
     ```
 
-    Kod ini mengisytiharkan vektor untuk menyimpan ramalan yang tidak bertindih. Ia kemudian melangkau semua ramalan, mencipta `Rect` daripada kotak sempadan.
+    Kod ini mengisytiharkan vektor untuk menyimpan prediksi yang tidak bertindih. Kemudian, kod ini mengulangi semua prediksi dan mencipta `Rect` daripada kotak pembatas.
 
-    Seterusnya, kod ini melangkau ramalan yang tinggal, bermula dari satu selepas ramalan semasa. Ini menghentikan ramalan daripada dibandingkan lebih daripada sekali - setelah 1 dan 2 dibandingkan, tidak perlu membandingkan 2 dengan 1, hanya dengan 3, 4, dan sebagainya.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Untuk setiap pasangan ramalan, kawasan pertindihan dikira. Ini kemudian dibandingkan dengan kawasan kotak sempadan terkecil - jika pertindihan melebihi peratusan ambang kotak sempadan terkecil, ramalan ditandakan sebagai tidak lulus. Jika selepas membandingkan semua pertindihan, ramalan lulus pemeriksaan, ia ditambahkan ke koleksi `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Ini adalah cara yang sangat mudah untuk menghapuskan pertindihan, hanya menghapuskan yang pertama dalam pasangan yang bertindih. Untuk kod pengeluaran, anda mungkin ingin meletakkan lebih banyak logik di sini, seperti mempertimbangkan pertindihan antara pelbagai objek, atau jika satu kotak sempadan terkandung oleh yang lain.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Selepas ini, tambahkan kod berikut untuk menghantar butiran ramalan yang lulus ke monitor serial:
+1. Selepas itu, tambahkan kod berikut untuk menghantar butiran prediksi yang lulus ke monitor bersiri:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     }
     ```
 
-    Kod ini melangkau ramalan yang lulus dan mencetak butiran mereka ke monitor serial.
+    Kod ini mengulangi prediksi yang lulus dan mencetak butirannya ke monitor bersiri.
 
-1. Di bawah ini, tambahkan kod untuk mencetak bilangan item yang dikira ke monitor serial:
+1. Di bawah ini, tambahkan kod untuk mencetak bilangan item yang dikira ke monitor bersiri:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     Serial.println(" stock items.");
     ```
 
-    Ini kemudian boleh dihantar ke perkhidmatan IoT untuk memberi amaran jika tahap stok rendah.
+    Maklumat ini kemudiannya boleh dihantar kepada perkhidmatan IoT untuk memberikan amaran jika paras stok rendah.
 
-1. Muat naik dan jalankan kod anda. Arahkan kamera ke objek di rak dan tekan butang C. Cuba laraskan nilai `overlap_threshold` untuk melihat ramalan yang diabaikan.
+1. Muat naik dan jalankan kod anda. Halakan kamera ke objek di rak dan tekan butang C. Cuba laraskan nilai `overlap_threshold` untuk melihat prediksi yang diabaikan.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     Counted 4 stock items.
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
 😀 Program pengira stok anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

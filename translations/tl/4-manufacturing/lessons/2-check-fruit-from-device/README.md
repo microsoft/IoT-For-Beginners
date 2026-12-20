@@ -1,163 +1,165 @@
-# Suriin ang Kalidad ng Prutas gamit ang isang IoT Device
+# Suriin ang kalidad ng prutas mula sa isang IoT device
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-16.215daf18b00631fb.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-16.215daf18b00631fb.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para sa mas malaking bersyon.
 
-## Pre-lecture Quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Panimula
 
-Sa nakaraang aralin, natutunan mo ang tungkol sa mga image classifier at kung paano sanayin ang mga ito upang matukoy ang mabuti at masamang prutas. Upang magamit ang image classifier na ito sa isang IoT application, kailangan mong makunan ng larawan gamit ang isang uri ng kamera at ipadala ang larawang ito sa cloud upang ma-classify.
+Sa nakaraang aralin, natutuhan mo ang tungkol sa mga classifier ng larawan at kung paano sanayin ang mga ito para matukoy ang mabuti at sirang prutas. Para magamit ang classifier na ito ng larawan sa isang IoT application, kailangan mong makakuha ng larawan gamit ang isang uri ng camera at ipadala ito sa cloud para ma-classify.
 
-Sa araling ito, matututo ka tungkol sa mga camera sensor at kung paano gamitin ang mga ito sa isang IoT device upang makunan ng larawan. Matututo ka rin kung paano tawagan ang image classifier mula sa iyong IoT device.
+Sa araling ito, matututuhan mo ang tungkol sa mga sensor ng camera at kung paano gamitin ang mga ito sa isang IoT device para kumuha ng larawan. Matututuhan mo rin kung paano tawagin ang classifier ng larawan mula sa iyong IoT device.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Mga Camera Sensor](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Pagkuha ng Larawan gamit ang isang IoT Device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [I-publish ang Iyong Image Classifier](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [I-classify ang mga Larawan mula sa Iyong IoT Device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Pagbutihin ang Modelo](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Mga sensor ng camera](#camera-sensors)
+* [Kumuha ng larawan gamit ang IoT device](#capture-an-image-using-an-iot-device)
+* [I-publish ang classifier ng larawan](#publish-your-image-classifier)
+* [I-classify ang mga larawan mula sa iyong IoT device](#classify-images-from-your-iot-device)
+* [Pagbutihin ang modelo](#Improve-the-model)
 
-## Mga Camera Sensor
+## Mga sensor ng camera
 
-Ang mga camera sensor, tulad ng ipinapahiwatig ng pangalan, ay mga kamera na maaari mong ikonekta sa iyong IoT device. Maaari silang kumuha ng mga still image o mag-capture ng streaming video. Ang ilan ay magbibigay ng raw image data, habang ang iba ay nagko-compress ng image data sa isang image file tulad ng JPEG o PNG. Karaniwan, ang mga kamera na gumagana sa IoT devices ay mas maliit at may mas mababang resolution kaysa sa nakasanayan mo, ngunit maaari kang makakuha ng mga high-resolution camera na maihahambing sa mga high-end na telepono. Maaari ka ring makakuha ng iba't ibang interchangeable lenses, multiple camera setups, infra-red thermal cameras, o UV cameras.
+Gaya ng ipinahihiwatig ng pangalan, ang mga sensor ng camera ay mga camera na maaari mong ikonekta sa iyong IoT device. Maaari silang kumuha ng mga still na larawan o magrekord ng streaming video. May ilang nagbabalik ng hilaw na datos ng larawan, samantalang kino-compress naman ng iba ang datos ng larawan bilang isang file ng larawan gaya ng JPEG o PNG. Karaniwang mas maliit at mas mababa ang resolusyon ng mga camera na gumagana sa mga IoT device kaysa sa nakasanayan mo, pero makakakuha ka rin ng mga camera na may mataas na resolusyon at kayang makipagsabayan sa mga nangungunang telepono. Marami kang mapagpipiliang napapalitang lente, setup na maraming camera, infrared na thermal camera, o UV camera.
 
-![Ang liwanag mula sa isang eksena ay dumadaan sa isang lente at nakatuon sa isang CMOS sensor](../../../../../translated_images/tl/cmos-sensor.75f9cd74decb1371.webp)
+![Dumaraan sa lente ang liwanag mula sa isang tanawin at itinutuon ito sa isang CMOS sensor](../../../../../translated_images/tl/cmos-sensor.75f9cd74decb1371.webp)
 
-Karamihan sa mga camera sensor ay gumagamit ng image sensors kung saan ang bawat pixel ay isang photodiode. Ang isang lente ay nagpo-focus ng imahe sa image sensor, at libu-libo o milyun-milyong photodiodes ang nagde-detect ng liwanag na tumatama sa bawat isa at nire-record ito bilang pixel data.
+Karamihan sa mga sensor ng camera ay gumagamit ng mga sensor ng larawan kung saan ang bawat pixel ay isang photodiode. Itinutuon ng lente ang larawan sa sensor ng larawan, at natutukoy ng libo-libo o milyon-milyong photodiode ang liwanag na tumatama sa bawat isa at itinatala ito bilang datos ng pixel.
 
-> 💁 Ang mga lente ay nag-i-invert ng mga imahe, at ang camera sensor ang nagbabalik ng imahe sa tamang posisyon. Ganito rin ang nangyayari sa iyong mga mata - ang nakikita mo ay na-dedetect nang baligtad sa likod ng iyong mata at ang iyong utak ang nagko-correct nito.
+> 💁 Binabaligtad ng mga lente ang mga larawan, at saka ibinabalik ng sensor ng camera ang larawan sa tamang ayos. Ganoon din sa iyong mga mata—nakabaligtad ang nakikita mo sa likod ng iyong mata, at itinatama ito ng iyong utak.
 
-> 🎓 Ang image sensor ay kilala bilang isang Active-Pixel Sensor (APS), at ang pinakasikat na uri ng APS ay isang complementary metal-oxide semiconductor sensor, o CMOS. Maaaring narinig mo na ang terminong CMOS sensor na ginagamit para sa mga camera sensor.
+> 🎓 Ang sensor ng larawan ay kilala bilang Active-Pixel Sensor (APS), at ang pinakakaraniwang uri ng APS ay complementary metal-oxide semiconductor sensor, o CMOS. Maaaring narinig mo na ang terminong CMOS sensor para sa mga sensor ng camera.
 
-Ang mga camera sensor ay digital sensors na nagpapadala ng image data bilang digital data, karaniwang sa tulong ng isang library na nagbibigay ng komunikasyon. Ang mga kamera ay kumokonekta gamit ang mga protocol tulad ng SPI upang maipadala ang malaking dami ng data - ang mga imahe ay mas malaki kaysa sa mga simpleng numero mula sa isang sensor tulad ng temperature sensor.
+Mga digital sensor ang mga sensor ng camera; nagpapadala ang mga ito ng datos ng larawan bilang digital na datos, karaniwan sa tulong ng isang library na nagbibigay ng komunikasyon. Kumokonekta ang mga camera gamit ang mga protocol tulad ng SPI para makapagpadala ang mga ito ng malalaking dami ng datos—mas malaki nang husto ang mga larawan kaysa sa iisang numerong nagmumula sa sensor gaya ng sensor ng temperatura.
 
-✅ Ano ang mga limitasyon sa laki ng imahe sa mga IoT device? Isaalang-alang ang mga limitasyon lalo na sa hardware ng microcontroller.
+✅ Ano ang mga limitasyon sa laki ng larawan sa mga IoT device? Isaalang-alang lalo na ang mga limitasyon ng hardware ng microcontroller.
 
-## Pagkuha ng Larawan gamit ang isang IoT Device
+## Kumuha ng larawan gamit ang IoT device
 
-Maaari mong gamitin ang iyong IoT device upang kumuha ng larawan na iko-classify.
+Magagamit mo ang iyong IoT device para kumuha ng larawang i-classify.
 
-### Gawain - kumuha ng larawan gamit ang isang IoT device
+### Gawain - kumuha ng larawan gamit ang IoT device
 
-Sundin ang kaukulang gabay upang kumuha ng larawan gamit ang iyong IoT device:
+Sundin ang nauugnay na gabay para kumuha ng larawan gamit ang iyong IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-camera.md)
 * [Single-board computer - Raspberry Pi](pi-camera.md)
 * [Single-board computer - Virtual device](virtual-device-camera.md)
 
-## I-publish ang Iyong Image Classifier
+## I-publish ang classifier ng larawan
 
-Na-train mo na ang iyong image classifier sa nakaraang aralin. Bago mo ito magamit mula sa iyong IoT device, kailangan mong i-publish ang modelo.
+Sinanay mo ang classifier ng larawan sa nakaraang aralin. Bago mo ito magamit mula sa iyong IoT device, kailangan mong i-publish ang modelo.
 
-### Mga Iteration ng Modelo
+### Mga pag-ulit ng modelo
 
-Habang tine-train ang iyong modelo sa nakaraang aralin, maaaring napansin mo na ang **Performance** tab ay nagpapakita ng mga iteration sa gilid. Kapag una mong tine-train ang modelo, makikita mo ang *Iteration 1* sa training. Kapag pinabuti mo ang modelo gamit ang prediction images, makikita mo ang *Iteration 2* sa training.
+Noong sinasanay ang modelo sa nakaraang aralin, maaaring napansin mong ipinapakita ng tab na **Performance** ang mga pag-ulit sa gilid. Noong una mong sinanay ang modelo, malamang na nakita mo ang *Iteration 1* sa pagsasanay. Nang pagbutihin mo ang modelo gamit ang mga larawan para sa prediksyon, malamang na nakita mo ang *Iteration 2* sa pagsasanay.
 
-Sa tuwing tine-train mo ang modelo, nagkakaroon ka ng bagong iteration. Ito ay isang paraan upang subaybayan ang iba't ibang bersyon ng iyong modelo na na-train sa iba't ibang data sets. Kapag gumawa ka ng **Quick Test**, mayroong drop-down na maaari mong gamitin upang piliin ang iteration, kaya maaari mong ihambing ang mga resulta sa iba't ibang iteration.
+Sa tuwing sasanayin mo ang modelo, makakakuha ka ng bagong pag-ulit. Paraan ito para masubaybayan ang iba't ibang bersyon ng iyong modelong sinanay gamit ang iba't ibang set ng datos. Kapag nagsagawa ka ng **Quick Test**, may drop-down na magagamit mo para pumili ng pag-ulit, upang maihambing mo ang mga resulta ng maraming pag-ulit.
 
-Kapag nasiyahan ka na sa isang iteration, maaari mo itong i-publish upang magamit mula sa mga external na application. Sa ganitong paraan, maaari kang magkaroon ng isang published na bersyon na ginagamit ng iyong mga device, pagkatapos ay magtrabaho sa isang bagong bersyon sa maraming iteration, at i-publish ito kapag nasiyahan ka na.
+Kapag nasiyahan ka na sa isang pag-ulit, maaari mo itong i-publish para magamit ito ng mga panlabas na application. Sa ganitong paraan, maaari kang magkaroon ng naka-publish na bersyong ginagamit ng iyong mga device, gumawa ng bagong bersyon sa pamamagitan ng maraming pag-ulit, at pagkatapos ay i-publish iyon kapag nasiyahan ka na rito.
 
-### Gawain - i-publish ang isang iteration
+### Gawain - mag-publish ng pag-ulit
 
-Ang mga iteration ay na-publish mula sa Custom Vision portal.
+Napi-publish ang mga pag-ulit mula sa portal ng Custom Vision.
 
-1. Buksan ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai) at mag-sign in kung hindi mo pa ito nabubuksan. Pagkatapos, buksan ang iyong `fruit-quality-detector` na proyekto.
+1. Buksan ang portal ng Custom Vision sa [CustomVision.ai](https://customvision.ai) at mag-sign in kung hindi pa ito nakabukas. Pagkatapos, buksan ang iyong `fruit-quality-detector` proyekto.
 
-1. Piliin ang **Performance** tab mula sa mga opsyon sa itaas.
+1. Piliin ang tab na **Performance** mula sa mga opsyon sa itaas
 
-1. Piliin ang pinakabagong iteration mula sa *Iterations* list sa gilid.
+1. Piliin ang pinakabagong pag-ulit mula sa listahan ng *Iterations* sa gilid
 
-1. Piliin ang **Publish** button para sa iteration.
+1. Piliin ang button na **Publish** para sa pag-ulit
 
-    ![Ang publish button](../../../../../translated_images/tl/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Ang button na pang-publish](../../../../../translated_images/tl/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. Sa *Publish Model* dialog, itakda ang *Prediction resource* sa `fruit-quality-detector-prediction` na resource na ginawa mo sa nakaraang aralin. Iwanan ang pangalan bilang `Iteration2`, at piliin ang **Publish** button.
+1. Sa dialog na *Publish Model* , itakda ang *Prediction resource* sa `fruit-quality-detector-prediction` resource na ginawa mo sa nakaraang aralin. Panatilihin ang pangalan bilang `Iteration2`, at piliin ang button na **Publish** .
 
-1. Kapag na-publish na, piliin ang **Prediction URL** button. Ipapakita nito ang mga detalye ng prediction API, at kakailanganin mo ang mga ito upang tawagan ang modelo mula sa iyong IoT device. Ang mas mababang bahagi ay may label na *If you have an image file*, at ito ang mga detalye na kailangan mo. Kopyahin ang URL na ipinapakita na magiging katulad ng:
+1. Kapag na-publish na ito, piliin ang button na **Prediction URL** . Ipapakita nito ang mga detalye ng prediction API, at kakailanganin mo ang mga ito para tawagin ang modelo mula sa iyong IoT device. Ang seksyon sa ibaba ay may label na *If you have an image file*, at ito ang mga detalyeng kailangan mo. Kopyahin ang ipinapakitang URL na magiging ganito ang anyo:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Kung saan ang `<location>` ay ang lokasyon na ginamit mo noong nilikha ang iyong custom vision resource, at ang `<id>` ay isang mahabang ID na binubuo ng mga letra at numero.
+    Kung saan ang `<location>` ang lokasyong ginamit mo noong ginawa mo ang iyong custom vision resource, at ang `<id>` ay isang mahabang ID na binubuo ng mga titik at numero.
 
-    Kopyahin din ang *Prediction-Key* value. Ito ay isang secure na key na kailangan mong ipasa kapag tinawag mo ang modelo. Tanging ang mga application na nagpapasa ng key na ito ang pinapayagang gumamit ng modelo, ang iba pang mga application ay tinatanggihan.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Ang prediction API dialog na nagpapakita ng URL at key](../../../../../translated_images/tl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/tl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Kapag ang isang bagong iteration ay na-publish, magkakaroon ito ng ibang pangalan. Paano mo sa tingin babaguhin ang iteration na ginagamit ng isang IoT device?
+✅ Kapag na-publish ang isang bagong pag-ulit, magkakaroon ito ng ibang pangalan. Sa palagay mo, paano mo babaguhin ang pag-ulit na ginagamit ng isang IoT device?
 
-## I-classify ang mga Larawan mula sa Iyong IoT Device
+## I-classify ang mga larawan mula sa iyong IoT device
 
-Maaari mo nang gamitin ang mga detalye ng koneksyon na ito upang tawagan ang image classifier mula sa iyong IoT device.
+Magagamit mo na ngayon ang mga detalye ng koneksiyong ito para tawagin ang classifier ng larawan mula sa iyong IoT device.
 
 ### Gawain - i-classify ang mga larawan mula sa iyong IoT device
 
-Sundin ang kaukulang gabay upang i-classify ang mga larawan gamit ang iyong IoT device:
+Sundin ang nauugnay na gabay para mag-classify ng mga larawan gamit ang iyong IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-classify-image.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-classify-image.md)
 
-## Pagbutihin ang Modelo
+## Pagbutihin ang modelo
 
-Maaaring mapansin mo na ang mga resulta na nakukuha mo kapag ginagamit ang kamera na nakakonekta sa iyong IoT device ay hindi tumutugma sa inaasahan mo. Ang mga prediction ay hindi laging kasing-accurate ng paggamit ng mga larawang in-upload mula sa iyong computer. Ito ay dahil ang modelo ay na-train sa ibang data kaysa sa ginagamit para sa mga prediction.
+Maaaring hindi tumugma sa inaasahan mo ang mga resultang nakukuha mo kapag ginagamit ang camera na nakakonekta sa iyong IoT device. Hindi palaging kasing-tumpak ng mga larawang na-upload mula sa iyong computer ang mga prediksyon. Dahil ito sa pagkakaiba ng datos na ginamit sa pagsasanay ng modelo at ng datos na ginagamit para sa mga prediksyon.
 
-Upang makuha ang pinakamahusay na resulta para sa isang image classifier, nais mong sanayin ang modelo gamit ang mga larawang halos kapareho ng mga larawang ginagamit para sa mga prediction. Halimbawa, kung ginamit mo ang camera ng iyong telepono upang kumuha ng mga larawan para sa training, ang kalidad ng imahe, sharpness, at kulay ay magiging iba sa isang kamera na nakakonekta sa isang IoT device.
+Para makuha ang pinakamagandang resulta mula sa classifier ng larawan, sanayin ang modelo gamit ang mga larawang halos kapareho hangga't maaari ng mga larawang gagamitin para sa mga prediksyon. Halimbawa, kung ginamit mo ang camera ng telepono mo para kumuha ng mga larawan sa pagsasanay, mag-iiba ang kalidad, talas, at kulay ng mga ito kumpara sa mga larawang kuha ng camera na nakakonekta sa IoT device.
 
-![2 larawan ng saging, isang mababang resolution na may mahinang ilaw mula sa isang IoT device, at isang mataas na resolution na may magandang ilaw mula sa isang telepono](../../../../../translated_images/tl/banana-picture-compare.174df164dc326a42.webp)
+![Dalawang larawan ng saging: isang mababa ang resolusyon at madilim na kuha mula sa IoT device, at isang mataas ang resolusyon at maliwanag na kuha mula sa telepono](../../../../../translated_images/tl/banana-picture-compare.174df164dc326a42.webp)
 
-Sa larawan sa itaas, ang larawan ng saging sa kaliwa ay kinuha gamit ang isang Raspberry Pi Camera, habang ang nasa kanan ay kinuha ng parehong saging sa parehong lokasyon gamit ang isang iPhone. Mayroong kapansin-pansing pagkakaiba sa kalidad - ang larawan mula sa iPhone ay mas malinaw, may mas matingkad na kulay, at mas mataas ang contrast.
+Sa larawan sa itaas, kinunan ang saging sa kaliwa gamit ang Raspberry Pi Camera, samantalang kinunan ang nasa kanan gamit ang iPhone—parehong saging at parehong lokasyon. Kapansin-pansin ang pagkakaiba ng kalidad: mas malinaw ang larawan ng iPhone, mas matingkad ang mga kulay nito, at mas mataas ang contrast.
 
-✅ Ano pa kaya ang maaaring magdulot ng maling prediction sa mga larawang kinukuha ng iyong IoT device? Isipin ang kapaligiran kung saan maaaring gamitin ang isang IoT device, anong mga salik ang maaaring makaapekto sa larawang kinukuha?
+✅ Ano pa ang maaaring maging sanhi ng maling mga prediksyon mula sa mga larawang kinukunan ng iyong IoT device? Isaalang-alang ang kapaligirang maaaring paggamitan ng IoT device at kung anong mga salik ang maaaring makaapekto sa kinukuhang larawan.
 
-Upang mapabuti ang modelo, maaari mo itong i-retrain gamit ang mga larawang kinuha mula sa IoT device.
+Para pagbutihin ang modelo, maaari mo itong sanayin muli gamit ang mga larawang nakunan mula sa IoT device.
 
 ### Gawain - pagbutihin ang modelo
 
 1. I-classify ang maraming larawan ng parehong hinog at hilaw na prutas gamit ang iyong IoT device.
 
-1. Sa Custom Vision portal, i-retrain ang modelo gamit ang mga larawan sa *Predictions* tab.
+1. Sa portal ng Custom Vision, sanayin muli ang modelo gamit ang mga larawan sa tab na *Predictions* .
 
-    > ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa retraining ng iyong classifier sa lesson 1 kung kinakailangan](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa muling pagsasanay ng iyong classifier sa aralin 1 kung kinakailangan](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Kung ang iyong mga larawan ay mukhang ibang-iba sa mga orihinal na ginamit para sa training, maaari mong tanggalin ang lahat ng orihinal na larawan sa pamamagitan ng pagpili sa mga ito sa *Training Images* tab at pagpili sa **Delete** button. Upang pumili ng larawan, ilipat ang iyong cursor dito at lilitaw ang isang tick, piliin ang tick upang piliin o alisin ang pagpili sa larawan.
+1. Kung ibang-iba ang hitsura ng mga larawan mo kumpara sa mga orihinal na ginamit sa pagsasanay, maaari mong burahin ang lahat ng orihinal na larawan sa pamamagitan ng pagpili sa mga ito sa tab na *Training Images* at pagpili sa button na **Delete** . Para pumili ng larawan, itapat dito ang cursor mo at may lalabas na tsek. Piliin ang tsek na iyon para piliin o alisin sa pagkakapili ang larawan.
 
-1. Mag-train ng bagong iteration ng modelo at i-publish ito gamit ang mga hakbang sa itaas.
+1. Sanayin ang isang bagong pag-ulit ng modelo at i-publish ito gamit ang mga hakbang sa itaas.
 
-1. I-update ang endpoint URL sa iyong code, at i-re-run ang app.
+1. I-update ang endpoint URL sa iyong code at patakbuhin muli ang app.
 
-1. Ulitin ang mga hakbang na ito hanggang sa masiyahan ka sa mga resulta ng mga prediction.
+1. Ulitin ang mga hakbang na ito hanggang masiyahan ka sa mga resulta ng mga prediksyon.
 
 ---
 
 ## 🚀 Hamon
 
-Gaano kalaki ang epekto ng resolution ng imahe o ilaw sa prediction?
+Gaano kalaki ang epekto ng resolusyon o liwanag ng larawan sa prediksyon?
 
-Subukang baguhin ang resolution ng mga imahe sa iyong device code at tingnan kung may epekto ito sa kalidad ng mga imahe. Subukan din ang pagbabago ng ilaw.
+Subukang baguhin ang resolusyon ng mga larawan sa code ng iyong device at tingnan kung may epekto ito sa kalidad ng mga larawan. Subukan ding baguhin ang liwanag.
 
-Kung gagawa ka ng isang production device na ibebenta sa mga sakahan o pabrika, paano mo masisiguro na nagbibigay ito ng pare-parehong resulta sa lahat ng oras?
+Kung gagawa ka ng pangkomersiyong device na ibebenta sa mga sakahan o pabrika, paano mo matitiyak na palagi itong magbibigay ng pare-parehong resulta?
 
-## Post-lecture Quiz
+## Pagsusulit pagkatapos ng aralin
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Pagsusulit pagkatapos ng aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Na-train mo ang iyong custom vision model gamit ang portal. Ang prosesong ito ay umaasa sa pagkakaroon ng mga larawan - at sa totoong mundo, maaaring hindi mo makuha ang training data na tumutugma sa mga larawang kinukuha ng kamera sa iyong device. Maaari mong malampasan ito sa pamamagitan ng pag-train nang direkta mula sa iyong device gamit ang training API, upang mag-train ng modelo gamit ang mga larawang kinukuha mula sa iyong IoT device.
+Sinanay mo ang iyong custom vision model gamit ang portal. Umaasa ito sa pagkakaroon ng mga larawan—at sa totoong mundo, maaaring hindi ka makakuha ng datos sa pagsasanay na tumutugma sa mga kinukunan ng camera ng iyong device. Malalampasan mo ito sa pamamagitan ng direktang pagsasanay mula sa iyong device gamit ang training API, para sanayin ang modelo gamit ang mga larawang nakunan ng iyong IoT device.
 
-* Basahin ang tungkol sa training API sa [using the Custom Vision SDK quick start](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Magbasa pa tungkol sa training API sa [pagsisimula gamit ang Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
-## Takdang Aralin
+## Takdang-aralin
 
-[Tumugon sa mga resulta ng classification](assignment.md)
+[Tumugon sa mga resulta ng pag-classify](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

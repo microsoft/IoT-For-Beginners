@@ -1,104 +1,104 @@
-# Sukatin ang Temperatura - Virtual na IoT Hardware
+# Sukatin ang temperatura - Virtual IoT Hardware
 
-Sa bahaging ito ng aralin, magdadagdag ka ng sensor ng temperatura sa iyong virtual na IoT device.
+Sa bahaging ito ng aralin, magdaragdag ka ng temperature sensor sa iyong virtual na IoT device.
 
 ## Virtual na Hardware
 
-Ang virtual na IoT device ay gagamit ng simulated Grove Digital Humidity and Temperature sensor. Pinapanatili nitong pareho ang lab na ito sa paggamit ng Raspberry Pi na may pisikal na Grove DHT11 sensor.
+Gagamit ang virtual na IoT device ng kunwaring Grove Digital Humidity and Temperature sensor. Dahil dito, mananatiling pareho ang lab na ito sa paggamit ng Raspberry Pi na may pisikal na Grove DHT11 sensor.
 
-Ang sensor ay pinagsasama ang **sensor ng temperatura** at **sensor ng halumigmig**, ngunit sa lab na ito, ang interes mo lamang ay ang bahagi ng sensor ng temperatura. Sa isang pisikal na IoT device, ang sensor ng temperatura ay isang [thermistor](https://wikipedia.org/wiki/Thermistor) na sumusukat sa temperatura sa pamamagitan ng pag-detect ng pagbabago sa resistance habang nagbabago ang temperatura. Karaniwang digital ang mga sensor ng temperatura na internal na nagko-convert ng resistance na nasukat sa temperatura sa degrees Celsius (o Kelvin, o Fahrenheit).
+Pinagsasama ng sensor ang isang **temperature sensor** at isang **humidity sensor**, ngunit sa lab na ito, ang bahagi lang na temperature sensor ang mahalaga sa iyo. Sa pisikal na IoT device, magiging [thermistor](https://wikipedia.org/wiki/Thermistor) ang temperature sensor na sumusukat ng temperatura sa pamamagitan ng pagtukoy sa pagbabago ng resistance habang nagbabago ang temperatura. Karaniwang mga digital sensor ang temperature sensor na panloob na nagko-convert ng nasukat na resistance tungo sa temperatura sa digri Celsius (o Kelvin, o Fahrenheit).
 
 ### Idagdag ang mga sensor sa CounterFit
 
-Upang gumamit ng virtual na sensor ng halumigmig at temperatura, kailangan mong idagdag ang dalawang sensor sa CounterFit app.
+Para gumamit ng virtual na humidity at temperature sensor, kailangan mong idagdag ang dalawang sensor sa CounterFit app
 
 #### Gawain - idagdag ang mga sensor sa CounterFit
 
-Idagdag ang mga sensor ng halumigmig at temperatura sa CounterFit app.
+Idagdag ang humidity at temperature sensor sa CounterFit app.
 
-1. Gumawa ng bagong Python app sa iyong computer sa isang folder na tinatawag na `temperature-sensor` na may isang file na tinatawag na `app.py` at isang Python virtual environment, at idagdag ang CounterFit pip packages.
+1. Gumawa ng bagong Python app sa iyong computer sa isang folder na tinatawag na `temperature-sensor` na may iisang file na tinatawag na `app.py` at isang Python virtual environment, at idagdag ang mga CounterFit pip package.
 
-    > ⚠️ Maaari mong tingnan ang [mga instruksyon para sa paggawa at pag-setup ng CounterFit Python project sa aralin 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Maaari kang sumangguni sa [mga tagubilin sa paggawa at pagse-set up ng CounterFit Python project sa aralin 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Mag-install ng karagdagang Pip package upang mag-install ng CounterFit shim para sa DHT11 sensor. Siguraduhing ini-install mo ito mula sa terminal na may activated na virtual environment.
+1. Mag-install ng karagdagang Pip package para mai-install ang CounterFit shim para sa DHT11 sensor. Tiyaking nag-i-install ka mula sa terminal na naka-activate ang virtual environment.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Siguraduhing tumatakbo ang CounterFit web app.
+1. Tiyaking tumatakbo ang CounterFit web app
 
-1. Gumawa ng sensor ng halumigmig:
+1. Gumawa ng humidity sensor:
 
-    1. Sa *Create sensor* box sa *Sensors* pane, i-drop down ang *Sensor type* box at piliin ang *Humidity*.
+    1. Sa *Gumawa ng sensor* kahon sa *pane ng mga sensor, buksan ang dropdown ng* kahon ng uri ng sensor at piliin ang *Uri ng sensor* kahon at piliin ang *Humidity*.
 
-    1. Iwanang nakatakda ang *Units* sa *Percentage*.
+    1. Iwanang naka *Mga unit* nakatalaga ang *Porsiyento*
 
-    1. Siguraduhing ang *Pin* ay nakatakda sa *5*.
+    1. Tiyaking ang *Pin* ay nakatakda sa *5*
 
-    1. Piliin ang **Add** button upang gumawa ng sensor ng halumigmig sa Pin 5.
+    1. Piliin ang **Idagdag** button para gumawa ng humidity sensor sa Pin 5
 
-    ![Ang mga setting ng sensor ng halumigmig](../../../../../translated_images/tl/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
+    ![Mga setting ng humidity sensor](../../../../../translated_images/tl/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    Ang sensor ng halumigmig ay malilikha at lilitaw sa listahan ng mga sensor.
+    Gagawin ang humidity sensor at lilitaw ito sa listahan ng mga sensor.
 
-    ![Ang sensor ng halumigmig na nalikha](../../../../../translated_images/tl/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
+    ![Nagawa na ang humidity sensor](../../../../../translated_images/tl/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
-1. Gumawa ng sensor ng temperatura:
+1. Gumawa ng temperature sensor:
 
-    1. Sa *Create sensor* box sa *Sensors* pane, i-drop down ang *Sensor type* box at piliin ang *Temperature*.
+    1. Sa *Gumawa ng sensor* kahon sa *pane ng mga sensor, buksan ang dropdown ng* kahon ng uri ng sensor at piliin ang *Uri ng sensor* kahon at piliin ang *Temperature*.
 
-    1. Iwanang nakatakda ang *Units* sa *Celsius*.
+    1. Iwanang naka *Mga unit* nakatalaga ang *Celsius*
 
-    1. Siguraduhing ang *Pin* ay nakatakda sa *6*.
+    1. Tiyaking ang *Pin* ay nakatakda sa *6*
 
-    1. Piliin ang **Add** button upang gumawa ng sensor ng temperatura sa Pin 6.
+    1. Piliin ang **Idagdag** button para gumawa ng temperature sensor sa Pin 6
 
-    ![Ang mga setting ng sensor ng temperatura](../../../../../translated_images/tl/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
+    ![Mga setting ng temperature sensor](../../../../../translated_images/tl/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    Ang sensor ng temperatura ay malilikha at lilitaw sa listahan ng mga sensor.
+    Gagawin ang temperature sensor at lilitaw ito sa listahan ng mga sensor.
 
-    ![Ang sensor ng temperatura na nalikha](../../../../../translated_images/tl/counterfit-temperature-sensor.f0560236c96a9016.webp)
+    ![Nagawa na ang temperature sensor](../../../../../translated_images/tl/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
 ## I-program ang temperature sensor app
 
-Ang temperature sensor app ay maaari nang i-program gamit ang CounterFit sensors.
+Maaari nang i-program ang temperature sensor app gamit ang mga sensor ng CounterFit.
 
 ### Gawain - i-program ang temperature sensor app
 
 I-program ang temperature sensor app.
 
-1. Siguraduhing bukas ang `temperature-sensor` app sa VS Code.
+1. Tiyaking nakabukas ang `temperature-sensor` app sa VS Code
 
-1. Buksan ang file na `app.py`.
+1. Buksan ang `app.py` file
 
-1. Idagdag ang sumusunod na code sa itaas ng `app.py` upang ikonekta ang app sa CounterFit:
+1. Idagdag ang sumusunod na code sa itaas ng `app.py` para ikonekta ang app sa CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Idagdag ang sumusunod na code sa file na `app.py` upang i-import ang mga kinakailangang library:
+1. Idagdag ang sumusunod na code sa `app.py` file para i-import ang mga kinakailangang library:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    Ang `from seeed_dht import DHT` na statement ay nag-i-import ng `DHT` sensor class upang makipag-ugnayan sa isang virtual Grove temperature sensor gamit ang shim mula sa `counterfit_shims_seeed_python_dht` module.
+    Ang `from seeed_dht import DHT` pahayag ay nag-i-import ng `DHT` sensor class para makipag-ugnayan sa virtual na Grove temperature sensor gamit ang shim mula sa `counterfit_shims_seeed_python_dht` module.
 
-1. Idagdag ang sumusunod na code pagkatapos ng code sa itaas upang gumawa ng instance ng class na namamahala sa virtual na sensor ng halumigmig at temperatura:
+1. Idagdag ang sumusunod na code pagkatapos ng code sa itaas para gumawa ng instance ng class na namamahala sa virtual na humidity at temperature sensor:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Ito ay nagdeklara ng instance ng `DHT` class na namamahala sa virtual na **D**igital **H**umidity at **T**emperature sensor. Ang unang parameter ay nagsasabi sa code na ang sensor na ginagamit ay isang virtual na *DHT11* sensor. Ang pangalawang parameter ay nagsasabi sa code na ang sensor ay nakakonekta sa port `5`.
+    Idinedeklara nito ang isang instance ng `DHT` class na namamahala sa virtual na **D**igital **H**umidity and **T**emperature sensor. Ipinapaalam ng unang parameter sa code na virtual na *DHT11* sensor ang ginagamit. Ipinapaalam ng ikalawang parameter sa code na nakakonekta ang sensor sa port `5`.
 
-    > 💁 Ang CounterFit ay nagsi-simulate ng pinagsamang sensor ng halumigmig at temperatura sa pamamagitan ng pagkonekta sa 2 sensor, isang sensor ng halumigmig sa pin na ibinigay kapag ang `DHT` class ay nalikha, at isang sensor ng temperatura na tumatakbo sa susunod na pin. Kung ang sensor ng halumigmig ay nasa pin 5, inaasahan ng shim na ang sensor ng temperatura ay nasa pin 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Magdagdag ng infinite loop pagkatapos ng code sa itaas upang i-poll ang halaga ng sensor ng temperatura at i-print ito sa console:
+1. Magdagdag ng walang-hanggang loop pagkatapos ng code sa itaas para kunin ang halaga ng temperature sensor at i-print ito sa console:
 
     ```python
     while True:
@@ -106,27 +106,27 @@ I-program ang temperature sensor app.
         print(f'Temperature {temp}°C')
     ```
 
-    Ang tawag sa `sensor.read()` ay nagbabalik ng tuple ng halumigmig at temperatura. Kailangan mo lamang ang halaga ng temperatura, kaya ang halumigmig ay hindi pinapansin. Ang halaga ng temperatura ay pagkatapos ay ipinapakita sa console.
+    Ang pagtawag sa `sensor.read()` ay nagbabalik ng tuple ng humidity at temperature. Temperature value lang ang kailangan mo, kaya hindi papansinin ang humidity. Pagkatapos, ipi-print sa console ang temperature value.
 
-1. Magdagdag ng maliit na sleep na sampung segundo sa dulo ng `loop` dahil hindi kailangang patuloy na suriin ang mga antas ng temperatura. Ang sleep ay nagpapababa ng power consumption ng device.
+1. Magdagdag ng maikling sampung segundong paghinto sa dulo ng `loop` dahil hindi kailangang patuloy na suriin ang mga antas ng temperatura. Nababawasan ng paghinto ang konsumo ng kuryente ng device.
 
     ```python
     time.sleep(10)
     ```
 
-1. Mula sa VS Code Terminal na may activated na virtual environment, patakbuhin ang sumusunod upang patakbuhin ang iyong Python app:
+1. Mula sa VS Code Terminal na naka-activate ang virtual environment, patakbuhin ang sumusunod para patakbuhin ang iyong Python app:
 
     ```sh
     python app.py
     ```
 
-1. Mula sa CounterFit app, baguhin ang halaga ng sensor ng temperatura na babasahin ng app. Maaari mo itong gawin sa dalawang paraan:
+1. Mula sa CounterFit app, baguhin ang halaga ng temperature sensor na babasahin ng app. Magagawa mo ito sa isa sa dalawang paraan:
 
-    * Maglagay ng numero sa *Value* box para sa sensor ng temperatura, pagkatapos ay piliin ang **Set** button. Ang numerong inilagay mo ang magiging halaga na ibabalik ng sensor.
+    * Maglagay ng numero sa *kahon ng Value* para sa temperature sensor, pagkatapos ay piliin ang **Itakda** button. Ang numerong ilalagay mo ang halagang ibabalik ng sensor.
 
-    * I-check ang *Random* checkbox, at maglagay ng *Min* at *Max* na halaga, pagkatapos ay piliin ang **Set** button. Tuwing babasahin ng sensor ang halaga, magbabasa ito ng random na numero sa pagitan ng *Min* at *Max*.
+    * Lagyan ng tsek ang *checkbox na Random* at maglagay ng *Min* at *Max* na halaga, pagkatapos ay piliin ang **Itakda** button. Sa tuwing magbabasa ng halaga ang sensor, random na numero sa pagitan ng *Min* at *Max*.
 
-    Makikita mo ang mga halagang inilagay mo na lumalabas sa console. Baguhin ang *Value* o ang *Random* settings upang makita ang pagbabago ng halaga.
+    Dapat mong makita sa console ang mga halagang itinakda mo. Baguhin ang *Value* o ang mga setting ng *Random* para makita ang pagbabago ng halaga.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@ I-program ang temperature sensor app.
     Temperature 25.17°C
     ```
 
-> 💁 Maaari mong makita ang code na ito sa [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) .
 
-😀 Tagumpay ang iyong temperature sensor program!
+😀 Matagumpay ang programa mo para sa temperature sensor!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

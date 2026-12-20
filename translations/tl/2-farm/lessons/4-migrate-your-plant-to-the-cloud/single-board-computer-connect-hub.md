@@ -1,34 +1,34 @@
 # Ikonekta ang iyong IoT device sa cloud - Virtual IoT Hardware at Raspberry Pi
 
-Sa bahaging ito ng aralin, ikokonekta mo ang iyong virtual IoT device o Raspberry Pi sa iyong IoT Hub upang magpadala ng telemetry at tumanggap ng mga utos.
+Sa bahaging ito ng aralin, ikokonekta mo ang iyong virtual na IoT device o Raspberry Pi sa iyong IoT Hub upang magpadala ng telemetry at tumanggap ng mga command.
 
 ## Ikonekta ang iyong device sa IoT Hub
 
 Ang susunod na hakbang ay ikonekta ang iyong device sa IoT Hub.
 
-### Gawain - ikonekta sa IoT Hub
+### Gawain - kumonekta sa IoT Hub
 
-1. Buksan ang folder na `soil-moisture-sensor` sa VS Code. Siguraduhing tumatakbo ang virtual environment sa terminal kung gumagamit ka ng virtual IoT device.
+1. Buksan ang `soil-moisture-sensor` folder sa VS Code. Tiyaking tumatakbo ang virtual environment sa terminal kung gumagamit ka ng virtual na IoT device.
 
-1. Mag-install ng ilang karagdagang Pip packages:
+1. Mag-install ng ilang karagdagang Pip package:
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    Ang `azure-iot-device` ay isang library para makipag-ugnayan sa iyong IoT Hub.
+    `azure-iot-device` ay isang library para makipag-ugnayan sa iyong IoT Hub.
 
-1. Idagdag ang sumusunod na imports sa itaas ng file na `app.py`, sa ibaba ng mga umiiral na imports:
+1. Idagdag ang mga sumusunod na import sa itaas ng `app.py` file, sa ibaba ng mga kasalukuyang import:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Ang code na ito ay nag-i-import ng SDK para makipag-ugnayan sa iyong IoT Hub.
+    Ini-import ng code na ito ang SDK para makipag-ugnayan sa iyong IoT Hub.
 
-1. Alisin ang linyang `import paho.mqtt.client as mqtt` dahil hindi na kailangan ang library na ito. Alisin ang lahat ng MQTT code kabilang ang mga pangalan ng topic, lahat ng code na gumagamit ng `mqtt_client` at ang `handle_command`. Panatilihin ang `while True:` loop, ngunit tanggalin ang linyang `mqtt_client.publish` mula sa loop na ito.
+1. Alisin ang `import paho.mqtt.client as mqtt` linya dahil hindi na kailangan ang library na ito. Alisin ang lahat ng MQTT code, kasama ang mga pangalan ng topic, at lahat ng code na gumagamit ng `mqtt_client` at ng `handle_command`. Panatilihin ang `while True:` loop, at burahin lang ang `mqtt_client.publish` linya mula sa loop na ito.
 
-1. Idagdag ang sumusunod na code sa ibaba ng mga import statements:
+1. Idagdag ang sumusunod na code sa ibaba ng mga import statement:
 
     ```python
     connection_string = "<connection string>"
@@ -36,9 +36,9 @@ Ang susunod na hakbang ay ikonekta ang iyong device sa IoT Hub.
 
     Palitan ang `<connection string>` ng connection string na nakuha mo para sa device kanina sa araling ito.
 
-    > 💁 Hindi ito ang pinakamahusay na kasanayan. Ang mga connection string ay hindi dapat itago sa source code, dahil maaaring ma-check in ito sa source code control at makita ng kahit sino. Ginagawa natin ito dito para sa layunin ng pagiging simple. Sa ideal na sitwasyon, dapat kang gumamit ng isang bagay tulad ng environment variable at isang tool tulad ng [`python-dotenv`](https://pypi.org/project/python-dotenv/). Matututuhan mo pa ito sa susunod na aralin.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Sa ibaba ng code na ito, idagdag ang sumusunod upang lumikha ng isang device client object na maaaring makipag-ugnayan sa IoT Hub, at ikonekta ito:
+1. Sa ibaba ng code na ito, idagdag ang sumusunod para gumawa ng device client object na maaaring makipag-ugnayan sa IoT Hub, at ikonekta ito:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ Ang susunod na hakbang ay ikonekta ang iyong device sa IoT Hub.
     print('Connected')
     ```
 
-1. Patakbuhin ang code na ito. Makikita mong nakakonekta ang iyong device.
+1. Patakbuhin ang code na ito. Makikita mong kumokonekta ang iyong device.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -59,24 +59,24 @@ Ang susunod na hakbang ay ikonekta ang iyong device sa IoT Hub.
 
 ## Magpadala ng telemetry
 
-Ngayon na nakakonekta na ang iyong device, maaari kang magpadala ng telemetry sa IoT Hub sa halip na sa MQTT broker.
+Ngayong nakakonekta na ang iyong device, maaari kang magpadala ng telemetry sa IoT Hub sa halip na sa MQTT broker.
 
 ### Gawain - magpadala ng telemetry
 
-1. Idagdag ang sumusunod na code sa loob ng `while True` loop, bago ang sleep:
+1. Idagdag ang sumusunod na code sa loob ng `while True` loop, bago mismo ang sleep:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Ang code na ito ay lumilikha ng isang IoT Hub `Message` na naglalaman ng soil moisture reading bilang isang JSON string, pagkatapos ay ipinapadala ito sa IoT Hub bilang isang device-to-cloud message.
+    Gumagawa ang code na ito ng IoT Hub `Message` na naglalaman ng reading ng moisture ng lupa bilang JSON string, pagkatapos ay ipinapadala ito sa IoT Hub bilang mensaheng mula sa device papunta sa cloud.
 
-## Mag-handle ng mga utos
+## Pangasiwaan ang mga command
 
-Kailangang mag-handle ng iyong device ng isang utos mula sa server code upang kontrolin ang relay. Ang utos na ito ay ipinapadala bilang isang direct method request.
+Kailangang pangasiwaan ng iyong device ang isang command mula sa server code para kontrolin ang relay. Ipinapadala ito bilang kahilingan ng direct method.
 
-## Gawain - mag-handle ng direct method request
+## Gawain - pangasiwaan ang kahilingan ng direct method
 
 1. Idagdag ang sumusunod na code bago ang `while True` loop:
 
@@ -90,32 +90,34 @@ Kailangang mag-handle ng iyong device ng isang utos mula sa server code upang ko
             relay.off()    
     ```
 
-    Ang code na ito ay nagde-define ng isang method, `handle_method_request`, na tatawagin kapag may direct method na tinawag ng IoT Hub. Ang bawat direct method ay may pangalan, at inaasahan ng code na ito ang isang method na tinatawag na `relay_on` upang i-on ang relay, at `relay_off` upang i-off ito.
+    Tinutukoy nito ang isang method, `handle_method_request`, na tatawagin kapag may direct method na tinawag ng IoT Hub. May pangalan ang bawat direct method, at inaasahan ng code na ito ang isang method na tinatawag na `relay_on` para i-on ang relay, at `relay_off` para i-off ang relay.
 
-    > 💁 Maaari rin itong ipatupad sa isang solong direct method request, na ipinapasa ang nais na estado ng relay sa isang payload na maaaring ipasa kasama ng method request at makukuha mula sa `request` object.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Ang mga direct method ay nangangailangan ng response upang ipaalam sa tumatawag na code na na-handle na ang mga ito. Idagdag ang sumusunod na code sa dulo ng function na `handle_method_request` upang lumikha ng response sa request:
+1. Nangangailangan ang mga direct method ng tugon para ipaalam sa tumatawag na code na napangasiwaan ang mga ito. Idagdag ang sumusunod na code sa dulo ng `handle_method_request` function para gumawa ng tugon sa kahilingan:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Ang code na ito ay nagpapadala ng response sa direct method request na may HTTP status code na 200, at ipinapadala ito pabalik sa IoT Hub.
+    Nagpapadala ang code na ito ng tugon sa kahilingan ng direct method na may HTTP status code na 200, at ipinapadala ito pabalik sa IoT Hub.
 
-1. Idagdag ang sumusunod na code sa ibaba ng definition ng function na ito:
+1. Idagdag ang sumusunod na code sa ibaba ng depinisyon ng function na ito:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    Ang code na ito ay nagsasabi sa IoT Hub client na tawagin ang function na `handle_method_request` kapag may direct method na tinawag.
+    Inuutusan ng code na ito ang IoT Hub client na tawagin ang `handle_method_request` function kapag may direct method na tinawag.
 
 > 💁 Makikita mo ang code na ito sa [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) o [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) folder.
 
-😀 Ang iyong soil moisture sensor program ay nakakonekta na sa iyong IoT Hub!
+😀 Nakakonekta na ang programa ng iyong soil moisture sensor sa iyong IoT Hub!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

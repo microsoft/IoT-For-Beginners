@@ -1,18 +1,18 @@
-# Kontrolin ang isang relay - Wio Terminal
+# Kontrolin ang relay - Wio Terminal
 
-Sa bahaging ito ng aralin, magdadagdag ka ng relay sa iyong Wio Terminal bukod sa soil moisture sensor, at kokontrolin ito batay sa antas ng soil moisture.
+Sa bahaging ito ng aralin, magdaragdag ka ng relay sa Wio Terminal mo bukod pa sa sensor ng kahalumigmigan ng lupa, at kokontrolin ito batay sa antas ng kahalumigmigan ng lupa.
 
-## Kagamitan
+## Hardware
 
-Kailangan ng Wio Terminal ng isang relay.
+Nangangailangan ng relay ang Wio Terminal.
 
-Ang relay na gagamitin mo ay isang [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), isang normally-open relay (ibig sabihin, ang output circuit ay bukas o hindi konektado kapag walang signal na ipinapadala sa relay) na kayang mag-handle ng output circuits hanggang 250V at 10A.
+Ang relay na gagamitin mo ay isang [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), isang relay na karaniwang bukas (ibig sabihin, bukas o hindi nakakonekta ang output circuit kapag walang ipinadalang signal sa relay) na kayang humawak ng mga output circuit na hanggang 250 V at 10 A.
 
-Isa itong digital actuator, kaya ikokonekta ito sa mga digital pins ng Wio Terminal. Ang pinagsamang analog/digital port ay ginagamit na ng soil moisture sensor, kaya ikokonekta ito sa isa pang port, na isang pinagsamang I
+Isa itong digital actuator, kaya ikinokonekta ito sa mga digital pin ng Wio Terminal. Ginagamit na ang pinagsamang analog/at digital port para sa sensor ng kahalumigmigan ng lupa, kaya ikinakabit ito sa kabilang port, na pinagsamang I<sub>2</sub>C at digital port.
 
 ### Ikonekta ang relay
 
-Ang Grove relay ay maaaring ikonekta sa digital port ng Wio Terminal.
+Maaaring ikonekta ang Grove relay sa digital port ng Wio Terminal.
 
 #### Gawain
 
@@ -20,35 +20,33 @@ Ikonekta ang relay.
 
 ![Isang Grove relay](../../../../../translated_images/tl/grove-relay.d426958ca210fbd0.webp)
 
-1. Ipasok ang isang dulo ng Grove cable sa socket ng relay. Isang paraan lang ito maaaring ipasok.
+1. Isaksak ang isang dulo ng Grove cable sa socket ng relay. Iisa lamang ang tamang direksiyon ng pagsaksak nito.
 
-1. Kapag ang Wio Terminal ay hindi nakakonekta sa iyong computer o ibang power supply, ikonekta ang kabilang dulo ng Grove cable sa kaliwang Grove socket ng Wio Terminal habang nakaharap ka sa screen. Iwanang nakakonekta ang soil moisture sensor sa kanang socket.
+1. Habang hindi nakakonekta ang Wio Terminal sa computer mo o sa iba pang power supply, ikonekta ang kabilang dulo ng Grove cable sa socket ng Grove sa kaliwang bahagi ng Wio Terminal kapag nakaharap ka sa screen. Iwanang nakakonekta ang sensor ng kahalumigmigan ng lupa sa socket sa kanan.
 
-![Ang Grove relay na nakakonekta sa kaliwang socket, at ang soil moisture sensor na nakakonekta sa kanang socket](../../../../../translated_images/tl/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Nakakonekta ang Grove relay sa socket sa kaliwa, at ang sensor ng kahalumigmigan ng lupa sa socket sa kanan](../../../../../translated_images/tl/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Ipasok ang soil moisture sensor sa lupa, kung hindi pa ito nakakabit mula sa nakaraang aralin.
+1. Ipasok ang sensor ng kahalumigmigan ng lupa sa lupa kung hindi mo pa ito nagagawa mula sa nakaraang aralin.
 
-## I-program ang relay
+## Iprograma ang relay
 
-Ngayon ay maaaring i-program ang Wio Terminal upang magamit ang nakakabit na relay.
+Maaari nang i-programa ang Wio Terminal para gamitin ang nakakabit na relay.
 
 ### Gawain
 
-I-program ang device.
+Iprograma ang device.
 
-1. Buksan ang proyekto na `soil-moisture-sensor` mula sa nakaraang aralin sa VS Code kung hindi pa ito nakabukas. Magdadagdag ka sa proyektong ito.
+1. Buksan ang `soil-moisture-sensor` proyekto mula sa nakaraang aralin sa VS Code kung hindi pa ito nakabukas. Magdaragdag ka sa proyektong ito.
 
-2. Walang library para sa actuator na ito - isa itong digital actuator na kinokontrol gamit ang high o low signal. Upang i-on ito, magpapadala ka ng high signal sa pin (3.3V), at upang i-off ito, magpapadala ka ng low signal (0V). Magagawa ito gamit ang built-in na Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) function. Simulan sa pamamagitan ng pagdaragdag ng sumusunod sa ibaba ng `setup` function upang i-setup ang pinagsamang I
-
-C/digital port bilang isang output pin upang magpadala ng boltahe sa relay:
+2. Walang library para sa actuator na ito—digital actuator ito na kinokontrol ng signal na mataas o mababa. Para i-on ito, magpadala ng mataas na signal sa pin (3.3 V), at para i-off ito, magpadala ng mababang signal (0 V). Magagawa mo ito gamit ang built-in na Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) function. Magsimula sa pagdaragdag ng sumusunod sa dulo ng `setup` function upang i-set up ang pinagsamang I<sub>2</sub>C/digital port bilang output pin na magpapadala ng boltahe sa relay:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    Ang `PIN_WIRE_SCL` ay ang port number para sa pinagsamang I
+    `PIN_WIRE_SCL` ang numero ng port para sa pinagsamang I<sub>2</sub>C/digital port.
 
-1. Upang masubukan kung gumagana ang relay, idagdag ang sumusunod sa `loop` function, sa ibaba ng huling `delay`:
+1. Para subukan kung gumagana ang relay, idagdag ang sumusunod sa `loop` function, kasunod ng panghuling `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -56,23 +54,23 @@ C/digital port bilang isang output pin upang magpadala ng boltahe sa relay:
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Ang code ay nagsusulat ng high signal sa pin kung saan nakakonekta ang relay upang i-on ito, naghihintay ng 500ms (kalahating segundo), pagkatapos ay nagsusulat ng low signal upang i-off ang relay.
+    Nagsusulat ang code ng mataas na signal sa pin na nakakonekta sa relay upang i-on ito, at naghihintay nang 500 ms (kalahating segundo), pagkatapos ay nagsusulat ng mababang signal upang i-off ang relay.
 
-1. I-build at i-upload ang code sa Wio Terminal.
+1. Buuin at i-upload ang code sa Wio Terminal.
 
-1. Kapag na-upload na, ang relay ay mag-o-on at mag-o-off bawat 10 segundo, na may kalahating segundong delay sa pagitan ng pag-on at pag-off. Maririnig mo ang relay na mag-click kapag nag-o-on at mag-click muli kapag nag-o-off. Ang isang LED sa Grove board ay iilaw kapag naka-on ang relay, at mamamatay kapag naka-off.
+1. Pagkatapos ma-upload, mag-o-on at mag-o-off ang relay kada 10 segundo, na may kalahating segundong pagitan ng pag-on at pag-off. Maririnig mo ang pag-click ng relay kapag nag-on ito at muli kapag nag-off. Sisindi ang LED sa Grove board kapag naka-on ang relay, at mamamatay kapag naka-off ito.
 
-    ![Ang relay na nag-o-on at nag-o-off](../../../../../images/relay-turn-on-off.gif)
+    ![Pag-on at pag-off ng relay](../../../../../images/relay-turn-on-off.gif)
 
-## Kontrolin ang relay gamit ang soil moisture
+## Kontrolin ang relay gamit ang kahalumigmigan ng lupa
 
-Ngayon na gumagana na ang relay, maaari na itong kontrolin batay sa mga pagbabasa ng soil moisture sensor.
+Ngayong gumagana na ang relay, maaari itong kontrolin bilang tugon sa mga pagbasa ng kahalumigmigan ng lupa.
 
 ### Gawain
 
 Kontrolin ang relay.
 
-1. Burahin ang 3 linya ng code na idinagdag mo upang subukan ang relay. Palitan ang mga ito ng sumusunod na code:
+1. Burahin ang 3 linya ng code na idinagdag mo para subukan ang relay. Palitan ang mga ito ng sumusunod na code:
 
     ```cpp
     if (soil_moisture > 450)
@@ -87,13 +85,13 @@ Kontrolin ang relay.
     }
     ```
 
-    Ang code na ito ay sinusuri ang antas ng soil moisture mula sa soil moisture sensor. Kapag ito ay higit sa 450, ini-on nito ang relay, at ini-off ito kapag bumaba sa 450.
+    Sinusuri ng code na ito ang antas ng kahalumigmigan ng lupa gamit ang sensor ng kahalumigmigan ng lupa. Kung lampas ito sa 450, ino-on nito ang relay, at io-off naman ito kapag bumaba ito sa 450.
 
-    > 💁 Tandaan na ang capacitive soil moisture sensor ay nagbabasa ng mas mababang antas ng soil moisture kapag mas maraming moisture ang nasa lupa, at kabaligtaran.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. I-build at i-upload ang code sa Wio Terminal.
+1. Buuin at i-upload ang code sa Wio Terminal.
 
-1. I-monitor ang device gamit ang serial monitor. Makikita mo ang relay na nag-o-on o nag-o-off depende sa antas ng soil moisture. Subukan ito sa tuyong lupa, pagkatapos ay magdagdag ng tubig.
+1. Subaybayan ang device gamit ang serial monitor. Makikita mong mag-o-on o mag-o-off ang relay depende sa antas ng kahalumigmigan ng lupa. Subukan ito sa tuyong lupa, at pagkatapos ay dagdagan ng tubig.
 
     ```output
     Soil Moisture: 638
@@ -104,11 +102,13 @@ Kontrolin ang relay.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Maaari mong mahanap ang code na ito sa [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Tagumpay ang iyong soil moisture sensor na kumokontrol sa relay program!
+😀 Matagumpay ang programa mo na kumokontrol ng relay gamit ang sensor ng kahalumigmigan ng lupa!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

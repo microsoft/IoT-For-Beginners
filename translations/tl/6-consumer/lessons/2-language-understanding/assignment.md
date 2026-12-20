@@ -1,19 +1,21 @@
 # Kanselahin ang timer
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Sa ngayon sa araling ito, natutunan mo kung paano sanayin ang isang modelo upang maunawaan ang pag-set ng timer. Isa pang kapaki-pakinabang na tampok ay ang pagkansela ng timer - halimbawa, kung ang tinapay mo ay luto na at maaari nang alisin sa oven bago matapos ang timer.
+Sa ngayon, sa araling ito ay sinanay mo na ang isang modelo para maunawaan nito kung paano magtakda ng timer. Isa pang kapaki-pakinabang na feature ang pagkansela ng timer—marahil ay luto na ang tinapay mo at maaari na itong alisin sa oven bago matapos ang timer.
 
-Magdagdag ng bagong intent sa iyong LUIS app upang kanselahin ang timer. Hindi nito kakailanganin ng anumang entities, ngunit kakailanganin nito ng ilang halimbawa ng mga pangungusap. I-handle ito sa iyong serverless code kung ito ang top intent, i-log na ang intent ay na-recognize, at magbalik ng angkop na tugon.
+Magdagdag ng bagong intent sa iyong LUIS app para kanselahin ang timer. Hindi nito kakailanganin ng anumang entity, pero mangangailangan ito ng ilang halimbawang pangungusap. Pangasiwaan ito sa iyong serverless code kung ito ang nangungunang intent, at itala na nakilala ang intent at magbalik ng angkop na tugon.
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan | Napakahusay | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ----------------- | ------------------------ |
-| Magdagdag ng intent para kanselahin ang timer sa LUIS app | Naidagdag ang intent at nasanay ang modelo | Naidagdag ang intent ngunit hindi nasanay ang modelo | Hindi naidagdag ang intent at hindi nasanay ang modelo |
-| I-handle ang intent sa serverless app | Na-detect ang intent bilang top intent at na-log ito | Na-detect ang intent bilang top intent | Hindi na-detect ang intent bilang top intent |
+| Pamantayan | Napakahusay | Katamtaman | Nangangailangan ng pagpapabuti |
+| -------- | --------- | -------- | ----------------- |
+| Idagdag ang intent na magkansela ng timer sa LUIS app | Naidagdag ang intent at nasanay ang modelo | Naidagdag ang intent pero hindi nasanay ang modelo | Hindi naidagdag ang intent at nasanay ang modelo  |
+| Pangasiwaan ang intent sa serverless app | Natukoy ang intent bilang nangungunang intent at naitala ito | Natukoy ang intent bilang nangungunang intent | Hindi natukoy ang intent bilang nangungunang intent |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,56 +1,56 @@
-# Mengesan Kedekatan - Perkakasan IoT Maya
+# Kesan kedekatan - Perkakasan IoT Maya
 
-Dalam bahagian pelajaran ini, anda akan menambah sensor kedekatan pada peranti IoT maya anda, dan membaca jarak daripadanya.
+Dalam bahagian pelajaran ini, anda akan menambahkan penderia kedekatan pada peranti IoT maya anda dan membaca jarak daripadanya.
 
 ## Perkakasan
 
-Peranti IoT maya akan menggunakan sensor jarak yang disimulasikan.
+Peranti IoT maya akan menggunakan penderia jarak simulasi.
 
-Dalam peranti IoT fizikal, anda akan menggunakan sensor dengan modul pengukuran laser untuk mengesan jarak.
+Dalam peranti IoT fizikal, anda akan menggunakan penderia dengan modul pengukuran jarak laser untuk mengesan jarak.
 
-### Tambah sensor jarak ke CounterFit
+### Tambahkan penderia jarak pada CounterFit
 
-Untuk menggunakan sensor jarak maya, anda perlu menambahkannya ke aplikasi CounterFit.
+Untuk menggunakan penderia jarak maya, anda perlu menambahkannya pada aplikasi CounterFit
 
-#### Tugasan - tambah sensor jarak ke CounterFit
+#### Tugas - tambahkan penderia jarak pada CounterFit
 
-Tambah sensor jarak ke aplikasi CounterFit.
+Tambahkan penderia jarak pada aplikasi CounterFit.
 
-1. Buka kod `fruit-quality-detector` dalam VS Code, dan pastikan persekitaran maya diaktifkan.
+1. Buka `fruit-quality-detector` kod dalam VS Code, dan pastikan persekitaran maya diaktifkan.
 
-1. Pasang pakej Pip tambahan untuk memasang shim CounterFit yang boleh berkomunikasi dengan sensor jarak dengan mensimulasikan [pakej Pip rpi-vl53l0x](https://pypi.org/project/rpi-vl53l0x/), iaitu pakej Python yang berinteraksi dengan [sensor jarak masa-penerbangan VL53L0X](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Pastikan anda memasangnya dari terminal dengan persekitaran maya diaktifkan.
+1. Pasang pakej Pip tambahan untuk memasang shim CounterFit yang boleh berkomunikasi dengan penderia jarak dengan mensimulasikan [pakej Pip rpi-vl53l0x](https://pypi.org/project/rpi-vl53l0x/), iaitu pakej Python yang berinteraksi dengan [penderia jarak time-of-flight VL53L0X](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Pastikan anda memasangnya daripada terminal yang persekitaran mayanya diaktifkan.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. Pastikan aplikasi web CounterFit sedang berjalan.
+1. Pastikan aplikasi web CounterFit sedang berjalan
 
-1. Cipta sensor jarak:
+1. Cipta penderia jarak:
 
-    1. Dalam kotak *Create sensor* di panel *Sensors*, klik menu dropdown *Sensor type* dan pilih *Distance*.
+    1. Dalam kotak *Cipta penderia* dalam anak tetingkap *Penderia* , buka menu lungsur *Jenis penderia* dan pilih *Jarak*.
 
-    1. Biarkan *Units* sebagai `Millimeter`.
+    1. Biarkan *Unit* sebagai `Millimeter`
 
-    1. Sensor ini adalah sensor I²C, jadi tetapkan alamat kepada `0x29`. Jika anda menggunakan sensor VL53L0X fizikal, ia akan dikodkan keras kepada alamat ini.
+    1. Penderia ini ialah penderia I<sup>2</sup>C, jadi tetapkan alamat kepada `0x29`. Jika anda menggunakan penderia VL53L0X fizikal, alamat ini akan ditetapkan secara kekal.
 
-    1. Pilih butang **Add** untuk mencipta sensor jarak.
+    1. Pilih butang **Tambah** untuk mencipta penderia jarak
 
-    ![Tetapan sensor jarak](../../../../../translated_images/ms/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
+    ![Tetapan penderia jarak](../../../../../translated_images/ms/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    Sensor jarak akan dicipta dan muncul dalam senarai sensor.
+    Penderia jarak akan dicipta dan dipaparkan dalam senarai penderia.
 
-    ![Sensor jarak dicipta](../../../../../translated_images/ms/counterfit-distance-sensor.079eefeeea0b68af.webp)
+    ![Penderia jarak yang dicipta](../../../../../translated_images/ms/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
-## Programkan sensor jarak
+## Programkan penderia jarak
 
-Peranti IoT maya kini boleh diprogramkan untuk menggunakan sensor jarak yang disimulasikan.
+Peranti IoT maya kini boleh diprogramkan untuk menggunakan penderia jarak simulasi.
 
-### Tugasan - programkan sensor masa-penerbangan
+### Tugas - programkan penderia time-of-flight
 
-1. Cipta fail baru dalam projek `fruit-quality-detector` bernama `distance-sensor.py`.
+1. Cipta fail baharu dalam `fruit-quality-detector` projek bernama `distance-sensor.py`.
 
-    > 💁 Cara mudah untuk mensimulasikan pelbagai peranti IoT adalah dengan melakukannya dalam fail Python yang berbeza, kemudian jalankan mereka pada masa yang sama.
+    > 💁 Cara mudah untuk mensimulasikan berbilang peranti IoT adalah dengan membuat setiap satunya dalam fail Python yang berbeza, kemudian jalankannya pada masa yang sama.
 
 1. Mulakan sambungan ke CounterFit dengan kod berikut:
 
@@ -59,7 +59,7 @@ Peranti IoT maya kini boleh diprogramkan untuk menggunakan sensor jarak yang dis
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Tambahkan kod berikut di bawah ini:
+1. Tambahkan kod berikut di bawah kod ini:
 
     ```python
     import time
@@ -67,18 +67,18 @@ Peranti IoT maya kini boleh diprogramkan untuk menggunakan sensor jarak yang dis
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Kod ini mengimport shim perpustakaan sensor untuk sensor masa-penerbangan VL53L0X.
+    Ini mengimport shim pustaka penderia untuk penderia time-of-flight VL53L0X.
 
-1. Di bawah ini, tambahkan kod berikut untuk mengakses sensor:
+1. Di bawahnya, tambahkan kod berikut untuk mengakses penderia:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Kod ini mengisytiharkan sensor jarak, kemudian memulakan sensor.
+    Kod ini mengisytiharkan penderia jarak, kemudian memulakan penderia itu.
 
-1. Akhir sekali, tambahkan gelung tak terhingga untuk membaca jarak:
+1. Akhir sekali, tambahkan gelung tanpa henti untuk membaca jarak:
 
     ```python
     while True:
@@ -87,13 +87,13 @@ Peranti IoT maya kini boleh diprogramkan untuk menggunakan sensor jarak yang dis
         time.sleep(1)
     ```
 
-    Kod ini menunggu nilai sedia untuk dibaca dari sensor, kemudian mencetaknya ke konsol.
+    Kod ini menunggu sehingga nilai sedia dibaca daripada penderia, kemudian mencetaknya ke konsol.
 
 1. Jalankan kod ini.
 
-    > 💁 Jangan lupa fail ini bernama `distance-sensor.py`! Pastikan untuk menjalankannya melalui Python, bukan `app.py`.
+    > 💁 Jangan lupa, nama fail ini ialah `distance-sensor.py`! Pastikan anda menjalankannya melalui Python, bukan `app.py`.
 
-1. Anda akan melihat bacaan jarak muncul di konsol. Tukar nilai dalam CounterFit untuk melihat nilai ini berubah, atau gunakan nilai rawak.
+1. Anda akan melihat ukuran jarak dipaparkan dalam konsol. Tukar nilai dalam CounterFit untuk melihat perubahan pada nilai ini, atau gunakan nilai rawak.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,11 +102,13 @@ Peranti IoT maya kini boleh diprogramkan untuk menggunakan sensor jarak yang dis
     Distance = 29 mm
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device).
+> 💁 Anda boleh menemui kod ini dalam folder [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) .
 
-😀 Program sensor kedekatan anda berjaya!
+😀 Program penderia kedekatan anda berjaya!!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

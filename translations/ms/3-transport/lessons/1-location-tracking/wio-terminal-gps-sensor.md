@@ -1,60 +1,60 @@
-# Baca Data GPS - Wio Terminal
+# Baca data GPS - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan menambah sensor GPS pada Wio Terminal anda dan membaca nilai daripadanya.
+Dalam bahagian pelajaran ini, anda akan menambahkan penderia GPS pada Wio Terminal anda dan membaca nilainya.
 
 ## Perkakasan
 
-Wio Terminal memerlukan sensor GPS.
+Wio Terminal memerlukan penderia GPS.
 
-Sensor yang akan anda gunakan ialah [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Sensor ini boleh disambungkan kepada pelbagai sistem GPS untuk mendapatkan isyarat yang pantas dan tepat. Sensor ini terdiri daripada 2 bahagian - komponen elektronik utama sensor, dan antena luaran yang disambungkan dengan wayar nipis untuk menangkap gelombang radio daripada satelit.
+Penderia yang akan anda gunakan ialah [penderia Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Penderia ini boleh bersambung kepada berbilang sistem GPS untuk mendapatkan kedudukan dengan cepat dan tepat. Penderia ini terdiri daripada 2 bahagian - elektronik teras penderia dan antena luaran yang disambungkan dengan wayar nipis untuk menangkap gelombang radio daripada satelit.
 
-Ini adalah sensor UART, jadi ia menghantar data GPS melalui UART.
+Ini ialah penderia UART, jadi ia menghantar data GPS melalui UART.
 
-### Sambungkan Sensor GPS
+### Sambungkan penderia GPS
 
-Sensor Grove GPS boleh disambungkan kepada Wio Terminal.
+Penderia GPS Grove boleh disambungkan kepada Wio Terminal.
 
-#### Tugasan - sambungkan sensor GPS
+#### Tugasan - sambungkan penderia GPS
 
-Sambungkan sensor GPS.
+Sambungkan penderia GPS.
 
-![Sensor GPS Grove](../../../../../translated_images/ms/grove-gps-sensor.247943bf69b03f0d.webp)
+![Penderia GPS Grove](../../../../../translated_images/ms/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Masukkan satu hujung kabel Grove ke dalam soket pada sensor GPS. Ia hanya boleh dimasukkan dalam satu arah sahaja.
+1. Masukkan satu hujung kabel Grove ke dalam soket pada penderia GPS. Kabel itu hanya boleh dimasukkan dalam satu arah.
 
-1. Dengan Wio Terminal tidak disambungkan kepada komputer atau sumber kuasa lain, sambungkan hujung lain kabel Grove ke soket Grove di sebelah kiri Wio Terminal apabila anda melihat skrin. Ini adalah soket yang paling dekat dengan butang kuasa.
+1. Dengan Wio Terminal tidak disambungkan kepada komputer atau bekalan kuasa lain, sambungkan hujung kabel Grove yang satu lagi kepada soket Grove di sebelah kiri Wio Terminal apabila anda melihat skrin. Soket ini ialah soket yang paling hampir dengan butang kuasa.
 
-    ![Sensor GPS Grove disambungkan ke soket sebelah kiri](../../../../../translated_images/ms/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Penderia GPS Grove disambungkan kepada soket sebelah kiri](../../../../../translated_images/ms/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Letakkan sensor GPS supaya antena yang disambungkan mempunyai pandangan ke langit - sebaiknya di sebelah tingkap terbuka atau di luar. Isyarat akan lebih jelas jika tiada halangan di antara antena dan langit.
+1. Letakkan penderia GPS supaya antena yang dipasang mempunyai pandangan ke langit - sebaik-baiknya berdekatan tingkap terbuka atau di luar. Isyarat lebih jelas lebih mudah diperoleh apabila tiada apa-apa yang menghalang antena.
 
-1. Anda kini boleh menyambungkan Wio Terminal ke komputer anda.
+1. Kini anda boleh menyambungkan Wio Terminal kepada komputer anda.
 
-1. Sensor GPS mempunyai 2 LED - LED biru yang berkelip apabila data dihantar, dan LED hijau yang berkelip setiap saat apabila menerima data daripada satelit. Pastikan LED biru berkelip apabila anda menghidupkan Wio Terminal. Selepas beberapa minit, LED hijau akan berkelip - jika tidak, anda mungkin perlu mengubah kedudukan antena.
+1. Penderia GPS mempunyai 2 LED - LED biru yang berkelip apabila data dihantar, dan LED hijau yang berkelip setiap saat apabila menerima data daripada satelit. Pastikan LED biru berkelip apabila anda menghidupkan Wio Terminal. Selepas beberapa minit, LED hijau akan berkelip - jika tidak, anda mungkin perlu mengubah kedudukan antena.
 
-## Programkan Sensor GPS
+## Programkan penderia GPS
 
-Wio Terminal kini boleh diprogramkan untuk menggunakan sensor GPS yang disambungkan.
+Kini Wio Terminal boleh diprogramkan untuk menggunakan penderia GPS yang disambungkan.
 
-### Tugasan - programkan sensor GPS
+### Tugasan - programkan penderia GPS
 
 Programkan peranti.
 
-1. Cipta projek Wio Terminal baharu menggunakan PlatformIO. Namakan projek ini `gps-sensor`. Tambahkan kod dalam fungsi `setup` untuk mengkonfigurasi port serial.
+1. Cipta projek Wio Terminal baharu menggunakan PlatformIO. Namakan projek ini `gps-sensor`. Tambahkan kod dalam `setup` fungsi untuk mengkonfigurasi port bersiri.
 
-1. Tambahkan arahan include berikut di bahagian atas fail `main.cpp`. Arahan ini memasukkan fail header dengan fungsi untuk mengkonfigurasi port Grove sebelah kiri untuk UART.
+1. Tambahkan arahan include berikut pada bahagian atas `main.cpp` fail. Arahan ini menyertakan fail pengepala dengan fungsi untuk mengkonfigurasi port Grove sebelah kiri bagi UART.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Di bawah ini, tambahkan baris kod berikut untuk mengisytiharkan sambungan port serial ke port UART:
+1. Di bawah ini, tambahkan baris kod berikut untuk mengisytiharkan sambungan port bersiri kepada port UART:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Anda perlu menambah beberapa kod untuk mengarahkan beberapa pengendali isyarat dalaman ke port serial ini. Tambahkan kod berikut di bawah deklarasi `Serial3`:
+1. Anda perlu menambahkan kod untuk mengalihkan beberapa pengendali isyarat dalaman ke port bersiri ini. Tambahkan kod berikut di bawah pengisytiharan `Serial3` :
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programkan peranti.
     }
     ```
 
-1. Dalam fungsi `setup` di bawah konfigurasi port `Serial`, konfigurasikan port serial UART dengan kod berikut:
+1. Dalam `setup` fungsi di bawah, tempat `Serial` port dikonfigurasi, konfigurasikan port bersiri UART dengan kod berikut:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programkan peranti.
     delay(1000);
     ```
 
-1. Di bawah kod ini dalam fungsi `setup`, tambahkan kod berikut untuk menyambungkan pin Grove ke port serial:
+1. Di bawah kod ini dalam `setup` fungsi, tambahkan kod berikut untuk menyambungkan pin Grove kepada port bersiri:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Tambahkan fungsi berikut sebelum fungsi `loop` untuk menghantar data GPS ke monitor serial:
+1. Tambahkan fungsi berikut sebelum `loop` fungsi untuk menghantar data GPS ke monitor bersiri:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programkan peranti.
     }
     ```
 
-1. Dalam fungsi `loop`, tambahkan kod berikut untuk membaca dari port serial UART dan mencetak output ke monitor serial:
+1. Dalam `loop` fungsi, tambahkan kod berikut untuk membaca daripada port bersiri UART dan mencetak output ke monitor bersiri:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programkan peranti.
     delay(1000);
     ```
 
-    Kod ini membaca dari port serial UART. Fungsi `readStringUntil` membaca sehingga watak pemutus, dalam kes ini baris baru. Ini akan membaca satu ayat NMEA penuh (ayat NMEA diakhiri dengan watak baris baru). Selagi data boleh dibaca dari port serial UART, ia akan dibaca dan dihantar ke monitor serial melalui fungsi `printGPSData`. Apabila tiada lagi data yang boleh dibaca, `loop` akan menunggu selama 1 saat (1,000ms).
+    Kod ini membaca daripada port bersiri UART. Fungsi `readStringUntil` membaca sehingga aksara penamat, dalam kes ini baris baharu. Ini akan membaca satu ayat NMEA yang lengkap (Ayat NMEA ditamatkan dengan aksara baris baharu). Sepanjang data boleh dibaca daripada port bersiri UART, data itu dibaca dan dihantar ke monitor bersiri melalui fungsi `printGPSData` . Setelah tiada lagi data yang boleh dibaca, fungsi `loop` menunggu selama 1 saat (1,000ms).
 
 1. Bina dan muat naik kod ke Wio Terminal.
 
-1. Setelah dimuat naik, anda boleh memantau data GPS menggunakan monitor serial.
+1. Selepas dimuat naik, anda boleh memantau data GPS menggunakan monitor bersiri.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programkan peranti.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Program sensor GPS anda berjaya!
+😀 Program penderia GPS anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

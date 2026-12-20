@@ -1,268 +1,273 @@
-# Mas Malalim na Pagsisid sa IoT
+# Mas malalim na pagtalakay sa IoT
 
-![Isang sketchnote na buod ng araling ito](../../../../../translated_images/tl/lesson-2.324b0580d620c25e.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-2.324b0580d620c25e.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-Ang araling ito ay itinuro bilang bahagi ng [Hello IoT series](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Ang aralin ay itinuro sa 2 video - isang 1 oras na leksyon, at isang 1 oras na office hour na mas malalim na tinalakay ang mga bahagi ng aralin at sinagot ang mga tanong.
+Itinuro ang araling ito bilang bahagi ng [serye ng Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Itinuro ang aralin sa pamamagitan ng 2 video—isang 1-oras na aralin at isang 1-oras na oras para sa mga tanong, na mas malalim na tumalakay sa ilang bahagi ng aralin at sumagot sa mga tanong.
 
-[![Aralin 2: Mas Malalim na Pagsisid sa IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![Aralin 2: Mas malalim na pagtalakay sa IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Aralin 2: Mas Malalim na Pagsisid sa IoT - Office hours](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Aralin 2: Mas malalim na pagtalakay sa IoT - Oras para sa mga tanong](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
-> 🎥 I-click ang mga imahe sa itaas upang mapanood ang mga video
+> 🎥 I-click ang mga larawan sa itaas para panoorin ang mga video
 
-## Pre-lecture Quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Panimula
 
-Ang araling ito ay mas malalim na tatalakayin ang ilang mga konsepto na natalakay sa nakaraang aralin.
+Mas malalim na tatalakayin sa araling ito ang ilan sa mga konseptong tinalakay sa nakaraang aralin.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Mga Bahagi ng isang IoT Application](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Mas Malalim na Pagsisid sa Microcontrollers](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Mas Malalim na Pagsisid sa Single-board Computers](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Mga bahagi ng isang IoT application](#components-of-an-iot-application)
+* [Mas malalim na pagtalakay sa mga microcontroller](#deeper-dive-into-microcontrollers)
+* [Mas malalim na pagtalakay sa mga single-board computer](#deeper-dive-into-single-board-computers)
 
-## Mga Bahagi ng isang IoT Application
+## Mga bahagi ng isang IoT application
 
-Ang dalawang pangunahing bahagi ng isang IoT application ay ang *Internet* at ang *thing* (bagay). Tingnan natin ang dalawang bahaging ito nang mas detalyado.
+Ang dalawang bahagi ng isang IoT application ay ang *Internet* at ang *bagay*. Suriin natin nang mas detalyado ang dalawang bahaging ito.
 
-### Ang Bagay (The Thing)
+### Ang Bagay
 
 ![Isang Raspberry Pi 4](../../../../../translated_images/tl/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Ang **Bagay** sa IoT ay tumutukoy sa isang device na maaaring makipag-ugnayan sa pisikal na mundo. Ang mga device na ito ay karaniwang maliliit, murang mga computer na tumatakbo sa mababang bilis at gumagamit ng mababang enerhiya - halimbawa, simpleng microcontrollers na may kilobytes ng RAM (kumpara sa gigabytes sa isang PC) na tumatakbo sa ilang daang megahertz (kumpara sa gigahertz sa isang PC), ngunit minsan ay gumagamit ng napakaliit na enerhiya na maaari silang tumakbo nang ilang linggo, buwan, o kahit taon gamit lamang ang mga baterya.
+Ang **Bagay** na bahagi ng IoT ay tumutukoy sa isang device na nakikipag-ugnayan sa pisikal na mundo. Karaniwang maliliit at murang computer ang mga device na ito, na mababa ang bilis at kaunti ang konsumo ng kuryente—halimbawa, mga simpleng microcontroller na may ilang kilobyte ng RAM (kumpara sa mga gigabyte sa isang PC) na tumatakbo lamang sa ilang daang megahertz (kumpara sa mga gigahertz sa isang PC), ngunit kung minsan ay napakakaunti ng konsumo ng kuryente ng mga ito kaya tumatagal nang ilang linggo, buwan, o kahit taon gamit ang mga baterya.
 
-Ang mga device na ito ay nakikipag-ugnayan sa pisikal na mundo, alinman sa pamamagitan ng paggamit ng mga sensor upang mangolekta ng data mula sa kanilang paligid o sa pamamagitan ng pagkontrol sa mga output o actuators upang gumawa ng mga pisikal na pagbabago. Ang karaniwang halimbawa nito ay isang smart thermostat - isang device na may temperature sensor, isang paraan upang itakda ang nais na temperatura tulad ng dial o touchscreen, at isang koneksyon sa heating o cooling system na maaaring i-on kapag ang natukoy na temperatura ay wala sa nais na saklaw. Ang temperature sensor ay natutukoy na masyadong malamig ang silid at ang actuator ay nagbubukas ng heating.
+Nakikipag-ugnayan ang mga device na ito sa pisikal na mundo sa pamamagitan ng paggamit ng mga sensor upang mangalap ng datos mula sa paligid o sa pagkontrol ng mga output o actuator para magsagawa ng mga pisikal na pagbabago. Karaniwang halimbawa nito ang isang smart thermostat—isang device na may sensor ng temperatura, paraan para magtakda ng gustong temperatura gaya ng dial o touchscreen, at koneksyon sa isang sistema ng pagpapainit o pagpapalamig na maaaring buksan kapag wala sa itinakdang saklaw ang temperaturang natukoy. Natutukoy ng sensor ng temperatura na napakalamig ng silid, at binubuksan ng actuator ang pampainit.
 
-![Isang diagram na nagpapakita ng temperatura at isang dial bilang mga input sa isang IoT device, at kontrol ng isang heater bilang output](../../../../../translated_images/tl/basic-thermostat.a923217fd1f37e5a.webp)
+![Isang diagram na nagpapakita ng temperatura at dial bilang mga input sa isang IoT device, at ng pagkontrol sa pampainit bilang output](../../../../../translated_images/tl/basic-thermostat.a923217fd1f37e5a.webp)
 
-Mayroong napakaraming iba't ibang bagay na maaaring kumilos bilang IoT devices, mula sa dedikadong hardware na nakakaramdam ng isang bagay, hanggang sa mga general-purpose na device, kahit ang iyong smartphone! Ang isang smartphone ay maaaring gumamit ng mga sensor upang matukoy ang mundo sa paligid nito, at mga actuators upang makipag-ugnayan sa mundo - halimbawa, gamit ang GPS sensor upang matukoy ang iyong lokasyon at isang speaker upang magbigay ng mga direksyon sa isang destinasyon.
+Napakaraming iba't ibang bagay ang maaaring gumana bilang mga IoT device—mula sa dedikadong hardware na sumusukat ng iisang bagay, hanggang sa mga pangkalahatang device, maging ang smartphone mo! Maaaring gumamit ang isang smartphone ng mga sensor para matukoy ang paligid nito, at ng mga actuator para makipag-ugnayan sa mundo—halimbawa, paggamit ng GPS sensor para matukoy ang kinaroroonan mo at speaker para magbigay ng mga direksyon papunta sa isang destinasyon.
 
-✅ Mag-isip ng iba pang mga sistema sa paligid mo na nagbabasa ng data mula sa isang sensor at ginagamit ito upang gumawa ng mga desisyon. Ang isang halimbawa ay ang thermostat sa isang oven. Makakahanap ka pa ba ng iba?
+✅ Mag-isip ng iba pang sistemang nasa paligid mo na nagbabasa ng datos mula sa sensor at ginagamit ito sa pagpapasya. Isang halimbawa ang thermostat ng oven. May maiisip ka pa ba?
 
 ### Ang Internet
 
-Ang **Internet** na bahagi ng isang IoT application ay binubuo ng mga application na maaaring konektahan ng IoT device upang magpadala at tumanggap ng data, pati na rin ang iba pang mga application na maaaring magproseso ng data mula sa IoT device at tumulong sa paggawa ng mga desisyon kung anong mga kahilingan ang ipapadala sa mga actuator ng IoT device.
+Ang **Internet** na bahagi ng isang IoT application ay binubuo ng mga application na maaaring pagkunan at padalhan ng datos ng IoT device, pati na rin ng iba pang application na makapagpoproseso sa datos mula sa IoT device at makatutulong magpasya kung anong mga utos ang ipapadala sa mga actuator ng IoT device.
 
-Ang isang tipikal na setup ay maaaring mayroong isang uri ng cloud service na kinokonektahan ng IoT device, at ang cloud service na ito ang humahawak ng mga bagay tulad ng seguridad, pati na rin ang pagtanggap ng mga mensahe mula sa IoT device, at pagpapadala ng mga mensahe pabalik sa device. Ang cloud service na ito ay maaaring konektado rin sa iba pang mga application na maaaring magproseso o mag-imbak ng sensor data, o gumamit ng sensor data kasama ng data mula sa ibang mga sistema upang gumawa ng mga desisyon.
+Karaniwang setup ang pagkakaroon ng isang uri ng cloud service na kinokonektahan ng IoT device, kung saan pinangangasiwaan ng cloud service ang mga bagay gaya ng seguridad, pagtanggap ng mga mensahe mula sa IoT device, at pagpapadala ng mga mensahe pabalik dito. Pagkatapos, kokonekta ang cloud service na ito sa iba pang application na makapagpoproseso o makapagtatago ng datos mula sa mga sensor, o makagagamit ng datos na iyon kasama ng datos mula sa ibang sistema upang makapagpasya.
 
-Ang mga device ay hindi rin palaging direktang kumokonekta sa Internet sa pamamagitan ng WiFi o wired connections. Ang ilang mga device ay gumagamit ng mesh networking upang makipag-usap sa isa't isa gamit ang mga teknolohiya tulad ng Bluetooth, na kumokonekta sa pamamagitan ng isang hub device na may koneksyon sa Internet.
+Hindi rin palaging direktang kumokonekta sa Internet ang mga device gamit ang WiFi o wired na koneksyon. Gumagamit ang ilang device ng mesh networking para makipag-ugnayan sa isa't isa sa pamamagitan ng mga teknolohiyang gaya ng Bluetooth, at kumokonekta sa Internet sa pamamagitan ng hub device.
 
-Sa halimbawa ng isang smart thermostat, ang thermostat ay kokonekta gamit ang home WiFi sa isang cloud service na tumatakbo sa ulap. Ipapaabot nito ang temperature data sa cloud service na ito, at mula doon ay isusulat ito sa isang database na nagbibigay-daan sa may-ari ng bahay na suriin ang kasalukuyan at nakaraang temperatura gamit ang isang phone app. Ang isa pang serbisyo sa ulap ay malalaman kung anong temperatura ang nais ng may-ari ng bahay, at magpapadala ng mga mensahe pabalik sa IoT device sa pamamagitan ng cloud service upang sabihan ang heating system na mag-on o mag-off.
+Sa halimbawa ng smart thermostat, kokonekta ito sa isang cloud service gamit ang WiFi sa bahay. Ipapadala nito ang datos ng temperatura sa cloud service na ito, at mula roon ay isusulat ang datos sa isang uri ng database upang masuri ng may-ari ng bahay ang kasalukuyan at nakaraang mga temperatura gamit ang isang phone app. Malalaman ng isa pang serbisyo sa cloud kung anong temperatura ang gusto ng may-ari ng bahay, at magpapadala ito ng mga mensahe pabalik sa IoT device sa pamamagitan ng cloud service upang utusang buksan o patayin ang sistema ng pagpapainit.
 
-![Isang diagram na nagpapakita ng temperatura at isang dial bilang mga input sa isang IoT device, ang IoT device na may 2-way na komunikasyon sa ulap, na may 2-way na komunikasyon din sa isang telepono, at kontrol ng isang heater bilang output mula sa IoT device](../../../../../translated_images/tl/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Isang diagram na nagpapakita ng temperatura at dial bilang mga input sa isang IoT device, ng IoT device na may dalawang-direksyong komunikasyon sa cloud, ng cloud na may dalawang-direksyong komunikasyon sa telepono, at ng pagkontrol sa pampainit bilang output mula sa IoT device](../../../../../translated_images/tl/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Ang mas matalinong bersyon nito ay maaaring gumamit ng AI sa ulap gamit ang data mula sa iba pang mga sensor na konektado sa iba pang IoT devices tulad ng occupancy sensors na natutukoy kung aling mga silid ang ginagamit, pati na rin ang data tulad ng panahon at kahit ang iyong kalendaryo, upang gumawa ng mga desisyon kung paano itatakda ang temperatura sa isang matalinong paraan. Halimbawa, maaari nitong patayin ang heating kung mababasa mula sa iyong kalendaryo na ikaw ay nasa bakasyon, o patayin ang heating sa bawat silid depende sa kung aling mga silid ang ginagamit mo, natututo mula sa data upang maging mas tumpak sa paglipas ng panahon.
+Maaaring gumamit ang mas matalinong bersyon ng AI sa cloud kasama ang datos mula sa iba pang sensor na nakakonekta sa ibang IoT device, gaya ng mga sensor ng presensya na tumutukoy kung aling mga silid ang ginagamit, gayundin ang datos gaya ng lagay ng panahon at maging ng kalendaryo mo, upang mapagpasyahan kung paano itatakda ang temperatura sa mas matalinong paraan. Halimbawa, maaari nitong patayin ang pampainit kung mabasa nito sa kalendaryo mo na nagbabakasyon ka, o patayin ang pampainit sa bawat silid batay sa mga silid na ginagamit mo, at matuto mula sa datos upang maging mas tumpak sa paglipas ng panahon.
 
-![Isang diagram na nagpapakita ng maraming temperature sensors at isang dial bilang mga input sa isang IoT device, ang IoT device na may 2-way na komunikasyon sa ulap, na may 2-way na komunikasyon din sa isang telepono, isang kalendaryo, at isang weather service, at kontrol ng isang heater bilang output mula sa IoT device](../../../../../translated_images/tl/smarter-thermostat.a75855f15d2d9e63.webp)
+![Isang diagram na nagpapakita ng maraming sensor ng temperatura at dial bilang mga input sa isang IoT device, ng IoT device na may dalawang-direksyong komunikasyon sa cloud, ng cloud na may dalawang-direksyong komunikasyon sa telepono, kalendaryo at serbisyo ng lagay ng panahon, at ng pagkontrol sa pampainit bilang output mula sa IoT device](../../../../../translated_images/tl/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Anong iba pang data ang maaaring makatulong upang gawing mas matalino ang isang Internet-connected thermostat?
+✅ Ano pang datos ang makatutulong para maging mas matalino ang isang thermostat na nakakonekta sa Internet?
 
 ### IoT sa Edge
 
-Bagaman ang I sa IoT ay nangangahulugang Internet, ang mga device na ito ay hindi kailangang kumonekta sa Internet. Sa ilang mga kaso, ang mga device ay maaaring kumonekta sa 'edge' devices - mga gateway device na tumatakbo sa iyong lokal na network na nangangahulugang maaari mong iproseso ang data nang hindi kinakailangang magpadala ng tawag sa Internet. Maaari itong maging mas mabilis kapag mayroon kang maraming data o mabagal na koneksyon sa Internet, pinapayagan kang tumakbo offline kung saan hindi posible ang koneksyon sa Internet tulad ng sa isang barko o sa isang lugar ng sakuna kapag tumutugon sa isang krisis pang-humanitarian, at pinapayagan kang panatilihing pribado ang data. Ang ilang mga device ay naglalaman ng processing code na nilikha gamit ang mga cloud tools at pinapatakbo ito nang lokal upang mangolekta at tumugon sa data nang hindi gumagamit ng koneksyon sa Internet upang gumawa ng desisyon.
+Bagama't Internet ang ibig sabihin ng I sa IoT, hindi kailangang kumonekta sa Internet ang mga device na ito. Sa ilang pagkakataon, maaaring kumonekta ang mga device sa mga 'edge' device—mga gateway device na tumatakbo sa lokal mong network, kaya napoproseso mo ang datos nang hindi tumatawag sa Internet. Maaari itong maging mas mabilis kapag marami kang datos o mabagal ang koneksyon sa Internet; nagbibigay-daan ito sa paggamit kahit offline kapag walang koneksyon sa Internet, gaya ng nasa barko o lugar na sinalanta ng sakuna habang tumutugon sa isang krisis na nangangailangan ng tulong pantao; at tumutulong itong panatilihing pribado ang datos. May ilang device na naglalaman ng code sa pagproseso na ginawa gamit ang mga cloud tool at pinapatakbo ito nang lokal upang mangalap at tumugon sa datos nang hindi gumagamit ng koneksyon sa Internet sa pagpapasya.
 
-Ang isang halimbawa nito ay isang smart home device tulad ng Apple HomePod, Amazon Alexa, o Google Home, na makikinig sa iyong boses gamit ang mga AI model na sinanay sa ulap, ngunit tumatakbo nang lokal sa device. Ang mga device na ito ay 'nagigising' kapag ang isang tiyak na salita o parirala ay binigkas, at pagkatapos lamang ay ipapadala ang iyong sinasabi sa Internet para sa pagproseso. Ang device ay titigil sa pagpapadala ng boses sa isang naaangkop na punto tulad ng kapag natukoy nito ang isang pause sa iyong pagsasalita. Lahat ng iyong sinasabi bago gisingin ang device gamit ang wake word, at lahat ng iyong sinasabi pagkatapos tumigil ang device sa pakikinig ay hindi ipapadala sa Internet sa provider ng device, at samakatuwid ay mananatiling pribado.
+Isang halimbawa nito ang smart home device gaya ng Apple HomePod, Amazon Alexa o Google Home, na nakikinig sa boses mo gamit ang mga AI model na sinanay sa cloud ngunit pinapatakbo nang lokal sa device. 'Gumigising' ang mga device na ito kapag binigkas ang isang partikular na salita o parirala, at saka lamang ipinapadala ang pananalita mo sa Internet upang iproseso. Ihihinto ng device ang pagpapadala ng pananalita sa angkop na sandali, gaya ng kapag natukoy nitong huminto ka sa pagsasalita. Hindi ipapadala sa Internet ng provider ng device ang anumang sasabihin mo bago ito magising dahil sa wake word, ni ang anumang sasabihin mo matapos itong huminto sa pakikinig; kaya mananatiling pribado ang mga ito.
 
-✅ Mag-isip ng iba pang mga sitwasyon kung saan mahalaga ang privacy kaya mas mainam na gawin ang pagproseso ng data sa edge kaysa sa cloud. Bilang pahiwatig - mag-isip tungkol sa mga IoT device na may mga camera o iba pang imaging device sa kanila.
+✅ Mag-isip ng iba pang sitwasyon kung kailan mahalaga ang privacy at mas mainam iproseso ang datos sa edge sa halip na sa cloud. Pahiwatig: isipin ang mga IoT device na may kamera o iba pang device para sa pagkuha ng larawan.
 
 ### Seguridad ng IoT
 
-Sa anumang koneksyon sa Internet, mahalaga ang seguridad. May isang lumang biro na 'ang S sa IoT ay nangangahulugang Security' - walang 'S' sa IoT, na nagpapahiwatig na ito ay hindi ligtas.
+Mahalagang isaalang-alang ang seguridad sa bawat koneksyon sa Internet. May lumang biro na 'Security ang S sa IoT'—wala namang 'S' sa IoT, na nagpapahiwatig na hindi ito ligtas.
 
-Ang mga IoT device ay kumokonekta sa isang cloud service, at samakatuwid ay kasing ligtas lamang ng cloud service na iyon - kung ang iyong cloud service ay nagpapahintulot sa anumang device na kumonekta, maaaring maipadala ang malisyosong data, o maaaring maganap ang mga virus attack. Maaari itong magkaroon ng napaka-totoong epekto sa mundo dahil ang mga IoT device ay nakikipag-ugnayan at kumokontrol sa iba pang mga device. Halimbawa, ang [Stuxnet worm](https://wikipedia.org/wiki/Stuxnet) ay nagmanipula ng mga balbula sa mga centrifuge upang sirain ang mga ito. Ang mga hacker ay nakinabang din sa [mahinang seguridad upang ma-access ang mga baby monitor](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) at iba pang mga home surveillance device.
+Kumokonekta ang mga IoT device sa isang cloud service, kaya kasingligtas lamang ang mga ito ng cloud service na iyon. Kung pinapayagan ng cloud service mong kumonekta ang kahit anong device, maaaring magpadala ng mapaminsalang datos o magsagawa ng mga pag-atake ng virus. Maaari itong magdulot ng tunay na mga epekto sa mundo dahil nakikipag-ugnayan at kumokontrol ang mga IoT device sa iba pang device. Halimbawa, ang [Stuxnet worm](https://wikipedia.org/wiki/Stuxnet) ay nagmanipula ng mga balbula sa mga centrifuge upang sirain ang mga ito. Sinamantala rin ng mga hacker ang [mahinang seguridad upang ma-access ang mga baby monitor](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) at iba pang device para sa pagsubaybay sa bahay.
 
-> 💁 Minsan ang mga IoT device at edge device ay tumatakbo sa isang network na ganap na hiwalay mula sa Internet upang mapanatili ang data na pribado at ligtas. Ito ay kilala bilang [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Kung minsan, tumatakbo ang mga IoT device at edge device sa isang network na lubusang hiwalay sa Internet upang mapanatiling pribado at ligtas ang datos. Tinatawag itong [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Mas Malalim na Pagsisid sa Microcontrollers
+## Mas malalim na pagtalakay sa mga microcontroller
 
-Sa nakaraang aralin, ipinakilala natin ang microcontrollers. Ngayon, tingnan natin ito nang mas malalim.
+Sa nakaraang aralin, ipinakilala natin ang mga microcontroller. Ngayon, talakayin natin ang mga ito nang mas malalim.
 
 ### CPU
 
-Ang CPU ang 'utak' ng microcontroller. Ito ang processor na nagpapatakbo ng iyong code at maaaring magpadala ng data sa at tumanggap ng data mula sa anumang nakakonektang device. Ang mga CPU ay maaaring maglaman ng isa o higit pang mga core - mahalagang isa o higit pang mga CPU na maaaring magtulungan upang patakbuhin ang iyong code.
+Ang CPU ang 'utak' ng microcontroller. Ito ang processor na nagpapatakbo ng code mo at maaaring magpadala at tumanggap ng datos mula sa anumang nakakonektang device. Maaaring magkaroon ang mga CPU ng isa o higit pang core—ibig sabihin, isa o higit pang CPU na maaaring magtulungang patakbuhin ang code mo.
 
-Ang mga CPU ay umaasa sa isang orasan na tumitiktik ng maraming milyon o bilyong beses bawat segundo. Ang bawat tiktik, o cycle, ay nagsi-synchronize sa mga aksyon na maaaring gawin ng CPU. Sa bawat tiktik, maaaring magpatupad ang CPU ng isang utos mula sa isang programa, tulad ng pagkuha ng data mula sa isang panlabas na device o pagsasagawa ng isang mathematical calculation. Ang regular na cycle na ito ay nagbibigay-daan para sa lahat ng mga aksyon na makumpleto bago iproseso ang susunod na utos.
+Umaasa ang mga CPU sa isang orasan na pumipitik nang milyun-milyon o bilyun-bilyong beses bawat segundo. Sinasabay ng bawat pitik, o cycle, ang mga pagkilos na maaaring gawin ng CPU. Sa bawat pitik, maaaring magsagawa ang CPU ng isang tagubilin mula sa isang programa, gaya ng pagkuha ng datos mula sa panlabas na device o pagsasagawa ng kalkulasyong matematikal. Dahil sa regular na cycle na ito, nakukumpleto ang lahat ng pagkilos bago iproseso ang susunod na tagubilin.
 
-Ang mas mabilis na clock cycle, mas maraming utos ang maaaring iproseso bawat segundo, at samakatuwid mas mabilis ang CPU. Ang bilis ng CPU ay sinusukat sa [Hertz (Hz)](https://wikipedia.org/wiki/Hertz), isang standard na unit kung saan ang 1 Hz ay nangangahulugang isang cycle o clock tick bawat segundo.
+Habang mas mabilis ang cycle ng orasan, mas maraming tagubilin ang napoproseso bawat segundo, kaya mas mabilis ang CPU. Sinusukat ang bilis ng CPU sa [Hertz (Hz)](https://wikipedia.org/wiki/Hertz), isang pamantayang yunit kung saan ang 1 Hz ay nangangahulugang isang cycle o pitik ng orasan bawat segundo.
 
-> 🎓 Ang bilis ng CPU ay madalas na ibinibigay sa MHz o GHz. Ang 1MHz ay 1 milyong Hz, ang 1GHz ay 1 bilyong Hz.
+> 🎓 Madalas ipahayag ang bilis ng CPU sa MHz o GHz. Ang 1MHz ay 1 milyong Hz, at ang 1GHz ay 1 bilyong Hz.
 
-> 💁 Ang mga CPU ay nagpapatupad ng mga programa gamit ang [fetch-decode-execute cycle](https://wikipedia.org/wiki/Instruction_cycle). Sa bawat clock tick, kukunin ng CPU ang susunod na utos mula sa memorya, ide-decode ito, pagkatapos ay ipapatupad ito tulad ng paggamit ng arithmetic logic unit (ALU) upang magdagdag ng 2 numero. Ang ilang mga pagpapatupad ay nangangailangan ng maraming tiktik upang tumakbo, kaya ang susunod na cycle ay tatakbo sa susunod na tiktik pagkatapos makumpleto ang utos.
+> 💁 Isinasagawa ng mga CPU ang mga programa gamit ang [fetch-decode-execute cycle](https://wikipedia.org/wiki/Instruction_cycle). Sa bawat pitik ng orasan, kinukuha ng CPU ang susunod na tagubilin mula sa memorya, binibigyang-kahulugan ito, at saka isinasagawa—halimbawa, gamit ang arithmetic logic unit (ALU) upang magdagdag ng 2 numero. Maraming pagpapatupad ang nangangailangan ng ilang pitik, kaya tatakbo ang susunod na cycle sa susunod na pitik matapos makumpleto ang tagubilin.
 
-![Ang fetch decode execute cycle na nagpapakita ng pagkuha ng isang utos mula sa program na nakaimbak sa RAM, pagkatapos ay ide-decode at ipapatupad ito sa isang CPU](../../../../../translated_images/tl/fetch-decode-execute.2fd6f150f6280392.webp)
+![Ipinapakita ng mga fetch-decode-execute cycle kung paano kumukuha ang fetch ng tagubilin mula sa programang nakaimbak sa RAM, at pagkatapos ay binibigyang-kahulugan at isinasagawa ito sa CPU](../../../../../translated_images/tl/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Ang mga microcontroller ay may mas mababang clock speed kaysa sa mga desktop o laptop computer, o kahit sa karamihan ng mga smartphone. Halimbawa, ang Wio Terminal ay may CPU na tumatakbo sa 120MHz o 120,000,000 cycles bawat segundo.
+Mas mababa ang bilis ng orasan ng mga microcontroller kaysa sa mga desktop o laptop computer, o maging sa karamihan ng smartphone. Halimbawa, may CPU ang Wio Terminal na tumatakbo sa 120MHz o 120,000,000 cycle bawat segundo.
 
-✅ Ang isang karaniwang PC o Mac ay may CPU na may maraming core na tumatakbo sa maraming GigaHertz, ibig sabihin ang clock ay tumitiktik ng bilyun-bilyong beses bawat segundo. Saliksikin ang clock speed ng iyong computer at ihambing kung gaano karaming beses itong mas mabilis kaysa sa Wio Terminal.
+✅ Karaniwang may maraming core ang CPU ng isang karaniwang PC o Mac na tumatakbo sa maraming gigahertz, kaya bilyun-bilyong beses pumipitik ang orasan bawat segundo. Magsaliksik tungkol sa bilis ng orasan ng computer mo at ikumpara kung ilang beses itong mas mabilis kaysa sa Wio Terminal.
 
-Ang bawat clock cycle ay kumokonsumo ng enerhiya at bumubuo ng init. Ang mas mabilis na tiktik, mas maraming enerhiya ang nakokonsumo at mas maraming init ang nabubuo. Ang mga PC ay may heat sinks at fans upang alisin ang init, kung wala ito ay mag-o-overheat at mag-shut down sa loob ng ilang segundo. Ang mga microcontroller ay kadalasang walang ganito dahil mas malamig ang kanilang takbo at samakatuwid mas mabagal. Ang mga PC ay tumatakbo gamit ang mains power o malalaking baterya sa loob ng ilang oras, ang mga microcontroller ay maaaring tumakbo nang ilang araw, buwan, o kahit taon gamit ang maliliit na baterya. Ang mga microcontroller ay maaari ring magkaroon ng mga core na tumatakbo sa iba't ibang bilis, lumilipat sa mas mabagal na low-power cores kapag mababa ang demand sa CPU upang mabawasan ang konsumo ng enerhiya.
+Kumokonsumo ng kuryente at lumilikha ng init ang bawat cycle ng orasan. Kapag mas mabilis ang mga pitik, mas maraming kuryente ang nakokonsumo at mas maraming init ang nalilikha. May heat sink at bentilador ang mga PC para alisin ang init; kung wala ang mga ito, mag-o-overheat at magsasara ang mga PC sa loob ng ilang segundo. Kadalasang walang ganito ang mga microcontroller dahil mas malamig at samakatuwid ay mas mabagal ang takbo ng mga ito. Tumatakbo ang mga PC gamit ang kuryente mula sa saksakan o malalaking baterya sa loob ng ilang oras, samantalang kayang tumakbo ng mga microcontroller nang ilang araw, buwan, o kahit taon gamit ang maliliit na baterya. Maaari ring magkaroon ang mga microcontroller ng mga core na tumatakbo sa magkakaibang bilis; lilipat ang mga ito sa mas mababagal at matipid sa kuryenteng core kapag mababa ang pangangailangan sa CPU upang mabawasan ang konsumo ng kuryente.
 
-> 💁 Ang ilang mga PC at Mac ay gumagamit na rin ng parehong halo ng mabilis na high-power cores at mas mabagal na low-power cores, lumilipat upang makatipid ng baterya. Halimbawa, ang M1 chip sa pinakabagong mga laptop ng Apple ay maaaring lumipat sa pagitan ng 4 na performance cores at 4 na efficiency cores upang i-optimize ang buhay ng baterya o bilis depende sa task na pinapatakbo.
+> 💁 Gumagamit na rin ang ilang PC at Mac ng kombinasyon ng mabilis at malakas kumonsumo ng kuryenteng mga core at mas mabagal at matipid na mga core, at nagpapalit-palit ang mga ito upang makatipid sa baterya. Halimbawa, maaaring magpalit-palit ang M1 chip sa pinakabagong mga Apple laptop sa pagitan ng 4 performance core at 4 efficiency core upang i-optimize ang tagal ng baterya o bilis depende sa isinasagawang gawain.
 
-✅ Mag-research ng kaunti: Basahin ang tungkol sa CPUs sa [Wikipedia CPU article](https://wikipedia.org/wiki/Central_processing_unit)
+✅ Magsaliksik nang kaunti: Magbasa tungkol sa mga CPU sa [artikulo tungkol sa CPU sa Wikipedia](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Gawain
 
 Siyasatin ang Wio Terminal.
 
-Kung gumagamit ka ng Wio Terminal para sa mga araling ito, subukang hanapin ang CPU. Hanapin ang *Hardware Overview* na seksyon ng [Wio Terminal product page](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) para sa larawan ng mga internal nito, at subukang hanapin ang CPU sa pamamagitan ng malinaw na plastic window sa likod.
+Kung gumagamit ka ng Wio Terminal para sa mga araling ito, subukang hanapin ang CPU. Hanapin ang seksiyong *Pangkalahatang-ideya ng Hardware* sa [pahina ng produkto ng Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) para sa larawan ng mga panloob na bahagi nito, at subukang hanapin ang CPU sa pamamagitan ng malinaw na plastik na bintana sa likod.
 
 ### Memorya
 
-Ang mga microcontroller ay karaniwang may dalawang uri ng memorya - program memory at random-access memory (RAM).
+Karaniwang may dalawang uri ng memorya ang mga microcontroller—memorya ng programa at random-access memory (RAM).
 
-Ang program memory ay non-volatile, ibig sabihin kung ano man ang nakasulat dito ay nananatili kahit walang kuryente sa device. Ito ang memorya na nag-iimbak ng iyong program code.
+Hindi volatile ang memorya ng programa, na nangangahulugang nananatili rito ang anumang nakasulat kahit walang kuryente ang device. Ito ang memoryang nag-iimbak ng code ng programa mo.
 
-Ang RAM ay ang memorya na ginagamit ng programa upang tumakbo, naglalaman ng mga variable na inilalaan ng iyong programa at data na nakolekta mula sa mga peripherals. Ang RAM ay volatile, kapag nawala ang kuryente ang nilalaman nito ay nawawala, na epektibong nagre-reset sa iyong programa.
-🎓 Ang memorya ng programa ay nag-iimbak ng iyong code at nananatili kahit walang kuryente.
-🎓 Ang RAM ay ginagamit upang patakbuhin ang iyong programa at nare-reset kapag nawalan ng kuryente.
+Ang RAM ang memoryang ginagamit ng programa habang tumatakbo ito; naglalaman ito ng mga variable na inilaan ng programa mo at datos na nakalap mula sa mga peripheral. Volatile ang RAM; kapag naputol ang kuryente, nawawala ang laman nito at sa gayon ay nire-reset ang programa mo.
 
-Tulad ng CPU, ang memorya sa isang microcontroller ay mas maliit nang maraming beses kumpara sa isang PC o Mac. Ang karaniwang PC ay maaaring may 8 Gigabytes (GB) ng RAM, o 8,000,000,000 bytes, kung saan ang bawat byte ay may sapat na espasyo upang mag-imbak ng isang letra o isang numero mula 0-255. Ang isang microcontroller ay karaniwang may Kilobytes (KB) ng RAM, kung saan ang isang kilobyte ay 1,000 bytes. Ang Wio terminal na nabanggit sa itaas ay may 192KB ng RAM, o 192,000 bytes - higit sa 40,000 beses na mas maliit kaysa sa karaniwang PC!
+> 🎓 Iniimbak ng memorya ng programa ang code mo at nananatili ito kahit walang kuryente.
 
-Ang diagram sa ibaba ay nagpapakita ng pagkakaiba sa laki sa pagitan ng 192KB at 8GB - ang maliit na tuldok sa gitna ay kumakatawan sa 192KB.
+> 🎓 Ginagamit ang RAM para patakbuhin ang programa mo at nire-reset ito kapag walang kuryente.
 
-![Paghahambing sa pagitan ng 192KB at 8GB - higit sa 40,000 beses na mas malaki](../../../../../translated_images/tl/ram-comparison.6beb73541b42ac6f.webp)
+Gaya ng CPU, napakaliit ng memory ng microcontroller kumpara sa PC o Mac. Maaaring may 8 Gigabytes ang karaniwang PC (GB) na RAM, o 8,000,000,000 byte, kung saan sapat ang bawat byte para mag-imbak ng isang letra o numerong mula 0–255. Kilobytes lamang ang maaaring mayroon ang microcontroller (KB) na RAM, kung saan 1,000 byte ang isang kilobyte. May 192KB na RAM ang Wio terminal na nabanggit sa itaas, o 192,000 byte—mahigit 40,000 beses na mas kaunti kaysa sa karaniwang PC!
 
-Ang imbakan ng programa ay mas maliit din kumpara sa isang PC. Ang karaniwang PC ay maaaring may 500GB na hard drive para sa imbakan ng programa, samantalang ang isang microcontroller ay maaaring may kilobytes o ilang megabytes (MB) lamang ng imbakan (1MB ay 1,000KB, o 1,000,000 bytes). Ang Wio terminal ay may 4MB ng imbakan ng programa.
+Ipinapakita ng diagram sa ibaba ang relatibong pagkakaiba ng laki ng 192KB at 8GB—ang maliit na tuldok sa gitna ay kumakatawan sa 192KB.
 
-✅ Mag-research ng kaunti: Gaano karaming RAM at imbakan ang mayroon ang computer na ginagamit mo upang basahin ito? Paano ito ikinukumpara sa isang microcontroller?
+![Paghahambing ng 192KB at 8GB—mahigit 40,000 beses na mas malaki](../../../../../translated_images/tl/ram-comparison.6beb73541b42ac6f.webp)
+
+Mas maliit din ang imbakan ng programa kaysa sa PC. Maaaring may 500GB na hard drive para sa pag-iimbak ng mga programa ang karaniwang PC, samantalang kilobyte lamang o marahil ilang megabyte ang maaaring mayroon ang microcontroller (MB) na imbakan (Ang 1MB ay 1,000KB, o 1,000,000 byte). May 4MB na imbakan ng programa ang Wio terminal.
+
+✅ Magsaliksik nang kaunti: Gaano karaming RAM at imbakan ang mayroon ang computer na ginagamit mo sa pagbabasa nito? Paano ito maihahambing sa isang microcontroller?
 
 ### Input/Output
 
-Kailangan ng mga microcontroller ng input at output (I/O) na koneksyon upang magbasa ng data mula sa mga sensor at magpadala ng mga signal sa mga actuator. Karaniwan silang may ilang general-purpose input/output (GPIO) pins. Ang mga pin na ito ay maaaring i-configure sa software bilang input (tumatanggap ng signal) o output (nagpapadala ng signal).
+Nangangailangan ang mga microcontroller ng mga koneksiyong input at output (I/O) upang makabasa ng data mula sa mga sensor at makapagpadala ng mga control signal sa mga actuator. Karaniwan, mayroon silang ilang general-purpose na input/output (GPIO) na pin. Maaaring i-configure sa software ang mga pin na ito bilang input (ibig sabihin, tumatanggap ang mga ito ng signal), o output (nagpapadala ang mga ito ng signal).
 
-🧠⬅️ Ang mga input pin ay ginagamit upang magbasa ng mga halaga mula sa mga sensor.
+🧠⬅️ Ginagamit ang mga input pin upang magbasa ng mga halaga mula sa mga sensor
 
-🧠➡️ Ang mga output pin ay nagpapadala ng mga utos sa mga actuator.
+🧠➡️ Nagpapadala ng mga tagubilin ang mga output pin sa mga actuator
 
-✅ Matututuhan mo pa ito sa susunod na aralin.
+✅ Matututuhan mo pa ang tungkol dito sa susunod na aralin.
 
 #### Gawain
 
-Suriin ang Wio Terminal.
+Siyasatin ang Wio Terminal.
 
-Kung gumagamit ka ng Wio Terminal para sa mga araling ito, hanapin ang GPIO pins. Hanapin ang seksyong *Pinout diagram* sa [Wio Terminal product page](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) upang malaman kung aling mga pin ang alin. Ang Wio Terminal ay may kasamang sticker na maaari mong idikit sa likod na may mga numero ng pin, kaya idagdag ito ngayon kung hindi mo pa nagagawa.
+Kung Wio Terminal ang ginagamit mo para sa mga araling ito, hanapin ang mga GPIO pin. Hanapin ang seksiyong *Diagram ng Pinout* sa [pahina ng produkto ng Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) upang malaman kung alin ang mga pin. May kasamang sticker ang Wio Terminal na maaari mong idikit sa likod nito at nakalagay dito ang mga numero ng pin, kaya idikit na ito ngayon kung hindi mo pa nagagawa.
 
-### Pisikal na Laki
+### Pisikal na laki
 
-Karaniwang maliit ang mga microcontroller, at ang pinakamaliit, ang [Freescale Kinetis KL03 MCU ay kasya sa dimple ng isang golf ball](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Ang CPU lamang sa isang PC ay maaaring sukatin ng 40mm x 40mm, at hindi pa kasama ang mga heat sink at fan na kailangan upang matiyak na ang CPU ay tatakbo nang higit sa ilang segundo nang hindi nag-o-overheat, na mas malaki kaysa sa isang buong microcontroller. Ang Wio terminal developer kit na may microcontroller, case, screen, at iba't ibang koneksyon at mga bahagi ay hindi mas malaki kaysa sa isang Intel i9 CPU, at mas maliit pa kaysa sa CPU na may heat sink at fan!
+Karaniwang maliit ang mga microcontroller; ang pinakamaliit, ang [Freescale Kinetis KL03 MCU ay kasya sa uka ng bola ng golf](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Maaaring may sukat na 40mm x 40mm ang CPU lamang ng PC, at hindi pa kasama rito ang mga heat sink at fan na kailangan para gumana nang mahigit ilang segundo ang CPU nang hindi umiinit nang sobra. Mas malaki ito nang husto kaysa sa isang buong microcontroller. Hindi gaanong mas malaki ang Wio terminal developer kit—na may microcontroller, kaha, screen, at iba't ibang koneksiyon at piyesa—kaysa sa isang hubad na Intel i9 CPU, at mas maliit ito nang husto kaysa sa CPU na may heat sink at fan!
 
 | Device                          | Laki                  |
 | ------------------------------- | --------------------- |
 | Freescale Kinetis KL03          | 1.6mm x 2mm x 1mm     |
 | Wio terminal                    | 72mm x 57mm x 12mm    |
-| Intel i9 CPU, Heat sink at fan  | 136mm x 145mm x 103mm |
+| Intel i9 CPU, heat sink at fan | 136mm x 145mm x 103mm |
 
-### Frameworks at Operating Systems
+### Mga framework at operating system
 
-Dahil sa mababang bilis at laki ng memorya, ang mga microcontroller ay hindi nagpapatakbo ng operating system (OS) sa tradisyunal na kahulugan tulad ng desktop OS. Ang operating system na nagpapatakbo ng iyong computer (Windows, Linux, o macOS) ay nangangailangan ng maraming memorya at processing power upang patakbuhin ang mga gawain na hindi naman kailangan ng isang microcontroller. Tandaan na ang mga microcontroller ay karaniwang naka-program upang magsagawa ng isa o higit pang napaka-espesipikong gawain, hindi tulad ng isang general-purpose computer tulad ng PC o Mac na kailangang suportahan ang user interface, magpatugtog ng musika o pelikula, magbigay ng mga tool para sa pagsusulat ng dokumento o code, maglaro ng mga laro, o mag-browse sa Internet.
+Dahil mababa ang bilis at laki ng memory ng mga ito, hindi nagpapatakbo ng operating system ang mga microcontroller (OS) sa karaniwang kahulugan nito sa mga desktop computer. Nangangailangan ng maraming memory at lakas sa pagproseso ang operating system na nagpapatakbo sa computer mo (Windows, Linux o macOS) para magpatakbo ng mga gawaing lubos na hindi kailangan ng microcontroller. Tandaan na karaniwang pino-program ang mga microcontroller upang magsagawa ng isa o higit pang partikular na gawain, hindi tulad ng pangkalahatang gamit na computer gaya ng PC o Mac na kailangang sumuporta sa user interface, magpatugtog ng musika o pelikula, magbigay ng mga kasangkapan para magsulat ng mga dokumento o code, magpatakbo ng mga laro, o mag-browse sa Internet.
 
-Upang mag-program ng microcontroller nang walang OS, kailangan mo ng mga tool upang mabuo ang iyong code sa paraang maaaring patakbuhin ng microcontroller, gamit ang mga API na maaaring makipag-usap sa anumang peripherals. Ang bawat microcontroller ay iba-iba, kaya karaniwang sinusuportahan ng mga tagagawa ang mga standard frameworks na nagbibigay-daan sa iyong sundin ang isang standard na 'recipe' upang mabuo ang iyong code at patakbuhin ito sa anumang microcontroller na sumusuporta sa framework na iyon.
+Para makapagprograma ng microcontroller nang walang OS, kailangan mo ng ilang tool na tutulong sa pagbuo ng code sa paraang kayang patakbuhin ng microcontroller, gamit ang mga API na maaaring makipag-ugnayan sa anumang peripheral. Iba-iba ang bawat microcontroller, kaya karaniwang sumusuporta ang mga manufacturer sa mga standard na framework na nagbibigay-daan sa paggamit ng karaniwang “resipe” para buuin ang code at patakbuhin ito sa anumang microcontroller na sumusuporta sa framework na iyon.
 
-Maaari kang mag-program ng mga microcontroller gamit ang isang OS - karaniwang tinatawag na real-time operating system (RTOS), dahil ang mga ito ay idinisenyo upang pangasiwaan ang pagpapadala ng data sa at mula sa mga peripherals sa real time. Ang mga operating system na ito ay napakagaan at nagbibigay ng mga tampok tulad ng:
+Maaaring magprograma ng mga microcontroller gamit ang OS—na kadalasang tinatawag na real-time operating system (RTOS), dahil idinisenyo ang mga ito upang mamahala sa pagpapadala ng data papunta at mula sa mga peripheral nang real time. Napakagaan ng mga operating system na ito at nagbibigay ang mga ito ng mga feature gaya ng:
 
-* Multi-threading, na nagpapahintulot sa iyong code na magpatakbo ng higit sa isang bloke ng code nang sabay-sabay, alinman sa maraming core o sa pamamagitan ng pagpapalitan sa isang core.
-* Networking upang makipag-ugnayan sa Internet nang ligtas.
-* Mga graphical user interface (GUI) na bahagi para sa paggawa ng mga user interface (UI) sa mga device na may mga screen.
+* Multi-threading, na nagbibigay-daan sa code mong magpatakbo ng mahigit isang bloke ng code nang sabay-sabay, sa maraming core man o salit-salitang paggamit sa iisang core
+* Networking upang makipag-ugnayan nang ligtas sa Internet
+* Mga bahagi ng graphical user interface (GUI) para sa pagbuo ng mga user interface (UI) sa mga device na may mga screen.
 
 ✅ Magbasa tungkol sa iba't ibang RTOS: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
-![Ang Arduino logo](../../../../../images/arduino-logo.svg)
+![Logo ng Arduino](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) marahil ang pinakasikat na microcontroller framework, lalo na sa mga estudyante, hobbyist, at mga maker. Ang Arduino ay isang open source electronics platform na pinagsasama ang software at hardware. Maaari kang bumili ng mga Arduino compatible boards mula sa Arduino mismo o mula sa ibang mga tagagawa, pagkatapos ay mag-code gamit ang Arduino framework.
+[Arduino](https://www.arduino.cc) marahil ang pinakasikat na framework para sa mga microcontroller, lalo na sa mga estudyante, hobbyist, at gumagawa. Isang open-source na plataporma para sa electronics ang Arduino na pinagsasama ang software at hardware. Maaari kang bumili ng mga board na tugma sa Arduino mula mismo sa Arduino o sa ibang manufacturer, at pagkatapos ay magsulat ng code gamit ang Arduino framework.
 
-Ang mga Arduino board ay kino-code gamit ang C o C++. Ang paggamit ng C/C++ ay nagpapahintulot sa iyong code na ma-compile nang napakaliit at tumakbo nang mabilis, isang bagay na kinakailangan sa isang device na may limitadong resources tulad ng microcontroller. Ang core ng isang Arduino application ay tinatawag na sketch at ito ay C/C++ code na may 2 function - `setup` at `loop`. Kapag nag-start ang board, ang Arduino framework code ay tatakbo sa `setup` function nang isang beses, pagkatapos ay tatakbo ito sa `loop` function nang paulit-ulit hanggang sa mawalan ng kuryente.
+Isinusulat ang code para sa mga Arduino board gamit ang C o C++. Sa paggamit ng C/C++ ay nagagawa mong gawing napakaliit at mabilis patakbuhin ang code, bagay na kailangan sa mga device na limitado ang kakayahan gaya ng microcontroller. Tinatawag na sketch ang pinakapuso ng isang Arduino application, at isa itong C/C++ code na may 2 function: `setup` at `loop`. Kapag nagsimula ang board, isang beses nitong patatakbuhin ang code ng Arduino framework para sa `setup` function, at pagkatapos ay paulit-ulit nitong patatakbuhin ang `loop` function hanggang sa mawalan ng kuryente.
 
-Ang iyong setup code ay isusulat sa `setup` function, tulad ng pagkonekta sa WiFi at cloud services o pag-initialize ng mga pin para sa input at output. Ang iyong loop code naman ay maglalaman ng processing code, tulad ng pagbabasa mula sa isang sensor at pagpapadala ng halaga sa cloud. Karaniwan kang maglalagay ng delay sa bawat loop, halimbawa, kung gusto mo lamang magpadala ng sensor data tuwing 10 segundo, magdadagdag ka ng delay na 10 segundo sa dulo ng loop upang makatulog ang microcontroller, makatipid ng kuryente, at muling patakbuhin ang loop kapag kailangan.
+Isusulat mo ang setup code mo sa `setup` function, gaya ng pagkonekta sa WiFi at mga cloud service o pagsisimula ng mga pin para sa input at output. Maglalaman naman ang loop code mo ng code para sa pagproseso, gaya ng pagbabasa mula sa isang sensor at pagpapadala ng halaga nito sa cloud. Karaniwan kang maglalagay ng delay sa bawat loop. Halimbawa, kung gusto mong ipadala ang data ng sensor kada 10 segundo, magdaragdag ka ng 10 segundong delay sa dulo ng loop upang makatulog ang microcontroller at makatipid ng kuryente, saka muling patakbuhin ang loop pagkalipas ng 10 segundo.
 
-![Isang Arduino sketch na tumatakbo sa setup muna, pagkatapos ay paulit-ulit na tumatakbo sa loop](../../../../../translated_images/tl/arduino-sketch.79590cb837ff7a7c.webp)
+![Isang Arduino sketch na unang nagpapatakbo ng setup, at pagkatapos ay paulit-ulit na nagpapatakbo ng loop](../../../../../translated_images/tl/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Ang program architecture na ito ay kilala bilang isang *event loop* o *message loop*. Maraming mga application ang gumagamit nito sa ilalim ng hood at ito ang standard para sa karamihan ng desktop applications na tumatakbo sa OSes tulad ng Windows, macOS, o Linux. Ang `loop` ay nakikinig para sa mga mensahe mula sa mga user interface components tulad ng mga button, o mga device tulad ng keyboard, at tumutugon sa mga ito. Maaari kang magbasa pa sa [artikulo tungkol sa event loop](https://wikipedia.org/wiki/Event_loop).
+✅ Kilala ang arkitekturang ito ng programa bilang *event loop* o *message loop*. Maraming application ang gumagamit nito sa likod ng eksena, at karaniwan ito sa karamihan ng desktop application na tumatakbo sa mga OS gaya ng Windows, macOS o Linux. Ang `loop` ay nakikinig sa mga mensahe mula sa mga bahagi ng user interface gaya ng mga button, o mga device gaya ng keyboard, at tumutugon sa mga ito. Mababasa mo pa ang tungkol dito sa [artikulong tungkol sa event loop](https://wikipedia.org/wiki/Event_loop).
 
-Ang Arduino ay nagbibigay ng mga standard libraries para sa pakikipag-ugnayan sa mga microcontroller at mga I/O pins, na may iba't ibang implementasyon sa ilalim ng hood upang tumakbo sa iba't ibang microcontroller. Halimbawa, ang [`delay` function](https://www.arduino.cc/reference/en/language/functions/time/delay/) ay magpapahinto sa programa sa loob ng isang tiyak na panahon, ang [`digitalRead` function](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) ay magbabasa ng halaga ng `HIGH` o `LOW` mula sa ibinigay na pin, anuman ang board kung saan tumatakbo ang code. Ang mga standard libraries na ito ay nangangahulugan na ang Arduino code na isinulat para sa isang board ay maaaring ma-recompile para sa anumang ibang Arduino board at tatakbo, basta't ang mga pin ay pareho at ang mga board ay sumusuporta sa parehong mga tampok.
+Nagbibigay ang Arduino ng mga karaniwang library para makipag-ugnayan sa mga microcontroller at sa mga pin na I/O, na may magkakaibang implementasyon sa likod ng mga ito para gumana sa iba't ibang microcontroller. Halimbawa, ang [`delay` function](https://www.arduino.cc/reference/en/language/functions/time/delay/) ay maghihinto sa programa sa loob ng tinukoy na panahon; ang [`digitalRead` function](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) ay magbabasa ng halagang `HIGH` o `LOW` mula sa ibinigay na pin, anuman ang board na pinapatakbuhan ng code. Dahil sa mga karaniwang library na ito, maaaring i-compile muli para sa ibang Arduino board ang Arduino code na isinulat para sa isang board at gagana ito roon, sa pag-aakalang pareho ang mga pin at sinusuportahan ng mga board ang magkakaparehong feature.
 
-Mayroong malaking ecosystem ng third-party Arduino libraries na nagpapahintulot sa iyo na magdagdag ng mga karagdagang tampok sa iyong Arduino projects, tulad ng paggamit ng mga sensor at actuator o pagkonekta sa cloud IoT services.
+May malaking ecosystem ng mga third-party na Arduino library na nagbibigay-daan sa pagdaragdag ng mga karagdagang feature sa mga Arduino project mo, gaya ng paggamit ng mga sensor at actuator o pagkonekta sa mga cloud IoT service.
 
 ##### Gawain
 
-Suriin ang Wio Terminal.
+Siyasatin ang Wio Terminal.
 
-Kung gumagamit ka ng Wio Terminal para sa mga araling ito, balikan ang code na isinulat mo sa nakaraang aralin. Hanapin ang `setup` at `loop` function. I-monitor ang serial output para sa `loop` function na tinatawag nang paulit-ulit. Subukang magdagdag ng code sa `setup` function upang magsulat sa serial port at obserbahan na ang code na ito ay tinatawag lamang nang isang beses sa tuwing ire-reboot mo ang device. Subukang i-reboot ang iyong device gamit ang power switch sa gilid upang ipakita na ito ay tinatawag sa tuwing ire-reboot ang device.
+Kung Wio Terminal ang ginagamit mo para sa mga araling ito, basahin muli ang code na isinulat mo sa nakaraang aralin. Hanapin ang `setup` at `loop` function. Subaybayan ang serial output at tingnan kung paulit-ulit na tinatawag ang loop function. Subukang magdagdag ng code sa `setup` function upang magsulat sa serial port, at obserbahan na isang beses lamang tinatawag ang code na ito sa tuwing magre-reboot ka. Subukang i-reboot ang device mo gamit ang power switch sa gilid upang makita na tinatawag ito sa tuwing magre-reboot ang device.
 
-## Mas Malalim na Pagsisiyasat sa Single-Board Computers
+## Mas malalim na pagtalakay sa mga single-board computer
 
-Sa nakaraang aralin, ipinakilala ang single-board computers. Ngayon, tingnan natin ito nang mas malalim.
+Ipinakilala natin ang mga single-board computer sa nakaraang aralin. Talakayin natin ngayon ang mga ito nang mas malalim.
 
 ### Raspberry Pi
 
-![Ang Raspberry Pi logo](../../../../../translated_images/tl/raspberry-pi-logo.4efaa16605cee054.webp)
+![Logo ng Raspberry Pi](../../../../../translated_images/tl/raspberry-pi-logo.4efaa16605cee054.webp)
 
-Ang [Raspberry Pi Foundation](https://www.raspberrypi.org) ay isang charity mula sa UK na itinatag noong 2009 upang itaguyod ang pag-aaral ng computer science, lalo na sa antas ng paaralan. Bilang bahagi ng misyong ito, nag-develop sila ng isang single-board computer na tinatawag na Raspberry Pi. Ang mga Raspberry Pi ay kasalukuyang available sa 3 variant - isang full-size na bersyon, ang mas maliit na Pi Zero, at isang compute module na maaaring isama sa iyong panghuling IoT device.
+Ang [Raspberry Pi Foundation](https://www.raspberrypi.org) ay isang kawanggawa mula sa UK na itinatag noong 2009 upang itaguyod ang pag-aaral ng computer science, lalo na sa antas ng paaralan. Bilang bahagi ng layuning ito, gumawa sila ng single-board computer na tinatawag na Raspberry Pi. Kasalukuyang may 3 variant ang Raspberry Pi: bersiyong buong laki, mas maliit na Pi Zero, at compute module na maaaring ilagay sa loob ng panghuling IoT device mo.
 
 ![Isang Raspberry Pi 4](../../../../../translated_images/tl/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Ang pinakabagong bersyon ng full-size Raspberry Pi ay ang Raspberry Pi 4B. Mayroon itong quad-core (4 core) CPU na tumatakbo sa 1.5GHz, 2, 4, o 8GB ng RAM, gigabit ethernet, WiFi, 2 HDMI ports na sumusuporta sa 4k screens, isang audio at composite video output port, USB ports (2 USB 2.0, 2 USB 3.0), 40 GPIO pins, isang camera connector para sa Raspberry Pi camera module, at isang SD card slot. Ang lahat ng ito ay nasa isang board na 88mm x 58mm x 19.5mm at pinapagana ng 3A USB-C power supply. Ang mga ito ay nagsisimula sa US$35, mas mura kaysa sa isang PC o Mac.
+Ang pinakabagong bersiyon ng Raspberry Pi na buong laki ay ang Raspberry Pi 4B. Mayroon itong quad-core na (4-core) CPU na tumatakbo sa 1.5GHz, 2, 4, o 8GB na RAM, gigabit ethernet, WiFi, 2 HDMI port na sumusuporta sa 4k screen, port para sa audio at composite video output, at mga USB port (2 USB 2.0, 2 USB 3.0), 40 GPIO pin, konektor para sa Raspberry Pi camera module, at puwang para sa SD card. Lahat ng ito ay nasa board na may sukat na 88mm x 58mm x 19.5mm at pinapagana ng 3A USB-C power supply. Nagsisimula ang presyo ng mga ito sa US$35, na mas mura kaysa sa PC o Mac.
 
-> 💁 Mayroon ding Pi400 all-in-one computer na may Pi4 na naka-built-in sa isang keyboard.
+> 💁 Mayroon ding Pi400, isang all-in-one na computer na may Pi4 na nakapaloob sa keyboard.
 
 ![Isang Raspberry Pi Zero](../../../../../translated_images/tl/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Ang Pi Zero ay mas maliit, na may mas mababang power. Mayroon itong single-core 1GHz CPU, 512MB ng RAM, WiFi (sa Zero W model), isang HDMI port, isang micro-USB port, 40 GPIO pins, isang camera connector para sa Raspberry Pi camera module, at isang SD card slot. Ito ay may sukat na 65mm x 30mm x 5mm, at napakaliit ng power consumption. Ang Zero ay US$5, habang ang W version na may WiFi ay US$10.
+Mas maliit at mas matipid sa kuryente ang Pi Zero. Mayroon itong single-core na 1GHz CPU, 512MB na RAM, WiFi (sa modelong Zero W), iisang HDMI port, micro-USB port, 40 GPIO pin, konektor para sa Raspberry Pi camera module, at puwang para sa SD card. May sukat itong 65mm x 30mm x 5mm at napakakaunti ng kinokonsumong kuryente. US$5 ang presyo ng Zero, at US ang presyo ng bersiyong W na may WiFi$10.
 
-> 🎓 Ang mga CPU sa parehong ito ay ARM processors, hindi tulad ng Intel/AMD x86 o x64 processors na makikita sa karamihan ng mga PC at Mac. Ang mga ito ay katulad ng mga CPU na makikita sa ilang microcontroller, pati na rin sa halos lahat ng mobile phones, ang Microsoft Surface X, at ang bagong Apple Silicon-based Apple Macs.
+> 🎓 Mga ARM processor ang CPU ng dalawang ito, hindi tulad ng mga Intel/o AMD x86 o x64 processor na makikita sa karamihan ng PC at Mac. Kawangis ang mga ito ng CPU na makikita sa ilang microcontroller, gayundin sa halos lahat ng mobile phone, Microsoft Surface X, at mga bagong Apple Mac na gumagamit ng Apple Silicon.
 
-Ang lahat ng variant ng Raspberry Pi ay nagpapatakbo ng bersyon ng Debian Linux na tinatawag na Raspberry Pi OS. Available ito bilang lite version na walang desktop, na perpekto para sa 'headless' na mga proyekto kung saan hindi mo kailangan ng screen, o isang full version na may full desktop environment, na may web browser, office applications, coding tools, at mga laro. Dahil ang OS ay isang bersyon ng Debian Linux, maaari kang mag-install ng anumang application o tool na tumatakbo sa Debian at ginawa para sa ARM processor sa loob ng Pi.
+Nagpapatakbo ang lahat ng variant ng Raspberry Pi ng bersiyon ng Debian Linux na tinatawag na Raspberry Pi OS. May lite na bersiyon ito na walang desktop, na mainam para sa mga proyektong “headless” kung saan hindi mo kailangan ng screen, at may buong bersiyon din na may kumpletong desktop environment, web browser, mga office application, coding tool at laro. Dahil bersiyon ito ng Debian Linux, maaari kang mag-install ng anumang application o tool na tumatakbo sa Debian at ginawa para sa ARM processor sa loob ng Pi.
 
 #### Gawain
 
-Suriin ang Raspberry Pi.
+Siyasatin ang Raspberry Pi.
 
-Kung gumagamit ka ng Raspberry Pi para sa mga araling ito, magbasa tungkol sa iba't ibang hardware components sa board.
+Kung Raspberry Pi ang ginagamit mo para sa mga araling ito, magbasa tungkol sa iba't ibang hardware component sa board.
 
-* Maaari mong makita ang mga detalye sa mga processors na ginamit sa [Raspberry Pi hardware documentation page](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Magbasa tungkol sa processor na ginamit sa Pi na ginagamit mo.
-* Hanapin ang GPIO pins. Magbasa pa tungkol sa mga ito sa [Raspberry Pi GPIO documentation](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Gamitin ang [GPIO Pin Usage guide](https://www.raspberrypi.org/documentation/usage/gpio/README.md) upang tukuyin ang iba't ibang pins sa iyong Pi.
+* Makakakita ka ng mga detalye tungkol sa mga processor na ginagamit sa [pahina ng dokumentasyon ng hardware ng Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Magbasa tungkol sa processor na ginagamit sa Pi mo.
+* Hanapin ang mga GPIO pin. Magbasa pa tungkol sa mga ito sa [dokumentasyon ng Raspberry Pi GPIO](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Gamitin ang [gabay sa paggamit ng GPIO pin](https://www.raspberrypi.org/documentation/usage/gpio/README.md) upang matukoy ang iba't ibang pin sa Pi mo.
 
-### Pag-program ng Single-Board Computers
+### Pagprograma ng mga single-board computer
 
-Ang single-board computers ay mga full computers na nagpapatakbo ng full OS. Nangangahulugan ito na may malawak na hanay ng mga programming languages, frameworks, at tools na maaari mong gamitin upang i-code ang mga ito, hindi tulad ng mga microcontroller na umaasa sa suporta para sa board sa mga framework tulad ng Arduino. Karamihan sa mga programming languages ay may libraries na maaaring mag-access sa GPIO pins upang magpadala at tumanggap ng data mula sa mga sensor at actuator.
+Mga ganap na computer ang mga single-board computer at nagpapatakbo ang mga ito ng ganap na OS. Dahil dito, napakaraming programming language, framework at tool ang magagamit mo sa pagsusulat ng code para sa mga ito, hindi gaya ng mga microcontroller na umaasa sa suporta para sa board sa mga framework gaya ng Arduino. Karamihan sa mga programming language ay may mga library na nagbibigay-daan sa pag-access sa mga GPIO pin upang magpadala at tumanggap ng data mula sa mga sensor at actuator.
 
-✅ Anong mga programming languages ang pamilyar ka? Sinusuportahan ba ang mga ito sa Linux?
+✅ Anong mga programming language ang alam mo? Sinusuportahan ba ang mga ito sa Linux?
 
-Ang pinakakaraniwang programming language para sa paggawa ng IoT applications sa isang Raspberry Pi ay Python. Mayroong malaking ecosystem ng hardware na idinisenyo para sa Pi, at halos lahat ng mga ito ay may kasamang kaukulang code na kinakailangan upang magamit ang mga ito bilang Python libraries. Ang ilan sa mga ecosystem na ito ay batay sa 'hats' - tinawag na ganoon dahil sila ay nakapatong sa ibabaw ng Pi tulad ng isang sumbrero at kumokonekta gamit ang isang malaking socket sa 40 GPIO pins. Ang mga hats na ito ay nagbibigay ng karagdagang kakayahan, tulad ng mga screen, sensor, remote-controlled cars, o mga adapter upang payagan kang mag-plug in ng mga sensor na may standardized cables.
-### Paggamit ng single-board computers sa mga propesyonal na IoT deployment
+Python ang pinakakaraniwang programming language sa paggawa ng mga IoT application sa Raspberry Pi. Napakalawak ng ecosystem ng hardware na ginawa para sa Pi, at halos lahat ng ito ay may kasamang kaugnay na code upang magamit ang mga ito bilang mga Python library. Nakabatay ang ilan sa mga ecosystem na ito sa mga “hat”—tinawag nang gayon dahil nakapatong ang mga ito sa Pi na parang sumbrero at nakakonekta sa malaking socket papunta sa 40 GPIO pin. Nagbibigay ang mga hat na ito ng mga karagdagang kakayahan, gaya ng mga screen, sensor, remote-controlled na kotse, o adapter para makakonekta ng mga sensor gamit ang mga standardized na cable
 
-Ang mga single-board computer ay ginagamit sa mga propesyonal na IoT deployment, hindi lamang bilang mga developer kit. Maaari itong magbigay ng makapangyarihang paraan upang kontrolin ang hardware at magpatakbo ng mga kumplikadong gawain tulad ng pagpapatakbo ng mga machine learning model. Halimbawa, mayroong [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) na nagbibigay ng lahat ng kapangyarihan ng isang Raspberry Pi 4 ngunit nasa mas compact at mas murang anyo, na walang karamihan sa mga port, at idinisenyo upang mai-install sa custom na hardware.
+### Paggamit ng mga single-board computer sa mga propesyonal na IoT deployment
+
+Ginagamit ang mga single-board computer sa mga propesyonal na IoT deployment, hindi lamang bilang mga developer kit. Maaari silang magbigay ng mahusay na paraan para kontrolin ang hardware at magpatakbo ng mga masalimuot na gawain, gaya ng pagpapatakbo ng mga modelo ng machine learning. Halimbawa, mayroong isang [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) na nag-aalok ng lahat ng kakayahan ng Raspberry Pi 4 ngunit nasa mas maliit at mas murang anyo ito, at wala ang karamihan sa mga port nito. Dinisenyo ito para ikabit sa custom na hardware.
 
 ---
 
 ## 🚀 Hamon
 
-Ang hamon sa nakaraang aralin ay ilista ang pinakamaraming IoT device na makikita mo sa iyong bahay, paaralan, o lugar ng trabaho. Para sa bawat device sa listahang ito, sa tingin mo ba ay nakabatay ang mga ito sa microcontrollers, single-board computers, o kumbinasyon ng dalawa?
+Ang hamon sa nakaraang aralin ay maglista ng pinakamaraming IoT device hangga't kaya mo na nasa bahay, paaralan, o pinagtatrabahuhan mo. Para sa bawat device sa listahang ito, sa palagay mo ba ay nakabatay ang mga ito sa mga microcontroller o single-board computer, o kombinasyon pa nga ng dalawa?
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng lektura
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
+[Pagsusulit pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-* Basahin ang [Arduino getting started guide](https://www.arduino.cc/en/Guide/Introduction) upang mas maunawaan ang Arduino platform.
-* Basahin ang [introduction to the Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) upang matuto pa tungkol sa Raspberry Pi.
-* Alamin pa ang tungkol sa ilang mga konsepto at akronim sa [What the FAQ are CPUs, MPUs, MCUs, and GPUs article in the Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
+* Basahin ang [gabay sa pagsisimula sa Arduino](https://www.arduino.cc/en/Guide/Introduction) para higit pang maunawaan ang platform ng Arduino.
+* Basahin ang [panimula sa Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) para higit pang matuto tungkol sa mga Raspberry Pi.
+* Alamin pa ang tungkol sa ilan sa mga konsepto at daglat sa artikulong [Ano ba talaga ang mga CPU, MPU, MCU, at GPU? sa Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Gamitin ang mga gabay na ito, kasama ang mga gastos na ipinapakita sa pamamagitan ng pagsunod sa mga link sa [hardware guide](../../../hardware.md) upang magdesisyon kung anong hardware platform ang nais mong gamitin, o kung mas gusto mong gumamit ng virtual na device.
+Gamitin ang mga gabay na ito, pati ang mga presyong makikita sa pamamagitan ng pagsunod sa mga link sa [gabay sa hardware](../../../hardware.md) para magpasya kung aling hardware platform ang gusto mong gamitin, o kung mas gugustuhin mong gumamit ng virtual na device.
 
-## Takdang Aralin
+## Takdang-aralin
 
-[Pagkumpara at pagkontrast ng microcontrollers at single-board computers](assignment.md)
+[Ihambing at paghambingin ang mga microcontroller at single-board computer](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

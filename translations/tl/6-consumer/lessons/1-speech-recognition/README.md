@@ -1,173 +1,175 @@
-# Pagkilala sa boses gamit ang IoT device
+# Kilalanin ang pagsasalita gamit ang IoT device
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-21.e34de51354d6606f.webp)
+![Isang sketchnote na pangkalahatang-ideya ng araling ito](../../../../../translated_images/tl/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-Ang video na ito ay nagbibigay ng overview ng Azure speech service, isang paksa na tatalakayin sa araling ito:
+Nagbibigay ang video na ito ng pangkalahatang-ideya ng serbisyo ng Azure speech, isang paksang tatalakayin sa araling ito:
 
-[![Paano magsimula gamit ang Cognitive Services Speech resource mula sa Microsoft Azure YouTube channel](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Paano magsimula sa paggamit ng iyong Cognitive Services Speech resource mula sa YouTube channel ng Microsoft Azure](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
-> 🎥 I-click ang imahe sa itaas para panoorin ang video
+> 🎥 I-click ang larawan sa itaas para manood ng video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
 
 ## Panimula
 
-'Alexa, mag-set ng 12 minutong timer'
+'Alexa, magtakda ng timer na 12 minuto'
 
-'Alexa, ano ang status ng timer'
+'Alexa, ano ang katayuan ng timer?'
 
-'Alexa, mag-set ng 8 minutong timer na tinatawag na steam broccoli'
+'Alexa, magtakda ng timer na 8 minuto na tatawaging steamed broccoli'
 
-Ang mga smart device ay nagiging mas laganap. Hindi lamang bilang mga smart speaker tulad ng HomePods, Echos, at Google Homes, kundi pati na rin sa ating mga telepono, relo, at maging sa mga ilaw at thermostat.
+Lalong lumalaganap ang mga smart device. Hindi lang bilang mga smart speaker tulad ng HomePods, Echos at Google Homes, kundi naka-embed din sa mga telepono, relo, at maging sa mga kabit ng ilaw at thermostat natin.
 
-> 💁 Mayroon akong hindi bababa sa 19 na device sa bahay na may voice assistants, at iyon ay ang mga alam ko lang!
+> 💁 Mayroon akong hindi bababa sa 19 na device sa bahay na may voice assistant, at iyon pa lang ang mga alam ko!
 
-Ang voice control ay nagpapataas ng accessibility sa pamamagitan ng pagbibigay-daan sa mga taong may limitadong galaw na makipag-ugnayan sa mga device. Mula sa permanenteng kapansanan tulad ng pagiging ipinanganak na walang braso, hanggang sa pansamantalang kapansanan tulad ng nabaling braso, o kapag puno ang mga kamay ng pamimili o pag-aalaga ng bata, ang kakayahang kontrolin ang ating mga bahay gamit ang boses sa halip na mga kamay ay nagbubukas ng mundo ng access. Ang pagsigaw ng 'Hey Siri, isara ang pintuan ng garahe' habang nag-aalaga ng sanggol at makulit na bata ay maaaring maging maliit ngunit epektibong pagpapabuti sa buhay.
+Pinahuhusay ng pagkontrol gamit ang boses ang accessibility sa pamamagitan ng pagbibigay-daan sa mga taong limitado ang pagkilos na makipag-ugnayan sa mga device. Mula sa permanenteng kapansanan, gaya ng ipinanganak na walang mga braso, hanggang sa pansamantalang kapansanan, gaya ng mga baling braso, o kapag puno ang mga kamay mo sa pamimili o pag-aalaga sa maliliit na bata, nagbubukas ng maraming posibilidad ang pagkontrol sa bahay gamit ang boses sa halip na mga kamay. Ang pagsigaw ng 'Hey Siri, isara ang pinto ng garahe ko' habang nagpapalit ng lampin ng sanggol at umaasikaso sa malikot na paslit ay maliit ngunit mabisang pagpapabuti sa buhay.
 
-Isa sa mga pinakasikat na gamit ng voice assistants ay ang pag-set ng timer, lalo na ang mga kitchen timer. Ang kakayahang mag-set ng maraming timer gamit lamang ang boses ay malaking tulong sa kusina - hindi na kailangang huminto sa pagmamasa ng dough, paghalo ng sopas, o paglilinis ng dumpling filling sa mga kamay para gumamit ng pisikal na timer.
+Isa sa mga pinakasikat na gamit ng mga voice assistant ay ang pagtatakda ng mga timer, lalo na ng mga timer sa kusina. Malaking tulong sa kusina ang makapagtakda ng maraming timer gamit lang ang boses—hindi mo kailangang tumigil sa pagmamasa ng masa, paghahalo ng sabaw, o paglilinis ng palaman ng dumpling sa mga kamay mo para gumamit ng pisikal na timer.
 
-Sa araling ito, matututo ka tungkol sa pagbuo ng voice recognition sa IoT devices. Matututo ka tungkol sa mga mikropono bilang sensors, kung paano kumuha ng audio mula sa mikropono na nakakabit sa IoT device, at kung paano gamitin ang AI para i-convert ang naririnig sa text. Sa buong proyekto, magtatayo ka ng smart kitchen timer na kayang mag-set ng timer gamit ang boses sa iba't ibang wika.
+Sa araling ito, matututuhan mong magdagdag ng pagkilala sa boses sa mga IoT device. Matututuhan mo ang tungkol sa mga mikropono bilang sensor, kung paano kumuha ng audio mula sa mikroponong nakakabit sa IoT device, at kung paano gumamit ng AI para gawing teksto ang naririnig. Sa mga natitirang bahagi ng proyektong ito, bubuo ka ng smart kitchen timer na kayang magtakda ng mga timer gamit ang boses sa maraming wika.
 
-Sa araling ito, tatalakayin natin:
+Tatalakayin natin sa araling ito ang:
 
-* [Mga Mikropono](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Pagkuha ng audio mula sa iyong IoT device](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Speech to text](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Pag-convert ng speech sa text](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Mga mikropono](#microphones)
+* [Kumuha ng audio mula sa iyong IoT device](#capture-audio-from-your-iot-device)
+* [Pagsasalita tungo sa teksto](#speech-to-text)
+* [Gawing teksto ang pagsasalita](#convert-speech-to-text)
 
-## Mga Mikropono
+## Mga mikropono
 
-Ang mga mikropono ay analog sensors na nagko-convert ng sound waves sa electrical signals. Ang vibrations sa hangin ay nagdudulot ng paggalaw ng mga bahagi sa mikropono, na nagdudulot ng maliliit na pagbabago sa electrical signals. Ang mga pagbabagong ito ay pinapalakas upang makabuo ng electrical output.
+Mga analog sensor ang mga mikropono na nagko-convert ng mga sound wave tungo sa mga electrical signal. Dahil sa mga pagyanig sa hangin, bahagyang gumagalaw ang mga bahagi ng mikropono, at nagdudulot ito ng maliliit na pagbabago sa mga electrical signal. Pagkatapos, pinalalakas ang mga pagbabagong ito upang makabuo ng electrical output.
 
-### Mga Uri ng Mikropono
+### Mga uri ng mikropono
 
-Ang mga mikropono ay may iba't ibang uri:
+Iba't iba ang mga uri ng mikropono:
 
-* Dynamic - Ang dynamic microphones ay may magnet na nakakabit sa isang gumagalaw na diaphragm na gumagalaw sa isang coil ng wire na lumilikha ng electrical current. Ito ay kabaligtaran ng karamihan sa mga loudspeakers, na gumagamit ng electrical current upang gumalaw ang magnet sa coil ng wire, gumagalaw ang diaphragm upang lumikha ng tunog. Nangangahulugan ito na ang mga speakers ay maaaring gamitin bilang dynamic microphones, at ang dynamic microphones ay maaaring gamitin bilang speakers. Sa mga device tulad ng intercoms kung saan ang user ay nakikinig o nagsasalita, ngunit hindi pareho, isang device ang maaaring kumilos bilang parehong speaker at mikropono.
+* Dynamic — May magnet ang mga dynamic na mikropono na nakakabit sa gumagalaw na diaphragm. Gumagalaw ito sa loob ng coil ng kawad at lumilikha ng kuryenteng dumadaloy. Kabaligtaran ito ng karamihan sa mga loudspeaker, na gumagamit ng dumadaloy na kuryente para igalaw ang magnet sa loob ng coil ng kawad; ginagalaw nito ang diaphragm upang lumikha ng tunog. Ibig sabihin, maaaring gamitin ang mga speaker bilang dynamic na mikropono, at ang mga dynamic na mikropono naman bilang speaker. Sa mga device gaya ng intercom, kung saan nakikinig o nagsasalita ang user ngunit hindi sabay na ginagawa ang dalawa, maaaring gumanap ang iisang device bilang speaker at mikropono.
 
-    Ang dynamic microphones ay hindi nangangailangan ng power upang gumana, ang electrical signal ay nililikha nang buo mula sa mikropono.
+    Hindi nangangailangan ng kuryente ang mga dynamic na mikropono para gumana; ang electrical signal ay nalilikha mismo ng mikropono.
 
-    ![Si Patti Smith na kumakanta gamit ang Shure SM58 (dynamic cardioid type) microphone](../../../../../translated_images/tl/dynamic-mic.8babac890a2d80df.webp)
+    ![Kumakanta si Patti Smith gamit ang Shure SM58 (uri ng dynamic cardioid) mikropono](../../../../../translated_images/tl/dynamic-mic.8babac890a2d80df.webp)
 
-* Ribbon - Ang ribbon microphones ay katulad ng dynamic microphones, maliban na mayroon silang metal ribbon sa halip na diaphragm. Ang ribbon na ito ay gumagalaw sa magnetic field na lumilikha ng electrical current. Tulad ng dynamic microphones, ang ribbon microphones ay hindi nangangailangan ng power upang gumana.
+* Ribbon — Katulad ng mga dynamic na mikropono ang mga ribbon na mikropono, ngunit metal ribbon ang gamit ng mga ito sa halip na diaphragm. Gumagalaw ang ribbon na ito sa magnetic field at lumilikha ng kuryenteng dumadaloy. Gaya ng mga dynamic na mikropono, hindi nangangailangan ng kuryente ang mga ribbon na mikropono para gumana.
 
-    ![Si Edmund Lowe, Amerikanong aktor, nakatayo sa radio microphone (labeled para sa (NBC) Blue Network), hawak ang script, 1942](../../../../../translated_images/tl/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Si Edmund Lowe, Amerikanong aktor, na nakatayo sa harap ng mikropono sa radyo (may label na (NBC) Blue Network), may hawak na iskrip, 1942](../../../../../translated_images/tl/ribbon-mic.eacc8e092c7441ca.webp)
 
-* Condenser - Ang condenser microphones ay may manipis na metal diaphragm at fixed metal backplate. Ang kuryente ay inilalapat sa pareho ng mga ito at habang ang diaphragm ay nag-vibrate, ang static charge sa pagitan ng mga plates ay nagbabago na lumilikha ng signal. Ang condenser microphones ay nangangailangan ng power upang gumana - tinatawag na *Phantom power*.
+* Condenser — May manipis na metal diaphragm at nakapirming metal backplate ang mga condenser na mikropono. Nilalagyan ng kuryente ang dalawang ito, at habang nanginginig ang diaphragm, nagbabago ang static charge sa pagitan ng mga plate at lumilikha ng signal. Nangangailangan ng kuryente ang mga condenser na mikropono para gumana—tinatawag itong *Phantom power*.
 
-    ![C451B small-diaphragm condenser microphone ng AKG Acoustics](../../../../../translated_images/tl/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![C451B condenser microphone na may maliit na diaphragm, gawa ng AKG Acoustics](../../../../../translated_images/tl/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* MEMS - Ang Microelectromechanical systems microphones, o MEMS, ay mga mikropono sa isang chip. Mayroon silang pressure sensitive diaphragm na naka-etch sa isang silicon chip, at gumagana katulad ng condenser microphone. Ang mga mikroponong ito ay maaaring maging napakaliit, at isinama sa circuitry.
+* MEMS — Mga mikroponong nasa isang chip ang mga Microelectromechanical systems microphone, o MEMS. May diaphragm na sensitibo sa presyon ang mga ito na naka-ukit sa silicon chip, at gumagana ang mga ito gaya ng condenser microphone. Napakaliit ng mga mikroponong ito at maaari silang isama sa circuitry.
 
     ![Isang MEMS microphone sa circuit board](../../../../../translated_images/tl/mems-microphone.80574019e1f5e4d9.webp)
 
-    Sa imahe sa itaas, ang chip na may label na **LEFT** ay isang MEMS microphone, na may napakaliit na diaphragm na mas mababa sa isang millimeter ang lapad.
+    Sa larawan sa itaas, ang chip na may label na **LEFT** ay isang MEMS microphone, na may napakaliit na diaphragm na wala pang isang milimetro ang lapad.
 
-✅ Mag-research: Anong mga mikropono ang mayroon sa paligid mo - sa iyong computer, telepono, headset, o sa iba pang mga device? Anong uri ng mga mikropono ang mga ito?
+✅ Magsaliksik: Anong mga mikropono ang nasa paligid mo—sa computer, telepono, headset, o iba pang device mo? Anong uri ng mga mikropono ang mga ito?
 
-### Digital na Audio
+### Digital na audio
 
-Ang audio ay isang analog signal na nagdadala ng napaka-pinong impormasyon. Upang i-convert ang signal na ito sa digital, ang audio ay kailangang i-sample ng libu-libong beses bawat segundo.
+Analog signal ang audio na naglalaman ng napakadetalyadong impormasyon. Para ma-convert ang signal na ito sa digital, kailangang magsagawa ng sampling sa audio nang maraming libong beses bawat segundo.
 
-> 🎓 Ang sampling ay ang pag-convert ng audio signal sa digital na halaga na kumakatawan sa signal sa puntong iyon ng oras.
+> 🎓 Ang sampling ay pag-convert sa audio signal tungo sa digital value na kumakatawan sa signal sa isang partikular na sandali.
 
-![Isang line chart na nagpapakita ng signal, na may discrete points sa fixed intervals](../../../../../translated_images/tl/sampling.6f4fadb3f2d9dfe7.webp)
+![Isang line chart na nagpapakita ng signal, na may magkakahiwalay na puntong may takdang pagitan](../../../../../translated_images/tl/sampling.6f4fadb3f2d9dfe7.webp)
 
-Ang digital na audio ay sinasample gamit ang Pulse Code Modulation, o PCM. Ang PCM ay kinabibilangan ng pagbabasa ng boltahe ng signal, at pagpili ng pinakamalapit na discrete value sa boltahe gamit ang isang tinukoy na laki.
+Gumagamit ang digital audio ng Pulse Code Modulation, o PCM, para sa sampling. Sa PCM, binabasa ang boltahe ng signal at pinipili ang pinakamalapit na discrete value sa boltahe gamit ang tinukoy na laki.
 
-> 💁 Maaari mong isipin ang PCM bilang sensor version ng pulse width modulation, o PWM (Ang PWM ay tinalakay sa [lesson 3 ng getting started project](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). Ang PCM ay kinabibilangan ng pag-convert ng analog signal sa digital, ang PWM ay kinabibilangan ng pag-convert ng digital signal sa analog.
+> 💁 Maaari mong isipin ang PCM bilang bersiyon ng sensor ng pulse width modulation, o PWM (Tinalakay ang PWM sa [aralin 3 ng proyektong panimula](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). Kino-convert ng PCM ang analog signal tungo sa digital, samantalang kino-convert ng PWM ang digital tungo sa analog.
 
-Halimbawa, karamihan sa mga streaming music services ay nag-aalok ng 16-bit o 24-bit audio. Nangangahulugan ito na kino-convert nila ang boltahe sa isang halaga na kasya sa isang 16-bit integer, o 24-bit integer. Ang 16-bit audio ay kasya sa halaga sa isang numero na nasa saklaw mula -32,768 hanggang 32,767, ang 24-bit ay nasa saklaw −8,388,608 hanggang 8,388,607. Ang mas maraming bits, mas malapit ang sample sa kung ano ang aktwal na naririnig ng ating mga tainga.
+Halimbawa, nag-aalok ang karamihan sa mga serbisyo ng streaming music ng 16-bit o 24-bit na audio. Ibig sabihin, kino-convert nila ang boltahe tungo sa value na kasya sa 16-bit integer o 24-bit integer. Ang 16-bit na audio ay may value na nasa pagitan ng -32,768 at 32,767; ang 24-bit naman ay nasa pagitan ng −8,388,608 at 8,388,607. Habang dumarami ang bit, mas nagiging malapit ang sample sa aktuwal na naririnig ng mga tainga natin.
 
-> 💁 Maaaring narinig mo ang 8-bit audio, na madalas tinatawag na LoFi. Ito ay audio na sinample gamit lamang ang 8-bits, kaya -128 hanggang 127. Ang unang computer audio ay limitado sa 8 bits dahil sa hardware limitations, kaya madalas itong nakikita sa retro gaming.
+> 💁 Maaaring narinig mo na ang 8-bit na audio, na kadalasang tinatawag na LoFi. Audio ito na gumagamit lamang ng 8-bit sa sampling, kaya nasa pagitan ng -128 at 127 ang mga value. Nalimitahan sa 8 bit ang unang audio sa computer dahil sa limitasyon ng hardware, kaya madalas itong makita sa mga larong retro.
 
-Ang mga sample na ito ay kinukuha ng libu-libong beses bawat segundo, gamit ang well-defined sample rates na sinusukat sa KHz (libu-libong readings bawat segundo). Ang mga streaming music services ay gumagamit ng 48KHz para sa karamihan ng audio, ngunit ang ilang 'lossless' audio ay gumagamit ng hanggang 96KHz o kahit 192KHz. Ang mas mataas na sample rate, mas malapit sa orihinal ang audio, hanggang sa isang punto. May debate kung ang mga tao ay makakaramdam ng pagkakaiba sa itaas ng 48KHz.
+Kinukuha ang mga sample na ito nang maraming libong beses bawat segundo, gamit ang mga tiyak na sample rate na sinusukat sa KHz (libu-libong reading bawat segundo). Gumagamit ng 48KHz ang mga serbisyo ng streaming music para sa karamihan ng audio, ngunit may ilang 'lossless' na audio na gumagamit ng hanggang 96KHz o maging 192KHz. Habang tumataas ang sample rate, mas nagiging malapit ang audio sa orihinal—hanggang sa isang takdang antas. Pinagtatalunan kung kaya bang mapansin ng mga tao ang pagkakaiba sa lampas 48KHz.
 
-✅ Mag-research: Kung gumagamit ka ng streaming music service, anong sample rate at size ang ginagamit nito? Kung gumagamit ka ng CDs, ano ang sample rate at size ng CD audio?
+✅ Magsaliksik: Kung gumagamit ka ng serbisyo ng streaming music, anong sample rate at laki ang ginagamit nito? Kung gumagamit ka ng mga CD, ano ang sample rate at laki ng audio ng CD?
 
-Mayroong iba't ibang format para sa audio data. Marahil narinig mo na ang mp3 files - audio data na compressed upang gawing mas maliit nang hindi nawawala ang kalidad. Ang uncompressed audio ay madalas na nakaimbak bilang WAV file - ito ay isang file na may 44 bytes ng header information, na sinusundan ng raw audio data. Ang header ay naglalaman ng impormasyon tulad ng sample rate (halimbawa 16000 para sa 16KHz) at sample size (16 para sa 16-bit), at ang bilang ng channels. Pagkatapos ng header, ang WAV file ay naglalaman ng raw audio data.
+Iba't iba ang format ng audio data. Malamang na narinig mo na ang mga mp3 file—audio data na kino-compress para lumiit nang hindi nababawasan ang kalidad. Madalas na iniimbak ang hindi naka-compress na audio bilang WAV file—isang file na may 44 byte na impormasyon sa header, kasunod ang raw audio data. Naglalaman ang header ng impormasyon gaya ng sample rate (halimbawa, 16000 para sa 16KHz) at laki ng sample (16 para sa 16-bit), at bilang ng mga channel. Pagkatapos ng header, taglay ng WAV file ang raw audio data.
 
-> 🎓 Ang channels ay tumutukoy sa kung ilang iba't ibang audio streams ang bumubuo sa audio. Halimbawa, para sa stereo audio na may kaliwa at kanan, magkakaroon ng 2 channels. Para sa 7.1 surround sound para sa home theater system, ito ay magiging 8.
+> 🎓 Tumutukoy ang mga channel sa bilang ng magkakaibang audio stream na bumubuo sa audio. Halimbawa, may 2 channel ang stereo audio na may kaliwa at kanan. Para sa 7.1 surround sound ng home theater system, 8 ang bilang nito.
 
-### Laki ng Audio Data
+### Laki ng audio data
 
-Ang audio data ay medyo malaki. Halimbawa, ang pagkuha ng uncompressed 16-bit audio sa 16KHz (isang sapat na rate para sa paggamit sa speech to text model), ay kumukuha ng 32KB ng data para sa bawat segundo ng audio:
+Medyo malaki ang audio data. Halimbawa, ang pagkuha ng hindi naka-compress na 16-bit na audio sa 16KHz (sapat na rate para magamit sa speech-to-text model)ay nangangailangan ng 32KB na data para sa bawat segundo ng audio:
 
-* Ang 16-bit ay nangangahulugan ng 2 bytes bawat sample (1 byte ay 8 bits).
-* Ang 16KHz ay 16,000 samples bawat segundo.
-* 16,000 x 2 bytes = 32,000 bytes bawat segundo.
+* Ang 16-bit ay nangangahulugang 2 byte bawat sample (Ang 1 byte ay 8 bit).
+* Ang 16KHz ay 16,000 sample bawat segundo.
+* 16,000 x 2 byte = 32,000 byte bawat segundo.
 
-Mukhang maliit ang dami ng data na ito, ngunit kung gumagamit ka ng microcontroller na may limitadong memory, ito ay maaaring maging marami. Halimbawa, ang Wio Terminal ay may 192KB ng memory, at kailangang mag-imbak ng program code at variables. Kahit na ang iyong program code ay napakaliit, hindi ka maaaring kumuha ng higit sa 5 segundo ng audio.
+Maaaring maliit lang ang tingin mo sa dami ng data na ito, ngunit kung gumagamit ka ng microcontroller na limitado ang memory, maaari itong maging napakarami. Halimbawa, may 192KB na memory ang Wio Terminal, at kailangang maglaman ito ng program code at mga variable. Kahit napakaliit ng program code mo, hindi ka makakakuha ng mahigit 5 segundo ng audio.
 
-Ang mga microcontroller ay maaaring mag-access ng karagdagang storage, tulad ng SD cards o flash memory. Kapag gumagawa ng IoT device na kumukuha ng audio, kailangan mong tiyakin na hindi lamang mayroon kang karagdagang storage, ngunit ang iyong code ay nagsusulat ng audio na nakuha mula sa mikropono nang direkta sa storage, at kapag ipinapadala ito sa cloud, ikaw ay nag-stream mula sa storage papunta sa web request. Sa ganitong paraan, maiiwasan mong maubusan ng memory sa pamamagitan ng pagtatangkang hawakan ang buong block ng audio data sa memory nang sabay-sabay.
+Maaaring gumamit ang mga microcontroller ng karagdagang storage, gaya ng mga SD card o flash memory. Kapag gumagawa ka ng IoT device na kumukuha ng audio, tiyaking hindi lang mayroon kang karagdagang storage kundi direktang isinusulat din ng code mo sa storage na iyon ang audio mula sa mikropono. Kapag ipinapadala naman ito sa cloud, i-stream ang data mula sa storage papunta sa web request. Sa ganitong paraan, maiiwasan mong maubusan ng memory dahil sa pagsubok na panatilihin sa memory ang buong bloke ng audio data nang sabay-sabay.
 
-## Pagkuha ng audio mula sa iyong IoT device
+## Kumuha ng audio mula sa iyong IoT device
 
-Ang iyong IoT device ay maaaring ikonekta sa mikropono upang kumuha ng audio, handa na para sa conversion sa text. Maaari rin itong ikonekta sa speakers upang mag-output ng audio. Sa mga susunod na aralin, ito ay gagamitin upang magbigay ng audio feedback, ngunit kapaki-pakinabang na i-set up ang speakers ngayon upang subukan ang mikropono.
+Maaaring ikonekta ang iyong IoT device sa mikropono para kumuha ng audio na handa nang i-convert sa teksto. Maaari rin itong ikonekta sa mga speaker para maglabas ng audio. Gagamitin ito sa mga susunod na aralin para magbigay ng audio feedback, ngunit mainam nang i-set up ang mga speaker ngayon para masubukan ang mikropono.
 
-### Gawain - i-configure ang iyong mikropono at speakers
+### Gawain — i-configure ang iyong mikropono at mga speaker
 
-Sundin ang kaukulang gabay upang i-configure ang mikropono at speakers para sa iyong IoT device:
+Sundin ang nauugnay na gabay para i-configure ang mikropono at mga speaker ng iyong IoT device:
 
-* [Arduino - Wio Terminal](wio-terminal-microphone.md)
-* [Single-board computer - Raspberry Pi](pi-microphone.md)
-* [Single-board computer - Virtual device](virtual-device-microphone.md)
+* [Arduino — Wio Terminal](wio-terminal-microphone.md)
+* [Single-board computer — Raspberry Pi](pi-microphone.md)
+* [Single-board computer — Virtual device](virtual-device-microphone.md)
 
-### Gawain - kumuha ng audio
+### Gawain — kumuha ng audio
 
-Sundin ang kaukulang gabay upang kumuha ng audio sa iyong IoT device:
+Sundin ang nauugnay na gabay para kumuha ng audio sa iyong IoT device:
 
-* [Arduino - Wio Terminal](wio-terminal-audio.md)
-* [Single-board computer - Raspberry Pi](pi-audio.md)
-* [Single-board computer - Virtual device](virtual-device-audio.md)
+* [Arduino — Wio Terminal](wio-terminal-audio.md)
+* [Single-board computer — Raspberry Pi](pi-audio.md)
+* [Single-board computer — Virtual device](virtual-device-audio.md)
 
-## Speech to text
+## Pagsasalita tungo sa teksto
 
-Ang Speech to text, o speech recognition, ay kinabibilangan ng paggamit ng AI upang i-convert ang mga salita sa audio signal sa text.
+Ang pagsasalita tungo sa teksto, o pagkilala sa pagsasalita, ay gumagamit ng AI para i-convert sa teksto ang mga salitang nasa audio signal.
 
-### Mga Modelo ng Speech Recognition
+### Mga modelo sa pagkilala ng pagsasalita
 
-Upang i-convert ang speech sa text, ang mga sample mula sa audio signal ay pinagsama-sama at ipinapasok sa isang machine learning model na nakabase sa Recurrent Neural Network (RNN). Ito ay isang uri ng machine learning model na maaaring gumamit ng nakaraang data upang gumawa ng desisyon tungkol sa papasok na data. Halimbawa, ang RNN ay maaaring makakita ng isang block ng audio samples bilang tunog na 'Hel', at kapag nakatanggap ito ng isa pa na iniisip nitong tunog na 'lo', maaari nitong pagsamahin ito sa nakaraang tunog, hanapin na ang 'Hello' ay isang valid na salita at piliin iyon bilang resulta.
+Para i-convert ang pagsasalita tungo sa teksto, pinagsasama-sama ang mga sample mula sa audio signal at ipinapasok sa isang machine learning model na nakabatay sa Recurrent Neural network (RNN). Isa itong uri ng machine learning model na maaaring gumamit ng dating data para magpasya tungkol sa papasok na data. Halimbawa, maaaring matukoy ng RNN ang isang bloke ng mga audio sample bilang tunog na 'Hel', at kapag nakatanggap ito ng isa pang bloke na sa palagay nito ay tunog na 'lo', maaari itong pagsamahin sa naunang tunog, mapagtantong wastong salita ang 'Hello', at piliin iyon bilang resulta.
 
-Ang mga ML models ay palaging tumatanggap ng data na may parehong laki sa bawat oras. Ang image classifier na ginawa mo sa isang naunang aralin ay nagre-resize ng mga imahe sa isang fixed size at pinoproseso ang mga ito. Ganito rin sa speech models, kailangan nilang magproseso ng fixed sized audio chunks. Ang speech models ay kailangang magawang pagsamahin ang mga output ng maraming predictions upang makuha ang sagot, upang payagan itong makilala sa pagitan ng 'Hi' at 'Highway', o 'flock' at 'floccinaucinihilipilification'.
+Palaging tumatanggap ng data na magkakapareho ang laki ang mga ML model. Binabago ng image classifier na ginawa mo sa naunang aralin ang laki ng mga larawan para maging pare-pareho at pinoproseso ang mga ito. Ganoon din sa mga speech model: kailangang magproseso ang mga ito ng mga audio chunk na magkakapareho ang laki. Kailangang pagsamahin ng mga speech model ang mga resulta ng maraming prediction para makuha ang sagot, at nang matukoy nila ang pagkakaiba ng 'Hi' at 'Highway', o 'flock' at 'floccinaucinihilipilification'.
 
-Ang mga speech models ay sapat na advanced upang maunawaan ang konteksto, at maaaring itama ang mga salitang kanilang nadetect habang mas maraming tunog ang napoproseso. Halimbawa, kung sasabihin mo "Pumunta ako sa tindahan para kumuha ng dalawang saging at isang mansanas din", gagamit ka ng tatlong salita na pareho ang tunog ngunit magkaiba ang spelling - to, two, at too. Ang mga speech models ay kayang maunawaan ang konteksto at gamitin ang tamang spelling ng salita.
-💁 Ang ilang mga serbisyo sa pagsasalita ay nagbibigay-daan sa pag-customize upang mas gumana ang mga ito sa maingay na kapaligiran tulad ng mga pabrika, o sa mga salitang partikular sa industriya tulad ng mga pangalan ng kemikal. Ang mga customizations na ito ay sinasanay sa pamamagitan ng pagbibigay ng sample na audio at transcription, at gumagana gamit ang transfer learning, katulad ng kung paano ka nagsanay ng isang image classifier gamit lamang ang ilang mga larawan sa isang naunang aralin.
-### Privacy
+Sapat na rin ang husay ng mga speech model para maunawaan ang konteksto at maitama ang mga salitang natutukoy nila habang nagpoproseso ng mas maraming tunog. Halimbawa, kung sasabihin mo ang "I went to the shops to get two bananas and an apple too", gagamit ka ng tatlong salitang magkakapareho ang tunog ngunit magkaiba ang baybay—to, two at too. Nauunawaan ng mga speech model ang konteksto at nagagamit ang wastong baybay ng salita.
 
-Kapag gumagamit ng speech to text sa isang consumer IoT device, napakahalaga ng privacy. Ang mga device na ito ay patuloy na nakikinig sa audio, kaya bilang isang consumer, ayaw mong lahat ng sinasabi mo ay mapunta sa cloud at ma-convert sa text. Bukod sa magastos ito sa Internet bandwidth, may malalaking implikasyon ito sa privacy, lalo na kapag ang ilang gumagawa ng smart device ay random na pumipili ng audio para sa [mga tao na mag-validate laban sa text na nabuo upang mapabuti ang kanilang modelo](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+> 💁 May ilang speech service na maaaring i-customize para mas mahusay na gumana sa maingay na kapaligiran, gaya ng mga pabrika, o sa mga salitang partikular sa industriya, gaya ng mga pangalan ng kemikal. Sinasanay ang mga pag-customize na ito sa pamamagitan ng pagbibigay ng mga sample na audio at transkripsyon, at gumagamit ang mga ito ng transfer learning, gaya ng pagsasanay mo sa image classifier gamit lang ang ilang larawan sa naunang aralin.
 
-Gusto mo lang na ang iyong smart device ay magpadala ng audio sa cloud para sa pagproseso kapag ginagamit mo ito, hindi kapag nakakarinig ito ng audio sa iyong bahay, audio na maaaring maglaman ng mga pribadong pagpupulong o maseselang interaksyon. Ang paraan ng karamihan sa mga smart device ay gumagana ay sa pamamagitan ng isang *wake word*, isang key phrase tulad ng "Alexa", "Hey Siri", o "OK Google" na nagiging sanhi ng pag-'gising' ng device at makinig sa sinasabi mo hanggang sa matukoy nito ang isang pahinga sa iyong pagsasalita, na nagpapahiwatig na natapos ka nang magsalita sa device.
+### Pagkapribado
 
-> 🎓 Ang wake word detection ay tinatawag din na *Keyword spotting* o *Keyword recognition*.
+Napakahalaga ng pagkapribado kapag gumagamit ng speech-to-text sa consumer IoT device. Patuloy na nakikinig sa audio ang mga device na ito, kaya bilang consumer ay ayaw mong maipadala sa cloud ang lahat ng sinasabi mo at ma-convert ito sa teksto. Bukod sa malaki ang gagamiting Internet bandwidth, may malalaking implikasyon din ito sa pagkapribado, lalo na kapag random na pumipili ng audio ang ilang gumagawa ng smart device para [mapatotohanan ng mga tao kung tumutugma ito sa tekstong nabuo, upang makatulong sa pagpapahusay ng kanilang modelo](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Ang mga wake word na ito ay natutukoy sa device, hindi sa cloud. Ang mga smart device na ito ay may maliliit na AI models na tumatakbo sa device na nakikinig para sa wake word, at kapag ito ay natukoy, nagsisimula itong mag-stream ng audio sa cloud para sa pagkilala. Ang mga modelong ito ay napaka-espesyalista, at nakikinig lamang para sa wake word.
+Dapat magpadala lang sa cloud ng audio ang smart device mo para iproseso kapag ginagamit mo ito, hindi kapag nakakarinig ito ng audio sa bahay mo—audio na maaaring naglalaman ng mga pribadong pagpupulong o malalapit na ugnayan. Kadalasang gumagamit ang mga smart device ng *wake word*, isang mahalagang parirala gaya ng "Alexa", "Hey Siri", o "OK Google" na 'gumigising' sa device at nag-uutos dito na makinig sa sinasabi mo hanggang matukoy nitong huminto ka sa pagsasalita, na nagpapahiwatig na tapos ka nang makipag-usap sa device.
 
-> 💁 Ang ilang mga tech company ay nagdadagdag ng mas maraming privacy sa kanilang mga device at ginagawa ang bahagi ng speech to text conversion sa device. Inanunsyo ng Apple na bilang bahagi ng kanilang 2021 iOS at macOS updates, susuportahan nila ang speech to text conversion sa device, at magagawang hawakan ang maraming mga kahilingan nang hindi kinakailangang gumamit ng cloud. Ito ay dahil sa pagkakaroon ng makapangyarihang processors sa kanilang mga device na maaaring magpatakbo ng ML models.
+> Tinatawag din ang pagtukoy sa wake word na *pagtukoy sa keyword* o *pagkilala sa keyword*.
 
-✅ Ano sa tingin mo ang mga implikasyon sa privacy at etika ng pag-iimbak ng audio na ipinadala sa cloud? Dapat bang iimbak ang audio na ito, at kung oo, paano? Sa tingin mo ba ang paggamit ng recordings para sa law enforcement ay isang magandang kapalit para sa pagkawala ng privacy?
+Tinutukoy ang mga wake word na ito sa device, hindi sa cloud. May maliliit na AI model ang mga smart device na ito na tumatakbo sa device at nakikinig para sa wake word. Kapag natukoy ito, magsisimula silang mag-stream ng audio papunta sa cloud para kilalanin. Espesyal na ginawa ang mga modelong ito, at wake word lang ang pinakikinggan ng mga ito.
 
-Ang wake word detection ay karaniwang gumagamit ng isang teknik na tinatawag na TinyML, na nagko-convert ng ML models upang magamit sa microcontrollers. Ang mga modelong ito ay maliit ang sukat, at napakaliit ng konsumo sa enerhiya upang patakbuhin.
+> 💁 Nagdaragdag ng higit pang proteksyon sa privacy ng kanilang mga device ang ilang tech company at ginagawa na rin sa device ang ilan sa proseso ng pag-convert ng speech sa text. Inanunsyo ng Apple na bilang bahagi ng mga update nito sa iOS at macOS noong 2021, susuportahan nito ang pag-convert ng speech sa text sa device at mapoproseso nito ang maraming kahilingan nang hindi kinakailangang gumamit ng cloud. Posible ito dahil sa malalakas na processor sa mga device nito na kayang magpatakbo ng mga ML model.
 
-Upang maiwasan ang komplikasyon ng pag-train at paggamit ng wake word model, ang smart timer na iyong itatayo sa araling ito ay gagamit ng button upang i-on ang speech recognition.
+✅ Ano sa palagay mo ang mga implikasyon sa privacy at etika ng pag-iimbak ng audio na ipinapadala sa cloud? Dapat bang iimbak ang audio na ito, at kung oo, paano? Sa palagay mo ba ay katanggap-tanggap na kapalit ng pagkawala ng privacy ang paggamit ng mga recording para sa pagpapatupad ng batas?
 
-> 💁 Kung nais mong subukan ang paggawa ng wake word detection model na tumatakbo sa Wio Terminal o Raspberry Pi, tingnan ang [responding to your voice tutorial ng Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Kung nais mong gamitin ang iyong computer para dito, maaari mong subukan ang [get started with Custom Keyword quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+Karaniwang gumagamit ang pagtukoy sa wake word ng teknik na tinatawag na TinyML, kung saan kino-convert ang mga ML model para mapatakbo ang mga ito sa mga microcontroller. Maliit ang mga modelong ito at napakakaunti ng konsumo ng mga ito sa kuryente habang tumatakbo.
 
-## Convert speech to text
+Para maiwasan ang pagiging kumplikado ng pagsasanay at paggamit ng wake word model, gagamit ng button ang smart timer na gagawin mo sa araling ito para i-on ang speech recognition.
 
-![Speech services logo](../../../../../translated_images/tl/azure-speech-logo.a1f08c4befb0159f.webp)
+> 💁 Kung gusto mong subukang gumawa ng wake word detection model na tatakbo sa Wio Terminal o Raspberry Pi, tingnan ang tutorial na ito tungkol sa [pagtugon sa iyong boses ng Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Kung gusto mong gamitin ang computer mo para gawin ito, maaari mong subukan ang [quickstart na pagsisimula sa Custom Keyword sa dokumentasyon ng Microsoft](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
 
-Katulad ng image classification sa isang naunang proyekto, may mga pre-built AI services na maaaring kumuha ng speech bilang audio file at i-convert ito sa text. Isa sa mga serbisyong ito ay ang Speech Service, bahagi ng Cognitive Services, mga pre-built AI services na maaari mong gamitin sa iyong apps.
+## I-convert ang speech sa text
 
-### Task - mag-configure ng speech AI resource
+![Logo ng mga serbisyo ng speech](../../../../../translated_images/tl/azure-speech-logo.a1f08c4befb0159f.webp)
 
-1. Gumawa ng Resource Group para sa proyektong ito na tinatawag na `smart-timer`
+Tulad ng pag-uuri ng larawan sa naunang proyekto, may mga paunang binuong AI service na kayang tumanggap ng speech bilang audio file at i-convert ito sa text. Isa sa mga serbisyong ito ang Speech Service, na bahagi ng Cognitive Services—mga paunang binuong AI service na magagamit mo sa iyong mga app.
 
-1. Gamitin ang sumusunod na command upang gumawa ng libreng speech resource:
+### Gawain - mag-configure ng speech AI resource
+
+1. Gumawa ng Resource Group para sa proyektong ito at pangalanan itong `smart-timer`
+
+1. Gamitin ang sumusunod na command para gumawa ng libreng speech resource:
 
     ```sh
     az cognitiveservices account create --name smart-timer \
@@ -178,9 +180,9 @@ Katulad ng image classification sa isang naunang proyekto, may mga pre-built AI 
                                         --location <location>
     ```
 
-    Palitan ang `<location>` ng lokasyon na ginamit mo nang gumawa ng Resource Group.
+    Palitan ang `<location>` ng lokasyong ginamit mo noong ginawa mo ang Resource Group.
 
-1. Kakailanganin mo ng API key upang ma-access ang speech resource mula sa iyong code. Patakbuhin ang sumusunod na command upang makuha ang key:
+1. Kakailanganin mo ng API key para ma-access ang speech resource mula sa iyong code. Patakbuhin ang sumusunod na command para makuha ang key:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer \
@@ -188,11 +190,11 @@ Katulad ng image classification sa isang naunang proyekto, may mga pre-built AI 
                                            --output table
     ```
 
-    Kopyahin ang isa sa mga keys.
+    Kopyahin ang isa sa mga key.
 
-### Task - i-convert ang speech sa text
+### Gawain - i-convert ang speech sa text
 
-Sundan ang kaukulang gabay upang i-convert ang speech sa text sa iyong IoT device:
+Sundin ang naaangkop na gabay para i-convert ang speech sa text sa iyong IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
 * [Single-board computer - Raspberry Pi](pi-speech-to-text.md)
@@ -202,25 +204,27 @@ Sundan ang kaukulang gabay upang i-convert ang speech sa text sa iyong IoT devic
 
 ## 🚀 Hamon
 
-Ang speech recognition ay matagal nang umiiral, at patuloy na umuunlad. Mag-research tungkol sa kasalukuyang kakayahan nito at ikumpara kung paano ito nag-evolve sa paglipas ng panahon, kabilang ang kung gaano katumpak ang machine transcriptions kumpara sa tao.
+Matagal nang ginagamit ang speech recognition at patuloy itong umuunlad. Magsaliksik tungkol sa mga kasalukuyang kakayahan nito at ihambing kung paano nagbago ang mga ito sa paglipas ng panahon, kabilang na kung gaano katumpak ang mga machine transcription kumpara sa mga ginawa ng tao.
 
-Ano sa tingin mo ang hinaharap ng speech recognition?
+Ano sa palagay mo ang magiging kinabukasan ng speech recognition?
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng lektyur
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
+[Pagsusulit pagkatapos ng lektyur](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
 
-## Review & Self Study
+## Pagbabalik-aral at sariling pag-aaral
 
-* Basahin ang tungkol sa iba't ibang uri ng mikropono at kung paano ito gumagana sa [what's the difference between dynamic and condenser microphones article sa Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
-* Magbasa pa tungkol sa Cognitive Services speech service sa [speech service documentation sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
-* Basahin ang tungkol sa keyword spotting sa [keyword recognition documentation sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
+* Basahin ang tungkol sa iba't ibang uri ng mikropono at kung paano gumagana ang mga ito sa artikulong [ano ang pagkakaiba ng dynamic at condenser microphone sa Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Magbasa pa tungkol sa speech service ng Cognitive Services sa [dokumentasyon ng speech service sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Basahin ang tungkol sa keyword spotting sa [dokumentasyon ng pagkilala sa keyword sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
-## Assignment
+## Takdang-aralin
 
 [](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,30 +1,30 @@
-# Memecahkan Data GPS - Perangkat Keras IoT Virtual dan Raspberry Pi
+# Dekode data GPS - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan memecahkan pesan NMEA yang dibaca dari sensor GPS oleh Raspberry Pi atau Perangkat IoT Virtual, dan mengekstrak nilai lintang dan bujur.
+Pada bagian pelajaran ini, Anda akan mendekode pesan NMEA yang dibaca dari sensor GPS oleh Raspberry Pi atau Perangkat IoT Virtual, lalu mengekstrak garis lintang dan garis bujur.
 
-## Memecahkan Data GPS
+## Dekode data GPS
 
-Setelah data mentah NMEA dibaca dari port serial, data tersebut dapat dipecahkan menggunakan pustaka NMEA sumber terbuka.
+Setelah data NMEA mentah dibaca dari port serial, data tersebut dapat didekode menggunakan pustaka NMEA sumber terbuka.
 
-### Tugas - Memecahkan Data GPS
+### Tugas - dekode data GPS
 
-Program perangkat untuk memecahkan data GPS.
+Program perangkat untuk mendekode data GPS.
 
-1. Buka proyek aplikasi `gps-sensor` jika belum terbuka.
+1. Buka `gps-sensor` proyek aplikasi jika belum terbuka
 
-1. Instal paket Pip `pynmea2`. Paket ini memiliki kode untuk memecahkan pesan NMEA.
+1. Instal `pynmea2` paket Pip. Paket ini berisi kode untuk mendekode pesan NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Tambahkan kode berikut ke bagian impor di file `app.py` untuk mengimpor modul `pynmea2`:
+1. Tambahkan kode berikut ke bagian impor dalam file `app.py` untuk mengimpor modul `pynmea2` :
 
     ```python
     import pynmea2
     ```
 
-1. Ganti isi fungsi `print_gps_data` dengan yang berikut:
+1. Ganti isi fungsi `print_gps_data` dengan kode berikut:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,13 +41,13 @@ Program perangkat untuk memecahkan data GPS.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Kode ini akan menggunakan pustaka `pynmea2` untuk mem-parsing baris yang dibaca dari port serial UART.
+    Kode ini akan menggunakan pustaka `pynmea2` untuk mengurai baris yang dibaca dari port serial UART.
 
-    Jika tipe kalimat dari pesan adalah `GGA`, maka ini adalah pesan posisi tetap, dan akan diproses. Nilai lintang dan bujur dibaca dari pesan dan dikonversi ke derajat desimal dari format NMEA `(d)ddmm.mmmm`. Fungsi `dm_to_sd` melakukan konversi ini.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Arah lintang kemudian diperiksa, dan jika lintang berada di selatan, maka nilainya diubah menjadi angka negatif. Hal yang sama berlaku untuk bujur, jika berada di barat maka diubah menjadi angka negatif.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Akhirnya, koordinat dicetak ke konsol, bersama dengan jumlah satelit yang digunakan untuk mendapatkan lokasi.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
 1. Jalankan kode. Jika Anda menggunakan perangkat IoT virtual, pastikan aplikasi CounterFit sedang berjalan dan data GPS sedang dikirim.
 
@@ -56,11 +56,13 @@ Program perangkat untuk memecahkan data GPS.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device), atau di folder [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Anda dapat menemukan kode ini di [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) folder, atau di folder [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) .
 
-😀 Program sensor GPS Anda dengan pemecahan data berhasil!
+😀 Program sensor GPS Anda berhasil mendekode data!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

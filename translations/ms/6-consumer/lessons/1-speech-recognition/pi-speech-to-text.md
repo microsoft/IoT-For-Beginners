@@ -1,24 +1,24 @@
-# Ucapan ke Teks - Raspberry Pi
+# Pertuturan kepada teks - Raspberry Pi
 
-Dalam bahagian pelajaran ini, anda akan menulis kod untuk menukar ucapan dalam audio yang dirakam kepada teks menggunakan perkhidmatan ucapan.
+Dalam bahagian pelajaran ini, anda akan menulis kod untuk menukar pertuturan dalam audio yang dirakam kepada teks menggunakan perkhidmatan pertuturan.
 
-## Hantar audio ke perkhidmatan ucapan
+## Hantar audio kepada perkhidmatan pertuturan
 
-Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk menggunakan perkhidmatan ucapan, pertama anda perlu meminta token akses, kemudian gunakan token tersebut untuk mengakses REST API. Token akses ini akan tamat tempoh selepas 10 minit, jadi kod anda perlu memintanya secara berkala untuk memastikan ia sentiasa terkini.
+Audio boleh dihantar kepada perkhidmatan pertuturan menggunakan REST API. Untuk menggunakan perkhidmatan pertuturan, anda perlu meminta token akses terlebih dahulu, kemudian menggunakan token itu untuk mengakses REST API. Token akses ini tamat tempoh selepas 10 minit, jadi kod anda patut memintanya secara berkala bagi memastikan token sentiasa dikemas kini.
 
 ### Tugasan - dapatkan token akses
 
-1. Buka projek `smart-timer` pada Pi anda.
+1. Buka `smart-timer` projek pada Pi anda.
 
-1. Buang fungsi `play_audio`. Fungsi ini tidak lagi diperlukan kerana anda tidak mahu pemasa pintar mengulangi apa yang anda katakan.
+1. Alih keluar `play_audio` fungsi. Fungsi ini tidak lagi diperlukan kerana anda tidak mahu pemasa pintar mengulang semula apa yang anda katakan.
 
-1. Tambahkan import berikut di bahagian atas fail `app.py`:
+1. Tambahkan import berikut pada bahagian atas `app.py` fail:
 
     ```python
     import requests
     ```
 
-1. Tambahkan kod berikut di atas gelung `while True` untuk mengisytiharkan beberapa tetapan untuk perkhidmatan ucapan:
+1. Tambahkan kod berikut di atas `while True` gelung untuk mengisytiharkan beberapa tetapan bagi perkhidmatan pertuturan:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     language = '<language>'
     ```
 
-    Gantikan `<key>` dengan kunci API untuk sumber perkhidmatan ucapan anda. Gantikan `<location>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan ucapan.
+    Gantikan `<key>` dengan kunci API untuk sumber perkhidmatan pertuturan anda. Gantikan `<location>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan pertuturan.
 
-    Gantikan `<language>` dengan nama lokal untuk bahasa yang akan anda gunakan, contohnya `en-GB` untuk Bahasa Inggeris, atau `zn-HK` untuk Bahasa Kantonis. Anda boleh mencari senarai bahasa yang disokong dan nama lokal mereka dalam [dokumentasi sokongan bahasa dan suara di Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Di bawah ini, tambahkan fungsi berikut untuk mendapatkan token akses:
+1. Di bawahnya, tambahkan fungsi berikut untuk mendapatkan token akses:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
         return str(response.text)
     ```
 
-    Fungsi ini memanggil endpoint pengeluaran token, menghantar kunci API sebagai header. Panggilan ini mengembalikan token akses yang boleh digunakan untuk memanggil perkhidmatan ucapan.
+    Fungsi ini memanggil titik akhir pengeluaran token dan menghantar kunci API sebagai pengepala. Panggilan ini mengembalikan token akses yang boleh digunakan untuk memanggil perkhidmatan pertuturan.
 
-1. Di bawah ini, isytiharkan fungsi untuk menukar ucapan dalam audio yang dirakam kepada teks menggunakan REST API:
+1. Di bawahnya, isytiharkan fungsi untuk menukar pertuturan dalam audio yang dirakam kepada teks menggunakan REST API:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Di dalam fungsi ini, tetapkan URL REST API dan header:
+1. Di dalam fungsi ini, sediakan URL dan pengepala REST API:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-    Fungsi ini membina URL menggunakan lokasi sumber perkhidmatan ucapan. Ia kemudian mengisi header dengan token akses daripada fungsi `get_access_token`, serta kadar sampel yang digunakan untuk merakam audio. Akhirnya, ia mentakrifkan beberapa parameter untuk dihantar bersama URL yang mengandungi bahasa dalam audio.
+    Ini membina URL menggunakan lokasi sumber perkhidmatan pertuturan. Kemudian, pengepala diisi dengan token akses daripada fungsi `get_access_token` serta kadar pensampelan yang digunakan untuk merakam audio. Akhir sekali, beberapa parameter ditakrifkan untuk dihantar bersama URL, yang mengandungi bahasa dalam audio.
 
-1. Di bawah ini, tambahkan kod berikut untuk memanggil REST API dan mendapatkan teks:
+1. Di bawahnya, tambahkan kod berikut untuk memanggil REST API dan mendapatkan teks:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
         return ''
     ```
 
-    Fungsi ini memanggil URL dan menyahkod nilai JSON yang datang dalam respons. Nilai `RecognitionStatus` dalam respons menunjukkan sama ada panggilan berjaya mengekstrak ucapan kepada teks, dan jika ia adalah `Success`, maka teks akan dikembalikan daripada fungsi, jika tidak, ia akan mengembalikan string kosong.
+    Ini memanggil URL dan menyahkod nilai JSON yang diterima dalam respons. Nilai `RecognitionStatus` dalam respons menunjukkan sama ada panggilan itu berjaya mengekstrak pertuturan menjadi teks, dan jika nilainya ialah `Success` maka teks dikembalikan daripada fungsi, jika tidak, rentetan kosong dikembalikan.
 
-1. Di atas gelung `while True:`, tentukan fungsi untuk memproses teks yang dikembalikan daripada perkhidmatan ucapan ke teks. Buat masa ini, fungsi ini hanya akan mencetak teks ke konsol.
+1. Di atas `while True:` gelung, takrifkan fungsi untuk memproses teks yang dikembalikan daripada perkhidmatan pertuturan kepada teks. Buat masa ini, fungsi ini hanya akan mencetak teks pada konsol.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Akhir sekali, gantikan panggilan kepada `play_audio` dalam gelung `while True` dengan panggilan kepada fungsi `convert_speech_to_text`, menghantar teks kepada fungsi `process_text`:
+1. Akhir sekali, gantikan panggilan kepada `play_audio` dalam `while True` gelung dengan panggilan kepada fungsi `convert_speech_to_text` dan hantar teks kepada fungsi `process_text` :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Jalankan kod. Tekan butang dan bercakap ke mikrofon. Lepaskan butang apabila selesai, dan audio akan ditukar kepada teks dan dicetak ke konsol.
+1. Jalankan kod. Tekan butang dan bercakap ke dalam mikrofon. Lepaskan butang apabila anda selesai, dan audio akan ditukar kepada teks lalu dicetak pada konsol.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     Welcome to IoT for beginners.
     ```
 
-    Cuba pelbagai jenis ayat, termasuk ayat di mana perkataan berbunyi sama tetapi mempunyai makna yang berbeza. Sebagai contoh, jika anda bercakap dalam Bahasa Inggeris, katakan 'I want to buy two bananas and an apple too', dan perhatikan bagaimana ia menggunakan to, two dan too yang betul berdasarkan konteks perkataan, bukan hanya bunyinya.
+    Cuba pelbagai jenis ayat, termasuk ayat yang mengandungi perkataan yang bunyinya sama tetapi maknanya berbeza. Contohnya, jika anda bertutur dalam bahasa Inggeris, sebut 'I want to buy two bananas and an apple too', dan perhatikan bagaimana sistem menggunakan to, two dan too yang betul berdasarkan konteks perkataan, bukan bunyinya sahaja.
 
-> 💁 Anda boleh mencari kod ini dalam folder [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Anda boleh mendapatkan kod ini dalam folder [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Program ucapan ke teks anda berjaya!
+😀 Program pertuturan kepada teks anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

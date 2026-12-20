@@ -1,16 +1,18 @@
 # Suporta
 
-## Paano maghain ng mga isyu at humingi ng tulong  
+## Paano magsumite ng mga isyu at humingi ng tulong  
 
-Ang proyektong ito ay gumagamit ng GitHub Issues para subaybayan ang mga bug at kahilingan para sa mga bagong tampok. Mangyaring hanapin muna ang mga umiiral na isyu bago maghain ng bagong isyu upang maiwasan ang mga duplicate. Para sa mga bagong isyu, ihain ang iyong bug o kahilingan para sa tampok bilang isang bagong Isyu.
+Ginagamit ng proyektong ito ang GitHub Issues para subaybayan ang mga bug at kahilingan para sa mga feature. Pak hanapin muna ang mga dati nang isyu bago magsumite ng bago upang maiwasan ang mga duplicate. Para sa mga bagong isyu, isumite ang iyong bug o kahilingan para sa feature bilang bagong Issue.
 
-Para sa tulong at mga tanong tungkol sa paggamit ng proyektong ito, makipag-ugnayan sa amin sa pamamagitan ng pagtaas ng isang isyu sa repo na ito.
+Para sa tulong at mga tanong tungkol sa paggamit ng proyektong ito, makipag-ugnayan sa amin sa pamamagitan ng paghahain ng isyu sa repo na ito.
 
 ## Patakaran sa Suporta ng Microsoft  
 
-Ang suporta para sa **PROYEKTO o PRODUKTO** na ito ay limitado sa mga mapagkukunan na nakalista sa itaas.
+Limitado ang suporta para sa **PROYEKTO o PRODUKTO** sa mga mapagkukunang nakalista sa itaas.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

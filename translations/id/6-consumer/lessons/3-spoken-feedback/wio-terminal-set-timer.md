@@ -1,28 +1,28 @@
-# Atur Timer - Wio Terminal
+# Atur timer - Wio Terminal
 
-Dalam bagian pelajaran ini, Anda akan memanggil kode serverless Anda untuk memahami ucapan, dan mengatur timer pada Wio Terminal berdasarkan hasilnya.
+Pada bagian pelajaran ini, Anda akan memanggil kode tanpa server untuk memahami ucapan, lalu mengatur timer di Wio Terminal berdasarkan hasilnya.
 
-## Atur Timer
+## Atur timer
 
-Teks yang dihasilkan dari panggilan speech-to-text perlu dikirim ke kode serverless Anda untuk diproses oleh LUIS, yang akan mengembalikan jumlah detik untuk timer. Jumlah detik ini dapat digunakan untuk mengatur timer.
+Teks yang diperoleh dari panggilan speech-to-text perlu dikirim ke kode tanpa server untuk diproses oleh LUIS, yang akan mengembalikan jumlah detik untuk timer. Jumlah detik ini dapat digunakan untuk mengatur timer.
 
-Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehingga tidak ada kelas timer standar seperti yang mungkin Anda temukan saat coding di Python atau bahasa tingkat tinggi lainnya. Sebagai gantinya, Anda dapat menggunakan pustaka timer yang bekerja dengan mengukur waktu yang telah berlalu di fungsi `loop`, dan memanggil fungsi ketika waktu habis.
+Mikrokontroler tidak memiliki dukungan bawaan untuk beberapa thread di Arduino, jadi tidak ada kelas timer standar seperti yang mungkin Anda temukan saat menulis kode dengan Python atau bahasa tingkat tinggi lainnya. Sebagai gantinya, Anda dapat menggunakan pustaka timer yang bekerja dengan mengukur waktu yang telah berlalu di `loop` fungsi, lalu memanggil fungsi saat waktunya habis.
 
-### Tugas - Kirim teks ke fungsi serverless
+### Tugas - kirim teks ke fungsi tanpa server
 
-1. Buka proyek `smart-timer` di VS Code jika belum terbuka.
+1. Buka `smart-timer` proyek di VS Code jika belum terbuka.
 
-1. Buka file header `config.h` dan tambahkan URL untuk aplikasi fungsi Anda:
+1. Buka `config.h` file header dan tambahkan URL untuk aplikasi fungsi Anda:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Ganti `<URL>` dengan URL untuk aplikasi fungsi Anda yang diperoleh pada langkah terakhir dari pelajaran sebelumnya, mengarah ke alamat IP mesin lokal Anda yang menjalankan aplikasi fungsi.
+    Ganti `<URL>` dengan URL untuk aplikasi fungsi Anda yang diperoleh pada langkah terakhir pelajaran sebelumnya, yang mengarah ke alamat IP komputer lokal Anda yang menjalankan aplikasi fungsi.
 
-1. Buat file baru di folder `src` bernama `language_understanding.h`. File ini akan digunakan untuk mendefinisikan kelas yang mengirimkan ucapan yang dikenali ke aplikasi fungsi Anda untuk dikonversi menjadi detik menggunakan LUIS.
+1. Buat file baru di folder `src` bernama `language_understanding.h`. File ini akan digunakan untuk mendefinisikan kelas yang mengirim ucapan yang dikenali ke aplikasi fungsi Anda agar diubah menjadi detik menggunakan LUIS.
 
-1. Tambahkan hal berikut di bagian atas file ini:
+1. Tambahkan kode berikut di bagian atas file ini:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     #include "config.h"
     ```
 
-    Ini mencakup beberapa file header yang diperlukan.
+    Kode ini menyertakan beberapa file header yang diperlukan.
 
-1. Definisikan kelas bernama `LanguageUnderstanding`, dan deklarasikan sebuah instance dari kelas ini:
+1. Definisikan kelas bernama `LanguageUnderstanding`, lalu deklarasikan sebuah instans dari kelas ini:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Untuk memanggil aplikasi fungsi Anda, Anda perlu mendeklarasikan klien WiFi. Tambahkan hal berikut ke bagian `private` dari kelas:
+1. Untuk memanggil aplikasi fungsi, Anda perlu mendeklarasikan klien WiFi. Tambahkan kode berikut ke `private` bagian kelas:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Di bagian `public`, deklarasikan metode bernama `GetTimerDuration` untuk memanggil aplikasi fungsi:
+1. Di bagian `public` , deklarasikan metode bernama `GetTimerDuration` untuk memanggil aplikasi fungsi:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     }
     ```
 
-1. Dalam metode `GetTimerDuration`, tambahkan kode berikut untuk membangun JSON yang akan dikirim ke aplikasi fungsi:
+1. Di metode `GetTimerDuration` , tambahkan kode berikut untuk membuat JSON yang akan dikirim ke aplikasi fungsi:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     serializeJson(doc, body);
     ```
 
-    Ini mengonversi teks yang diteruskan ke metode `GetTimerDuration` menjadi JSON berikut:
+    Kode ini mengubah teks yang diteruskan ke metode `GetTimerDuration` menjadi JSON berikut:
 
     ```json
     {
@@ -81,9 +81,9 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     }
     ```
 
-    di mana `<text>` adalah teks yang diteruskan ke fungsi.
+    dengan `<text>` adalah teks yang diteruskan ke fungsi.
 
-1. Di bawah ini, tambahkan kode berikut untuk membuat panggilan ke aplikasi fungsi:
+1. Di bawahnya, tambahkan kode berikut untuk melakukan panggilan ke aplikasi fungsi:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Ini membuat permintaan POST ke aplikasi fungsi, mengirimkan body JSON dan mendapatkan kode respons.
+    Kode ini membuat permintaan POST ke aplikasi fungsi, meneruskan isi JSON dan menerima kode respons.
 
-1. Tambahkan kode berikut di bawah ini:
+1. Tambahkan kode berikut di bawahnya:
 
     ```cpp
     int seconds = 0;
@@ -116,7 +116,7 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     }
     ```
 
-    Kode ini memeriksa kode respons. Jika 200 (berhasil), maka jumlah detik untuk timer diambil dari body respons. Jika tidak, pesan kesalahan dikirim ke serial monitor dan jumlah detik diatur ke 0.
+    Kode ini memeriksa kode respons. Jika nilainya 200 (berhasil), jumlah detik untuk timer diambil dari isi respons. Jika tidak, kesalahan dikirim ke monitor serial dan jumlah detik diatur menjadi 0.
 
 1. Tambahkan kode berikut di akhir metode ini untuk menutup koneksi HTTP dan mengembalikan jumlah detik:
 
@@ -126,37 +126,37 @@ Mikrokontroler secara bawaan tidak mendukung multiple threads di Arduino, sehing
     return seconds;
     ```
 
-1. Dalam file `main.cpp`, sertakan header baru ini:
+1. Di file `main.cpp` , sertakan header baru ini:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Di akhir fungsi `processAudio`, panggil metode `GetTimerDuration` untuk mendapatkan durasi timer:
+1. Di akhir fungsi `processAudio` , panggil metode `GetTimerDuration` untuk mendapatkan durasi timer:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Ini mengonversi teks dari panggilan ke kelas `SpeechToText` menjadi jumlah detik untuk timer.
+    Kode ini mengubah teks dari panggilan ke kelas `SpeechToText` menjadi jumlah detik untuk timer.
 
-### Tugas - Atur Timer
+### Tugas - atur timer
 
 Jumlah detik dapat digunakan untuk mengatur timer.
 
-1. Tambahkan dependensi pustaka berikut ke file `platformio.ini` untuk menambahkan pustaka untuk mengatur timer:
+1. Tambahkan dependensi pustaka berikut ke file `platformio.ini` untuk menambahkan pustaka guna mengatur timer:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Tambahkan directive include untuk pustaka ini ke file `main.cpp`:
+1. Tambahkan direktif include untuk pustaka ini ke file `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Di atas fungsi `processAudio`, tambahkan kode berikut:
+1. Di atas fungsi `processAudio` , tambahkan kode berikut:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Jumlah detik dapat digunakan untuk mengatur timer.
 
     Kode ini mendeklarasikan timer bernama `timer`.
 
-1. Di bawah ini, tambahkan kode berikut:
+1. Di bawahnya, tambahkan kode berikut:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     }
     ```
 
-    Fungsi `say` ini nantinya akan mengonversi teks menjadi ucapan, tetapi untuk saat ini hanya akan menulis teks yang diteruskan ke serial monitor.
+    Fungsi `say` ini nantinya akan mengubah teks menjadi ucapan, tetapi untuk saat ini hanya akan menuliskan teks yang diteruskan ke monitor serial.
 
-1. Di bawah fungsi `say`, tambahkan kode berikut:
+1. Di bawah fungsi `say` , tambahkan kode berikut:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     }
     ```
 
-    Ini adalah fungsi callback yang akan dipanggil ketika timer habis. Fungsi ini menerima pesan untuk diucapkan ketika timer habis. Timer dapat diatur untuk berulang, dan ini dapat dikontrol oleh nilai pengembalian dari callback ini - fungsi ini mengembalikan `false`, untuk memberi tahu timer agar tidak berjalan lagi.
+    Ini adalah fungsi callback yang akan dipanggil saat timer berakhir. Fungsi ini menerima pesan yang akan diucapkan saat timer berakhir. Timer dapat diulang, dan hal ini dapat dikendalikan oleh nilai yang dikembalikan callback ini—nilai yang dikembalikan adalah `false`, untuk memberi tahu timer agar tidak berjalan lagi.
 
-1. Tambahkan kode berikut di akhir fungsi `processAudio`:
+1. Tambahkan kode berikut di akhir fungsi `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     int seconds = total_seconds % 60;
     ```
 
-    Kode ini memeriksa jumlah total detik, dan jika 0, keluar dari fungsi sehingga tidak ada timer yang diatur. Kemudian mengonversi jumlah total detik menjadi menit dan detik.
+    Kode ini memeriksa jumlah total detik, dan jika nilainya 0, fungsi akan langsung dihentikan sehingga timer tidak diatur. Kode ini kemudian mengubah jumlah total detik menjadi menit dan detik.
 
-1. Di bawah kode ini, tambahkan hal berikut untuk membuat pesan yang akan diucapkan saat timer dimulai:
+1. Di bawah kode ini, tambahkan kode berikut untuk membuat pesan yang akan diucapkan saat timer dimulai:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     begin_message += "timer started.";
     ```
 
-1. Di bawah ini, tambahkan kode serupa untuk membuat pesan yang akan diucapkan saat timer habis:
+1. Di bawahnya, tambahkan kode serupa untuk membuat pesan yang akan diucapkan saat timer berakhir:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     end_message += "timer.";
     ```
 
-1. Setelah ini, ucapkan pesan timer dimulai:
+1. Setelah itu, ucapkan pesan bahwa timer telah dimulai:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Ini memicu timer. Timer diatur menggunakan milidetik, sehingga jumlah total detik dikalikan dengan 1.000 untuk dikonversi menjadi milidetik. Fungsi `timerExpired` diteruskan sebagai callback, dan `end_message` diteruskan sebagai argumen untuk diteruskan ke callback. Callback ini hanya menerima argumen `void *`, sehingga string dikonversi dengan tepat.
+    Kode ini memicu timer. Timer diatur menggunakan milidetik, jadi jumlah total detik dikalikan dengan 1.000 untuk mengubahnya menjadi milidetik. Fungsi `timerExpired` diteruskan sebagai callback, dan `end_message` diteruskan sebagai argumen untuk diteruskan ke callback. Callback ini hanya menerima argumen `void *` , jadi string tersebut diubah ke format yang sesuai.
 
-1. Terakhir, timer perlu *tick*, dan ini dilakukan di fungsi `loop`. Tambahkan kode berikut di akhir fungsi `loop`:
+1. Terakhir, timer perlu *berdetak*, dan ini dilakukan di fungsi `loop` . Tambahkan kode berikut di akhir fungsi `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Bangun kode ini, unggah ke Wio Terminal Anda, dan uji melalui serial monitor. Setelah Anda melihat `Ready` di serial monitor, tekan tombol C (yang di sisi kiri, paling dekat dengan sakelar daya), dan berbicaralah. 4 detik audio akan direkam, dikonversi menjadi teks, lalu dikirim ke aplikasi fungsi Anda, dan timer akan diatur. Pastikan aplikasi fungsi Anda berjalan secara lokal.
+1. Bangun kode ini, unggah ke Wio Terminal, lalu uji melalui monitor serial. Setelah Anda melihat `Ready` di monitor serial, tekan tombol C (tombol di sisi kiri, paling dekat dengan sakelar daya), lalu berbicaralah. Audio selama 4 detik akan direkam, diubah menjadi teks, lalu dikirim ke aplikasi fungsi Anda, dan timer akan diatur. Pastikan aplikasi fungsi Anda sedang berjalan secara lokal.
 
-    Anda akan melihat kapan timer dimulai, dan kapan berakhir.
+    Anda akan melihat kapan timer dimulai dan kapan timer berakhir.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Jumlah detik dapat digunakan untuk mengatur timer.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
 😀 Program timer Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

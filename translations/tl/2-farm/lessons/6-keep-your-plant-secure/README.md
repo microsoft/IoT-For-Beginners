@@ -1,186 +1,188 @@
-# Panatilihing Ligtas ang Iyong Halaman
+# Panatilihing ligtas ang iyong halaman
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-10.829c86b80b9403bb.webp)
+![Pangkalahatang sketchnote ng araling ito](../../../../../translated_images/tl/lesson-10.829c86b80b9403bb.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-## Pre-lecture Quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture Quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Panimula
 
-Sa mga nakaraang aralin, nakagawa ka ng IoT device para sa pagsubaybay sa lupa at naikonekta ito sa cloud. Ngunit paano kung ang mga hacker na nagtatrabaho para sa isang karibal na magsasaka ay nakontrol ang iyong mga IoT device? Paano kung magpadala sila ng mataas na soil moisture readings upang hindi kailanman madiligan ang iyong mga halaman, o buksan ang iyong sistema ng patubig nang tuluy-tuloy, na magdudulot ng sobrang pagdidilig at magastos sa tubig?
+Sa mga nakaraang aralin, nakagawa ka ng IoT device para subaybayan ang lupa at naikonekta ito sa cloud. Pero paano kung makontrol ng mga hacker na nagtatrabaho para sa karibal na magsasaka ang iyong mga IoT device? Paano kung magpadala sila ng mataas na reading ng halumigmig ng lupa para hindi madiligan ang iyong mga halaman, o paandarin nila ang sistema ng pandilig mo nang walang tigil, na ikamamatay ng mga halaman dahil sa sobrang dilig at magpapagastos sa iyo nang malaki sa tubig?
 
-Sa araling ito, matututunan mo ang tungkol sa pag-secure ng mga IoT device. Dahil ito ang huling aralin para sa proyektong ito, matututunan mo rin kung paano linisin ang iyong mga cloud resources upang mabawasan ang mga posibleng gastos.
+Sa araling ito, matututuhan mo ang tungkol sa pag-secure ng mga IoT device. Dahil ito ang huling aralin para sa proyektong ito, matututuhan mo rin kung paano linisin ang mga resource mo sa cloud para mabawasan ang mga posibleng gastos.
 
-Sa araling ito, tatalakayin natin:
+Tatalakayin natin sa araling ito ang mga sumusunod:
 
-* [Bakit kailangan mong i-secure ang mga IoT device?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Cryptography](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [I-secure ang iyong mga IoT device](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Gumawa at gumamit ng X.509 certificate](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Bakit kailangang i-secure ang mga IoT device?](#why-do-you-need-to-secure-iot-devices)
+* [Kriptograpiya](#cryptography)
+* [I-secure ang iyong mga IoT device](#secure-your-iot-devices)
+* [Gumawa at gumamit ng X.509 certificate](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Ito ang huling aralin sa proyektong ito, kaya pagkatapos makumpleto ang aralin at ang assignment, huwag kalimutang linisin ang iyong mga cloud services. Kakailanganin mo ang mga serbisyo upang makumpleto ang assignment, kaya tiyaking tapusin muna ito.
+> 🗑 Ito ang huling aralin sa proyektong ito, kaya pagkatapos mong tapusin ang araling ito at ang takdang-aralin, huwag kalimutang linisin ang mga serbisyo mo sa cloud. Kakailanganin mo ang mga serbisyo para matapos ang takdang-aralin, kaya tiyaking tapusin muna iyon.
 >
-> Sumangguni sa [ang gabay sa paglilinis ng iyong proyekto](../../../clean-up.md) kung kinakailangan para sa mga tagubilin kung paano ito gawin.
+> Sumangguni sa [gabay sa paglilinis ng iyong proyekto](../../../clean-up.md) kung kailangan mo ng mga tagubilin kung paano ito gawin.
 
-## Bakit kailangan mong i-secure ang mga IoT device?
+## Bakit kailangang i-secure ang mga IoT device?
 
-Ang seguridad ng IoT ay nangangahulugan ng pagtiyak na ang mga inaasahang device lamang ang maaaring kumonekta sa iyong cloud IoT service at magpadala ng telemetry, at ang iyong cloud service lamang ang maaaring magpadala ng mga utos sa iyong mga device. Ang data ng IoT ay maaari ring maging personal, kabilang ang medikal o sensitibong data, kaya ang buong aplikasyon mo ay kailangang isaalang-alang ang seguridad upang maiwasan ang pagtagas ng data na ito.
+Kabilang sa seguridad ng IoT ang pagtitiyak na ang mga inaasahang device lamang ang makakakonekta sa iyong serbisyo ng IoT sa cloud at makapagpapadala rito ng telemetry, at ang serbisyo mo lamang sa cloud ang makapagpapadala ng mga command sa iyong mga device. Maaari ring personal ang datos ng IoT, kabilang ang medikal o pribadong datos, kaya kailangang isaalang-alang ng buong application mo ang seguridad upang hindi mailantad ang datos na ito.
 
-Kung ang iyong IoT application ay hindi secure, may ilang mga panganib:
+Kung hindi ligtas ang iyong IoT application, may ilang panganib:
 
-* Ang isang pekeng device ay maaaring magpadala ng maling data, na magdudulot ng maling tugon ng iyong aplikasyon. Halimbawa, maaari silang magpadala ng patuloy na mataas na soil moisture readings, na nangangahulugang hindi kailanman magbubukas ang iyong sistema ng patubig at mamamatay ang iyong mga halaman dahil sa kakulangan ng tubig.
-* Ang mga hindi awtorisadong user ay maaaring magbasa ng data mula sa mga IoT device, kabilang ang personal o kritikal na data ng negosyo.
-* Ang mga hacker ay maaaring magpadala ng mga utos upang kontrolin ang isang device sa paraang maaaring makapinsala sa device o sa mga konektadong hardware.
-* Sa pamamagitan ng pagkonekta sa isang IoT device, maaaring gamitin ito ng mga hacker upang ma-access ang karagdagang mga network at makakuha ng access sa mga pribadong sistema.
-* Ang mga malisyosong user ay maaaring ma-access ang personal na data at gamitin ito para sa pananakot.
+* Maaaring magpadala ng maling datos ang isang pekeng device, na magdudulot ng maling pagtugon ng application mo. Halimbawa, maaari itong patuloy na magpadala ng mataas na reading ng halumigmig ng lupa, kaya hindi kailanman bubukas ang sistema mo ng irigasyon at mamamatay ang mga halaman dahil sa kakulangan ng tubig
+* Maaaring magbasa ang mga hindi awtorisadong user ng datos mula sa mga IoT device, kabilang ang personal o kritikal na datos ng negosyo
+* Maaaring magpadala ng mga command ang mga hacker para kontrolin ang isang device sa paraang maaaring makapinsala sa device o sa nakakonektang hardware
+* Sa pagkonekta sa isang IoT device, maaaring gamitin ito ng mga hacker para ma-access ang iba pang network at makapasok sa mga pribadong sistema
+* Maaaring ma-access ng mga mapaminsalang user ang personal na datos at gamitin ito para mangikil
 
-Ito ay mga totoong sitwasyon at nangyayari sa lahat ng oras. Ang ilang mga halimbawa ay ibinigay sa mga naunang aralin, ngunit narito ang ilan pa:
+Nangyayari ang mga sitwasyong ito sa totoong buhay, at madalas pa. May ilang halimbawang nabanggit sa mga naunang aralin, pero narito pa ang ilan:
 
-* Noong 2018, ginamit ng mga hacker ang isang open WiFi access point sa isang thermostat ng fish tank upang makakuha ng access sa network ng isang casino at magnakaw ng data. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* Noong 2016, inilunsad ng Mirai Botnet ang isang denial of service attack laban sa Dyn, isang Internet service provider, na nagdulot ng pagbagsak ng malaking bahagi ng Internet. Ginamit ng botnet na ito ang malware upang kumonekta sa mga IoT device tulad ng DVRs at mga camera na gumagamit ng default usernames at passwords, at mula doon inilunsad ang pag-atake. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Ang Spiral Toys ay may database ng mga user ng kanilang CloudPets connected toys na pampublikong available sa Internet. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Ang Strava ay nag-tag ng mga runner na nadaanan mo at ipinakita ang kanilang mga ruta, na nagpapahintulot sa mga estranghero na makita kung saan ka nakatira. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* Noong 2018, gumamit ang mga hacker ng bukas na WiFi access point sa thermostat ng aquarium para mapasok ang network ng casino at makapagnakaw ng datos. [The Hacker News - Na-hack ang casino sa pamamagitan ng thermometer ng aquarium na nakakonekta sa Internet](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* Noong 2016, nagsagawa ang Mirai Botnet ng denial-of-service attack laban sa Dyn, isang Internet service provider, at pinabagsak ang malalaking bahagi ng Internet. Gumamit ang botnet na ito ng malware para kumonekta sa mga IoT device gaya ng mga DVR at camera na gumagamit ng mga default na username at password, at mula roon ay inilunsad nito ang pag-atake. [The Guardian - Ang DDoS attack na gumambala sa Internet ang pinakamalaki sa uri nito sa kasaysayan, ayon sa mga eksperto](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* May database ang Spiral Toys ng mga user ng mga nakakonektang laruan nitong CloudPets na bukas sa publiko sa Internet. [Troy Hunt - Nailantad at hiningan ng pantubos ang datos mula sa mga konektadong teddy bear na CloudPets, kaya nalantad ang mga voice message ng mga bata](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Tinag ng Strava ang mga runner na nadaanan mo at ipinakita ang mga ruta nila, kaya mabisang naipakita sa mga estranghero kung saan ka nakatira. [Kim Komndo - Maaaring magturo ang fitness app sa isang estranghero ng direkta papunta sa bahay mo — baguhin ang setting na ito](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Mag-research: Maghanap ng higit pang mga halimbawa ng IoT Hacks at paglabag sa data ng IoT, lalo na sa mga personal na item tulad ng Internet-connected toothbrushes o scales. Pag-isipan ang epekto ng mga hack na ito sa mga biktima o customer.
+✅ Magsaliksik: Maghanap ng iba pang halimbawa ng mga IoT hack at paglabag sa datos ng IoT, lalo na sa mga personal na gamit gaya ng mga toothbrush o timbangan na nakakonekta sa Internet. Pag-isipan ang maaaring maging epekto ng mga hack na ito sa mga biktima o customer.
 
-> 💁 Ang seguridad ay isang napakalaking paksa, at ang araling ito ay tatalakayin lamang ang ilan sa mga pangunahing kaalaman sa pagkonekta ng iyong device sa cloud. Ang iba pang mga paksa na hindi saklaw ay kinabibilangan ng pagsubaybay sa mga pagbabago sa data habang nasa transit, pag-hack ng mga device nang direkta, o mga pagbabago sa mga configuration ng device. Ang IoT hacking ay isang malaking banta, kaya't ang mga tool tulad ng [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) ay binuo. Ang mga tool na ito ay katulad ng mga anti-virus at security tools na maaaring mayroon ka sa iyong computer, ngunit idinisenyo para sa maliliit, mababang power na IoT device.
+> 💁 Napakalawak na paksa ng seguridad, at ilang pangunahing konsepto lamang tungkol sa pagkonekta ng iyong device sa cloud ang tatalakayin sa araling ito. Hindi kasama rito ang iba pang paksa gaya ng pagsubaybay sa mga pagbabago ng datos habang ipinapadala, direktang pagha-hack sa mga device, o pagbabago sa mga configuration ng device. Napakalaking banta ang pagha-hack sa IoT kaya nakabuo ng mga tool gaya ng [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) Ang mga tool na ito ay katulad ng mga antivirus at panseguridad na tool na maaaring mayroon ka sa computer mo, pero idinisenyo ang mga ito para sa maliliit at mabababang-konsumo ng kuryenteng IoT device.
 
-## Cryptography
+## Kriptograpiya
 
-Kapag kumonekta ang isang device sa isang IoT service, gumagamit ito ng ID upang kilalanin ang sarili nito. Ang problema ay ang ID na ito ay maaaring kopyahin - maaaring mag-set up ang isang hacker ng malisyosong device na gumagamit ng parehong ID ng isang tunay na device ngunit nagpapadala ng maling data.
+Kapag kumokonekta ang isang device sa serbisyo ng IoT, gumagamit ito ng ID para makilala ang sarili nito. Ang problema, maaaring kopyahin ang ID na ito — maaaring mag-set up ang isang hacker ng mapaminsalang device na gumagamit ng parehong ID ng totoong device pero nagpapadala ng huwad na datos.
 
-![Parehong valid at malisyosong device ay maaaring gumamit ng parehong ID upang magpadala ng telemetry](../../../../../translated_images/tl/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Maaaring gumamit ng iisang ID ang parehong lehitimo at mapaminsalang mga device para magpadala ng telemetry](../../../../../translated_images/tl/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Ang solusyon dito ay ang pag-convert ng data na ipinapadala sa isang scrambled na format, gamit ang isang halaga na kilala lamang ng device at ng cloud. Ang prosesong ito ay tinatawag na *encryption*, at ang halaga na ginamit upang i-encrypt ang data ay tinatawag na *encryption key*.
+Malulutas ito sa pamamagitan ng pag-convert sa ipinapadalang datos tungo sa isang nakalihim na format, gamit ang isang uri ng value na alam lamang ng device at ng cloud para ikubli ang datos. Ang prosesong ito ay tinatawag na *pag-encrypt*, at ang value na ginagamit para i-encrypt ang datos ay tinatawag na *susi sa pag-encrypt*.
 
-![Kung gagamit ng encryption, tanging mga encrypted na mensahe lamang ang tatanggapin, ang iba ay tatanggihan](../../../../../translated_images/tl/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Kung gagamit ng pag-encrypt, mga naka-encrypt na mensahe lamang ang tatanggapin; tatanggihan ang iba](../../../../../translated_images/tl/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Ang cloud service ay maaaring i-convert ang data pabalik sa nababasang format, gamit ang isang proseso na tinatawag na *decryption*, gamit ang parehong encryption key, o isang *decryption key*. Kung ang encrypted na mensahe ay hindi ma-decrypt ng key, ang device ay na-hack at ang mensahe ay tatanggihan.
+Maaari namang ibalik ng serbisyo sa cloud ang datos sa nababasang format sa pamamagitan ng prosesong tinatawag na *pag-decrypt*, gamit ang alinman sa parehong susi sa pag-encrypt o isang *susi sa pag-decrypt*. Kung hindi ma-decrypt ng susi ang naka-encrypt na mensahe, na-hack ang device at tatanggihan ang mensahe.
 
-Ang teknolohiya para sa paggawa ng encryption at decryption ay tinatawag na *cryptography*.
+Ang teknik sa pag-encrypt at pag-decrypt ay tinatawag na *kriptograpiya*.
 
-### Maagang Cryptography
+### Sinaunang kriptograpiya
 
-Ang pinakaunang uri ng cryptography ay ang substitution ciphers, na nagsimula 3,500 taon na ang nakalipas. Ang substitution ciphers ay nagsasangkot ng pagpapalit ng isang letra sa iba. Halimbawa, ang [Caesar cipher](https://wikipedia.org/wiki/Caesar_cipher) ay nagsasangkot ng pag-shift ng alpabeto sa isang tinukoy na dami, kung saan ang nagpadala ng encrypted na mensahe at ang intended recipient lamang ang nakakaalam kung ilang letra ang i-shift.
+Ang pinakamaagang mga uri ng kriptograpiya ay mga substitution cipher, na nagsimula 3,500 taon na ang nakalipas. Pinapalitan ng mga substitution cipher ang isang titik ng ibang titik. Halimbawa, ang [Caesar cipher](https://wikipedia.org/wiki/Caesar_cipher) ay nagpapalipat-lipat sa alpabeto nang itinakdang bilang ng posisyon; tanging ang nagpadala ng naka-encrypt na mensahe at ang nilalayong tatanggap nito ang nakaaalam kung ilang titik ang dapat ilipat.
 
-Ang [Vigenère cipher](https://wikipedia.org/wiki/Vigenère_cipher) ay nagpaunlad pa nito sa pamamagitan ng paggamit ng mga salita upang i-encrypt ang teksto, upang ang bawat letra sa orihinal na teksto ay ma-shift sa iba't ibang dami, sa halip na palaging i-shift sa parehong bilang ng mga letra.
+Ang [Vigenère cipher](https://wikipedia.org/wiki/Vigenère_cipher) ay nagpalawak pa rito sa pamamagitan ng paggamit ng mga salita para i-encrypt ang teksto, kaya magkakaiba ang bilang ng posisyong inililipat para sa bawat titik sa orihinal na teksto, sa halip na laging ilipat ang mga ito nang pare-parehong bilang ng titik.
 
-Ang cryptography ay ginamit para sa iba't ibang layunin, tulad ng pagprotekta sa recipe ng glaze ng palayok sa sinaunang Mesopotamia, pagsusulat ng mga lihim na love notes sa India, o pagpapanatili ng mga sinaunang Egyptian na mahika na lihim.
+Ginamit ang kriptograpiya sa maraming layunin, gaya ng pagprotekta sa resipe ng glaze ng mga magpapalayok sa sinaunang Mesopotamia, pagsulat ng mga lihim na liham-pag-ibig sa India, o pagtatago ng mga mahiwagang orasyon ng sinaunang Ehipto.
 
-### Modernong Cryptography
+### Makabagong kriptograpiya
 
-Ang modernong cryptography ay mas advanced, na ginagawang mas mahirap i-crack kaysa sa mga maagang pamamaraan. Ang modernong cryptography ay gumagamit ng komplikadong matematika upang i-encrypt ang data na may napakaraming posibleng keys upang gawing imposible ang brute force attacks.
+Mas makabago at mas sopistikado ang kriptograpiya ngayon, kaya mas mahirap itong basagin kaysa sa mga naunang pamamaraan. Gumagamit ang makabagong kriptograpiya ng masalimuot na matematika para i-encrypt ang datos, at napakarami ng posibleng susi kaya hindi praktikal ang mga brute-force attack.
 
-Ang cryptography ay ginagamit sa maraming iba't ibang paraan para sa secure na komunikasyon. Kung binabasa mo ang pahinang ito sa GitHub, maaaring mapansin mo na ang web site address ay nagsisimula sa *HTTPS*, na nangangahulugang ang komunikasyon sa pagitan ng iyong browser at ng mga web server ng GitHub ay naka-encrypt. Kung may makakabasa ng internet traffic na dumadaloy sa pagitan ng iyong browser at GitHub, hindi nila mababasa ang data dahil ito ay naka-encrypt. Ang iyong computer ay maaaring i-encrypt pa ang lahat ng data sa iyong hard drive upang kung may magnakaw nito, hindi nila mababasa ang anumang data nang walang iyong password.
+Maraming iba't ibang gamit ang kriptograpiya para sa ligtas na komunikasyon. Kung binabasa mo ang pahinang ito sa GitHub, maaaring mapansin mong nagsisimula sa *HTTPS*, ang address ng website, na nangangahulugang naka-encrypt ang komunikasyon sa pagitan ng browser mo at ng mga web server ng GitHub. Kung may makakabasa sa trapiko sa Internet na dumadaloy sa pagitan ng browser mo at ng GitHub, hindi nila mababasa ang datos dahil naka-encrypt ito. Maaari ring i-encrypt ng computer mo ang lahat ng datos sa hard drive nito, kaya kung may magnakaw nito, hindi nila mababasa ang alinman sa datos mo nang wala ang password mo.
 
-> 🎓 Ang HTTPS ay nangangahulugang HyperText Transfer Protocol **Secure**
+> 🎓 Ang ibig sabihin ng HTTPS ay HyperText Transfer Protocol **Secure**
 
-Sa kasamaang palad, hindi lahat ay secure. Ang ilang mga device ay walang seguridad, ang iba ay secured gamit ang madaling i-crack na keys, o minsan kahit lahat ng device ng parehong uri ay gumagamit ng parehong key. May mga ulat ng napaka-personal na IoT device na lahat ay may parehong password upang kumonekta sa kanila sa WiFi o Bluetooth. Kung maaari kang kumonekta sa iyong sariling device, maaari kang kumonekta sa device ng iba. Kapag nakakonekta, maaari kang makakuha ng access sa napaka-pribadong data, o magkaroon ng kontrol sa kanilang device.
+Sa kasamaang-palad, hindi lahat ay ligtas. Walang seguridad ang ilang device, ang iba naman ay gumagamit ng mga susi na madaling basagin, at kung minsan, iisang susi ang ginagamit ng lahat ng device na magkakapareho ang uri. May mga ulat tungkol sa napakapersonal na mga IoT device na iisa ang password para kumonekta sa mga ito sa WiFi o Bluetooth. Kung makakakonekta ka sa sarili mong device, makakakonekta ka rin sa device ng iba. Kapag nakakonekta ka na, maaari mong ma-access ang ilang pribadong datos o kontrolin ang kanilang device.
 
-> 💁 Sa kabila ng mga komplikasyon ng modernong cryptography at ang mga claim na ang pag-crack ng encryption ay maaaring tumagal ng bilyong taon, ang pag-usbong ng quantum computing ay nagdulot ng posibilidad na ma-crack ang lahat ng kilalang encryption sa napakaikling panahon!
+> 💁 Sa kabila ng pagiging masalimuot ng makabagong kriptograpiya at ng mga pahayag na maaaring abutin ng bilyun-bilyong taon bago mabasag ang pag-encrypt, nagbukas ang pag-usbong ng quantum computing ng posibilidad na mabasag ang lahat ng kilalang paraan ng pag-encrypt sa napakaikling panahon!
 
-### Symmetric at Asymmetric Keys
+### Mga simetriko at asimetrikong susi
 
-Ang encryption ay may dalawang uri - symmetric at asymmetric.
+May dalawang uri ng pag-encrypt — simetriko at asimetriko.
 
-**Symmetric** encryption ay gumagamit ng parehong key upang i-encrypt at i-decrypt ang data. Parehong kailangang malaman ng sender at receiver ang parehong key. Ito ang hindi gaanong secure na uri, dahil ang key ay kailangang maibahagi sa kung anumang paraan. Para sa sender na magpadala ng encrypted na mensahe sa recipient, maaaring kailangang ipadala muna ng sender ang key sa recipient.
+**Simetriko** ang pag-encrypt ay gumagamit ng iisang susi para i-encrypt at i-decrypt ang datos. Kailangang malaman ng nagpadala at ng tatanggap ang iisang susi. Ito ang hindi gaanong ligtas na uri, dahil kailangang maibahagi ang susi sa kung anong paraan. Para makapagpadala ng naka-encrypt na mensahe ang nagpadala sa tatanggap, maaaring kailangan munang ipadala ng nagpadala sa tatanggap ang susi.
 
-![Ang symmetric key encryption ay gumagamit ng parehong key upang i-encrypt at i-decrypt ang mensahe](../../../../../translated_images/tl/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Gumagamit ang pag-encrypt gamit ang simetrikong susi ng iisang susi para i-encrypt at i-decrypt ang isang mensahe](../../../../../translated_images/tl/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Kung ang key ay nanakaw habang nasa transit, o ang sender o recipient ay na-hack at nahanap ang key, maaaring ma-crack ang encryption.
+Kung manakaw ang susi habang ipinapadala, o ma-hack ang nagpadala o tatanggap at makita ang susi, maaaring mabasag ang pag-encrypt.
 
-![Ang symmetric key encryption ay secure lamang kung hindi makuha ng hacker ang key - kung makuha nila, maaari nilang i-intercept at i-decrypt ang mensahe](../../../../../translated_images/tl/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Ligtas lamang ang pag-encrypt gamit ang simetrikong susi kung hindi makuha ng hacker ang susi — kung makuha nila ito, maaari nilang harangin at i-decrypt ang mensahe](../../../../../translated_images/tl/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asymmetric** encryption ay gumagamit ng 2 keys - isang encryption key at isang decryption key, na tinutukoy bilang public/private key pair. Ang public key ay ginagamit upang i-encrypt ang mensahe, ngunit hindi maaaring gamitin upang i-decrypt ito, ang private key ay ginagamit upang i-decrypt ang mensahe ngunit hindi maaaring gamitin upang i-encrypt ito.
+**Asimetriko** ang pag-encrypt ay gumagamit ng 2 susi — isang susi sa pag-encrypt at isang susi sa pag-decrypt, na tinatawag na pampubliko/at pribadong pares ng susi. Ginagamit ang pampublikong susi para i-encrypt ang mensahe, pero hindi ito magagamit para i-decrypt ito; ginagamit ang pribadong susi para i-decrypt ang mensahe, pero hindi ito magagamit para i-encrypt ito.
 
-![Ang asymmetric encryption ay gumagamit ng magkaibang key upang i-encrypt at i-decrypt. Ang encryption key ay ipinapadala sa mga sender ng mensahe upang ma-encrypt nila ang mensahe bago ito ipadala sa recipient na may-ari ng mga keys](../../../../../translated_images/tl/send-message-asymmetric.7abe327c62615b8c.webp)
+![Gumagamit ang asimetrikong pag-encrypt ng magkaibang susi para mag-encrypt at mag-decrypt. Ipinadadala ang susi sa pag-encrypt sa sinumang magpapadala ng mensahe para ma-encrypt nila ito bago ipadala sa tatanggap na may hawak ng mga susi](../../../../../translated_images/tl/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Ibinabahagi ng recipient ang kanilang public key, at ginagamit ito ng sender upang i-encrypt ang mensahe. Kapag naipadala na ang mensahe, i-decrypt ito ng recipient gamit ang kanilang private key. Ang asymmetric encryption ay mas secure dahil ang private key ay pinapanatiling pribado ng recipient at hindi kailanman ibinabahagi. Ang public key ay maaaring ibigay sa kahit sino dahil maaari lamang itong gamitin upang i-encrypt ang mga mensahe.
+Ibinabahagi ng tatanggap ang pampublikong susi niya, at ginagamit ito ng nagpadala para i-encrypt ang mensahe. Pagkapadala ng mensahe, dine-decrypt ito ng tatanggap gamit ang pribadong susi niya. Mas ligtas ang asimetrikong pag-encrypt dahil pribado at hindi ibinabahagi ng tatanggap ang pribadong susi. Maaaring makuha ng sinuman ang pampublikong susi dahil magagamit lamang ito para mag-encrypt ng mga mensahe.
 
-Ang symmetric encryption ay mas mabilis kaysa sa asymmetric encryption, ngunit ang asymmetric ay mas secure. Ang ilang mga sistema ay gumagamit ng pareho - gumagamit ng asymmetric encryption upang i-encrypt at ibahagi ang symmetric key, pagkatapos ay gumagamit ng symmetric key upang i-encrypt ang lahat ng data. Ginagawa nitong mas secure ang pagbabahagi ng symmetric key sa pagitan ng sender at recipient, at mas mabilis kapag nag-e-encrypt at nag-de-decrypt ng data.
+Mas mabilis ang simetrikong pag-encrypt kaysa sa asimetrikong pag-encrypt, pero mas ligtas naman ang asimetriko. May mga sistemang gumagamit ng dalawa — gumagamit ng asimetrikong pag-encrypt para i-encrypt at ibahagi ang simetrikong susi, at pagkatapos ay ginagamit ang simetrikong susi para i-encrypt ang lahat ng datos. Sa ganitong paraan, mas ligtas na naibabahagi ang simetrikong susi ng nagpadala at tatanggap, at mas mabilis ang pag-encrypt at pag-decrypt ng datos.
 
-## I-secure ang Iyong mga IoT Device
+## I-secure ang iyong mga IoT device
 
-Ang mga IoT device ay maaaring ma-secure gamit ang symmetric o asymmetric encryption. Ang symmetric ay mas madali, ngunit hindi gaanong secure.
+Maaaring i-secure ang mga IoT device gamit ang simetriko o asimetrikong pag-encrypt. Mas madali ang simetriko, pero hindi ito gaanong ligtas.
 
-### Symmetric Keys
+### Mga simetrikong susi
 
-Kapag na-set up mo ang iyong IoT device upang makipag-ugnayan sa IoT Hub, gumamit ka ng connection string. Isang halimbawa ng connection string ay:
+Noong ise-set up mo ang iyong IoT device para makipag-ugnayan sa IoT Hub, gumamit ka ng connection string. Narito ang halimbawang connection string:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Ang connection string na ito ay binubuo ng tatlong bahagi na pinaghihiwalay ng semi-colons, kung saan ang bawat bahagi ay isang key at isang value:
+Binubuo ang connection string na ito ng tatlong bahaging pinaghihiwalay ng mga tuldok-kuwit; bawat bahagi ay may susi at value:
 
-| Key | Value | Deskripsyon |
+| Susi | Value | Paglalarawan |
 | --- | ----- | ----------- |
 | HostName | `soil-moisture-sensor.azure-devices.net` | Ang URL ng IoT Hub |
 | DeviceId | `soil-moisture-sensor` | Ang natatanging ID ng device |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Isang symmetric key na kilala ng device at ng IoT Hub |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Isang simetrikong susi na alam ng device at ng IoT Hub |
 
-Ang huling bahagi ng connection string na ito, ang `SharedAccessKey`, ay ang symmetric key na kilala ng parehong device at ng IoT Hub. Ang key na ito ay hindi kailanman ipinapadala mula sa device papunta sa cloud, o mula sa cloud papunta sa device. Sa halip, ginagamit ito upang i-encrypt ang data na ipinapadala o natatanggap.
+Ang huling bahagi ng connection string na ito, ang `SharedAccessKey`, ang simetrikong susi na alam ng device at ng IoT Hub. Hindi kailanman ipinadadala ang susi mula sa device papunta sa cloud, o mula sa cloud papunta sa device. Sa halip, ginagamit ito para i-encrypt ang ipinapadala o natatanggap na datos.
 
-✅ Gumawa ng eksperimento. Ano sa tingin mo ang mangyayari kung babaguhin mo ang bahagi ng `SharedAccessKey` ng connection string kapag kumokonekta ang iyong IoT device? Subukan ito.
+✅ Magsagawa ng eksperimento. Ano sa palagay mo ang mangyayari kung papalitan mo ang bahaging `SharedAccessKey` ng connection string kapag ikinokonekta ang iyong IoT device? Subukan mo.
 
-Kapag unang sinubukan ng device na kumonekta, nagpapadala ito ng shared access signature (SAS) token na binubuo ng URL ng IoT Hub, isang timestamp kung kailan mag-e-expire ang access signature (karaniwang 1 araw mula sa kasalukuyang oras), at isang signature. Ang signature na ito ay binubuo ng URL at ng expiry time na naka-encrypt gamit ang shared access key mula sa connection string.
+Sa unang pagtatangkang kumonekta ng device, nagpapadala ito ng shared access signature (SAS) token na binubuo ng URL ng IoT Hub, timestamp kung kailan mag-e-expire ang access signature (karaniwan ay 1 araw mula sa kasalukuyang oras), at isang signature. Binubuo ang signature na ito ng URL at oras ng pag-expire na naka-encrypt gamit ang shared access key mula sa connection string.
 
-I-decrypt ng IoT Hub ang signature na ito gamit ang shared access key, at kung ang decrypted value ay tumutugma sa URL at expiry, papayagan ang device na kumonekta. Tinitiyak din nito na ang kasalukuyang oras ay bago ang expiry, upang maiwasan ang isang malisyosong device na makuha ang SAS token ng isang tunay na device at gamitin ito.
+Dini-decrypt ng IoT Hub ang signature na ito gamit ang shared access key, at kung tumutugma ang na-decrypt na value sa URL at oras ng pag-expire, pinapayagan ang device na kumonekta. Tinitiyak din nito na hindi pa lumilipas ang oras ng pag-expire, upang hindi makuha ng mapaminsalang device ang SAS token ng totoong device at magamit ito.
 
-Ito ay isang eleganteng paraan upang i-verify na ang sender ay ang tamang device. Sa pamamagitan ng pagpapadala ng ilang kilalang data sa parehong decrypted at encrypted na anyo, maaaring i-verify ng server ang device sa pamamagitan ng pagtiyak na kapag na-decrypt nito ang encrypted na data, ang resulta ay tumutugma sa decrypted na bersyon na ipinadala. Kung tumutugma, nangangahulugan ito na parehong may symmetric encryption key ang sender at recipient.
-💁 Dahil sa oras ng pag-expire, kailangang malaman ng iyong IoT device ang tamang oras, na karaniwang kinukuha mula sa isang [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Kung hindi tama ang oras, mabibigo ang koneksyon.
-Pagkatapos ng koneksyon, lahat ng datos na ipinadala sa IoT Hub mula sa device, o sa device mula sa IoT Hub ay mai-encrypt gamit ang shared access key.
+Isa itong mahusay na paraan para tiyaking ang tamang device ang nagpapadala. Sa pagpapadala ng ilang kilalang datos sa anyong naka-decrypt at naka-encrypt, mabe-verify ng server ang device sa pamamagitan ng pagtitiyak na kapag dinecrypt nito ang naka-encrypt na datos, tumutugma ang resulta sa ipinadalang naka-decrypt na bersyon. Kung magkatugma ang mga ito, iisa ang simetrikong susi sa pag-encrypt na taglay ng nagpadala at ng tatanggap.
 
-✅ Ano sa tingin mo ang mangyayari kung maraming device ang gumagamit ng parehong connection string?
+> 💁 Dahil may oras ng pag-expire, kailangang malaman ng IoT device mo ang tamang oras, na karaniwang kinukuha mula sa isang [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Kung hindi tama ang oras, mabibigo ang koneksyon.
 
-> 💁 Hindi magandang security practice ang pag-iimbak ng key na ito sa code. Kung makuha ng hacker ang iyong source code, makukuha rin nila ang iyong key. Mas mahirap din ito kapag nagre-release ng code dahil kailangan mong i-recompile gamit ang updated na key para sa bawat device. Mas mainam na i-load ang key na ito mula sa hardware security module - isang chip sa IoT device na nag-iimbak ng encrypted values na mababasa ng iyong code.
+Pagkatapos kumonekta, ie-encrypt gamit ang shared access key ang lahat ng datos na ipinapadala mula sa device papunta sa IoT Hub o mula sa IoT Hub papunta sa device.
+
+✅ Ano sa palagay mo ang mangyayari kung iisang connection string ang gagamitin ng maraming device?
+
+> 💁 Hindi magandang kasanayan sa seguridad ang pag-iimbak ng susi na ito sa code. Kung makuha ng hacker ang iyong source code, makukuha rin niya ang iyong susi. Mas mahirap din kapag naglalabas ng code dahil kakailanganin mong i-compile itong muli gamit ang na-update na susi para sa bawat device. Mas mainam na kunin ang susi mula sa isang hardware security module—isang chip sa IoT device na nag-iimbak ng mga naka-encrypt na value na mababasa ng iyong code.
 >
-> Kapag nag-aaral ng IoT, mas madali kadalasan na ilagay ang key sa code, tulad ng ginawa mo sa naunang aralin, ngunit dapat mong tiyakin na ang key na ito ay hindi ma-check in sa public source code control.
+> Kapag nag-aaral ng IoT, kadalasan ay mas madaling ilagay ang susi sa code, gaya ng ginawa mo sa isang naunang aralin, pero tiyaking hindi mo ito isasama sa pampublikong source code control.
 
-Ang mga device ay may 2 key, at 2 kaukulang connection string. Pinapayagan nito ang pag-rotate ng mga key - ibig sabihin, magpalit mula sa isang key patungo sa isa pa kung sakaling ma-kompromiso ang una, at muling i-generate ang unang key.
+May 2 susi ang mga device, at may 2 katumbas na connection string. Dahil dito, maaari mong palitan ang mga susi—ibig sabihin, lumipat mula sa isang susi patungo sa isa pa kung makompromiso ang una, at buuing muli ang unang susi.
 
-### X.509 certificates
+### Mga X.509 certificate
 
-Kapag gumagamit ka ng asymmetric encryption gamit ang public/private key pair, kailangan mong ibigay ang iyong public key sa sinumang nais magpadala sa iyo ng datos. Ang problema ay, paano masisiguro ng tatanggap ng iyong key na ito talaga ang iyong public key, at hindi ng ibang tao na nagpapanggap na ikaw? Sa halip na magbigay ng key, maaari kang magbigay ng iyong public key sa loob ng isang certificate na na-verify ng isang pinagkakatiwalaang third party, na tinatawag na X.509 certificate.
+Kapag gumagamit ka ng asymmetric encryption na may pampubliko/at pribadong pares ng susi, kailangan mong ibigay ang iyong pampublikong susi sa sinumang gustong magpadala sa iyo ng data. Ang problema, paano matitiyak ng tatanggap na talagang sa iyo ang susi, at hindi ito mula sa ibang nagpapanggap na ikaw? Sa halip na magbigay ng susi, maaari mong ibigay ang iyong pampublikong susi sa loob ng isang certificate na pinatunayan ng isang pinagkakatiwalaang ikatlong partido, na tinatawag na X.509 certificate.
 
-Ang X.509 certificates ay mga digital na dokumento na naglalaman ng public key na bahagi ng public/private key pair. Karaniwang ini-issue ito ng isa sa maraming pinagkakatiwalaang organisasyon na tinatawag na [Certification authorities](https://wikipedia.org/wiki/Certificate_authority) (CAs), at digitally signed ng CA upang ipakita na ang key ay valid at galing sa iyo. Pinagkakatiwalaan mo ang certificate at ang public key na galing sa kung sino ang sinasabi ng certificate dahil pinagkakatiwalaan mo ang CA, katulad ng pagtitiwala mo sa passport o lisensya sa pagmamaneho dahil pinagkakatiwalaan mo ang bansang nag-issue nito. Ang mga certificate ay may bayad, kaya maaari ka ring 'self-sign', ibig sabihin gumawa ng certificate na ikaw mismo ang nag-sign, para sa testing purposes.
+Ang mga X.509 certificate ay mga digital na dokumentong naglalaman ng pampublikong bahagi ng pares ng susi na pampubliko/at pribado. Karaniwang inilalabas ang mga ito ng isa sa ilang pinagkakatiwalaang organisasyong tinatawag na [mga awtoridad sa sertipikasyon](https://wikipedia.org/wiki/Certificate_authority) (CA), at nilalagdaan nang digital ng CA upang ipakitang wasto ang susi at nagmula ito sa iyo. Pinagkakatiwalaan mo ang certificate at na nagmula ang pampublikong susi sa taong sinasabi ng certificate, dahil pinagkakatiwalaan mo ang CA—gaya ng pagtitiwala mo sa pasaporte o lisensya sa pagmamaneho dahil pinagkakatiwalaan mo ang bansang nag-isyu nito. May bayad ang mga certificate, kaya maaari ka ring gumawa ng “self-signed” certificate, ibig sabihin, ikaw mismo ang gagawa at lalagda rito, para sa mga layunin ng pagsubok.
 
-> 💁 Huwag kailanman gumamit ng self-signed certificate para sa production release.
+> 💁 Huwag na huwag gagamit ng self-signed certificate para sa release na gagamitin sa produksyon.
 
-Ang mga certificate na ito ay may iba't ibang fields, kabilang ang kung sino ang may-ari ng public key, ang detalye ng CA na nag-issue nito, kung gaano katagal ito valid, at ang public key mismo. Bago gamitin ang certificate, magandang practice na i-verify ito sa pamamagitan ng pag-check kung ito ay na-sign ng original CA.
+May ilang field ang mga certificate na ito, kabilang ang kung kanino nagmula ang pampublikong susi, ang mga detalye ng CA na nag-isyu nito, kung gaano ito katagal wasto, at ang mismong pampublikong susi. Bago gumamit ng certificate, magandang kasanayan na tiyakin ang pagiging wasto nito sa pamamagitan ng pagsuri kung nilagdaan ito ng orihinal na CA.
 
-✅ Maaari mong basahin ang kumpletong listahan ng mga fields sa certificate sa [Microsoft Understanding X.509 Public Key Certificates tutorial](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
+✅ Mababasa mo ang buong listahan ng mga field sa certificate sa [tutorial ng Microsoft na Pag-unawa sa mga X.509 Public Key Certificate](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Kapag gumagamit ng X.509 certificates, parehong ang sender at ang recipient ay magkakaroon ng kanilang sariling public at private keys, pati na rin ang X.509 certificates na naglalaman ng public key. Magpapalitan sila ng X.509 certificates sa anumang paraan, gamit ang public key ng isa't isa upang i-encrypt ang datos na kanilang ipinapadala, at ang kanilang sariling private key upang i-decrypt ang datos na kanilang natatanggap.
+Kapag gumagamit ng mga X.509 certificate, kapwa magkakaroon ang nagpadala at ang tatanggap ng sarili nilang pampubliko at pribadong susi, gayundin ng mga X.509 certificate na naglalaman ng pampublikong susi. Pagkatapos, nagpapalitan sila ng mga X.509 certificate sa anumang paraan, at ginagamit ang pampublikong susi ng isa't isa para i-encrypt ang data na ipinapadala nila, at ang sarili nilang pribadong susi para i-decrypt ang data na natatanggap nila.
 
-![Sa halip na magbahagi ng public key, maaari kang magbahagi ng certificate. Maaaring i-verify ng user ng certificate na ito ay galing sa iyo sa pamamagitan ng pag-check sa certificate authority na nag-sign nito.](../../../../../translated_images/tl/send-message-certificate.9cc576ac1e46b76e.webp)
+![Sa halip na magbahagi ng pampublikong susi, maaari kang magbahagi ng certificate. Matitiyak ng gagamit ng certificate na nagmula ito sa iyo sa pamamagitan ng pagkumpirma nito sa awtoridad sa sertipikasyon na lumagda rito.](../../../../../translated_images/tl/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Isang malaking bentahe ng paggamit ng X.509 certificates ay maaari itong ibahagi sa pagitan ng mga device. Maaari kang gumawa ng isang certificate, i-upload ito sa IoT Hub, at gamitin ito para sa lahat ng iyong device. Ang bawat device ay kailangan lamang malaman ang private key upang i-decrypt ang mga mensaheng natatanggap nito mula sa IoT Hub.
+Isang malaking bentahe ng paggamit ng mga X.509 certificate ay maaari itong ibahagi sa iba't ibang device. Maaari kang gumawa ng isang certificate, i-upload ito sa IoT Hub, at gamitin ito para sa lahat ng device mo. Kailangan lang malaman ng bawat device ang pribadong susi para ma-decrypt ang mga mensaheng natatanggap nito mula sa IoT Hub.
 
-Ang certificate na ginagamit ng iyong device upang i-encrypt ang mga mensaheng ipinapadala nito sa IoT Hub ay inilathala ng Microsoft. Ito ang parehong certificate na ginagamit ng maraming Azure services, at minsan ay built-in sa mga SDKs.
+Inilalathala ng Microsoft ang certificate na ginagamit ng iyong device para i-encrypt ang mga mensaheng ipinapadala nito sa IoT Hub. Ito rin ang certificate na ginagamit ng maraming serbisyo ng Azure, at kung minsan ay nakapaloob ito sa mga SDK
 
-> 💁 Tandaan, ang public key ay pampubliko. Ang Azure public key ay maaari lamang gamitin upang i-encrypt ang datos na ipinapadala sa Azure, hindi upang i-decrypt ito, kaya maaari itong ibahagi kahit saan, kabilang sa source code. Halimbawa, makikita mo ito sa [Azure IoT C SDK source code](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Tandaan, pampubliko nga ang isang pampublikong susi. Magagamit lang ang pampublikong susi ng Azure para i-encrypt ang data na ipinapadala sa Azure, hindi para i-decrypt ito, kaya maaari itong ibahagi kahit saan, kabilang sa source code. Halimbawa, makikita mo ito sa [source code ng Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Maraming jargon sa X.509 certificates. Maaari mong basahin ang mga kahulugan ng ilang mga terminong maaaring makaharap mo sa [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
+✅ Maraming jargon na ginagamit sa mga X.509 certificate. Mababasa mo ang mga kahulugan ng ilan sa mga terminong maaari mong makita sa [Gabay para sa karaniwang mambabasa sa jargon ng X.509 certificate](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
 ## Gumawa at gumamit ng X.509 certificate
 
-Ang mga hakbang upang gumawa ng X.509 certificate ay:
+Ang mga hakbang sa paggawa ng X.509 certificate ay:
 
-1. Gumawa ng public/private key pair. Isa sa mga pinakalaganap na algorithm upang gumawa ng public/private key pair ay tinatawag na [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Gumawa ng pares ng susi na pampubliko/at pribado. Isa sa mga pinakaginagamit na algorithm para gumawa ng pares ng susi na pampubliko/at pribado ay tinatawag na [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. I-submit ang public key kasama ang kaukulang datos para sa signing, alinman sa pamamagitan ng CA, o sa pamamagitan ng self-signing.
+1. Isumite ang pampublikong susi kasama ang kaugnay na data para malagdaan ito ng CA o para lagdaan mo ito mismo
 
-Ang Azure CLI ay may mga command upang gumawa ng bagong device identity sa IoT Hub, at awtomatikong gumawa ng public/private key pair at gumawa ng self-signed certificate.
+May mga command ang Azure CLI para gumawa ng bagong device identity sa IoT Hub, at awtomatikong bumuo ng pares ng susi na pampubliko/at pribado, pati ng self-signed certificate.
 
-> 💁 Kung nais mong makita ang mga hakbang nang detalyado, sa halip na gamitin ang Azure CLI, maaari mo itong makita sa [Using OpenSSL to create self-signed certificates tutorial in the Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
+> 💁 Kung gusto mong makita nang detalyado ang mga hakbang sa halip na gamitin ang Azure CLI, mahahanap mo ang mga ito sa [tutorial na Paggamit ng OpenSSL para gumawa ng mga self-signed certificate sa dokumentasyon ng Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
 ### Gawain - gumawa ng device identity gamit ang X.509 certificate
 
-1. Patakbuhin ang sumusunod na command upang irehistro ang bagong device identity, awtomatikong gumagawa ng mga keys at certificates:
+1. Patakbuhin ang sumusunod na command para irehistro ang bagong device identity at awtomatikong buuin ang mga susi at certificate:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -189,48 +191,50 @@ Ang Azure CLI ay may mga command upang gumawa ng bagong device identity sa IoT H
                                       --hub-name <hub_name>
     ```
 
-    Palitan ang `<hub_name>` ng pangalan na ginamit mo para sa iyong IoT Hub.
+    Palitan ang `<hub_name>` ng pangalang ginamit mo para sa iyong IoT Hub.
 
-    Ito ay gagawa ng device na may ID na `soil-moisture-sensor-x509` upang maiba mula sa device identity na ginawa mo sa nakaraang aralin. Ang command na ito ay gagawa rin ng 2 files sa kasalukuyang directory:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - ang file na ito ay naglalaman ng private key para sa device.
-    * `soil-moisture-sensor-x509-cert.pem` - ito ang X.509 certificate file para sa device.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Panatilihing ligtas ang mga file na ito! Ang private key file ay hindi dapat ma-check in sa public source code control.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Gawain - gamitin ang X.509 certificate sa iyong device code
+### Gawain - gamitin ang X.509 certificate sa code ng iyong device
 
-Sundan ang kaukulang gabay upang ikonekta ang iyong IoT device sa cloud gamit ang X.509 certificate:
+Sundin ang naaangkop na gabay para ikonekta ang iyong IoT device sa cloud gamit ang X.509 certificate:
 
 * [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-x509.md)
+* [Single-board computer - Raspberry Pi/Virtual na IoT device](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Hamon
 
-Mayroong iba't ibang paraan upang gumawa, mag-manage, at mag-delete ng Azure services tulad ng Resource Groups at IoT Hubs. Isa sa mga paraan ay ang [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - isang web-based interface na nagbibigay ng GUI upang mag-manage ng iyong Azure services.
+Maraming paraan para gumawa, mamahala, at magtanggal ng mga serbisyo ng Azure gaya ng Resource Group at IoT Hub. Ang isang paraan ay ang [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - isang web-based na interface na nagbibigay ng GUI para mamahala ng mga serbisyo mo sa Azure.
 
-Pumunta sa [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) at suriin ang portal. Subukang gumawa ng IoT Hub gamit ang portal, pagkatapos ay i-delete ito.
+Pumunta sa [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) at siyasatin ang portal. Tingnan kung makakagawa ka ng IoT Hub gamit ang portal, at pagkatapos ay tanggalin ito.
 
-**Pahiwatig** - kapag gumagawa ng services sa pamamagitan ng portal, hindi mo kailangang gumawa ng Resource Group nang maaga, maaaring gumawa ng isa habang gumagawa ng service. Siguraduhing i-delete ito kapag tapos ka na!
+**Pahiwatig** - kapag gumagawa ng mga serbisyo sa portal, hindi mo kailangang gumawa muna ng Resource Group; maaari itong gawin habang ginagawa mo ang serbisyo. Tiyaking tatanggalin mo ito kapag tapos ka na!
 
-Makakahanap ka ng maraming dokumentasyon, tutorials, at gabay tungkol sa Azure Portal sa [Azure portal documentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Marami kang makikitang dokumentasyon, tutorial, at gabay tungkol sa Azure Portal sa [dokumentasyon ng Azure portal](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng leksiyon
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Pagsusulit pagkatapos ng leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-* Basahin ang kasaysayan ng cryptography sa [History of cryptography page on Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
-* Basahin ang tungkol sa X.509 certificates sa [X.509 page on Wikipedia](https://wikipedia.org/wiki/X.509).
+* Magbasa tungkol sa kasaysayan ng kriptograpiya sa [pahina ng Wikipedia tungkol sa kasaysayan ng kriptograpiya](https://wikipedia.org/wiki/History_of_cryptography).
+* Magbasa tungkol sa mga X.509 certificate sa [pahina ng Wikipedia tungkol sa X.509](https://wikipedia.org/wiki/X.509).
 
-## Assignment
+## Takdang-aralin
 
-[Gumawa ng bagong IoT device](assignment.md)
+[Bumuo ng bagong IoT device](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

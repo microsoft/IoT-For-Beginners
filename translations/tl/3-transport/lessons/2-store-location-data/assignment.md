@@ -1,24 +1,26 @@
-# Suriin ang mga function binding
+# Siyasatin ang mga binding ng function
 
-## Mga Tagubilin
+## Mga tagubilin
 
-Ang mga function binding ay nagbibigay-daan sa iyong code na mag-save ng mga blob sa blob storage sa pamamagitan ng pagbabalik ng mga ito mula sa `main` function. Ang Azure Storage account, koleksyon, at iba pang detalye ay naka-configure sa `function.json` file.
+Nagbibigay-daan ang mga binding ng function na makapag-save ang iyong code ng mga blob sa imbakan ng blob sa pamamagitan ng pagbabalik sa mga ito mula sa `main` function. Kino-configure ang Azure Storage account, koleksyon, at iba pang detalye sa `function.json` file.
 
-Kapag nagtatrabaho gamit ang Azure o iba pang teknolohiya ng Microsoft, ang pinakamahusay na mapagkukunan ng impormasyon ay [ang Microsoft documentation sa docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Sa gawaing ito, kakailanganin mong basahin ang dokumentasyon ng Azure Functions binding upang malaman kung paano i-set up ang output binding.
+Kapag gumagamit ng Azure o iba pang teknolohiya ng Microsoft, ang pinakamagandang mapagkukunan ng impormasyon ay [ang dokumentasyon ng Microsoft sa docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Sa takdang-araling ito, kakailanganin mong basahin ang dokumentasyon tungkol sa mga binding ng Azure Functions upang malaman kung paano i-set up ang output binding.
 
-Ilang mga pahina na maaaring tingnan upang makapagsimula ay:
+Narito ang ilang pahinang maaari mong tingnan para makapagsimula:
 
-* [Mga konsepto ng Azure Functions triggers at bindings](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Pangkalahatang-ideya ng Azure Blob storage bindings para sa Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Azure Blob storage output binding para sa Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Mga konsepto ng mga trigger at binding ng Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Pangkalahatang-ideya ng mga binding ng Azure Blob Storage para sa Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Output binding ng Azure Blob Storage para sa Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan | Natatangi | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | --------- | ----------------- | ------------------------- |
-| I-configure ang blob storage output binding | Na-configure nang maayos ang output binding, naibalik ang blob, at matagumpay na na-store ito sa blob storage | Na-configure ang output binding, o naibalik ang blob ngunit hindi ito matagumpay na na-store sa blob storage | Hindi na-configure ang output binding |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng pagpapabuti |
+| -------- | --------- | -------- | ----------------- |
+| I-configure ang output binding ng imbakan ng blob | Na-configure ang output binding, naibalik ang blob, at matagumpay itong naimbak sa imbakan ng blob | Na-configure ang output binding o naibalik ang blob, ngunit hindi ito matagumpay na naimbak sa imbakan ng blob |  Hindi na-configure ang output binding |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

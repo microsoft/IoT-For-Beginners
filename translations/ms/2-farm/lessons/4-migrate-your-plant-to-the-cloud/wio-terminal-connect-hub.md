@@ -4,15 +4,15 @@ Dalam bahagian pelajaran ini, anda akan menyambungkan Wio Terminal anda ke IoT H
 
 ## Sambungkan peranti anda ke IoT Hub
 
-Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
+Langkah seterusnya ialah menyambungkan peranti anda ke IoT Hub.
 
-### Tugas - sambungkan ke IoT Hub
+### Tugasan - sambungkan ke IoT Hub
 
-1. Buka projek `soil-moisture-sensor` dalam VS Code.
+1. Buka `soil-moisture-sensor` projek dalam VS Code
 
-1. Buka fail `platformio.ini`. Keluarkan kebergantungan perpustakaan `knolleary/PubSubClient`. Perpustakaan ini digunakan untuk menyambung ke broker MQTT awam, dan tidak diperlukan untuk menyambung ke IoT Hub.
+1. Buka `platformio.ini` fail. Buang `knolleary/PubSubClient` kebergantungan pustaka. Ini digunakan untuk menyambung ke broker MQTT awam, dan tidak diperlukan untuk menyambung ke IoT Hub.
 
-1. Tambahkan kebergantungan perpustakaan berikut:
+1. Tambah kebergantungan pustaka berikut:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,9 +23,9 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    Perpustakaan `Seeed Arduino RTC` menyediakan kod untuk berinteraksi dengan jam masa nyata dalam Wio Terminal, yang digunakan untuk menjejaki masa. Perpustakaan lain membolehkan peranti IoT anda menyambung ke IoT Hub.
+    Pustaka `Seeed Arduino RTC` menyediakan kod untuk berinteraksi dengan jam masa nyata dalam Wio Terminal, yang digunakan untuk menjejak masa. Pustaka-pustaka selebihnya membolehkan peranti IoT anda menyambung ke IoT Hub.
 
-1. Tambahkan yang berikut ke bahagian bawah fail `platformio.ini`:
+1. Tambahkan yang berikut di bahagian bawah `platformio.ini` fail:
 
     ```ini
     build_flags =
@@ -34,7 +34,7 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
 
     Ini menetapkan bendera pengkompil yang diperlukan semasa menyusun kod Arduino IoT Hub.
 
-1. Buka fail header `config.h`. Keluarkan semua tetapan MQTT dan tambahkan pemalar berikut untuk rentetan sambungan peranti:
+1. Buka `config.h` fail pengepala. Buang semua tetapan MQTT dan tambah pemalar berikut untuk rentetan sambungan peranti:
 
     ```cpp
     // IoT Hub settings
@@ -43,7 +43,7 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
 
     Gantikan `<connection string>` dengan rentetan sambungan untuk peranti anda yang telah anda salin sebelum ini.
 
-1. Sambungan ke IoT Hub menggunakan token berdasarkan masa. Ini bermakna peranti IoT perlu mengetahui masa semasa. Tidak seperti sistem operasi seperti Windows, macOS atau Linux, mikropengawal tidak secara automatik menyegerakkan masa semasa melalui Internet. Oleh itu, anda perlu menambahkan kod untuk mendapatkan masa semasa dari pelayan [NTP](https://wikipedia.org/wiki/Network_Time_Protocol). Setelah masa diperoleh, ia boleh disimpan dalam jam masa nyata di Wio Terminal, membolehkan masa yang betul diminta pada tarikh kemudian, dengan syarat peranti tidak kehilangan kuasa. Tambahkan fail baru bernama `ntp.h` dengan kod berikut:
+1. Sambungan ke IoT Hub menggunakan token berasaskan masa. Ini bermakna peranti IoT perlu mengetahui masa semasa. Tidak seperti sistem pengendalian seperti Windows, macOS atau Linux, mikropengawal tidak menyegerakkan masa semasa secara automatik melalui Internet. Ini bermakna anda perlu menambah kod untuk mendapatkan masa semasa daripada pelayan [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Setelah masa diperoleh, masa itu boleh disimpan dalam jam masa nyata pada Wio Terminal, supaya masa yang betul boleh diminta pada tarikh kemudian, dengan andaian peranti tidak kehilangan kuasa. Tambahkan fail baharu bernama `ntp.h` dengan kod berikut:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
     }
     ```
 
-    Perincian kod ini berada di luar skop pelajaran ini. Ia mentakrifkan fungsi bernama `initTime` yang mendapatkan masa semasa dari pelayan NTP dan menggunakannya untuk menetapkan jam pada Wio Terminal.
+    Butiran kod ini di luar skop pelajaran ini. Kod ini mentakrifkan fungsi bernama `initTime` yang mendapatkan masa semasa daripada pelayan NTP dan menggunakannya untuk menetapkan jam pada Wio Terminal.
 
-1. Buka fail `main.cpp` dan keluarkan semua kod MQTT, termasuk fail header `PubSubClient.h`, deklarasi pemboleh ubah `PubSubClient`, kaedah `reconnectMQTTClient` dan `createMQTTClient`, serta sebarang panggilan kepada pemboleh ubah dan kaedah ini. Fail ini hanya perlu mengandungi kod untuk menyambung ke WiFi, mendapatkan kelembapan tanah, dan mencipta dokumen JSON dengannya.
+1. Buka `main.cpp` fail dan buang semua kod MQTT, termasuk `PubSubClient.h` fail pengepala, pengisytiharan pemboleh ubah `PubSubClient` , `reconnectMQTTClient` dan `createMQTTClient` kaedah, serta sebarang panggilan kepada pemboleh ubah dan kaedah ini. Fail ini sepatutnya hanya mengandungi kod untuk menyambung ke WiFi, mendapatkan kelembapan tanah dan mencipta dokumen JSON yang mengandungi nilainya.
 
-1. Tambahkan arahan `#include` berikut ke bahagian atas fail `main.cpp` untuk memasukkan fail header untuk perpustakaan IoT Hub, dan untuk menetapkan masa:
+1. Tambahkan arahan `#include` berikut di bahagian atas `main.cpp` fail untuk menyertakan fail pengepala bagi pustaka IoT Hub dan untuk menetapkan masa:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
     #include "ntp.h"
     ```
 
-1. Tambahkan panggilan berikut ke akhir fungsi `setup` untuk menetapkan masa semasa:
+1. Tambahkan panggilan berikut di hujung fungsi `setup` untuk menetapkan masa semasa:
 
     ```cpp
     initTime();
     ```
 
-1. Tambahkan deklarasi pemboleh ubah berikut ke bahagian atas fail, tepat di bawah arahan include:
+1. Tambahkan pengisytiharan pemboleh ubah berikut di bahagian atas fail, betul-betul di bawah arahan include:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Ini mengisytiharkan `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, iaitu pemegang untuk sambungan ke IoT Hub.
+    Ini mengisytiharkan `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, iaitu pemegang kepada sambungan ke IoT Hub.
 
-1. Di bawah ini, tambahkan kod berikut:
+1. Di bawahnya, tambahkan kod berikut:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
     }
     ```
 
-    Ini mengisytiharkan fungsi panggilan balik yang akan dipanggil apabila sambungan ke IoT Hub mengubah status, seperti menyambung atau memutuskan sambungan. Status ini dihantar ke port bersiri.
+    Ini mengisytiharkan fungsi panggil balik yang akan dipanggil apabila status sambungan ke IoT Hub berubah, seperti semasa menyambung atau memutuskan sambungan. Status tersebut dihantar ke port bersiri.
 
-1. Di bawah ini, tambahkan fungsi untuk menyambung ke IoT Hub:
+1. Di bawahnya, tambahkan fungsi untuk menyambung ke IoT Hub:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
     }
     ```
 
-    Kod ini memulakan kod perpustakaan IoT Hub, kemudian mencipta sambungan menggunakan rentetan sambungan dalam fail header `config.h`. Sambungan ini berdasarkan MQTT. Jika sambungan gagal, mesej ini dihantar ke port bersiri - jika anda melihat ini dalam output, periksa rentetan sambungan. Akhirnya, panggilan balik status sambungan disediakan.
+    Kod ini memulakan kod pustaka IoT Hub, kemudian mencipta sambungan menggunakan rentetan sambungan dalam fail pengepala `config.h` . Sambungan ini berasaskan MQTT. Jika sambungan gagal, maklumat ini dihantar ke port bersiri - jika anda melihatnya dalam output, periksa rentetan sambungan. Akhir sekali, panggil balik status sambungan disediakan.
 
-1. Panggil fungsi ini dalam fungsi `setup` di bawah panggilan ke `initTime`:
+1. Panggil fungsi ini dalam fungsi `setup` di bawah panggilan kepada `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Sama seperti dengan klien MQTT, kod ini berjalan pada satu utas, jadi memerlukan masa untuk memproses mesej yang dihantar oleh hub dan dihantar ke hub. Tambahkan yang berikut ke bahagian atas fungsi `loop` untuk melakukannya:
+1. Sama seperti klien MQTT, kod ini berjalan pada satu utas sahaja, jadi ia memerlukan masa untuk memproses mesej yang dihantar oleh hab dan mesej yang dihantar ke hab. Tambahkan yang berikut di bahagian atas fungsi `loop` untuk melakukannya:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Bina dan muat naik kod ini. Anda akan melihat sambungan dalam monitor bersiri:
+1. Bina dan muat naik kod ini. Anda akan melihat sambungan tersebut dalam pemantau bersiri:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Langkah seterusnya adalah menyambungkan peranti anda ke IoT Hub.
     The device client is connected to iothub
     ```
 
-    Dalam output, anda boleh melihat masa NTP sedang diperoleh, diikuti oleh klien peranti yang menyambung. Ia mungkin mengambil masa beberapa saat untuk menyambung, jadi anda mungkin melihat kelembapan tanah dalam output semasa peranti sedang menyambung.
+    Dalam output, anda boleh melihat masa NTP diperoleh, diikuti oleh klien peranti yang menyambung. Sambungan mungkin mengambil masa beberapa saat, jadi anda mungkin melihat kelembapan tanah dalam output sementara peranti sedang menyambung.
 
-    > 💁 Anda boleh menukar masa UNIX untuk NTP kepada versi yang lebih mudah dibaca menggunakan laman web seperti [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Hantar telemetri
 
-Sekarang peranti anda telah disambungkan, anda boleh menghantar telemetri ke IoT Hub dan bukannya broker MQTT.
+Kini peranti anda telah disambungkan, anda boleh menghantar telemetri ke IoT Hub dan bukannya ke broker MQTT.
 
-### Tugas - hantar telemetri
+### Tugasan - hantar telemetri
 
-1. Tambahkan fungsi berikut di atas fungsi `setup`:
+1. Tambahkan fungsi berikut di atas fungsi `setup` :
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,21 +200,21 @@ Sekarang peranti anda telah disambungkan, anda boleh menghantar telemetri ke IoT
     }
     ```
 
-    Kod ini mencipta mesej IoT Hub daripada rentetan yang dihantar sebagai parameter, menghantarnya ke hub, kemudian membersihkan objek mesej.
+    Kod ini mencipta mesej IoT Hub daripada rentetan yang diluluskan sebagai parameter, menghantarnya ke hab, kemudian membersihkan objek mesej.
 
-1. Panggil kod ini dalam fungsi `loop`, tepat selepas baris di mana telemetri dihantar ke port bersiri:
+1. Panggil kod ini dalam fungsi `loop` , betul-betul selepas baris yang menghantar telemetri ke port bersiri:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
     ```
 
-## Tangani arahan
+## Kendalikan arahan
 
-Peranti anda perlu menangani arahan daripada kod pelayan untuk mengawal relay. Ini dihantar sebagai permintaan kaedah langsung.
+Peranti anda perlu mengendalikan arahan daripada kod pelayan untuk mengawal geganti. Arahan ini dihantar sebagai permintaan kaedah langsung.
 
-## Tugas - tangani permintaan kaedah langsung
+## Tugasan - kendalikan permintaan kaedah langsung
 
-1. Tambahkan kod berikut sebelum fungsi `connectIoTHub`:
+1. Tambahkan kod berikut sebelum fungsi `connectIoTHub` :
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Peranti anda perlu menangani arahan daripada kod pelayan untuk mengawal relay. I
     }
     ```
 
-    Kod ini mentakrifkan kaedah panggilan balik yang boleh dipanggil oleh perpustakaan IoT Hub apabila ia menerima permintaan kaedah langsung. Kaedah yang diminta dihantar dalam parameter `method_name`. Fungsi ini mencetak kaedah yang dipanggil ke port bersiri, kemudian menghidupkan atau mematikan relay bergantung pada nama kaedah.
+    Kod ini mentakrifkan kaedah panggil balik yang boleh dipanggil oleh pustaka IoT Hub apabila pustaka itu menerima permintaan kaedah langsung. Kaedah yang diminta dihantar dalam parameter `method_name` . Fungsi ini mencetak nama kaedah yang dipanggil ke port bersiri, kemudian menghidupkan atau mematikan geganti bergantung pada nama kaedah tersebut.
 
-    > 💁 Ini juga boleh dilaksanakan dalam satu permintaan kaedah langsung, dengan menghantar keadaan relay yang diinginkan dalam payload yang boleh dihantar bersama permintaan kaedah dan tersedia daripada parameter `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Tambahkan kod berikut ke akhir fungsi `directMethodCallback`:
+1. Tambahkan kod berikut di hujung fungsi `directMethodCallback` :
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Peranti anda perlu menangani arahan daripada kod pelayan untuk mengawal relay. I
     return IOTHUB_CLIENT_OK;
     ```
 
-    Permintaan kaedah langsung memerlukan respons, dan respons ini terdiri daripada dua bahagian - respons sebagai teks, dan kod pemulangan. Kod ini akan mencipta hasil sebagai dokumen JSON berikut:
+    Permintaan kaedah langsung memerlukan respons, dan respons tersebut terdiri daripada dua bahagian - respons dalam bentuk teks dan kod pulangan. Kod ini akan mencipta hasil dalam bentuk dokumen JSON berikut:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Peranti anda perlu menangani arahan daripada kod pelayan untuk mengawal relay. I
     }
     ```
 
-    Ini kemudian disalin ke parameter `response`, dan saiz respons ini ditetapkan dalam parameter `response_size`. Kod ini kemudian mengembalikan `IOTHUB_CLIENT_OK` untuk menunjukkan bahawa kaedah telah ditangani dengan betul.
+    Kemudian, hasil ini disalin ke dalam parameter `response` , dan saiz respons ini ditetapkan dalam parameter `response_size` . Kod ini kemudian memulangkan `IOTHUB_CLIENT_OK` untuk menunjukkan bahawa kaedah itu telah dikendalikan dengan betul.
 
-1. Sambungkan panggilan balik dengan menambahkan yang berikut ke akhir fungsi `connectIoTHub`:
+1. Sambungkan panggil balik dengan menambahkan yang berikut di hujung fungsi `connectIoTHub` :
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Fungsi `loop` akan memanggil fungsi `IoTHubDeviceClient_LL_DoWork` untuk memproses acara yang dihantar oleh IoT Hub. Ini hanya dipanggil setiap 10 saat kerana `delay`, yang bermaksud kaedah langsung hanya diproses setiap 10 saat. Untuk menjadikannya lebih cekap, kelewatan 10 saat boleh dilaksanakan sebagai banyak kelewatan yang lebih pendek, memanggil `IoTHubDeviceClient_LL_DoWork` setiap kali. Untuk melakukannya, tambahkan kod berikut di atas fungsi `loop`:
+1. Fungsi `loop` akan memanggil fungsi `IoTHubDeviceClient_LL_DoWork` untuk memproses peristiwa yang dihantar oleh IoT Hub. Fungsi ini hanya dipanggil setiap 10 saat disebabkan oleh `delay`, bermakna kaedah langsung hanya diproses setiap 10 saat. Untuk menjadikannya lebih cekap, kelewatan 10 saat boleh dilaksanakan sebagai beberapa kelewatan yang lebih singkat, dengan memanggil `IoTHubDeviceClient_LL_DoWork` setiap kali. Untuk melakukannya, tambahkan kod berikut di atas fungsi `loop` :
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Peranti anda perlu menangani arahan daripada kod pelayan untuk mengawal relay. I
     }
     ```
 
-    Kod ini akan mengulangi secara berulang, memanggil `IoTHubDeviceClient_LL_DoWork` dan menangguhkan selama 100ms setiap kali. Ia akan melakukannya sebanyak yang diperlukan untuk menangguhkan selama masa yang diberikan dalam parameter `delay_time`. Ini bermakna peranti menunggu paling lama 100ms untuk memproses permintaan kaedah langsung.
+    Kod ini akan menggelung berulang kali, memanggil `IoTHubDeviceClient_LL_DoWork` dan menunggu selama 100ms setiap kali. Ini akan dilakukan sebanyak yang diperlukan untuk menunggu selama tempoh masa yang diberikan dalam parameter  `delay_time` . Ini bermakna peranti menunggu paling lama 100ms untuk memproses permintaan kaedah langsung.
 
-1. Dalam fungsi `loop`, keluarkan panggilan ke `IoTHubDeviceClient_LL_DoWork`, dan gantikan panggilan `delay(10000)` dengan yang berikut untuk memanggil fungsi baru ini:
+1. Dalam fungsi `loop` , buang panggilan kepada `IoTHubDeviceClient_LL_DoWork`, dan gantikan panggilan `delay(10000)` dengan yang berikut untuk memanggil fungsi baharu ini:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam [kod/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) folder.
 
-😀 Program sensor kelembapan tanah anda kini disambungkan ke IoT Hub anda!
+😀 Program penderia kelembapan tanah anda kini disambungkan ke IoT Hub!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

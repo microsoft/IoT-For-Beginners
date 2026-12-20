@@ -1,46 +1,46 @@
-# Panggil pengesan objek anda dari peranti IoT - Wio Terminal
+# Panggil pengesan objek anda daripada peranti IoT anda - Wio Terminal
 
-Setelah pengesan objek anda diterbitkan, ia boleh digunakan dari peranti IoT anda.
+Setelah pengesan objek anda diterbitkan, ia boleh digunakan daripada peranti IoT anda.
 
 ## Salin projek pengelas imej
 
-Sebahagian besar daripada pengesan stok anda adalah sama seperti pengelas imej yang anda cipta dalam pelajaran sebelumnya.
+Sebahagian besar pengesan stok anda sama dengan pengelas imej yang anda cipta dalam pelajaran terdahulu.
 
-### Tugasan - salin projek pengelas imej
+### Tugas - salin projek pengelas imej
 
-1. Sambungkan ArduCam anda ke Wio Terminal, mengikut langkah-langkah dari [pelajaran 2 projek pembuatan](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Sambungkan ArduCam anda kepada Wio Terminal anda dengan mengikuti langkah-langkah daripada [pelajaran 2 projek pembuatan](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Anda juga mungkin ingin menetapkan kamera dalam satu kedudukan tetap, contohnya, dengan menggantung kabel di atas kotak atau tin, atau melekatkan kamera ke kotak menggunakan pita dua muka.
+    Anda juga mungkin mahu memasang kamera pada satu kedudukan tetap, contohnya dengan menggantung kabel pada kotak atau tin, atau memasang kamera pada kotak menggunakan pita bermuka dua.
 
-1. Cipta projek Wio Terminal baru menggunakan PlatformIO. Namakan projek ini `stock-counter`.
+1. Cipta projek Wio Terminal yang baharu menggunakan PlatformIO. Namakan projek ini `stock-counter`.
 
-1. Ulangi langkah-langkah dari [pelajaran 2 projek pembuatan](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) untuk menangkap imej dari kamera.
+1. Ulangi langkah-langkah daripada [pelajaran 2 projek pembuatan](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) untuk menangkap imej daripada kamera.
 
-1. Ulangi langkah-langkah dari [pelajaran 2 projek pembuatan](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) untuk memanggil pengelas imej. Sebahagian besar kod ini akan digunakan semula untuk mengesan objek.
+1. Ulangi langkah-langkah daripada [pelajaran 2 projek pembuatan](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) untuk memanggil pengelas imej. Sebahagian besar kod ini akan digunakan semula untuk mengesan objek.
 
 ## Tukar kod daripada pengelas kepada pengesan imej
 
-Kod yang anda gunakan untuk mengelas imej sangat mirip dengan kod untuk mengesan objek. Perbezaan utama adalah URL yang dipanggil yang anda peroleh daripada Custom Vision, dan hasil panggilan tersebut.
+Kod yang anda gunakan untuk mengelaskan imej hampir sama dengan kod untuk mengesan objek. Perbezaan utamanya ialah URL yang dipanggil, yang anda peroleh daripada Custom Vision, dan hasil panggilan tersebut.
 
-### Tugasan - tukar kod daripada pengelas kepada pengesan imej
+### Tugas - tukar kod daripada pengelas kepada pengesan imej
 
-1. Tambahkan arahan include berikut di bahagian atas fail `main.cpp`:
+1. Tambahkan arahan include berikut pada bahagian atas `main.cpp` fail:
 
     ```cpp
     #include <vector>
     ```
 
-1. Tukar nama fungsi `classifyImage` kepada `detectStock`, termasuk nama fungsi dan panggilan dalam fungsi `buttonPressed`.
+1. Namakan semula `classifyImage` fungsi kepada `detectStock`, iaitu nama fungsi dan panggilannya dalam `buttonPressed` fungsi.
 
-1. Di atas fungsi `detectStock`, isytiharkan ambang (threshold) untuk menapis sebarang pengesanan yang mempunyai kebarangkalian rendah:
+1. Di atas `detectStock` fungsi, isytiharkan ambang untuk menapis sebarang pengesanan yang mempunyai kebarangkalian rendah:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Tidak seperti pengelas imej yang hanya mengembalikan satu hasil bagi setiap tag, pengesan objek akan mengembalikan pelbagai hasil, jadi mana-mana dengan kebarangkalian rendah perlu ditapis.
+    Tidak seperti pengelas imej yang hanya mengembalikan satu hasil bagi setiap tag, pengesan objek akan mengembalikan berbilang hasil. Oleh itu, sebarang hasil yang mempunyai kebarangkalian rendah perlu ditapis.
 
-1. Di atas fungsi `detectStock`, isytiharkan fungsi untuk memproses ramalan:
+1. Di atas `detectStock` fungsi, isytiharkan fungsi untuk memproses ramalan:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Kod yang anda gunakan untuk mengelas imej sangat mirip dengan kod untuk mengesan
     }
     ```
 
-    Fungsi ini mengambil senarai ramalan dan mencetaknya ke monitor bersiri.
+    Fungsi ini mengambil senarai ramalan dan mencetaknya pada monitor bersiri.
 
-1. Dalam fungsi `detectStock`, gantikan kandungan gelung `for` yang mengulang ramalan dengan yang berikut:
+1. Dalam `detectStock` fungsi, gantikan kandungan `for` gelung yang menggelung melalui ramalan dengan yang berikut:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Kod yang anda gunakan untuk mengelas imej sangat mirip dengan kod untuk mengesan
     processPredictions(passed_predictions);
     ```
 
-    Gelung ini mengulang ramalan, membandingkan kebarangkalian dengan ambang. Semua ramalan yang mempunyai kebarangkalian lebih tinggi daripada ambang ditambahkan ke dalam `list` dan dihantar ke fungsi `processPredictions`.
+    Gelung ini melalui ramalan dan membandingkan kebarangkalian dengan ambang. Semua ramalan yang mempunyai kebarangkalian lebih tinggi daripada ambang akan ditambahkan pada `list` dan dihantar kepada `processPredictions` fungsi.
 
-1. Muat naik dan jalankan kod anda. Arahkan kamera ke objek di rak dan tekan butang C. Anda akan melihat output di monitor bersiri:
+1. Muat naik dan jalankan kod anda. Halakan kamera pada objek di atas rak dan tekan butang C. Anda akan melihat output pada monitor bersiri:
 
     ```output
     Connecting to WiFi..
@@ -93,15 +93,17 @@ Kod yang anda gunakan untuk mengelas imej sangat mirip dengan kod untuk mengesan
 
     > 💁 Anda mungkin perlu melaraskan `threshold` kepada nilai yang sesuai untuk imej anda.
 
-    Anda akan dapat melihat imej yang diambil, dan nilai-nilai ini dalam tab **Predictions** di Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 tin pes tomato di rak dengan ramalan untuk 4 pengesanan masing-masing 35.8%, 33.5%, 25.7% dan 16.6%](../../../../../translated_images/ms/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/ms/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Anda boleh menemui kod ini dalam folder [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Program pengesan stok anda berjaya!
+😀 Program pengira stok anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

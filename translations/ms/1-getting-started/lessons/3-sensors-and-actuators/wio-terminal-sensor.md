@@ -4,9 +4,9 @@ Dalam bahagian pelajaran ini, anda akan menggunakan sensor cahaya pada Wio Termi
 
 ## Perkakasan
 
-Sensor untuk pelajaran ini adalah **sensor cahaya** yang menggunakan [fotodiod](https://wikipedia.org/wiki/Photodiode) untuk menukar cahaya kepada isyarat elektrik. Ini adalah sensor analog yang menghantar nilai integer dari 0 hingga 1,023 yang menunjukkan jumlah cahaya relatif yang tidak dipetakan kepada sebarang unit ukuran standard seperti [lux](https://wikipedia.org/wiki/Lux).
+Sensor untuk pelajaran ini ialah **sensor cahaya** yang menggunakan [fotodiod](https://wikipedia.org/wiki/Photodiode) untuk menukar cahaya kepada isyarat elektrik. Ini ialah sensor analog yang menghantar nilai integer dari 0 hingga 1,023 yang menunjukkan jumlah cahaya relatif, yang tidak dipetakan kepada mana-mana unit ukuran piawai seperti [lux](https://wikipedia.org/wiki/Lux).
 
-Sensor cahaya ini terbina dalam Wio Terminal dan boleh dilihat melalui tingkap plastik jernih di bahagian belakang.
+Sensor cahaya terbina dalam Wio Terminal dan kelihatan melalui tingkap plastik lutsinar di bahagian belakang.
 
 ![Sensor cahaya di bahagian belakang Wio Terminal](../../../../../translated_images/ms/wio-light-sensor.b1f529f3c95f5165.webp)
 
@@ -14,13 +14,13 @@ Sensor cahaya ini terbina dalam Wio Terminal dan boleh dilihat melalui tingkap p
 
 Peranti kini boleh diprogramkan untuk menggunakan sensor cahaya terbina dalam.
 
-### Tugas
+### Tugasan
 
 Programkan peranti.
 
-1. Buka projek lampu malam dalam VS Code yang anda cipta dalam bahagian tugasan sebelumnya.
+1. Buka projek nightlight dalam VS Code yang anda cipta dalam bahagian tugasan sebelumnya
 
-1. Tambahkan baris berikut di bahagian bawah fungsi `setup`:
+1. Tambahkan baris berikut pada bahagian bawah `setup` fungsi:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
@@ -28,11 +28,11 @@ Programkan peranti.
 
     Baris ini mengkonfigurasi pin yang digunakan untuk berkomunikasi dengan perkakasan sensor.
 
-    Pin `WIO_LIGHT` adalah nombor pin GPIO yang disambungkan kepada sensor cahaya terbina dalam. Pin ini ditetapkan kepada `INPUT`, bermaksud ia disambungkan kepada sensor dan data akan dibaca dari pin tersebut.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Padamkan kandungan fungsi `loop`.
+1. Padam kandungan `loop` fungsi.
 
-1. Tambahkan kod berikut ke dalam fungsi `loop` yang kini kosong.
+1. Tambahkan kod berikut pada `loop` fungsi yang kini kosong.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Programkan peranti.
     Serial.println(light);
     ```
 
-    Kod ini membaca nilai analog dari pin `WIO_LIGHT`. Ia membaca nilai dari 0-1,023 dari sensor cahaya terbina dalam. Nilai ini kemudian dihantar ke port serial supaya anda boleh membacanya dalam Serial Monitor apabila kod ini dijalankan. `Serial.print` menulis teks tanpa baris baru di hujungnya, jadi setiap baris akan bermula dengan `Light value:` dan diakhiri dengan nilai cahaya sebenar.
+    Kod ini membaca nilai analog daripada `WIO_LIGHT` pin. Ini membaca nilai dari 0 hingga 1,023 daripada sensor cahaya terbina dalam. Nilai ini kemudian dihantar ke port bersiri supaya anda boleh membacanya dalam Serial Monitor semasa kod ini berjalan. `Serial.print` menulis teks tanpa baris baharu di hujungnya, jadi setiap baris akan bermula dengan `Light value:` dan berakhir dengan nilai cahaya sebenar.
 
-1. Tambahkan kelewatan kecil selama satu saat (1,000ms) di hujung `loop` kerana tahap cahaya tidak perlu diperiksa secara berterusan. Kelewatan mengurangkan penggunaan kuasa peranti.
+1. Tambahkan kelewatan singkat selama satu saat (1,000ms) pada penghujung `loop` kerana tahap cahaya tidak perlu diperiksa secara berterusan. Kelewatan mengurangkan penggunaan kuasa peranti.
 
     ```cpp
     delay(1000);
     ```
 
-1. Sambungkan semula Wio Terminal ke komputer anda, dan muat naik kod baru seperti yang anda lakukan sebelum ini.
+1. Sambungkan semula Wio Terminal ke komputer anda dan muat naik kod baharu seperti yang dilakukan sebelum ini.
 
-1. Sambungkan Serial Monitor. Nilai cahaya akan dipaparkan di terminal. Tutup dan buka sensor cahaya di bahagian belakang Wio Terminal, dan nilai akan berubah.
+1. Sambungkan Serial Monitor. Nilai cahaya akan dipaparkan pada terminal. Tutup dan dedahkan semula sensor cahaya di bahagian belakang Wio Terminal, dan nilainya akan berubah.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Programkan peranti.
     Light value: 344
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> Anda boleh menemukan kod ini dalam [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) folder.
 
-😀 Menambah sensor kepada program lampu malam anda adalah satu kejayaan!
+😀 Penambahan sensor pada program lampu malam anda berjaya.!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

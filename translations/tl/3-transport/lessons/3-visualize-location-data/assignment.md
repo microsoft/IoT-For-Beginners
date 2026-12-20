@@ -1,17 +1,19 @@
 # I-deploy ang iyong app
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Mayroong iba't ibang paraan upang ma-deploy ang iyong app at maibahagi ito sa mundo, kabilang ang paggamit ng GitHub pages o isa sa maraming service providers. Isang napakagandang paraan upang gawin ito ay ang paggamit ng Azure Static Web Apps. Sa gawaing ito, buuin ang iyong web app at i-deploy ito sa cloud sa pamamagitan ng pagsunod sa [mga instruksyong ito](https://github.com/Azure/static-web-apps-cli) o panonood ng [mga video na ito](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).  
-Isa sa mga benepisyo ng paggamit ng Azure Static Web Apps ay maaari mong itago ang anumang API keys sa portal, kaya samantalahin ang pagkakataong ito upang gawing variable ang iyong subscriptionKey at itago ito sa cloud.
+May ilang paraan para i-deploy ang iyong app upang maibahagi mo ito sa buong mundo, kabilang ang paggamit ng GitHub Pages o isa sa maraming service provider. Napakahusay na paraan para gawin ito ang paggamit ng Azure Static Web Apps. Sa takdang-araling ito, buuin ang iyong web app at i-deploy ito sa cloud sa pamamagitan ng pagsunod sa [mga tagubiling ito](https://github.com/Azure/static-web-apps-cli) o panonood ng [mga video na ito](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).
+Isa sa mga pakinabang ng paggamit ng Azure Static Web Apps ay maaari mong itago ang anumang API key sa portal, kaya samantalahin ang pagkakataong ito para gawing variable ang iyong subscriptionKey at itago ito sa cloud.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Natatangi                                                                                                                               | Katanggap-tanggap                                                                                                   | Kailangan ng Pagpapabuti                          |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-|            | Isang gumaganang web app ang ipinakita sa isang dokumentadong GitHub repository na ang subscriptionKey ay nakaimbak sa cloud at tinawag gamit ang isang variable | Isang gumaganang web app ang ipinakita sa isang dokumentadong GitHub repository ngunit ang subscriptionKey ay hindi nakaimbak sa cloud | Ang web app ay may mga bug o hindi gumagana nang maayos |
+| Pamantayan | Napakahusay                                                                                                                               | Sapat                                                                                                            | Nangangailangan ng pagpapahusay                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+|          | May gumaganang web app sa isang dokumentadong repository ng GitHub, kung saan nakaimbak sa cloud ang subscriptionKey nito at tinatawag ito gamit ang isang variable | May gumaganang web app sa isang dokumentadong repository ng GitHub, ngunit hindi nakaimbak sa cloud ang subscriptionKey nito | May mga bug ang web app o hindi ito gumagana nang maayos |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

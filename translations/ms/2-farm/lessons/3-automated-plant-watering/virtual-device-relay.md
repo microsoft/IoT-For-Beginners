@@ -1,66 +1,66 @@
-# Kawal Relay - Perkakasan IoT Maya
+# Kawal geganti - Perkakasan IoT Maya
 
-Dalam bahagian pelajaran ini, anda akan menambah relay kepada peranti IoT maya anda selain sensor kelembapan tanah, dan mengawalnya berdasarkan tahap kelembapan tanah.
+Dalam bahagian pelajaran ini, anda akan menambahkan geganti pada peranti IoT maya anda selain penderia kelembapan tanah, dan mengawalnya berdasarkan tahap kelembapan tanah.
 
 ## Perkakasan Maya
 
-Peranti IoT maya akan menggunakan relay Grove yang disimulasikan. Ini menjadikan makmal ini sama seperti menggunakan Raspberry Pi dengan relay Grove fizikal.
+Peranti IoT maya akan menggunakan geganti Grove simulasi. Ini memastikan makmal ini sama seperti menggunakan Raspberry Pi dengan geganti Grove fizikal.
 
-Dalam peranti IoT fizikal, relay akan menjadi relay jenis terbuka secara normal (bermaksud litar output terbuka, atau terputus apabila tiada isyarat dihantar ke relay). Relay seperti ini boleh mengendalikan litar output sehingga 250V dan 10A.
+Dalam peranti IoT fizikal, geganti itu biasanya terbuka (iaitu litar output terbuka atau terputus apabila tiada isyarat dihantar kepada geganti). Geganti seperti ini boleh mengendalikan litar output sehingga 250 V dan 10 A.
 
-### Tambah Relay ke CounterFit
+### Tambahkan geganti pada CounterFit
 
-Untuk menggunakan relay maya, anda perlu menambahkannya ke aplikasi CounterFit.
+Untuk menggunakan geganti maya, anda perlu menambahkannya pada aplikasi CounterFit
 
 #### Tugas
 
-Tambah relay ke aplikasi CounterFit.
+Tambahkan geganti pada aplikasi CounterFit.
 
-1. Buka projek `soil-moisture-sensor` dari pelajaran lepas dalam VS Code jika ia belum dibuka. Anda akan menambah kepada projek ini.
+1. Buka `soil-moisture-sensor` projek daripada pelajaran lepas dalam VS Code jika belum dibuka. Anda akan menambah kod pada projek ini.
 
-1. Pastikan aplikasi web CounterFit sedang berjalan.
+1. Pastikan aplikasi web CounterFit sedang berjalan
 
-1. Cipta relay:
+1. Cipta geganti:
 
-    1. Dalam kotak *Create actuator* di panel *Actuators*, klik menu dropdown *Actuator type* dan pilih *Relay*.
+    1. Dalam kotak *Cipta penggerak* dalam panel *Penggerak* jatuhkan kotak *Jenis penggerak* dan pilih *Geganti*.
 
-    1. Tetapkan *Pin* kepada *5*.
+    1. Tetapkan *Pin* kepada *5*
 
-    1. Pilih butang **Add** untuk mencipta relay pada Pin 5.
+    1. Pilih butang **Tambah** untuk mencipta geganti pada Pin 5
 
-    ![Tetapan relay](../../../../../translated_images/ms/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
+    ![Tetapan geganti](../../../../../translated_images/ms/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relay akan dicipta dan muncul dalam senarai actuator.
+    Geganti akan dicipta dan dipaparkan dalam senarai penggerak.
 
-    ![Relay yang telah dicipta](../../../../../translated_images/ms/counterfit-relay.bbf74c1dbdc8b9ac.webp)
+    ![Geganti yang dicipta](../../../../../translated_images/ms/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## Programkan Relay
+## Programkan geganti
 
-Aplikasi sensor kelembapan tanah kini boleh diprogramkan untuk menggunakan relay maya.
+Aplikasi penderia kelembapan tanah kini boleh diprogramkan untuk menggunakan geganti maya.
 
 ### Tugas
 
 Programkan peranti maya.
 
-1. Buka projek `soil-moisture-sensor` dari pelajaran lepas dalam VS Code jika ia belum dibuka. Anda akan menambah kepada projek ini.
+1. Buka `soil-moisture-sensor` projek daripada pelajaran lepas dalam VS Code jika belum dibuka. Anda akan menambah kod pada projek ini.
 
-1. Tambahkan kod berikut ke fail `app.py` di bawah import sedia ada:
+1. Tambahkan kod berikut pada fail `app.py` di bawah import sedia ada:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Pernyataan ini mengimport `GroveRelay` dari perpustakaan Grove Python shim untuk berinteraksi dengan relay Grove maya.
+    Pernyataan ini mengimport `GroveRelay` daripada pustaka shim Python Grove untuk berinteraksi dengan geganti Grove maya.
 
-1. Tambahkan kod berikut di bawah deklarasi kelas `ADC` untuk mencipta instance `GroveRelay`:
+1. Tambahkan kod berikut di bawah pengisytiharan kelas `ADC` untuk mencipta tika `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Ini mencipta relay menggunakan pin **5**, pin yang anda sambungkan relay.
+    Ini mencipta geganti menggunakan pin **5**, 5, pin yang anda sambungkan kepada geganti.
 
-1. Untuk menguji sama ada relay berfungsi, tambahkan kod berikut ke dalam gelung `while True:`:
+1. Untuk menguji sama ada geganti berfungsi, tambahkan kod berikut pada `while True:` :
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Programkan peranti maya.
     relay.off()
     ```
 
-    Kod ini menghidupkan relay, menunggu 0.5 saat, kemudian mematikan relay.
+    Kod ini menghidupkan geganti, menunggu 0.5 saat, kemudian mematikan geganti.
 
-1. Jalankan aplikasi Python. Relay akan hidup dan mati setiap 10 saat, dengan kelewatan setengah saat antara hidup dan mati. Anda akan melihat relay maya dalam aplikasi CounterFit tutup dan buka apabila relay dihidupkan dan dimatikan.
+1. Jalankan aplikasi Python. Geganti akan hidup dan mati setiap 10 saat, dengan sela setengah saat antara waktu dihidupkan dan dimatikan. Anda akan melihat geganti maya dalam aplikasi CounterFit tertutup dan terbuka apabila geganti dihidupkan dan dimatikan.
 
-    ![Relay maya hidup dan mati](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Geganti maya dihidupkan dan dimatikan](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Kawal Relay Berdasarkan Kelembapan Tanah
+## Kawal geganti berdasarkan kelembapan tanah
 
-Sekarang relay berfungsi, ia boleh dikawal berdasarkan bacaan kelembapan tanah.
+Kini setelah geganti berfungsi, ia boleh dikawal sebagai tindak balas kepada bacaan kelembapan tanah.
 
 ### Tugas
 
-Kawal relay.
+Kawal geganti.
 
-1. Padamkan 3 baris kod yang anda tambahkan untuk menguji relay. Gantikan dengan kod berikut di tempatnya:
+1. Padamkan 3 baris kod yang anda tambahkan untuk menguji geganti. Gantikannya dengan kod berikut:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Kawal relay.
         relay.off()
     ```
 
-    Kod ini memeriksa tahap kelembapan tanah dari sensor kelembapan tanah. Jika ia melebihi 450, ia menghidupkan relay, dan mematikannya jika ia turun di bawah 450.
+    Kod ini menyemak tahap kelembapan tanah daripada penderia kelembapan tanah. Jika nilainya melebihi 450, geganti akan dihidupkan; geganti akan dimatikan jika nilainya turun di bawah 450.
 
-    > 💁 Ingat bahawa sensor kelembapan tanah kapasitif membaca nilai yang lebih rendah apabila tahap kelembapan tanah lebih tinggi, dan sebaliknya.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Jalankan aplikasi Python. Anda akan melihat relay hidup atau mati bergantung pada tahap kelembapan tanah. Ubah *Value* atau tetapan *Random* untuk sensor kelembapan tanah untuk melihat perubahan nilai.
+1. Jalankan aplikasi Python. Anda akan melihat geganti dihidupkan atau dimatikan bergantung pada tahap kelembapan tanah. Tukar tetapan *Nilai* atau *Rawak* untuk penderia kelembapan tanah bagi melihat perubahan nilai.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Kawal relay.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Program sensor kelembapan tanah maya anda yang mengawal relay telah berjaya!
+😀 Program penderia kelembapan tanah maya anda yang mengawal geganti telah berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

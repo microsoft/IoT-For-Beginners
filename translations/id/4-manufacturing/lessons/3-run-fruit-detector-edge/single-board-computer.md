@@ -1,18 +1,18 @@
-# Mengklasifikasikan Gambar Menggunakan Pengklasifikasi Gambar Berbasis IoT Edge - Perangkat Keras Virtual IoT dan Raspberry Pi
+# Klasifikasikan gambar menggunakan pengklasifikasi gambar berbasis IoT Edge - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan menggunakan Pengklasifikasi Gambar yang berjalan di perangkat IoT Edge.
+Di bagian pelajaran ini, Anda akan menggunakan Pengklasifikasi Gambar yang berjalan di perangkat IoT Edge.
 
-## Menggunakan pengklasifikasi IoT Edge
+## Gunakan pengklasifikasi IoT Edge
 
-Perangkat IoT dapat diarahkan untuk menggunakan pengklasifikasi gambar IoT Edge. URL untuk Pengklasifikasi Gambar adalah `http://<IP address or name>/image`, mengganti `<IP address or name>` dengan alamat IP atau nama host dari komputer yang menjalankan IoT Edge.
+Perangkat IoT dapat diarahkan ulang untuk menggunakan pengklasifikasi gambar IoT Edge. URL untuk Pengklasifikasi Gambar adalah `http://<IP address or name>/image`, ganti `<IP address or name>` dengan alamat IP atau nama host komputer yang menjalankan IoT Edge.
 
-Pustaka Python untuk Custom Vision hanya berfungsi dengan model yang di-host di cloud, bukan model yang di-host di IoT Edge. Ini berarti Anda perlu menggunakan REST API untuk memanggil pengklasifikasi.
+Pustaka Python untuk Custom Vision hanya berfungsi dengan model yang dihosting di cloud, bukan model yang dihosting di IoT Edge. Artinya, Anda perlu menggunakan REST API untuk memanggil pengklasifikasi.
 
-### Tugas - menggunakan pengklasifikasi IoT Edge
+### Tugas - gunakan pengklasifikasi IoT Edge
 
-1. Buka proyek `fruit-quality-detector` di VS Code jika belum terbuka. Jika Anda menggunakan perangkat IoT virtual, pastikan lingkungan virtual telah diaktifkan.
+1. Buka `fruit-quality-detector` proyek di VS Code jika belum terbuka. Jika Anda menggunakan perangkat IoT virtual, pastikan lingkungan virtual telah diaktifkan.
 
-1. Buka file `app.py`, dan hapus pernyataan impor dari `azure.cognitiveservices.vision.customvision.prediction` dan `msrest.authentication`.
+1. Buka `app.py` file, lalu hapus pernyataan impor dari `azure.cognitiveservices.vision.customvision.prediction` dan `msrest.authentication`.
 
 1. Tambahkan impor berikut di bagian atas file:
 
@@ -20,7 +20,7 @@ Pustaka Python untuk Custom Vision hanya berfungsi dengan model yang di-host di 
     import requests
     ```
 
-1. Hapus semua kode setelah gambar disimpan ke file, dari `image_file.write(image.read())` hingga akhir file.
+1. Hapus semua kode setelah gambar disimpan ke file, mulai dari `image_file.write(image.read())` hingga akhir file.
 
 1. Tambahkan kode berikut di akhir file:
 
@@ -37,11 +37,11 @@ Pustaka Python untuk Custom Vision hanya berfungsi dengan model yang di-host di 
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Ganti `<URL>` dengan URL untuk pengklasifikasi Anda.
+    Ganti `<URL>` dengan URL pengklasifikasi Anda.
 
-    Kode ini membuat permintaan REST POST ke pengklasifikasi, mengirimkan gambar sebagai isi permintaan. Hasilnya akan kembali dalam format JSON, dan ini akan didekodekan untuk mencetak probabilitasnya.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Jalankan kode Anda, dengan kamera Anda mengarah ke beberapa buah, atau set gambar yang sesuai, atau buah yang terlihat di webcam Anda jika menggunakan perangkat keras IoT virtual. Anda akan melihat output di konsol:
+1. Jalankan kode Anda dengan kamera diarahkan ke beberapa buah, kumpulan gambar yang sesuai, atau buah yang terlihat di webcam jika menggunakan perangkat keras IoT virtual. Anda akan melihat keluaran di konsol:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Pustaka Python untuk Custom Vision hanya berfungsi dengan model yang di-host di 
     unripe: 43.16%
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) atau [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 Anda dapat menemukan kode ini di folder [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) atau [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) .
 
 😀 Program pengklasifikasi kualitas buah Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

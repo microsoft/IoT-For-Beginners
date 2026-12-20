@@ -1,32 +1,32 @@
-# Atur Timer - Perangkat IoT Virtual dan Raspberry Pi
+# Atur timer - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan memanggil kode serverless untuk memahami ucapan, dan mengatur timer pada perangkat IoT virtual atau Raspberry Pi berdasarkan hasilnya.
+Di bagian pelajaran ini, Anda akan memanggil kode tanpa server untuk memahami ucapan, lalu mengatur timer di perangkat IoT virtual atau Raspberry Pi berdasarkan hasilnya.
 
-## Atur Timer
+## Atur timer
 
-Teks yang dihasilkan dari panggilan pengenalan ucapan perlu dikirim ke kode serverless Anda untuk diproses oleh LUIS, yang akan mengembalikan jumlah detik untuk timer. Jumlah detik ini dapat digunakan untuk mengatur timer.
+Teks yang diperoleh dari panggilan konversi ucapan ke teks perlu dikirim ke kode tanpa server untuk diproses oleh LUIS, yang akan mengembalikan jumlah detik untuk timer. Jumlah detik ini dapat digunakan untuk mengatur timer.
 
-Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerima waktu penundaan dan sebuah fungsi, dan setelah waktu penundaan berlalu, fungsi tersebut akan dijalankan.
+Timer dapat diatur menggunakan `threading.Timer` kelas. Kelas ini menerima waktu tunda dan sebuah fungsi, lalu setelah waktu tunda berlalu, fungsi tersebut dijalankan.
 
-### Tugas - kirim teks ke fungsi serverless
+### Tugas - kirim teks ke fungsi tanpa server
 
-1. Buka proyek `smart-timer` di VS Code, dan pastikan lingkungan virtual telah dimuat di terminal jika Anda menggunakan perangkat IoT virtual.
+1. Buka `smart-timer` proyek di VS Code, dan pastikan lingkungan virtual dimuat di terminal jika Anda menggunakan perangkat IoT virtual.
 
-1. Di atas fungsi `process_text`, deklarasikan sebuah fungsi bernama `get_timer_time` untuk memanggil endpoint REST yang telah Anda buat:
+1. Di atas `process_text` fungsi, deklarasikan fungsi bernama `get_timer_time` untuk memanggil endpoint REST yang Anda buat:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Tambahkan kode berikut ke fungsi ini untuk mendefinisikan URL yang akan dipanggil:
+1. Tambahkan kode berikut ke fungsi ini untuk menentukan URL yang akan dipanggil:
 
     ```python
     url = '<URL>'
     ```
 
-    Ganti `<URL>` dengan URL endpoint REST yang telah Anda bangun di pelajaran sebelumnya, baik di komputer Anda maupun di cloud.
+    Ganti `<URL>` dengan URL endpoint REST yang Anda buat pada pelajaran sebelumnya, baik di komputer maupun di cloud.
 
-1. Tambahkan kode berikut untuk menetapkan teks sebagai properti yang dikirimkan dalam format JSON ke panggilan tersebut:
+1. Tambahkan kode berikut untuk menetapkan teks sebagai properti yang dikirim sebagai JSON dalam panggilan:
 
     ```python
     body = {
@@ -46,9 +46,9 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
     return payload['seconds']
     ```
 
-    Panggilan HTTP yang berhasil mengembalikan kode status dalam rentang 200, dan kode serverless Anda mengembalikan 200 jika teks telah diproses dan dikenali sebagai intent pengaturan timer.
+    Panggilan HTTP yang berhasil mengembalikan kode status dalam rentang 200, dan kode tanpa server Anda mengembalikan 200 jika teks diproses dan dikenali sebagai maksud untuk mengatur timer.
 
-### Tugas - atur timer pada thread latar belakang
+### Tugas - atur timer di thread latar belakang
 
 1. Tambahkan pernyataan impor berikut di bagian atas file untuk mengimpor pustaka threading Python:
 
@@ -56,14 +56,14 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
     import threading
     ```
 
-1. Di atas fungsi `process_text`, tambahkan sebuah fungsi untuk menyampaikan respons. Untuk saat ini, fungsi ini hanya akan menulis ke konsol, tetapi nanti dalam pelajaran ini fungsi ini akan menyampaikan teks tersebut.
+1. Di atas `process_text` fungsi, tambahkan fungsi untuk menyampaikan respons. Untuk saat ini, fungsi ini hanya akan menulis ke konsol, tetapi nanti dalam pelajaran ini fungsi tersebut akan mengucapkan teks.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Di bawah ini, tambahkan sebuah fungsi yang akan dipanggil oleh timer untuk mengumumkan bahwa timer telah selesai:
+1. Di bawah ini, tambahkan fungsi yang akan dipanggil oleh timer untuk mengumumkan bahwa timer telah selesai:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,7 +76,7 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
         say(announcement)
     ```
 
-    Fungsi ini menerima jumlah menit dan detik untuk timer, dan membangun sebuah kalimat untuk mengatakan bahwa timer telah selesai. Fungsi ini akan memeriksa jumlah menit dan detik, dan hanya menyertakan unit waktu yang memiliki nilai. Sebagai contoh, jika jumlah menit adalah 0, maka hanya detik yang akan disertakan dalam pesan. Kalimat ini kemudian dikirim ke fungsi `say`.
+    Fungsi ini menerima jumlah menit dan detik untuk timer, lalu menyusun kalimat untuk menyatakan bahwa timer telah selesai. Fungsi ini akan memeriksa jumlah menit dan detik, dan hanya menyertakan satuan waktu jika nilainya ada. Misalnya, jika jumlah menit adalah 0, hanya detik yang akan disertakan dalam pesan. Kalimat ini kemudian dikirim ke `say` fungsi.
 
 1. Di bawah ini, tambahkan fungsi `create_timer` berikut untuk membuat timer:
 
@@ -86,9 +86,9 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Fungsi ini menerima jumlah total detik untuk timer yang akan dikirim dalam perintah, dan mengonversinya menjadi menit dan detik. Fungsi ini kemudian membuat dan memulai objek timer menggunakan jumlah total detik, dengan meneruskan fungsi `announce_timer` dan daftar yang berisi menit dan detik. Ketika timer selesai, fungsi ini akan memanggil fungsi `announce_timer`, dan meneruskan isi daftar ini sebagai parameter - sehingga item pertama dalam daftar diteruskan sebagai parameter `minutes`, dan item kedua sebagai parameter `seconds`.
+    Fungsi ini menerima jumlah total detik untuk timer yang akan dikirim dalam perintah, lalu mengonversinya menjadi menit dan detik. Setelah itu, fungsi ini membuat dan memulai objek timer menggunakan jumlah total detik, serta meneruskan `announce_timer` fungsi dan daftar berisi jumlah menit dan detik. Saat timer berakhir, fungsi ini akan memanggil `announce_timer` fungsi, dan meneruskan isi daftar ini sebagai parameter—jadi item pertama dalam daftar diteruskan sebagai parameter `minutes` dan item kedua sebagai parameter `seconds` .
 
-1. Di akhir fungsi `create_timer`, tambahkan beberapa kode untuk membangun pesan yang akan disampaikan kepada pengguna untuk mengumumkan bahwa timer sedang dimulai:
+1. Di akhir `create_timer` fungsi, tambahkan kode untuk menyusun pesan yang akan disampaikan kepada pengguna guna mengumumkan bahwa timer sedang dimulai:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
     say(announcement)
     ```
 
-    Sekali lagi, ini hanya menyertakan unit waktu yang memiliki nilai. Kalimat ini kemudian dikirim ke fungsi `say`.
+    Sekali lagi, hanya satuan waktu yang memiliki nilai yang akan disertakan. Kalimat ini kemudian dikirim ke `say` fungsi.
 
-1. Tambahkan hal berikut ke akhir fungsi `process_text` untuk mendapatkan waktu untuk timer dari teks, lalu buat timer:
+1. Tambahkan kode berikut di akhir `process_text` fungsi untuk mendapatkan waktu timer dari teks, lalu membuat timer:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
         create_timer(seconds)
     ```
 
-    Timer hanya dibuat jika jumlah detik lebih besar dari 0.
+    Timer hanya dibuat jika jumlah detiknya lebih besar dari 0.
 
-1. Jalankan aplikasi, dan pastikan aplikasi fungsi juga berjalan. Atur beberapa timer, dan output akan menunjukkan timer sedang diatur, lalu akan menunjukkan saat timer selesai:
+1. Jalankan aplikasi, dan pastikan aplikasi fungsi juga berjalan. Atur beberapa timer, lalu output akan menampilkan timer yang sedang diatur dan kemudian menunjukkan saat timer berakhir:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Timer dapat diatur menggunakan kelas Python `threading.Timer`. Kelas ini menerim
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) atau [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Anda dapat menemukan kode ini di [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) atau [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) folder.
 
 😀 Program timer Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

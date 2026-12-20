@@ -1,14 +1,14 @@
-# Klasifikasi Gambar - Perangkat IoT Virtual dan Raspberry Pi
+# Klasifikasikan gambar - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan mengirimkan gambar yang diambil oleh kamera ke layanan Custom Vision untuk diklasifikasikan.
+Di bagian pelajaran ini, Anda akan mengirim gambar yang diambil kamera ke layanan Custom Vision untuk diklasifikasikan.
 
-## Mengirim Gambar ke Custom Vision
+## Kirim gambar ke Custom Vision
 
 Layanan Custom Vision memiliki SDK Python yang dapat Anda gunakan untuk mengklasifikasikan gambar.
 
-### Tugas - Mengirim Gambar ke Custom Vision
+### Tugas - kirim gambar ke Custom Vision
 
-1. Buka folder `fruit-quality-detector` di VS Code. Jika Anda menggunakan perangkat IoT virtual, pastikan lingkungan virtual berjalan di terminal.
+1. Buka `fruit-quality-detector` folder di VS Code. Jika Anda menggunakan perangkat IoT virtual, pastikan lingkungan virtual berjalan di terminal.
 
 1. SDK Python untuk mengirim gambar ke Custom Vision tersedia sebagai paket Pip. Instal dengan perintah berikut:
 
@@ -16,14 +16,14 @@ Layanan Custom Vision memiliki SDK Python yang dapat Anda gunakan untuk mengklas
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Tambahkan pernyataan impor berikut di bagian atas file `app.py`:
+1. Tambahkan pernyataan impor berikut di bagian atas file `app.py` :
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Ini membawa beberapa modul dari pustaka Custom Vision, satu untuk autentikasi dengan kunci prediksi, dan satu untuk menyediakan kelas klien prediksi yang dapat memanggil Custom Vision.
+    Ini mengimpor beberapa modul dari pustaka Custom Vision, satu modul untuk melakukan autentikasi dengan kunci prediksi, dan satu modul untuk menyediakan kelas klien prediksi yang dapat memanggil Custom Vision.
 
 1. Tambahkan kode berikut di akhir file:
 
@@ -32,9 +32,9 @@ Layanan Custom Vision memiliki SDK Python yang dapat Anda gunakan untuk mengklas
     prediction_key = '<prediction key>'
     ```
 
-    Ganti `<prediction_url>` dengan URL yang Anda salin dari dialog *Prediction URL* sebelumnya dalam pelajaran ini. Ganti `<prediction key>` dengan kunci prediksi yang Anda salin dari dialog yang sama.
+    Ganti `<prediction_url>` dengan URL yang Anda salin dari *Prediction URL* di bagian pelajaran ini sebelumnya. Ganti `<prediction key>` dengan kunci prediksi yang Anda salin dari dialog yang sama.
 
-1. URL prediksi yang disediakan oleh dialog *Prediction URL* dirancang untuk digunakan saat memanggil endpoint REST secara langsung. SDK Python menggunakan bagian-bagian dari URL di tempat yang berbeda. Tambahkan kode berikut untuk memecah URL ini menjadi bagian-bagian yang diperlukan:
+1. URL prediksi yang disediakan oleh dialog *Prediction URL* dirancang untuk digunakan saat memanggil endpoint REST secara langsung. SDK Python menggunakan bagian-bagian URL di tempat yang berbeda. Tambahkan kode berikut untuk memisahkan URL ini menjadi bagian-bagian yang diperlukan:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,25 +43,25 @@ Layanan Custom Vision memiliki SDK Python yang dapat Anda gunakan untuk mengklas
     iteration_name = parts[9]
     ```
 
-    Ini memecah URL, mengekstrak endpoint `https://<location>.api.cognitive.microsoft.com`, ID proyek, dan nama iterasi yang dipublikasikan.
+    Ini memisahkan URL, mengekstrak endpoint dari `https://<location>.api.cognitive.microsoft.com`, ID proyek, dan nama iterasi yang dipublikasikan.
 
-1. Buat objek prediktor untuk melakukan prediksi dengan kode berikut:
+1. Buat objek predictor untuk melakukan prediksi dengan kode berikut:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` membungkus kunci prediksi. Ini kemudian digunakan untuk membuat objek klien prediksi yang menunjuk ke endpoint.
+    Objek `prediction_credentials` membungkus kunci prediksi. Selanjutnya, objek-objek ini digunakan untuk membuat objek klien prediksi yang mengarah ke endpoint tersebut.
 
-1. Kirim gambar ke Custom Vision menggunakan kode berikut:
+1. Kirim gambar ke Custom Vision dengan kode berikut:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Ini mengembalikan posisi gambar ke awal, lalu mengirimkannya ke klien prediksi.
+    Kode ini mengembalikan gambar ke awal, lalu mengirimkannya ke klien prediksi.
 
 1. Terakhir, tampilkan hasilnya dengan kode berikut:
 
@@ -70,11 +70,11 @@ Layanan Custom Vision memiliki SDK Python yang dapat Anda gunakan untuk mengklas
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Ini akan melakukan iterasi melalui semua prediksi yang telah dikembalikan dan menampilkannya di terminal. Probabilitas yang dikembalikan adalah angka floating point dari 0-1, dengan 0 berarti 0% kemungkinan cocok dengan tag, dan 1 berarti 100% kemungkinan.
+    Kode ini akan mengulangi semua prediksi yang dikembalikan dan menampilkannya di terminal. Probabilitas yang dikembalikan berupa angka floating-point dari 0 hingga 1, dengan 0 berarti kemungkinan 0% bahwa gambar cocok dengan tag tersebut, dan 1 berarti kemungkinan 100%.
 
-    > 💁 Pengklasifikasi gambar akan mengembalikan persentase untuk semua tag yang telah digunakan. Setiap tag akan memiliki probabilitas bahwa gambar cocok dengan tag tersebut.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Jalankan kode Anda, dengan kamera Anda mengarah ke beberapa buah, atau set gambar yang sesuai, atau buah yang terlihat di webcam Anda jika menggunakan perangkat IoT virtual. Anda akan melihat output di konsol:
+1. Jalankan kode Anda dengan kamera diarahkan ke buah, kumpulan gambar yang sesuai, atau buah yang terlihat di webcam jika menggunakan perangkat keras IoT virtual. Anda akan melihat output di konsol:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Layanan Custom Vision memiliki SDK Python yang dapat Anda gunakan untuk mengklas
     unripe: 43.16%
     ```
 
-    Anda akan dapat melihat gambar yang diambil, dan nilai-nilai ini di tab **Predictions** di Custom Vision.
+    Anda dapat melihat gambar yang diambil dan nilai-nilai ini di tab **Predictions** di Custom Vision.
 
-    ![Sebuah pisang di Custom Vision diprediksi matang dengan probabilitas 56.8% dan belum matang dengan probabilitas 43.1%](../../../../../translated_images/id/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/id/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Anda dapat menemukan kode ini di folder [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) atau [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 Anda dapat menemukan kode ini di folder [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) atau [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) .
 
 😀 Program pengklasifikasi kualitas buah Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
-# Tambah Kawalan Relay Manual
+# Tambah kawalan geganti manual
 
 ## Arahan
 
-Kod tanpa pelayan boleh dicetuskan oleh pelbagai perkara, termasuk permintaan HTTP. Anda boleh menggunakan pencetus HTTP untuk menambah kawalan manual pada relay anda, membolehkan seseorang menghidupkan atau mematikan relay melalui permintaan web.
+Kod tanpa pelayan boleh dicetuskan oleh pelbagai perkara, termasuk permintaan HTTP. Anda boleh menggunakan pencetus HTTP untuk menambah penggantian manual pada kawalan geganti anda, supaya seseorang boleh menghidupkan atau mematikan geganti melalui permintaan web.
 
-Untuk tugasan ini, anda perlu menambah dua pencetus HTTP pada Functions App anda untuk menghidupkan dan mematikan relay, menggunakan semula apa yang telah anda pelajari daripada pelajaran ini untuk menghantar arahan kepada peranti.
+Untuk tugasan ini, anda perlu menambah dua pencetus HTTP pada Functions App anda untuk menghidupkan dan mematikan geganti, dengan menggunakan semula perkara yang telah anda pelajari dalam pelajaran ini untuk menghantar arahan kepada peranti.
 
 Beberapa petunjuk:
 
@@ -14,19 +14,19 @@ Beberapa petunjuk:
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Gantikan `<trigger name>` dengan nama untuk pencetus HTTP anda. Gunakan sesuatu seperti `relay_on` dan `relay_off`.
+    Gantikan `<trigger name>` dengan nama untuk pencetus HTTP anda. Gunakan sesuatu seperti `relay_on` dan `relay_off`
 
-* Pencetus HTTP boleh mempunyai kawalan akses. Secara lalai, ia memerlukan kunci API khusus fungsi untuk disertakan bersama URL untuk dijalankan. Untuk tugasan ini, anda boleh menghapuskan sekatan ini supaya sesiapa sahaja boleh menjalankan fungsi tersebut. Untuk melakukannya, kemas kini tetapan `authLevel` dalam fail `function.json` untuk pencetus HTTP kepada yang berikut:
+* Pencetus HTTP boleh mempunyai kawalan akses. Secara lalai, pencetus ini memerlukan kunci API khusus fungsi dihantar bersama URL untuk menjalankannya. Untuk tugasan ini, anda boleh mengalih keluar sekatan ini supaya sesiapa sahaja boleh menjalankan fungsi tersebut. Untuk berbuat demikian, kemas kini `authLevel` tetapan dalam fail `function.json` untuk pencetus HTTP kepada yang berikut:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Anda boleh membaca lebih lanjut tentang kawalan akses ini dalam [dokumentasi kunci akses Fungsi](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Anda boleh membaca lebih lanjut tentang kawalan akses ini dalam [dokumentasi kunci akses Function](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* Pencetus HTTP secara lalai menyokong permintaan GET dan POST. Ini bermakna anda boleh memanggilnya menggunakan pelayar web - pelayar web membuat permintaan GET.
+* Secara lalai, pencetus HTTP menyokong permintaan GET dan POST. Ini bermakna anda boleh memanggilnya menggunakan pelayar web anda — pelayar web membuat permintaan GET.
 
-    Apabila anda menjalankan Functions App anda secara tempatan, anda akan melihat URL pencetus:
+    Apabila anda menjalankan Functions App secara setempat, anda akan melihat URL pencetus tersebut:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Beberapa petunjuk:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Tampal URL tersebut ke dalam pelayar anda dan tekan `return`, atau `Ctrl+klik` (`Cmd+klik` pada macOS) pautan dalam tetingkap terminal di VS Code untuk membukanya dalam pelayar lalai anda. Ini akan menjalankan pencetus tersebut.
+    Tampalkan URL ke dalam pelayar anda dan tekan `return`, atau `Ctrl+click` (`Cmd+click` pada macOS) pautan dalam tetingkap terminal di VS Code untuk membukanya dalam pelayar lalai anda. Ini akan menjalankan pencetus tersebut.
 
-    > 💁 Perhatikan bahawa URL tersebut mempunyai `/api` di dalamnya - pencetus HTTP secara lalai berada dalam subdomain `api`.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Apabila anda menggunakan Functions App, URL pencetus HTTP akan menjadi:
+* Apabila anda menggunakan Functions App, URL pencetus HTTP ialah:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Di mana `<functions app name>` adalah nama Functions App anda, dan `<trigger name>` adalah nama pencetus anda.
+    Di mana `<functions app name>` ialah nama Functions App anda, dan `<trigger name>` ialah nama pencetus anda.
 
 ## Rubrik
 
 | Kriteria | Cemerlang | Memadai | Perlu Penambahbaikan |
-| -------- | --------- | -------- | -------------------- |
-| Cipta pencetus HTTP | Mencipta 2 pencetus untuk menghidupkan dan mematikan relay, dengan nama yang sesuai | Mencipta satu pencetus dengan nama yang sesuai | Tidak dapat mencipta sebarang pencetus |
-| Kawal relay daripada pencetus HTTP | Berjaya menyambungkan kedua-dua pencetus ke IoT Hub dan mengawal relay dengan betul | Berjaya menyambungkan satu pencetus ke IoT Hub dan mengawal relay dengan betul | Tidak dapat menyambungkan pencetus ke IoT Hub |
+| -------- | --------- | -------- | ----------------- |
+| Cipta pencetus HTTP | Mencipta 2 pencetus dengan nama yang sesuai untuk menghidupkan dan mematikan geganti | Mencipta satu pencetus dengan nama yang sesuai | Tidak dapat mencipta sebarang pencetus |
+| Kawal geganti daripada pencetus HTTP | Berjaya menyambungkan kedua-dua pencetus ke IoT Hub dan mengawal geganti dengan sewajarnya | Berjaya menyambungkan satu pencetus ke IoT Hub dan mengawal geganti dengan sewajarnya | Tidak dapat menyambungkan pencetus ke IoT Hub |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

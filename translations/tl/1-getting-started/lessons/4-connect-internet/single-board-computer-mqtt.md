@@ -1,20 +1,20 @@
 # Kontrolin ang iyong nightlight sa Internet - Virtual IoT Hardware at Raspberry Pi
 
-Kailangang i-program ang IoT device upang makipag-ugnayan sa *test.mosquitto.org* gamit ang MQTT upang magpadala ng mga value ng telemetry na may reading mula sa light sensor, at tumanggap ng mga command para kontrolin ang LED.
+Kailangang i-code ang IoT device upang makipag-ugnayan sa *test.mosquitto.org* gamit ang MQTT upang magpadala ng mga halaga ng telemetry mula sa sensor ng ilaw at tumanggap ng mga command para kontrolin ang LED.
 
-Sa bahaging ito ng aralin, ikokonekta mo ang iyong Raspberry Pi o virtual IoT device sa isang MQTT broker.
+Sa bahaging ito ng aralin, ikokonekta mo ang iyong Raspberry Pi o virtual na IoT device sa isang MQTT broker.
 
 ## I-install ang MQTT client package
 
-Upang makipag-ugnayan sa MQTT broker, kailangan mong mag-install ng MQTT library pip package sa iyong Pi o sa iyong virtual environment kung gumagamit ka ng virtual device.
+Upang makipag-ugnayan sa MQTT broker, kailangan mong mag-install ng MQTT library pip package sa iyong Pi o sa virtual environment mo kung virtual na device ang ginagamit mo.
 
 ### Gawain
 
 I-install ang pip package
 
-1. Buksan ang nightlight project sa VS Code.
+1. Buksan ang proyektong nightlight sa VS Code.
 
-1. Kung gumagamit ka ng virtual IoT device, tiyaking tumatakbo ang virtual environment sa terminal. Kung gumagamit ka ng Raspberry Pi, hindi ka gagamit ng virtual environment.
+1. Kung virtual na IoT device ang ginagamit mo, tiyaking tumatakbo ang virtual environment sa terminal. Kung Raspberry Pi ang ginagamit mo, hindi ka gagamit ng virtual environment.
 
 1. Patakbuhin ang sumusunod na command upang i-install ang MQTT pip package:
 
@@ -38,7 +38,7 @@ Isulat ang code ng device.
 
     Ang `paho.mqtt.client` library ay nagbibigay-daan sa iyong app na makipag-ugnayan gamit ang MQTT.
 
-1. Idagdag ang sumusunod na code pagkatapos ng mga depinisyon ng light sensor at LED:
+1. Idagdag ang sumusunod na code pagkatapos ng mga depinisyon ng sensor ng ilaw at LED:
 
     ```python
     id = '<ID>'
@@ -46,7 +46,7 @@ Isulat ang code ng device.
     client_name = id + 'nightlight_client'
     ```
 
-    Palitan ang `<ID>` ng isang natatanging ID na gagamitin bilang pangalan ng client ng device na ito, at sa kalaunan ay para sa mga topic na ipo-publish at susubaybayan ng device na ito. Ang *test.mosquitto.org* broker ay pampubliko at ginagamit ng maraming tao, kabilang ang iba pang estudyanteng gumagawa ng takdang-araling ito. Tinitiyak ng pagkakaroon ng natatanging pangalan ng MQTT client at mga pangalan ng topic na hindi magkakabanggaan ang iyong code at ang code ng iba. Kakailanganin mo rin ang ID na ito kapag gagawin mo na ang server code sa susunod na bahagi ng takdang-araling ito.
+    Palitan ang `<ID>` ng natatanging ID na gagamiting pangalan ng client ng device na ito, at gagamitin din sa mga topic na ipa-publish at susubaybayan ng device na ito. Ang *test.mosquitto.org* broker ay pampubliko at ginagamit ng maraming tao, kabilang ang iba pang estudyanteng gumagawa ng takdang-araling ito. Tinitiyak ng pagkakaroon ng natatanging pangalan ng MQTT client at mga pangalan ng topic na hindi magkakasalungat ang iyong code at ang sa iba. Kakailanganin mo rin ang ID na ito kapag ginagawa mo na ang server code sa bandang huli ng takdang-araling ito.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
@@ -63,9 +63,9 @@ Isulat ang code ng device.
     print("MQTT connected!")
     ```
 
-    Ginagawa ng code na ito ang client object gamit ang callback API ng Paho na bersyon 2, na ang `client_id` ay nakatakda sa natatanging pangalan ng iyong client. Kumokonekta ito sa pampublikong MQTT broker at nagsisimula ng processing loop na tumatakbo sa background thread at nakikinig sa mga mensahe sa anumang naka-subscribe na topic. Nangangailangan ang Paho 2 ng Python 3.7 o mas bago; gumamit ng bersyon ng Python na kasalukuyang sinusuportahan.
+    Gumagawa ang code na ito ng client object gamit ang callback API ng Paho bersyon 2, na ang `client_id` ay nakatakda sa natatanging pangalan ng iyong client. Kumokonekta ito sa pampublikong MQTT broker at nagsisimula ng processing loop na tumatakbo sa background thread at nakikinig sa mga mensahe sa anumang topic na sinusubaybayan. Nangangailangan ang Paho 2 ng Python 3.7 o mas bago; gumamit ng bersyon ng Python na kasalukuyang sinusuportahan.
 
-1. Patakbuhin ang code sa parehong paraan ng pagpapatakbo mo sa code mula sa naunang bahagi ng takdang-aralin. Kung gumagamit ka ng virtual IoT device, tiyaking tumatakbo ang CounterFit app at nagawa ang light sensor at LED sa mga tamang pin.
+1. Patakbuhin ang code sa paraang ginamit mo sa pagpapatakbo ng code sa naunang bahagi ng takdang-araling ito. Kung virtual na IoT device ang ginagamit mo, tiyaking tumatakbo ang CounterFit app at nagawa ang sensor ng ilaw at LED sa mga tamang pin.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,7 +74,7 @@ Isulat ang code ng device.
     Light level: 0
     ```
 
-> Makikita mo ang code na ito sa [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) na folder o sa [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) na folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) o sa folder na [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
 😀 Matagumpay mong naikonekta ang iyong device sa isang MQTT broker.
 

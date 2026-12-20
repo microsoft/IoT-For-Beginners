@@ -1,14 +1,14 @@
-# Text to Speech - Wio Terminal
+# Text to speech - Wio Terminal
 
-Sa bahaging ito ng aralin, gagamitin mo ang text-to-speech upang makapagbigay ng pasalitang feedback.
+Sa bahaging ito ng aralin, iko-convert mo ang text sa speech upang makapagbigay ng pasalitang feedback.
 
-## Text to Speech
+## Text to speech
 
-Ang speech services SDK na ginamit mo sa nakaraang aralin para i-convert ang speech sa text ay maaari ring gamitin upang i-convert ang text pabalik sa speech.
+Maaaring gamitin ang speech services SDK na ginamit mo sa nakaraang aralin upang i-convert ang speech sa text para ibalik ito sa speech.
 
-## Kumuha ng Listahan ng mga Boses
+## Kumuha ng listahan ng mga boses
 
-Kapag humihiling ng speech, kailangan mong tukuyin ang boses na gagamitin dahil maaaring magawa ang speech gamit ang iba't ibang boses. Ang bawat wika ay may suporta para sa iba't ibang boses, at maaari mong makuha ang listahan ng mga suportadong boses para sa bawat wika mula sa speech services SDK. Dito papasok ang mga limitasyon ng microcontrollers - ang tawag upang makuha ang listahan ng mga boses na suportado ng text-to-speech services ay isang JSON document na higit sa 77KB ang laki, masyadong malaki upang ma-proseso ng Wio Terminal. Sa kasalukuyang panahon ng pagsulat, ang buong listahan ay naglalaman ng 215 boses, bawat isa ay tinukoy ng isang JSON document tulad ng sumusunod:
+Kapag humihiling ng speech, kailangan mong tukuyin ang boses na gagamitin dahil maaaring gumawa ng speech gamit ang iba't ibang boses. Sinusuportahan ng bawat wika ang iba't ibang boses, at makukuha mo ang listahan ng mga sinusuportahang boses para sa bawat wika mula sa speech services SDK. Dito nagiging mahalaga ang mga limitasyon ng microcontroller — JSON document na mahigit 77KB ang laki ng tawag upang makuha ang listahan ng mga boses na sinusuportahan ng text to speech services, na napakalaki para maproseso ng Wio Terminal. Sa oras ng pagsulat nito, naglalaman ang buong listahan ng 215 na boses, na bawat isa ay tinutukoy ng JSON document na gaya nito:
 
 ```json
 {
@@ -33,32 +33,32 @@ Kapag humihiling ng speech, kailangan mong tukuyin ang boses na gagamitin dahil 
 }
 ```
 
-Ang JSON na ito ay para sa boses na **Aria**, na may iba't ibang estilo ng boses. Ang kailangan lamang kapag nagko-convert ng text sa speech ay ang shortname, `en-US-AriaNeural`.
+Ang JSON na ito ay para sa **Aria** na boses, na may maraming istilo ng boses. Ang shortname lang ang kailangan kapag kino-convert ang text sa speech, `en-US-AriaNeural`.
 
-Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontroller, kailangan mong magsulat ng karagdagang serverless code upang makuha ang listahan ng mga boses para sa wikang ginagamit mo, at tawagin ito mula sa iyong Wio Terminal. Ang iyong code ay maaaring pumili ng angkop na boses mula sa listahan, tulad ng unang makita nito.
+Sa halip na i-download at i-decode ang buong listahang ito sa iyong microcontroller, kakailanganin mong magsulat ng dagdag na serverless code upang kunin ang listahan ng mga boses para sa wikang ginagamit mo, at tawagin ito mula sa Wio Terminal mo. Pagkatapos, maaaring pumili ang code mo ng angkop na boses mula sa listahan, gaya ng unang makita nito.
 
-### Gawain - Gumawa ng Serverless Function para Kumuha ng Listahan ng mga Boses
+### Gawain - gumawa ng serverless function para kumuha ng listahan ng mga boses
 
-1. Buksan ang iyong `smart-timer-trigger` na proyekto sa VS Code, at buksan ang terminal na siguraduhing naka-activate ang virtual environment. Kung hindi, patayin at muling likhain ang terminal.
+1. Buksan ang iyong `smart-timer-trigger` project sa VS Code, at buksan ang terminal habang tinitiyak na naka-activate ang virtual environment. Kung hindi, isara at muling likhain ang terminal.
 
-1. Buksan ang file na `local.settings.json` at magdagdag ng mga setting para sa speech API key at lokasyon:
+1. Buksan ang `local.settings.json` file at idagdag ang mga setting para sa speech API key at lokasyon:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Palitan ang `<key>` ng API key para sa iyong speech service resource. Palitan ang `<location>` ng lokasyon na ginamit mo nang likhain ang speech service resource.
+    Palitan ang `<key>` ng API key para sa iyong speech service resource. Palitan ang `<location>` ng lokasyong ginamit mo noong ginawa mo ang speech service resource.
 
-1. Magdagdag ng bagong HTTP trigger sa app na ito na tinatawag na `get-voices` gamit ang sumusunod na command mula sa loob ng VS Code terminal sa root folder ng functions app project:
+1. Magdagdag ng bagong HTTP trigger sa app na ito na tatawaging `get-voices` gamit ang sumusunod na command sa terminal ng VS Code, mula sa root folder ng proyekto ng functions app:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Ito ay lilikha ng isang HTTP trigger na tinatawag na `get-voices`.
+    Gagawa ito ng HTTP trigger na tatawaging `get-voices`.
 
-1. Palitan ang nilalaman ng file na `__init__.py` sa folder na `get-voices` ng sumusunod:
+1. Palitan ang laman ng `__init__.py` file sa `get-voices` folder gamit ang sumusunod:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Ang code na ito ay gumagawa ng HTTP request sa endpoint upang makuha ang mga boses. Ang listahan ng mga boses ay isang malaking bloke ng JSON na may mga boses para sa lahat ng wika, kaya ang mga boses para sa wikang ipinasa sa request body ay na-filter, pagkatapos ay kinuha ang shortname at ibinalik bilang isang JSON list. Ang shortname ang halaga na kailangan upang i-convert ang text sa speech, kaya ito lamang ang ibinabalik.
+    Nagpapadala ang code na ito ng HTTP request sa endpoint upang kunin ang mga boses. Malaking bloke ng JSON ang listahan ng mga boses na ito, na naglalaman ng mga boses para sa lahat ng wika, kaya sinasala ang mga boses para sa wikang ipinasa sa request body, kinukuha ang shortname, at ibinabalik ito bilang JSON list. Ang shortname ang halagang kailangan para i-convert ang text sa speech, kaya ito lang ang ibinabalik.
 
-    > 💁 Maaari mong baguhin ang filter kung kinakailangan upang piliin lamang ang mga boses na gusto mo.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Binabawasan nito ang laki ng data mula 77KB (sa panahon ng pagsulat), sa mas maliit na JSON document. Halimbawa, para sa mga US voices, ito ay 408 bytes.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Patakbuhin ang iyong function app nang lokal. Maaari mo itong tawagin gamit ang tool tulad ng curl sa parehong paraan na sinubukan mo ang iyong `text-to-timer` HTTP trigger. Siguraduhing ipasa ang iyong wika bilang JSON body:
+1. Patakbuhin ang function app mo nang lokal. Pagkatapos, maaari mo itong tawagin gamit ang tool gaya ng curl, sa paraang katulad ng pagsubok mo sa iyong `text-to-timer` HTTP trigger. Tiyaking ipasa ang wika bilang JSON body:
 
     ```json
     {
@@ -103,25 +103,25 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     }
     ```
 
-    Palitan ang `<language>` ng iyong wika, tulad ng `en-GB`, o `zh-CN`.
+    Palitan ang `<language>` ng iyong wika, gaya ng `en-GB`, o `zh-CN`.
 
-> 💁 Maaari mong makita ang code na ito sa [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
+> 💁 Makikita mo ang code na ito sa [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
 
-### Gawain - Kunin ang Boses mula sa Iyong Wio Terminal
+### Gawain - kunin ang boses mula sa Wio Terminal mo
 
-1. Buksan ang proyekto na `smart-timer` sa VS Code kung hindi pa ito bukas.
+1. Buksan ang `smart-timer` project sa VS Code kung hindi pa ito nakabukas.
 
-1. Buksan ang header file na `config.h` at idagdag ang URL para sa iyong function app:
+1. Buksan ang `config.h` header file at idagdag ang URL para sa function app mo:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Palitan ang `<URL>` ng URL para sa `get-voices` HTTP trigger sa iyong function app. Ito ay magiging kapareho ng halaga para sa `TEXT_TO_TIMER_FUNCTION_URL`, maliban sa pangalan ng function na `get-voices` sa halip na `text-to-timer`.
+    Palitan ang `<URL>` ng URL para sa `get-voices` HTTP trigger sa function app mo. Kapareho ito ng halaga para sa `TEXT_TO_TIMER_FUNCTION_URL`, maliban na ang pangalan ng function ay `get-voices` sa halip na `text-to-timer`.
 
-1. Gumawa ng bagong file sa folder na `src` na tinatawag na `text_to_speech.h`. Ito ay gagamitin upang tukuyin ang isang klase para i-convert mula text sa speech.
+1. Gumawa ng bagong file sa `src` folder na tatawaging `text_to_speech.h`. Gagamitin ito para tumukoy ng class na magko-convert mula text tungo sa speech.
 
-1. Idagdag ang sumusunod na include directives sa itaas ng bagong file na `text_to_speech.h`:
+1. Idagdag ang sumusunod na mga include directive sa itaas ng bagong `text_to_speech.h` file:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     #include "speech_to_text.h"
     ```
 
-1. Idagdag ang sumusunod na code sa ibaba nito upang ideklara ang klase na `TextToSpeech`, kasama ang isang instance na maaaring gamitin sa natitirang bahagi ng application:
+1. Idagdag ang sumusunod na code sa ibaba nito upang ideklara ang `TextToSpeech` class, kasama ang isang instance na magagamit sa natitirang bahagi ng application:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     TextToSpeech textToSpeech;
     ```
 
-1. Upang tawagin ang iyong functions app, kailangan mong ideklara ang isang WiFi client. Idagdag ang sumusunod sa `private` na seksyon ng klase:
+1. Para tawagin ang functions app mo, kailangan mong magdeklara ng WiFi client. Idagdag ang sumusunod sa `private` seksiyon ng class:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Sa `private` na seksyon, magdagdag ng field para sa napiling boses:
+1. Sa `private` seksiyon, magdagdag ng field para sa napiling boses:
 
     ```cpp
     String _voice;
     ```
 
-1. Sa `public` na seksyon, magdagdag ng `init` function na kukuha ng unang boses:
+1. Sa `public` seksiyon, magdagdag ng `init` function na kukuha sa unang boses:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     }
     ```
 
-1. Upang makuha ang mga boses, kailangang magpadala ng JSON document sa function app na may wika. Idagdag ang sumusunod na code sa `init` function upang lumikha ng JSON document na ito:
+1. Para makuha ang mga boses, kailangang magpadala ng JSON document na naglalaman ng wika sa functions app. Idagdag ang sumusunod na code sa `init` function upang gawin ang JSON document na ito:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     serializeJson(doc, body);
     ```
 
-1. Susunod, gumawa ng `HTTPClient`, pagkatapos ay gamitin ito upang tawagin ang functions app upang makuha ang mga boses, na nagpo-post ng JSON document:
+1. Sunod, gumawa ng `HTTPClient`, pagkatapos ay gamitin ito para tawagin ang functions app at kunin ang mga boses sa pamamagitan ng pagpapadala ng JSON document:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Sa ibaba nito, magdagdag ng code upang suriin ang response code, at kung ito ay 200 (tagumpay), kunin ang listahan ng mga boses, at kunin ang una mula sa listahan:
+1. Sa ibaba nito, magdagdag ng code para tingnan ang response code, at kung 200 ito (tagumpay), kunin ang listahan ng mga boses at ang unang boses mula rito:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     }
     ```
 
-1. Pagkatapos nito, tapusin ang HTTP client connection:
+1. Pagkatapos nito, tapusin ang koneksiyon ng HTTP client:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Buksan ang file na `main.cpp`, at idagdag ang sumusunod na include directive sa itaas upang isama ang bagong header file na ito:
+1. Buksan ang `main.cpp` file, at idagdag ang sumusunod na include directive sa itaas nito para isama ang bagong header file na ito:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Sa `setup` function, sa ilalim ng tawag sa `speechToText.init();`, idagdag ang sumusunod upang i-initialize ang klase na `TextToSpeech`:
+1. Sa `setup` function, sa ibaba ng tawag sa `speechToText.init();`, idagdag ang sumusunod para masimulan ang `TextToSpeech` class:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. I-build ang code na ito, i-upload ito sa iyong Wio Terminal at subukan ito sa pamamagitan ng serial monitor. Siguraduhing tumatakbo ang iyong function app.
+1. I-build ang code na ito, i-upload ito sa Wio Terminal mo, at subukan ito gamit ang serial monitor. Tiyaking tumatakbo ang function app mo.
 
-    Makikita mo ang listahan ng mga available na boses na ibinalik mula sa function app, kasama ang napiling boses.
+    Makikita mo ang listahan ng mga available na boses na ibinalik ng function app, pati ang napiling boses.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,35 +248,35 @@ Sa halip na i-download at i-decode ang buong listahan na ito sa iyong microcontr
     Ready.
     ```
 
-## I-convert ang Text sa Speech
+## I-convert ang text sa speech
 
-Kapag mayroon ka nang boses na gagamitin, maaari itong gamitin upang i-convert ang text sa speech. Ang parehong mga limitasyon sa memorya na may mga boses ay nalalapat din kapag nagko-convert ng speech sa text, kaya kailangan mong isulat ang speech sa isang SD card upang ma-play ito gamit ang ReSpeaker.
+Kapag mayroon ka nang boses na gagamitin, magagamit ito para i-convert ang text sa speech. Nalalapat din ang parehong mga limitasyon sa memory gaya ng sa mga boses kapag kino-convert ang speech sa text, kaya kakailanganin mong isulat ang speech sa SD card upang maipapatugtog ito sa ReSpeaker.
 
-> 💁 Sa mga naunang aralin sa proyektong ito, gumamit ka ng flash memory upang mag-imbak ng speech na na-capture mula sa mikropono. Ang araling ito ay gumagamit ng SD card dahil mas madaling magpatugtog ng audio mula rito gamit ang Seeed audio libraries.
+> 💁 Sa mga naunang aralin sa proyektong ito, gumamit ka ng flash memory upang mag-imbak ng speech na nakuha mula sa mikropono. Gumagamit ang araling ito ng SD card dahil mas madaling magpatugtog ng audio mula rito gamit ang mga audio library ng Seeed.
 
-Mayroon ding isa pang limitasyon na dapat isaalang-alang, ang available na audio data mula sa speech service, at ang mga format na sinusuportahan ng Wio Terminal. Hindi tulad ng mga full computer, ang mga audio library para sa microcontrollers ay maaaring limitado sa mga audio format na sinusuportahan nila. Halimbawa, ang Seeed Arduino Audio library na maaaring magpatugtog ng tunog gamit ang ReSpeaker ay sumusuporta lamang sa audio na may 44.1KHz sample rate. Ang Azure speech services ay maaaring magbigay ng audio sa iba't ibang format, ngunit wala sa mga ito ang gumagamit ng sample rate na ito, nagbibigay lamang sila ng 8KHz, 16KHz, 24KHz, at 48KHz. Nangangahulugan ito na kailangang i-re-sample ang audio sa 44.1KHz, isang bagay na mangangailangan ng mas maraming resources kaysa sa mayroon ang Wio Terminal, lalo na ang memorya.
+May isa pang limitasyong dapat isaalang-alang: ang available na audio data mula sa speech service at ang mga format na sinusuportahan ng Wio Terminal. Di-gaya ng mga full-size na computer, maaaring napakalimitado ng mga format ng audio na sinusuportahan ng mga audio library para sa microcontroller. Halimbawa, 44.1KHz sample rate lang ang sinusuportahan ng Seeed Arduino Audio library na nakapagpapatugtog ng tunog sa ReSpeaker. Makakapagbigay ng audio ang Azure speech services sa iba't ibang format, ngunit wala sa mga ito ang gumagamit ng sample rate na ito; 8KHz, 16KHz, 24KHz at 48KHz lang ang ibinibigay ng mga ito. Nangangahulugan ito na kailangang i-resample ang audio sa 44.1KHz, isang prosesong mangangailangan ng mas maraming resource kaysa sa taglay ng Wio Terminal, lalo na ng memory.
 
-Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serverless code, lalo na kung ang data ay nagmumula sa isang web call. Ang Wio Terminal ay maaaring tumawag sa isang serverless function, na ipinapasa ang text na iko-convert, at ang serverless function ay maaaring parehong tumawag sa speech service upang i-convert ang text sa speech, pati na rin i-re-sample ang audio sa kinakailangang sample rate. Maaari nitong ibalik ang audio sa anyo na kailangan ng Wio Terminal upang maimbak sa SD card at ma-play gamit ang ReSpeaker.
+Kapag kailangang manipulahin ang data nang ganito, mas mainam madalas na gumamit ng serverless code, lalo na kung kinukuha ang data sa pamamagitan ng web call. Maaaring tumawag ang Wio Terminal sa isang serverless function at ipasa rito ang text na iko-convert. Maaari namang tawagin ng serverless function ang speech service upang i-convert ang text sa speech, at i-resample din ang audio sa kinakailangang sample rate. Pagkatapos, maibabalik nito ang audio sa format na kailangan ng Wio Terminal upang maiimbak ito sa SD card at patugtugin sa ReSpeaker.
 
-### Gawain - Gumawa ng Serverless Function para I-convert ang Text sa Speech
+### Gawain - gumawa ng serverless function para i-convert ang text sa speech
 
-1. Buksan ang iyong `smart-timer-trigger` na proyekto sa VS Code, at buksan ang terminal na siguraduhing naka-activate ang virtual environment. Kung hindi, patayin at muling likhain ang terminal.
+1. Buksan ang iyong `smart-timer-trigger` project sa VS Code, at buksan ang terminal habang tinitiyak na naka-activate ang virtual environment. Kung hindi, isara at muling likhain ang terminal.
 
-1. Magdagdag ng bagong HTTP trigger sa app na ito na tinatawag na `text-to-speech` gamit ang sumusunod na command mula sa loob ng VS Code terminal sa root folder ng functions app project:
+1. Magdagdag ng bagong HTTP trigger sa app na ito na tatawaging `text-to-speech` gamit ang sumusunod na command sa terminal ng VS Code, mula sa root folder ng proyekto ng functions app:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Ito ay lilikha ng isang HTTP trigger na tinatawag na `text-to-speech`.
+    Gagawa ito ng HTTP trigger na tatawaging `text-to-speech`.
 
-1. Ang [librosa](https://librosa.org) Pip package ay may mga function upang i-re-sample ang audio, kaya idagdag ito sa `requirements.txt` file:
+1. Ang [librosa](https://librosa.org) Pip package ay may mga function para mag-resample ng audio, kaya idagdag ito sa `requirements.txt` file:
 
     ```sh
     librosa
     ```
 
-    Kapag naidagdag na ito, i-install ang mga Pip package gamit ang sumusunod na command mula sa VS Code terminal:
+    Kapag naidagdag na ito, i-install ang mga Pip package gamit ang sumusunod na command sa terminal ng VS Code:
 
     ```sh
     pip install -r requirements.txt
@@ -289,7 +289,7 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Upang i-convert ang text sa speech, hindi mo maaaring direktang gamitin ang speech API key, sa halip kailangan mong humiling ng access token, gamit ang API key upang i-authenticate ang access token request. Buksan ang file na `__init__.py` mula sa folder na `text-to-speech` at palitan ang lahat ng code dito ng sumusunod:
+1. Para i-convert ang text sa speech, hindi mo maaaring direktang gamitin ang speech API key. Sa halip, kailangan mong humiling ng access token at gamitin ang API key upang patotohanan ang kahilingan para sa access token. Buksan ang `__init__.py` file mula sa `text-to-speech` folder at palitan ang lahat ng code dito ng sumusunod:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
         return str(response.text)
     ```
 
-    Ito ay nagde-define ng mga constant para sa lokasyon at speech key na babasahin mula sa mga setting. Pagkatapos ay ide-define ang `get_access_token` function na kukuha ng access token para sa speech service.
+    Tinutukoy nito ang mga constant para sa lokasyon at speech key na babasahin mula sa mga setting. Pagkatapos, tinutukoy nito ang `get_access_token` function na kukuha ng access token para sa speech service.
 
 1. Sa ibaba ng code na ito, idagdag ang sumusunod:
 
@@ -352,11 +352,11 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Ito ay nagde-define ng HTTP trigger na nagko-convert ng text sa speech. Kinukuha nito ang text na iko-convert, ang wika, at ang boses mula sa JSON body na ipinasa sa request, bumubuo ng SSML upang humiling ng speech, pagkatapos ay tinatawag ang kaukulang REST API na nag-a-authenticate gamit ang access token. Ang REST API call na ito ay nagbabalik ng audio na naka-encode bilang 16-bit, 48KHz mono WAV file, na tinukoy ng halaga ng `playback_format`, na ipinapadala sa REST API call.
+    Tinutukoy nito ang HTTP trigger na nagko-convert ng text sa speech. Kinukuha nito ang text na iko-convert, ang wika at ang boses mula sa JSON body na nakatakda sa request, bumubuo ng SSML upang humiling ng speech, at pagkatapos ay tinatawag ang kaugnay na REST API gamit ang access token para sa pagpapatotoo. Ibinabalik ng REST API call na ito ang audio na naka-encode bilang 16-bit, 48KHz mono WAV file, na tinutukoy ng halagang `playback_format`, na ipinapadala sa REST API call.
 
-    Ang audio na ito ay i-re-sample ng `librosa` mula sa sample rate na 48KHz patungo sa sample rate na 44.1KHz, pagkatapos ang audio na ito ay sine-save sa isang binary buffer na pagkatapos ay ibinabalik.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Patakbuhin ang iyong function app nang lokal, o i-deploy ito sa cloud. Maaari mo itong tawagin gamit ang tool tulad ng curl sa parehong paraan na sinubukan mo ang iyong `text-to-timer` HTTP trigger. Siguraduhing ipasa ang wika, boses, at text bilang JSON body:
+1. Patakbuhin nang lokal ang function app mo, o i-deploy ito sa cloud. Pagkatapos, maaari mo itong tawagin gamit ang tool gaya ng curl, sa paraang katulad ng pagsubok mo sa iyong `text-to-timer` HTTP trigger. Tiyaking ipasa ang wika, boses at text bilang JSON body:
 
     ```json
     {
@@ -366,9 +366,9 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     }
     ```
 
-    Palitan ang `<language>` ng iyong wika, tulad ng `en-GB`, o `zh-CN`. Palitan ang `<voice>` ng boses na gusto mong gamitin. Palitan ang `<text>` ng text na gusto mong i-convert sa speech. Maaari mong i-save ang output sa isang file at i-play ito gamit ang anumang audio player na maaaring magpatugtog ng WAV files.
+    Palitan ang `<language>` ng iyong wika, gaya ng `en-GB`, o `zh-CN`. Palitan ang `<voice>` ng boses na gusto mong gamitin. Palitan ang `<text>` ng text na gusto mong i-convert sa speech. Maaari mong i-save ang output sa isang file at patugtugin ito gamit ang anumang audio player na nakapagpapatugtog ng mga WAV file.
 
-    Halimbawa, upang i-convert ang "Hello" sa speech gamit ang US English na may Jenny Neural voice, na tumatakbo nang lokal ang function app, maaari mong gamitin ang sumusunod na curl command:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
          }'
     ```
 
-    Ito ay magse-save ng audio sa `hello.wav` sa kasalukuyang direktoryo.
+    Ise-save nito ang audio sa `hello.wav` sa kasalukuyang direktoryo.
 
-> 💁 Maaari mong makita ang code na ito sa [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
+> 💁 Makikita mo ang code na ito sa [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
 
-### Gawain - Kunin ang Speech mula sa Iyong Wio Terminal
+### Gawain - kunin ang speech mula sa Wio Terminal mo
 
-1. Buksan ang proyekto na `smart-timer` sa VS Code kung hindi pa ito bukas.
+1. Buksan ang `smart-timer` project sa VS Code kung hindi pa ito nakabukas.
 
-1. Buksan ang header file na `config.h` at idagdag ang URL para sa iyong function app:
+1. Buksan ang `config.h` header file at idagdag ang URL para sa function app mo:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Palitan ang `<URL>` ng URL para sa `text-to-speech` HTTP trigger sa iyong function app. Ito ay magiging kapareho ng halaga para sa `TEXT_TO_TIMER_FUNCTION_URL`, maliban sa pangalan ng function na `text-to-speech` sa halip na `text-to-timer`.
+    Palitan ang `<URL>` ng URL para sa `text-to-speech` HTTP trigger sa function app mo. Kapareho ito ng halaga para sa `TEXT_TO_TIMER_FUNCTION_URL`, maliban na ang pangalan ng function ay `text-to-speech` sa halip na `text-to-timer`.
 
-1. Buksan ang header file na `text_to_speech.h`, at idagdag ang sumusunod na method sa `public` na seksyon ng klase na `TextToSpeech`:
+1. Buksan ang `text_to_speech.h` header file at idagdag ang sumusunod na method sa `public` seksiyon ng `TextToSpeech` class:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     }
     ```
 
-1. Sa `convertTextToSpeech` method, idagdag ang sumusunod na code upang lumikha ng JSON na ipapadala sa function app:
+1. Sa `convertTextToSpeech` method, idagdag ang sumusunod na code upang gawin ang JSON na ipapadala sa functions app:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,7 +417,7 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     serializeJson(doc, body);
     ```
 
-    Isinusulat nito ang wika, boses, at text sa JSON document, pagkatapos ay sine-serialize ito sa isang string.
+    Isinusulat nito ang wika, boses at text sa JSON document, at pagkatapos ay sini-serialize ito bilang string.
 
 1. Sa ibaba nito, idagdag ang sumusunod na code upang tawagin ang function app:
 
@@ -428,9 +428,9 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Gumagawa ito ng isang HTTPClient, pagkatapos ay gumagawa ng POST request gamit ang JSON document sa text-to-speech HTTP trigger.
+    Gumagawa ito ng HTTPClient, at pagkatapos ay nagpapadala ng POST request gamit ang JSON document sa text to speech HTTP trigger.
 
-1. Kung gumana ang tawag, ang raw binary data na ibinalik mula sa function app call ay maaaring i-stream sa isang file sa SD card. Idagdag ang sumusunod na code upang gawin ito:
+1. Kung matagumpay ang tawag, maaaring i-stream ang hilaw na binary data na ibinalik ng tawag sa function app papunta sa isang file sa SD card. Idagdag ang sumusunod na code para gawin ito:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,7 +446,7 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     }
     ```
 
-    Sinusuri ng code na ito ang response, at kung ito ay 200 (tagumpay), ang binary data ay i-stream sa isang file sa root ng SD Card na tinatawag na `SPEECH.WAV`.
+    Sinusuri ng code na ito ang response, at kung 200 ito (tagumpay), ini-stream ang binary data sa isang file sa root ng SD Card na pinangalanang `SPEECH.WAV`.
 
 1. Sa dulo ng method na ito, isara ang HTTP connection:
 
@@ -454,22 +454,27 @@ Kapag kailangang manipulahin ang data tulad nito, mas mainam na gumamit ng serve
     httpClient.end();
     ```
 
-1. Ang text na kailangang sabihin ay maaari nang i-convert sa audio. Sa file na `main.cpp`, idagdag ang sumusunod na linya sa dulo ng `say` function upang i-convert ang text na sasabihin sa audio:
+1. Maaari na ngayong i-convert sa audio ang tekstong bibigkasin. Sa `main.cpp` file, idagdag ang sumusunod na linya sa dulo ng `say` function para i-convert sa audio ang tekstong sasabihin:
+
+    ```cpp
+    textToSpeech.convertTextToSpeech(text);
+    ```
+
 ### Gawain - magpatugtog ng audio mula sa iyong Wio Terminal
 
 **Malapit na**
 
-## Pag-deploy ng iyong functions app sa cloud
+## Pag-de-deploy ng iyong functions app sa cloud
 
-Ang dahilan kung bakit pinapatakbo ang functions app nang lokal ay dahil ang `librosa` Pip package sa Linux ay may dependency sa isang library na hindi naka-install nang default, at kailangang i-install bago tumakbo ang function app. Ang function apps ay serverless - walang mga server na maaari mong pamahalaan mismo, kaya walang paraan upang i-install ang library na ito nang maaga.
+Ang dahilan kung bakit pinapatakbo nang lokal ang functions app ay dahil ang `librosa` Pip package sa Linux ay may dependency sa isang library na hindi naka-install bilang default, at kailangang i-install bago mapatakbo ang function app. Serverless ang mga function app—walang mga server na maaari mong pamahalaan mismo, kaya walang paraan para i-install nang maaga ang library na ito.
 
-Ang paraan upang gawin ito ay i-deploy ang iyong functions app gamit ang isang Docker container. Ang container na ito ay ide-deploy ng cloud tuwing kailangan nitong mag-spin up ng bagong instance ng iyong function app (halimbawa, kapag ang demand ay lumampas sa available na resources, o kung ang function app ay hindi nagamit nang matagal at isinara).
+Sa halip, para magawa ito, i-deploy ang iyong functions app gamit ang Docker container. Ide-deploy ng cloud ang container na ito tuwing kailangan nitong magpaandar ng bagong instance ng iyong function app (gaya ng kapag lumampas ang demand sa mga available na resource, o kung hindi nagamit ang function app nang ilang panahon at isinara ito).
 
-Makikita mo ang mga tagubilin para mag-set up ng function app at mag-deploy gamit ang Docker sa [create a function on Linux using a custom container documentation on Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Makikita mo ang mga tagubilin para mag-set up ng function app at mag-deploy gamit ang Docker sa [dokumentasyon sa paggawa ng function sa Linux gamit ang custom na container sa Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Kapag na-deploy na ito, maaari mong i-port ang iyong Wio Terminal code upang ma-access ang function na ito:
+Kapag na-deploy na ito, maaari mong i-port ang code ng iyong Wio Terminal upang ma-access ang function na ito:
 
-1. Idagdag ang Azure Functions certificate sa `config.h`:
+1. Idagdag ang certificate ng Azure Functions sa `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -506,11 +511,11 @@ Kapag na-deploy na ito, maaari mong i-port ang iyong Wio Terminal code upang ma-
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Palitan ang lahat ng pag-include ng `<WiFiClient.h>` sa `<WiFiClientSecure.h>`.
+1. Palitan ang lahat ng include na `<WiFiClient.h>` ng `<WiFiClientSecure.h>`.
 
-1. Palitan ang lahat ng `WiFiClient` fields sa `WiFiClientSecure`.
+1. Baguhin ang lahat ng `WiFiClient` field sa `WiFiClientSecure`.
 
-1. Sa bawat klase na may `WiFiClientSecure` field, magdagdag ng constructor at itakda ang certificate sa constructor na iyon:
+1. Sa bawat class na may `WiFiClientSecure` field, magdagdag ng constructor at itakda ang certificate sa constructor na iyon:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -518,5 +523,7 @@ Kapag na-deploy na ito, maaari mong i-port ang iyong Wio Terminal code upang ma-
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

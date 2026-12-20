@@ -1,6 +1,6 @@
 # Hubungkan perangkat IoT Anda ke cloud - Wio Terminal
 
-Dalam bagian pelajaran ini, Anda akan menghubungkan Wio Terminal Anda ke IoT Hub untuk mengirim telemetri dan menerima perintah.
+Pada bagian pelajaran ini, Anda akan menghubungkan Wio Terminal ke IoT Hub untuk mengirim telemetri dan menerima perintah.
 
 ## Hubungkan perangkat Anda ke IoT Hub
 
@@ -8,9 +8,9 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
 
 ### Tugas - hubungkan ke IoT Hub
 
-1. Buka proyek `soil-moisture-sensor` di VS Code.
+1. Buka `soil-moisture-sensor` proyek di VS Code
 
-1. Buka file `platformio.ini`. Hapus dependensi pustaka `knolleary/PubSubClient`. Pustaka ini digunakan untuk terhubung ke broker MQTT publik, dan tidak diperlukan untuk terhubung ke IoT Hub.
+1. Buka `platformio.ini` file. Hapus dependensi pustaka `knolleary/PubSubClient` . Pustaka ini digunakan untuk terhubung ke broker MQTT publik, dan tidak diperlukan untuk terhubung ke IoT Hub.
 
 1. Tambahkan dependensi pustaka berikut:
 
@@ -25,7 +25,7 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
 
     Pustaka `Seeed Arduino RTC` menyediakan kode untuk berinteraksi dengan jam waktu nyata di Wio Terminal, yang digunakan untuk melacak waktu. Pustaka lainnya memungkinkan perangkat IoT Anda terhubung ke IoT Hub.
 
-1. Tambahkan yang berikut ini ke bagian bawah file `platformio.ini`:
+1. Tambahkan berikut ini di bagian bawah `platformio.ini` file:
 
     ```ini
     build_flags =
@@ -34,16 +34,16 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
 
     Ini menetapkan flag compiler yang diperlukan saat mengompilasi kode Arduino IoT Hub.
 
-1. Buka file header `config.h`. Hapus semua pengaturan MQTT dan tambahkan konstanta berikut untuk string koneksi perangkat:
+1. Buka `config.h` file header. Hapus semua pengaturan MQTT dan tambahkan konstanta berikut untuk string koneksi perangkat:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Ganti `<connection string>` dengan string koneksi untuk perangkat Anda yang telah Anda salin sebelumnya.
+    Ganti `<connection string>` dengan string koneksi perangkat yang Anda salin sebelumnya.
 
-1. Koneksi ke IoT Hub menggunakan token berbasis waktu. Ini berarti perangkat IoT perlu mengetahui waktu saat ini. Tidak seperti sistem operasi seperti Windows, macOS, atau Linux, mikrokontroler tidak secara otomatis menyinkronkan waktu saat ini melalui Internet. Ini berarti Anda perlu menambahkan kode untuk mendapatkan waktu saat ini dari server [NTP](https://wikipedia.org/wiki/Network_Time_Protocol). Setelah waktu diperoleh, waktu tersebut dapat disimpan di jam waktu nyata di Wio Terminal, memungkinkan waktu yang benar diminta di kemudian hari, dengan asumsi perangkat tidak kehilangan daya. Tambahkan file baru bernama `ntp.h` dengan kode berikut:
+1. Koneksi ke IoT Hub menggunakan token berbasis waktu. Artinya, perangkat IoT perlu mengetahui waktu saat ini. Tidak seperti sistem operasi seperti Windows, macOS, atau Linux, mikrokontroler tidak menyinkronkan waktu saat ini secara otomatis melalui Internet. Artinya, Anda perlu menambahkan kode untuk mendapatkan waktu saat ini dari [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Setelah waktu diperoleh, waktu tersebut dapat disimpan di jam waktu nyata pada Wio Terminal, sehingga waktu yang tepat dapat diminta di kemudian hari, dengan asumsi perangkat tidak kehilangan daya. Tambahkan file baru bernama `ntp.h` dengan kode berikut:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
     }
     ```
 
-    Detail kode ini berada di luar cakupan pelajaran ini. Kode ini mendefinisikan fungsi bernama `initTime` yang mendapatkan waktu saat ini dari server NTP dan menggunakannya untuk mengatur jam di Wio Terminal.
+    Detail kode ini berada di luar cakupan pelajaran ini. Kode ini mendefinisikan fungsi bernama `initTime` yang mendapatkan waktu saat ini dari server NTP dan menggunakannya untuk mengatur jam pada Wio Terminal.
 
-1. Buka file `main.cpp` dan hapus semua kode MQTT, termasuk file header `PubSubClient.h`, deklarasi variabel `PubSubClient`, metode `reconnectMQTTClient` dan `createMQTTClient`, serta semua pemanggilan ke variabel dan metode ini. File ini hanya boleh berisi kode untuk terhubung ke WiFi, mendapatkan kelembapan tanah, dan membuat dokumen JSON darinya.
+1. Buka `main.cpp` file dan hapus semua kode MQTT, termasuk `PubSubClient.h` file header, deklarasi variabel `PubSubClient` , serta metode `reconnectMQTTClient` dan `createMQTTClient` , juga setiap pemanggilan variabel dan metode tersebut. File ini hanya boleh berisi kode untuk terhubung ke WiFi, mendapatkan kelembapan tanah, dan membuat dokumen JSON yang memuatnya.
 
-1. Tambahkan direktif `#include` berikut ke bagian atas file `main.cpp` untuk menyertakan file header untuk pustaka IoT Hub, dan untuk mengatur waktu:
+1. Tambahkan `#include` direktif berikut di bagian atas `main.cpp` file untuk menyertakan file header pustaka IoT Hub dan untuk mengatur waktu:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
     #include "ntp.h"
     ```
 
-1. Tambahkan pemanggilan berikut ke akhir fungsi `setup` untuk mengatur waktu saat ini:
+1. Tambahkan pemanggilan berikut di akhir fungsi `setup` untuk mengatur waktu saat ini:
 
     ```cpp
     initTime();
     ```
 
-1. Tambahkan deklarasi variabel berikut ke bagian atas file, tepat di bawah direktif include:
+1. Tambahkan deklarasi variabel berikut di bagian atas file, tepat di bawah direktif include:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Ini mendeklarasikan `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, sebuah handle untuk koneksi ke IoT Hub.
+    Ini mendeklarasikan sebuah `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, yaitu handle untuk koneksi ke IoT Hub.
 
-1. Di bawah ini, tambahkan kode berikut:
+1. Di bawahnya, tambahkan kode berikut:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
     }
     ```
 
-    Ini mendeklarasikan fungsi callback yang akan dipanggil saat koneksi ke IoT Hub mengubah status, seperti terhubung atau terputus. Status ini dikirim ke port serial.
+    Ini mendeklarasikan fungsi callback yang akan dipanggil saat status koneksi ke IoT Hub berubah, misalnya saat terhubung atau terputus. Statusnya dikirim ke port serial.
 
-1. Di bawah ini, tambahkan fungsi untuk terhubung ke IoT Hub:
+1. Di bawahnya, tambahkan fungsi untuk terhubung ke IoT Hub:
 
     ```cpp
     void connectIoTHub()
@@ -155,15 +155,15 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
     }
     ```
 
-    Kode ini menginisialisasi kode pustaka IoT Hub, lalu membuat koneksi menggunakan string koneksi di file header `config.h`. Koneksi ini berbasis MQTT. Jika koneksi gagal, ini akan dikirim ke port serial - jika Anda melihat ini di output, periksa string koneksi. Akhirnya, callback status koneksi diatur.
+    Kode ini menginisialisasi kode pustaka IoT Hub, lalu membuat koneksi menggunakan string koneksi di file header `config.h` . Koneksi ini menggunakan MQTT. Jika koneksi gagal, pesan akan dikirim ke port serial - jika Anda melihatnya pada output, periksa string koneksinya. Terakhir, callback status koneksi disiapkan.
 
-1. Panggil fungsi ini di fungsi `setup` di bawah pemanggilan ke `initTime`:
+1. Panggil fungsi ini di dalam fungsi `setup` di bawah pemanggilan `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Sama seperti dengan klien MQTT, kode ini berjalan pada satu thread sehingga membutuhkan waktu untuk memproses pesan yang dikirim oleh hub, dan dikirim ke hub. Tambahkan yang berikut ini ke bagian atas fungsi `loop` untuk melakukan ini:
+1. Sama seperti klien MQTT, kode ini berjalan pada satu thread sehingga memerlukan waktu untuk memproses pesan yang dikirim oleh hub maupun yang dikirim ke hub. Tambahkan kode berikut di bagian atas fungsi `loop` untuk melakukannya:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
@@ -179,17 +179,17 @@ Langkah berikutnya adalah menghubungkan perangkat Anda ke IoT Hub.
     The device client is connected to iothub
     ```
 
-    Dalam output, Anda dapat melihat waktu NTP diambil, diikuti oleh klien perangkat yang terhubung. Mungkin membutuhkan beberapa detik untuk terhubung, sehingga Anda mungkin melihat kelembapan tanah di output sementara perangkat sedang terhubung.
+    Pada output, Anda dapat melihat waktu NTP yang diambil, lalu klien perangkat terhubung. Proses koneksi dapat memerlukan waktu beberapa detik, jadi Anda mungkin melihat kelembapan tanah pada output saat perangkat sedang terhubung.
 
-    > 💁 Anda dapat mengonversi waktu UNIX untuk NTP ke versi yang lebih mudah dibaca menggunakan situs web seperti [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Kirim telemetri
 
-Sekarang perangkat Anda sudah terhubung, Anda dapat mengirim telemetri ke IoT Hub alih-alih ke broker MQTT.
+Setelah perangkat terhubung, Anda dapat mengirim telemetri ke IoT Hub, bukan ke broker MQTT.
 
 ### Tugas - kirim telemetri
 
-1. Tambahkan fungsi berikut di atas fungsi `setup`:
+1. Tambahkan fungsi berikut di atas fungsi `setup` :
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -202,7 +202,7 @@ Sekarang perangkat Anda sudah terhubung, Anda dapat mengirim telemetri ke IoT Hu
 
     Kode ini membuat pesan IoT Hub dari string yang diteruskan sebagai parameter, mengirimkannya ke hub, lalu membersihkan objek pesan.
 
-1. Panggil kode ini di fungsi `loop`, tepat setelah baris di mana telemetri dikirim ke port serial:
+1. Panggil kode ini di dalam fungsi `loop` , tepat setelah baris yang mengirim telemetri ke port serial:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Sekarang perangkat Anda sudah terhubung, Anda dapat mengirim telemetri ke IoT Hu
 
 ## Tangani perintah
 
-Perangkat Anda perlu menangani perintah dari kode server untuk mengontrol relay. Perintah ini dikirim sebagai permintaan metode langsung.
+Perangkat Anda perlu menangani perintah dari kode server untuk mengendalikan relai. Perintah ini dikirim sebagai permintaan metode langsung.
 
 ## Tugas - tangani permintaan metode langsung
 
-1. Tambahkan kode berikut sebelum fungsi `connectIoTHub`:
+1. Tambahkan kode berikut sebelum fungsi `connectIoTHub` :
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Perangkat Anda perlu menangani perintah dari kode server untuk mengontrol relay.
     }
     ```
 
-    Kode ini mendefinisikan metode callback yang dapat dipanggil oleh pustaka IoT Hub saat menerima permintaan metode langsung. Metode yang diminta dikirim dalam parameter `method_name`. Fungsi ini mencetak metode yang dipanggil ke port serial, lalu menyalakan atau mematikan relay tergantung pada nama metode.
+    Kode ini mendefinisikan metode callback yang dapat dipanggil oleh pustaka IoT Hub saat menerima permintaan metode langsung. Metode yang diminta dikirim dalam parameter `method_name` . Fungsi ini mencetak metode yang dipanggil ke port serial, lalu menyalakan atau mematikan relai, bergantung pada nama metode.
 
-    > 💁 Ini juga dapat diimplementasikan dalam satu permintaan metode langsung, dengan meneruskan status yang diinginkan dari relay dalam payload yang dapat diteruskan dengan permintaan metode dan tersedia dari parameter `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Tambahkan kode berikut ke akhir fungsi `directMethodCallback`:
+1. Tambahkan kode berikut di akhir fungsi `directMethodCallback` :
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Perangkat Anda perlu menangani perintah dari kode server untuk mengontrol relay.
     return IOTHUB_CLIENT_OK;
     ```
 
-    Permintaan metode langsung membutuhkan respons, dan respons ini terdiri dari dua bagian - respons sebagai teks, dan kode pengembalian. Kode ini akan membuat hasil sebagai dokumen JSON berikut:
+    Permintaan metode langsung memerlukan respons, dan respons terdiri dari dua bagian - respons dalam bentuk teks dan kode pengembalian. Kode ini akan membuat hasil berupa dokumen JSON berikut:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Perangkat Anda perlu menangani perintah dari kode server untuk mengontrol relay.
     }
     ```
 
-    Ini kemudian disalin ke parameter `response`, dan ukuran respons ini diatur dalam parameter `response_size`. Kode ini kemudian mengembalikan `IOTHUB_CLIENT_OK` untuk menunjukkan bahwa metode telah ditangani dengan benar.
+    Selanjutnya, hasil ini disalin ke parameter `response` , dan ukuran respons ini ditetapkan dalam parameter `response_size` . Kode ini kemudian mengembalikan `IOTHUB_CLIENT_OK` untuk menunjukkan bahwa metode berhasil ditangani.
 
-1. Sambungkan callback dengan menambahkan yang berikut ini ke akhir fungsi `connectIoTHub`:
+1. Hubungkan callback dengan menambahkan kode berikut di akhir fungsi `connectIoTHub` :
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Fungsi `loop` akan memanggil fungsi `IoTHubDeviceClient_LL_DoWork` untuk memproses peristiwa yang dikirim oleh IoT Hub. Ini hanya dipanggil setiap 10 detik karena `delay`, yang berarti metode langsung hanya diproses setiap 10 detik. Untuk membuat ini lebih efisien, penundaan 10 detik dapat diimplementasikan sebagai banyak penundaan yang lebih pendek, memanggil `IoTHubDeviceClient_LL_DoWork` setiap kali. Untuk melakukan ini, tambahkan kode berikut di atas fungsi `loop`:
+1. Fungsi `loop` akan memanggil fungsi `IoTHubDeviceClient_LL_DoWork` untuk memproses peristiwa yang dikirim oleh IoT Hub. Fungsi ini hanya dipanggil setiap 10 detik karena `delay`, yang berarti metode langsung hanya diproses setiap 10 detik. Agar lebih efisien, jeda 10 detik dapat diterapkan sebagai sejumlah jeda yang lebih singkat, dengan memanggil `IoTHubDeviceClient_LL_DoWork` setiap kali. Untuk melakukannya, tambahkan kode berikut di atas fungsi `loop` :
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Perangkat Anda perlu menangani perintah dari kode server untuk mengontrol relay.
     }
     ```
 
-    Kode ini akan mengulang berulang kali, memanggil `IoTHubDeviceClient_LL_DoWork` dan menunda selama 100ms setiap kali. Kode ini akan melakukan ini sebanyak yang diperlukan untuk menunda selama waktu yang diberikan dalam parameter `delay_time`. Ini berarti perangkat menunggu paling lama 100ms untuk memproses permintaan metode langsung.
+    Kode ini akan berulang kali menjalankan loop, memanggil `IoTHubDeviceClient_LL_DoWork` dan memberi jeda selama 100 md setiap kali. Proses ini akan diulang sebanyak yang diperlukan untuk memberi jeda selama waktu yang ditentukan dalam parameter  `delay_time` . Artinya, perangkat menunggu paling lama 100 md untuk memproses permintaan metode langsung.
 
-1. Dalam fungsi `loop`, hapus pemanggilan ke `IoTHubDeviceClient_LL_DoWork`, dan ganti pemanggilan `delay(10000)` dengan yang berikut ini untuk memanggil fungsi baru ini:
+1. Di dalam fungsi `loop` , hapus pemanggilan `IoTHubDeviceClient_LL_DoWork`dan ganti pemanggilan `delay(10000)` dengan kode berikut untuk memanggil fungsi baru ini:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [kode/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Program sensor kelembapan tanah Anda telah terhubung ke IoT Hub!
+😀 Program sensor kelembapan tanah Anda kini terhubung ke IoT Hub!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,162 +1,164 @@
 # Ilipat ang iyong halaman sa cloud
 
-![Isang sketchnote na buod ng araling ito](../../../../../translated_images/tl/lesson-8.3f21f3c11159e6a0.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-8.3f21f3c11159e6a0.webp)
 
 > Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para sa mas malaking bersyon.
 
-Ang araling ito ay itinuro bilang bahagi ng [IoT for Beginners Project 2 - Digital Agriculture series](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Itinuro ang araling ito bilang bahagi ng [serye ng IoT for Beginners Project 2 - Digital Agriculture](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![Ikonekta ang iyong device sa cloud gamit ang Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Panimula
 
-Sa nakaraang aralin, natutunan mo kung paano ikonekta ang iyong halaman sa isang MQTT broker at kontrolin ang isang relay mula sa server code na tumatakbo nang lokal. Ito ang pangunahing bahagi ng isang internet-connected automated watering system na ginagamit mula sa mga indibidwal na halaman sa bahay hanggang sa mga komersyal na sakahan.
+Sa nakaraang aralin, natutuhan mo kung paano ikonekta ang iyong halaman sa isang MQTT broker at kontrolin ang isang relay mula sa code ng server na lokal na tumatakbo. Ito ang pangunahing bahagi ng uri ng awtomatikong sistema ng pagdidilig na nakakonekta sa internet na ginagamit para sa mga indibidwal na halaman sa bahay hanggang sa mga komersyal na sakahan.
 
-Ang IoT device ay nakipag-ugnayan sa isang pampublikong MQTT broker bilang paraan upang ipakita ang mga prinsipyo, ngunit hindi ito ang pinaka-maaasahan o ligtas na paraan. Sa araling ito, matututo ka tungkol sa cloud at ang mga kakayahan ng IoT na ibinibigay ng mga pampublikong cloud services. Matututo ka rin kung paano ilipat ang iyong halaman sa isa sa mga cloud services na ito mula sa pampublikong MQTT broker.
+Nakipag-ugnayan ang IoT device sa isang pampublikong MQTT broker upang maipakita ang mga prinsipyo, pero hindi ito ang pinakamaaasahan o pinakaligtas na paraan. Sa araling ito, matututuhan mo ang tungkol sa cloud at sa mga kakayahan ng IoT na iniaalok ng mga pampublikong serbisyo ng cloud. Matututuhan mo rin kung paano ilipat ang iyong halaman mula sa pampublikong MQTT broker papunta sa isa sa mga serbisyong ito ng cloud.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Ano ang cloud?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Gumawa ng cloud subscription](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Mga serbisyo ng Cloud IoT](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Gumawa ng IoT service sa cloud](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Makipag-ugnayan sa IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Ikonekta ang iyong device sa IoT service](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Ano ang cloud?](#what-is-the-cloud)
+* [Gumawa ng subscription sa cloud](#create-a-cloud-subscription)
+* [Mga serbisyo ng IoT sa cloud](#cloud-iot-services)
+* [Gumawa ng serbisyo ng IoT sa cloud](#create-an-iot-service-in-the-cloud)
+* [Makipag-ugnayan sa IoT Hub](#communicate-with-iot-hub)
+* [Ikonekta ang iyong device sa serbisyo ng IoT](#connect-your-device-to-the-iot-service)
 
 ## Ano ang cloud?
 
-Bago ang cloud, kapag ang isang kumpanya ay gustong magbigay ng mga serbisyo sa kanilang mga empleyado (tulad ng mga database o file storage), o sa publiko (tulad ng mga website), sila ay magtatayo at magpapatakbo ng data center. Ito ay maaaring isang silid na may kaunting mga computer, o isang gusali na may maraming computer. Ang kumpanya ang nangangasiwa sa lahat, kabilang ang:
+Bago pa nagkaroon ng cloud, kapag nais ng isang kompanya na magbigay ng mga serbisyo sa mga empleyado nito (gaya ng mga database o imbakan ng file), o sa publiko (gaya ng mga website), magtatayo at magpapatakbo ito ng data center. Maaari itong mula sa isang silid na may iilang computer hanggang sa isang gusaling maraming computer. Pangangasiwaan ng kompanya ang lahat ng bagay, kabilang ang:
 
 * Pagbili ng mga computer
 * Pagpapanatili ng hardware
 * Kuryente at pagpapalamig
 * Networking
-* Seguridad, kabilang ang seguridad ng gusali at seguridad ng software sa mga computer
+* Seguridad, kabilang ang pag-secure sa gusali at sa software sa mga computer
 * Pag-install at pag-update ng software
 
-Napakamahal nito, nangangailangan ng malawak na hanay ng mga bihasang empleyado, at napakabagal baguhin kapag kinakailangan. Halimbawa, kung ang isang online store ay kailangang magplano para sa abalang holiday season, kailangan nilang magplano ng ilang buwan nang maaga upang bumili ng mas maraming hardware, i-configure ito, i-install ito, at i-install ang software upang patakbuhin ang kanilang proseso ng pagbebenta. Pagkatapos ng holiday season at bumaba ang mga benta, maiiwan silang may mga computer na binayaran nila ngunit hindi nagagamit hanggang sa susunod na abalang panahon.
+Maaaring napakamahal nito, mangailangan ng mga empleyadong may sari-saring kasanayan, at napakabagal baguhin kapag kinakailangan. Halimbawa, kung kailangang maghanda ng isang online na tindahan para sa mataong panahon ng kapaskuhan, kailangan nitong magplano nang ilang buwan bago bumili ng karagdagang hardware, mag-configure nito, mag-install nito at mag-install ng software para patakbuhin ang proseso ng pagbebenta. Pagkatapos ng kapaskuhan, kapag bumaba na muli ang benta, maiiwan dito ang mga computer na binayaran na nito ngunit hindi ginagamit hanggang sa susunod na mataong panahon.
 
-✅ Sa tingin mo ba ay magpapahintulot ito sa mga kumpanya na mabilis na makakilos? Kung ang isang online na tindahan ng damit ay biglang sumikat dahil sa isang sikat na tao na nakitang suot ang kanilang damit, magagawa ba nilang mabilis na dagdagan ang kanilang computing power upang suportahan ang biglaang pagdami ng mga order?
+✅ Sa palagay mo, makakatulong ba ito sa mga kompanya na kumilos nang mabilis? Kung biglang sumikat ang isang online na tindahan ng damit dahil nakita ang isang kilalang tao na suot ang mga damit nito, madaragdagan kaya nila nang sapat na mabilis ang kanilang kapasidad sa pag-compute para mapangasiwaan ang biglaang pagdami ng mga order?
 
 ### Computer ng iba
 
-Ang cloud ay madalas na tinutukoy nang pabiro bilang 'computer ng iba'. Ang pangunahing ideya ay simple - sa halip na bumili ng mga computer, magrenta ka ng computer ng iba. Ang ibang tao, isang cloud computing provider, ang magpapatakbo ng malalaking data center. Sila ang bahala sa pagbili at pag-install ng hardware, pamamahala ng kuryente at pagpapalamig, networking, seguridad ng gusali, mga update sa hardware at software, lahat. Bilang isang customer, magrerenta ka ng mga computer na kailangan mo, magrerenta ng mas marami kapag tumaas ang demand, at babawasan ang bilang na nirenta kapag bumaba ang demand. Ang mga cloud data center na ito ay matatagpuan sa buong mundo.
+Madalas birong tawagin ang cloud na “computer ng iba.” Simple lang ang paunang ideya—sa halip na bumili ng mga computer, umupa ka ng computer ng iba. Malalaking data center ang pangangasiwaan ng ibang tao, isang provider ng cloud computing. Sila ang mananagot sa pagbili at pag-install ng hardware, pangangasiwa ng kuryente at pagpapalamig, networking, seguridad ng gusali, mga update sa hardware at software—lahat ng bagay. Bilang customer, uupahan mo ang mga computer na kailangan mo, uupa ng mas marami kapag tumaas ang pangangailangan, at babawasan naman ang bilang ng uupahan mo kapag bumaba ito. Matatagpuan sa buong mundo ang mga data center na ito ng cloud.
 
-![Isang Microsoft cloud data center](../../../../../translated_images/tl/azure-region-existing.73f704604f2aa6cb.webp)
-![Isang planong pagpapalawak ng Microsoft cloud data center](../../../../../translated_images/tl/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Isang data center ng Microsoft cloud](../../../../../translated_images/tl/azure-region-existing.73f704604f2aa6cb.webp)
+![Planong pagpapalawak ng isang data center ng Microsoft cloud](../../../../../translated_images/tl/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Ang mga data center na ito ay maaaring umabot ng ilang kilometro kuwadrado ang laki. Ang mga larawan sa itaas ay kuha ilang taon na ang nakalipas sa isang Microsoft cloud data center, at ipinapakita ang orihinal na laki, kasama ang planong pagpapalawak. Ang lugar na nilinis para sa pagpapalawak ay higit sa 5 kilometro kuwadrado.
+Maaaring umabot sa ilang kilometro kuwadrado ang laki ng mga data center na ito. Kinunan ang mga larawan sa itaas ilang taon na ang nakalipas sa isang data center ng Microsoft cloud, at ipinapakita ng mga ito ang paunang laki nito pati ang planong pagpapalawak. Mahigit 5 kilometro kuwadrado ang lawak ng lugar na inihanda para sa pagpapalawak.
 
-> 💁 Ang mga data center na ito ay nangangailangan ng napakalaking dami ng kuryente kaya ang ilan ay may sariling mga power station. Dahil sa kanilang laki at antas ng pamumuhunan mula sa mga cloud provider, karaniwan silang napaka-environmentally friendly. Mas mahusay sila kaysa sa napakaraming maliliit na data center, tumatakbo sila karamihan sa renewable energy, at ang mga cloud provider ay nagsusumikap na bawasan ang basura, bawasan ang paggamit ng tubig, at magtanim muli ng mga kagubatan upang palitan ang mga pinutol para magbigay ng espasyo para sa pagtatayo ng data center. Maaari kang magbasa pa tungkol sa kung paano nagtatrabaho ang isang cloud provider sa sustainability sa [Azure sustainability site](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Nangangailangan ng napakalaking dami ng kuryente ang mga data center na ito kaya may ilan sa mga ito na may sarili nang planta ng kuryente. Dahil sa laki ng mga ito at sa antas ng pamumuhunan ng mga provider ng cloud, karaniwang napakabuti ng mga ito sa kapaligiran. Mas episyente ang mga ito kaysa sa napakaraming maliliit na data center, pangunahing gumagamit ng nababagong enerhiya, at nagsisikap ang mga provider ng cloud na bawasan ang basura at paggamit ng tubig, at magtanim muli ng mga kagubatan kapalit ng mga pinutol upang magkaroon ng lugar para sa pagtatayo ng mga data center. Mababasa mo ang higit pa tungkol sa mga hakbang ng isang provider ng cloud para sa pagpapanatili ng kalikasan sa [site ng pagpapanatili ng kalikasan ng Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Mag-research: Magbasa tungkol sa mga pangunahing cloud tulad ng [Azure mula sa Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) o [GCP mula sa Google](https://cloud.google.com). Ilan ang kanilang mga data center, at saan matatagpuan ang mga ito sa mundo?
+✅ Magsaliksik: Magbasa tungkol sa mga pangunahing cloud gaya ng [Azure mula sa Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) o [GCP mula sa Google](https://cloud.google.com). Ilang data center ang mayroon sila, at saan-saan sa mundo matatagpuan ang mga ito?
 
-Ang paggamit ng cloud ay nakakatipid ng gastos para sa mga kumpanya, at nagbibigay-daan sa kanila na mag-focus sa kanilang ginagawa nang pinakamahusay, iniiwan ang cloud computing expertise sa kamay ng provider. Hindi na kailangang magrenta o bumili ng espasyo sa data center, magbayad sa iba't ibang provider para sa koneksyon at kuryente, o mag-empleyo ng mga eksperto. Sa halip, maaari silang magbayad ng isang buwanang bayarin sa cloud provider upang maasikaso ang lahat.
+Nakakatulong ang paggamit ng cloud na mapababa ang mga gastos ng mga kompanya at bigyang-daan silang magtuon sa mga bagay na pinakamagaling nilang gawin, habang ipinauubaya sa provider ang kadalubhasaan sa cloud computing. Hindi na kailangang umupa o bumili ng lugar para sa data center ang mga kompanya, magbayad sa iba't ibang provider para sa koneksyon at kuryente, o kumuha ng mga eksperto. Sa halip, isang buwanang bayarin na lang ang babayaran nila sa provider ng cloud para mapangasiwaan ang lahat ng ito.
 
-Ang cloud provider naman ay maaaring gumamit ng economies of scale upang mapababa ang mga gastos, bumili ng mga computer nang maramihan sa mas mababang presyo, mamuhunan sa mga tool upang mabawasan ang kanilang workload para sa maintenance, at kahit magdisenyo at magtayo ng sarili nilang hardware upang mapabuti ang kanilang cloud offering.
+Nagagamit naman ng provider ng cloud ang mga benepisyo ng maramihang produksyon para mapababa ang mga gastos—bumibili ito ng mga computer nang maramihan sa mas mababang halaga, namumuhunan sa mga tool para mabawasan ang trabahong kailangan sa pagpapanatili, at nagdidisenyo at gumagawa pa nga ng sarili nitong hardware upang mapahusay ang mga iniaalok nito sa cloud.
 
 ### Microsoft Azure
 
-Ang Azure ay ang developer cloud mula sa Microsoft, at ito ang cloud na gagamitin mo para sa mga araling ito. Ang video sa ibaba ay nagbibigay ng maikling buod ng Azure:
+Ang Azure ang cloud para sa mga developer mula sa Microsoft, at ito ang cloud na gagamitin mo sa mga araling ito. Nagbibigay ang video sa ibaba ng maikling pangkalahatang-ideya ng Azure:
 
-[![Buod ng Azure video](../../../../../translated_images/tl/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Video na pangkalahatang-ideya ng Azure](../../../../../translated_images/tl/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Gumawa ng cloud subscription
+## Gumawa ng subscription sa cloud
 
-Upang magamit ang mga serbisyo sa cloud, kailangan mong mag-sign up para sa isang subscription sa isang cloud provider. Para sa araling ito, mag-sign up ka para sa isang Microsoft Azure subscription. Kung mayroon ka nang Azure subscription, maaari mong laktawan ang gawaing ito. Ang mga detalye ng subscription na inilarawan dito ay tama sa oras ng pagsulat, ngunit maaaring magbago.
+Para magamit ang mga serbisyo sa cloud, kailangan mong mag-sign up para sa isang subscription sa provider ng cloud. Para sa araling ito, mag-sign up ka para sa isang subscription sa Microsoft Azure. Kung mayroon ka nang Azure subscription, maaari mong laktawan ang gawaing ito. Tama ang mga detalye ng subscription na inilalarawan dito sa panahong isinulat ito, pero maaaring magbago ang mga ito.
 
-> 💁 Kung ina-access mo ang mga araling ito sa pamamagitan ng iyong paaralan, maaaring mayroon ka nang Azure subscription na magagamit. Kumonsulta sa iyong guro.
+> 💁 Kung ginagamit mo ang mga araling ito sa pamamagitan ng iyong paaralan, maaaring mayroon ka nang Azure subscription na magagamit. Magtanong sa iyong guro.
 
-Mayroong dalawang uri ng libreng Azure subscription na maaari mong i-sign up:
+May dalawang magkaibang uri ng libreng Azure subscription na maaari mong i-sign up:
 
-* **Azure for Students** - Isang subscription na idinisenyo para sa mga estudyanteng 18+. Hindi mo kailangan ng credit card upang mag-sign up, at gagamitin mo ang iyong school email address upang ma-validate na ikaw ay isang estudyante. Kapag nag-sign up ka, makakakuha ka ng US$100 na magagamit sa mga cloud resources, kasama ang mga libreng serbisyo kabilang ang isang libreng bersyon ng IoT service. Tumagal ito ng 12 buwan, at maaari mong i-renew bawat taon na ikaw ay nananatiling estudyante.
+* **Azure for Students** - Subscription ito para sa mga estudyanteng 18 taong gulang pataas. Hindi mo kailangan ng credit card para mag-sign up, at gagamitin mo ang email address ng paaralan mo para patunayan na estudyante ka. Kapag nag-sign up ka, makakakuha ka ng US$100 na magagamit sa mga resource ng cloud, pati ng mga libreng serbisyo, kabilang ang libreng bersyon ng isang serbisyo ng IoT. May bisa ito nang 12 buwan, at maaari mo itong i-renew taun-taon habang estudyante ka pa.
 
-* **Azure free subscription** - Isang subscription para sa sinumang hindi estudyante. Kakailanganin mo ng credit card upang mag-sign up para sa subscription, ngunit ang iyong card ay hindi sisingilin, ito ay ginagamit lamang upang i-verify na ikaw ay isang totoong tao, hindi isang bot. Makakakuha ka ng $200 na credit na magagamit sa unang 30 araw sa anumang serbisyo, kasama ang mga libreng tier ng Azure services. Kapag nagamit na ang iyong credit, ang iyong card ay hindi sisingilin maliban kung iko-convert mo ito sa isang pay-as-you-go subscription.
+* **Libreng Azure subscription** - Subscription ito para sa sinumang hindi estudyante. Kakailanganin mo ng credit card para mag-sign up sa subscription, pero hindi ka sisingilin sa card mo; gagamitin lamang ito para matiyak na totoong tao ka at hindi bot. Makakakuha ka ng $200 na kredito na magagamit sa anumang serbisyo sa unang 30 araw, pati ng mga libreng antas ng mga serbisyo ng Azure. Kapag naubos na ang kredito mo, hindi sisingilin ang card mo maliban kung lilipat ka sa subscription na pay as you go.
 
-> 💁 Nag-aalok ang Microsoft ng Azure for Students Starter subscription para sa mga estudyanteng wala pang 18, ngunit sa oras ng pagsulat, hindi nito sinusuportahan ang anumang IoT services.
+> 💁 Nag-aalok din ang Microsoft ng Azure for Students Starter subscription para sa mga estudyanteng wala pang 18 taong gulang, pero sa panahong isinusulat ito, hindi nito sinusuportahan ang anumang serbisyo ng IoT.
 
-### Gawain - mag-sign up para sa isang libreng cloud subscription
+### Gawain - mag-sign up para sa libreng subscription sa cloud
 
-Kung ikaw ay isang estudyanteng 18+, maaari kang mag-sign up para sa isang Azure for Students subscription. Kakailanganin mong mag-validate gamit ang isang school email address. Maaari mo itong gawin sa dalawang paraan:
+Kung estudyante ka at 18 taong gulang pataas, maaari kang mag-sign up para sa Azure for Students subscription. Kakailanganin mong magpatunay gamit ang email address ng paaralan mo. Magagawa mo ito sa isa sa dalawang paraan:
 
-* Mag-sign up para sa isang GitHub student developer pack sa [education.github.com/pack](https://education.github.com/pack). Bibigyan ka nito ng access sa iba't ibang mga tool at alok, kabilang ang GitHub at Microsoft Azure. Kapag nag-sign up ka para sa developer pack, maaari mong i-activate ang Azure for Students offer.
+* Mag-sign up para sa GitHub student developer pack sa [education.github.com/pack](https://education.github.com/pack). Nagbibigay ito sa iyo ng access sa sari-saring tool at alok, kabilang ang GitHub at Microsoft Azure. Pagkatapos mong mag-sign up para sa developer pack, maaari mo nang i-activate ang alok na Azure for Students.
 
-* Mag-sign up nang direkta para sa isang Azure for Students account sa [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Direktang mag-sign up para sa Azure for Students account sa [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Kung ang iyong school email address ay hindi kinikilala, mag-raise ng [issue sa repo na ito](https://github.com/Microsoft/IoT-For-Beginners/issues) at titingnan namin kung maaari itong maidagdag sa Azure for Students allow list.
+> ⚠️ Kung hindi kinikilala ang email address ng paaralan mo, magsumite ng [isyu sa repo na ito](https://github.com/Microsoft/IoT-For-Beginners/issues) at susubukan naming idagdag ito sa listahan ng mga pinapahintulutang address para sa Azure for Students.
 
-Kung hindi ka estudyante, o wala kang valid na school email address, maaari kang mag-sign up para sa isang Azure Free subscription.
+Kung hindi ka estudyante, o wala kang wastong email address ng paaralan, maaari kang mag-sign up para sa Azure Free subscription.
 
-* Mag-sign up para sa isang Azure Free Subscription sa [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Mag-sign up para sa Azure Free Subscription sa [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Mga serbisyo ng Cloud IoT
+## Mga serbisyo ng IoT sa cloud
 
-Ang pampublikong test MQTT broker na ginagamit mo ay isang mahusay na tool kapag nag-aaral, ngunit may ilang mga kakulangan bilang isang tool na gagamitin sa isang komersyal na setting:
+Napakahusay na tool ang pampublikong pansubok na MQTT broker na ginagamit mo sa pag-aaral, pero may ilang kakulangan ito bilang tool para sa komersyal na paggamit:
 
-* **Kahusayan** - ito ay isang libreng serbisyo na walang garantiya, at maaaring patayin anumang oras
-* **Seguridad** - ito ay pampubliko, kaya maaaring makinig ang sinuman sa iyong telemetry o magpadala ng mga utos upang kontrolin ang iyong hardware
-* **Pagganap** - ito ay idinisenyo para lamang sa ilang test messages, kaya hindi nito kayang suportahan ang malaking dami ng mga mensahe
-* **Pagtuklas** - walang paraan upang malaman kung anong mga device ang nakakonekta
+* Pagiging maaasahan - libreng serbisyo ito na walang garantiya, at maaari itong ihinto anumang oras
+* Seguridad - pampubliko ito, kaya maaaring makinig ang kahit sino sa telemetry mo o magpadala ng mga command para kontrolin ang hardware mo
+* Pagganap - ilang pansubok na mensahe lang ang idinisenyo nitong pangasiwaan, kaya hindi nito kakayanin ang pagpapadala ng napakaraming mensahe
+* Pagtukoy - walang paraan para malaman kung aling mga device ang nakakonekta
 
-Ang mga IoT services sa cloud ay nilulutas ang mga problemang ito. Pinapanatili ito ng malalaking cloud provider na malaki ang pamumuhunan sa kahusayan at handang ayusin ang anumang mga isyu na maaaring lumitaw. Mayroon silang built-in na seguridad upang pigilan ang mga hacker na basahin ang iyong data o magpadala ng mga maling utos. Mataas din ang kanilang pagganap, kayang hawakan ang maraming milyong mensahe araw-araw, gamit ang cloud upang mag-scale ayon sa pangangailangan.
+Nilulutas ng mga serbisyo ng IoT sa cloud ang mga problemang ito. Pinananatili ang mga ito ng malalaking provider ng cloud na malaki ang pamumuhunan sa pagiging maaasahan at handang umayos ng anumang problemang maaaring lumitaw. Nakapaloob na sa mga ito ang seguridad para pigilan ang mga hacker na basahin ang data mo o magpadala ng mga mapanlinlang na command. Mataas din ang pagganap ng mga ito at kaya nilang pangasiwaan ang maraming milyong mensahe araw-araw, habang ginagamit ang mga kakayahan ng cloud na palakihin ang kapasidad kung kinakailangan.
 
-> 💁 Bagama't may bayad ang mga benepisyong ito sa isang buwanang bayarin, karamihan sa mga cloud provider ay nag-aalok ng libreng bersyon ng kanilang IoT service na may limitadong dami ng mga mensahe bawat araw o mga device na maaaring kumonekta. Ang libreng bersyon na ito ay karaniwang higit pa sa sapat para sa isang developer upang matutunan ang serbisyo. Sa araling ito, gagamit ka ng libreng bersyon.
+> 💁 Bagama't may buwanang bayad ang mga benepisyong ito, nag-aalok ang karamihan sa mga provider ng cloud ng libreng bersyon ng kanilang serbisyo ng IoT na may takdang bilang ng mga mensaheng maipapadala bawat araw o ng mga device na maaaring kumonekta. Karaniwang sapat na ang libreng bersyong ito para matutuhan ng isang developer ang tungkol sa serbisyo. Gagamit ka ng libreng bersyon sa araling ito.
 
-Ang mga IoT device ay kumokonekta sa isang cloud service alinman sa pamamagitan ng isang device SDK (isang library na nagbibigay ng code upang gumana sa mga tampok ng serbisyo), o direkta sa pamamagitan ng isang communication protocol tulad ng MQTT o HTTP. Ang device SDK ay karaniwang pinakamadaling ruta dahil ito ang bahala sa lahat, tulad ng pag-alam kung anong mga topic ang ipo-publish o susubaybayan, at kung paano hahawakan ang seguridad.
+Kumokonekta ang mga IoT device sa isang serbisyo ng cloud gamit ang SDK ng device (isang library na nagbibigay ng code para magamit ang mga feature ng serbisyo), o direkta sa pamamagitan ng protocol ng komunikasyon gaya ng MQTT o HTTP. Karaniwang pinakamadaling gamitin ang SDK ng device dahil pinangangasiwaan nito ang lahat para sa iyo, gaya ng pagtukoy kung aling mga paksa ang ipo-post o susubaybayan, at kung paano pangangasiwaan ang seguridad.
 
-![Ang mga device ay kumokonekta sa isang serbisyo gamit ang isang device SDK. Ang server code ay kumokonekta rin sa serbisyo sa pamamagitan ng isang SDK](../../../../../translated_images/tl/iot-service-connectivity.7e873847921a5d6f.webp)
+![Kumokonekta ang mga device sa isang serbisyo gamit ang SDK ng device. Kumokonekta rin sa serbisyo ang code ng server sa pamamagitan ng SDK](../../../../../translated_images/tl/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Ang iyong device ay nakikipag-ugnayan sa iba pang bahagi ng iyong application sa pamamagitan ng serbisyong ito - katulad ng kung paano ka nagpadala ng telemetry at tumanggap ng mga utos sa pamamagitan ng MQTT. Karaniwan itong ginagawa gamit ang isang service SDK o isang katulad na library. Ang mga mensahe ay nagmumula sa iyong device patungo sa serbisyo kung saan mababasa ito ng iba pang bahagi ng iyong application, at ang mga mensahe ay maaaring ipadala pabalik sa iyong device.
+Pagkatapos, nakikipag-ugnayan ang iyong device sa iba pang bahagi ng application mo sa pamamagitan ng serbisyong ito—katulad ng pagpapadala mo ng telemetry at pagtanggap ng mga command sa pamamagitan ng MQTT. Karaniwang gumagamit ito ng SDK ng serbisyo o katulad na library. Nagmumula sa iyong device ang mga mensahe papunta sa serbisyo, kung saan mababasa ng iba pang bahagi ng application mo ang mga ito; maaari ring magpadala ng mga mensahe pabalik sa iyong device.
 
-![Ang mga device na walang wastong secret key ay hindi makakonekta sa IoT service](../../../../../translated_images/tl/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Hindi makakakonekta sa serbisyo ng IoT ang mga device na walang wastong sikretong key](../../../../../translated_images/tl/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Ang mga serbisyong ito ay nagpapatupad ng seguridad sa pamamagitan ng pag-alam sa lahat ng mga device na maaaring kumonekta at magpadala ng data, alinman sa pamamagitan ng pre-registration ng mga device sa serbisyo, o sa pamamagitan ng pagbibigay sa mga device ng mga secret key o certificate na maaari nilang gamitin upang irehistro ang kanilang sarili sa serbisyo sa unang pagkakataon na sila ay kumonekta. Ang mga hindi kilalang device ay hindi makakonekta; kung susubukan nila, tatanggihan ng serbisyo ang koneksyon at babalewalain ang mga mensaheng ipinadala nila.
+Nagpapatupad ng seguridad ang mga serbisyong ito sa pamamagitan ng pagtukoy sa lahat ng device na maaaring kumonekta at magpadala ng data. Ginagawa ito sa pamamagitan ng paunang pagpaparehistro ng mga device sa serbisyo, o pagbibigay sa mga ito ng mga sikretong key o certificate na magagamit nila para magparehistro sa serbisyo sa unang pagkonekta nila. Hindi makakakonekta ang mga hindi kilalang device; kung susubukan nila, tatanggihan ng serbisyo ang koneksyon at babalewalain ang mga mensaheng ipinadala ng mga ito.
 
-✅ Mag-research: Ano ang downside ng pagkakaroon ng isang open IoT service kung saan maaaring kumonekta ang anumang device o code? Makakahanap ka ba ng mga partikular na halimbawa ng mga hacker na sinasamantala ito?
+✅ Magsaliksik: Ano ang panganib ng pagkakaroon ng bukas na serbisyo ng IoT kung saan maaaring kumonekta ang anumang device o code? Makakahanap ka ba ng mga partikular na halimbawa ng mga hacker na nagsamantala rito?
 
-Ang iba pang bahagi ng iyong application ay maaaring kumonekta sa IoT service at malaman ang tungkol sa lahat ng mga device na nakakonekta o nakarehistro, at makipag-ugnayan sa kanila nang direkta, sa maramihan o paisa-isa.
-💁 Ang mga serbisyo ng IoT ay nag-aalok din ng karagdagang kakayahan, at ang mga cloud provider ay may mga karagdagang serbisyo at aplikasyon na maaaring ikonekta sa serbisyo. Halimbawa, kung nais mong iimbak ang lahat ng telemetry na mensahe na ipinadala ng lahat ng mga device sa isang database, kadalasan ay ilang click lamang sa tool ng configuration ng cloud provider upang ikonekta ang serbisyo sa isang database at i-stream ang data papasok.
-## Gumawa ng IoT service sa cloud
+Maaaring kumonekta sa serbisyo ng IoT ang iba pang bahagi ng application mo, alamin ang lahat ng nakakonekta o nakarehistrong device, at direktang makipag-ugnayan sa mga ito nang maramihan o paisa-isa.
 
-Ngayon na mayroon ka nang Azure subscription, maaari kang mag-sign up para sa isang IoT service. Ang IoT service mula sa Microsoft ay tinatawag na Azure IoT Hub.
+> 💁 Nagpapatupad din ang mga serbisyo ng IoT ng iba pang kakayahan, at may mga karagdagang serbisyo at application ang mga provider ng cloud na maaaring ikonekta sa serbisyo. Halimbawa, kung gusto mong mag-imbak sa isang database ng lahat ng mensahe ng telemetry na ipinadala ng lahat ng device, ilang pag-click lang sa tool ng configuration ng provider ng cloud ang karaniwang kailangan para ikonekta ang serbisyo sa database at ipadala rito ang data.
 
-![Ang logo ng Azure IoT Hub](../../../../../translated_images/tl/azure-iot-hub-logo.28a19de76d0a1932.webp)
+## Gumawa ng serbisyo ng IoT sa cloud
 
-Ang video sa ibaba ay nagbibigay ng maikling overview ng Azure IoT Hub:
+Ngayong mayroon ka nang Azure subscription, maaari ka nang mag-sign up para sa isang serbisyo ng IoT. Azure IoT Hub ang tawag sa serbisyo ng IoT ng Microsoft.
 
-[![Overview ng Azure IoT Hub video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+![Logo ng Azure IoT Hub](../../../../../translated_images/tl/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-> 🎥 I-click ang imahe sa itaas para panoorin ang video
+Nagbibigay ang video sa ibaba ng maikling pangkalahatang-ideya ng Azure IoT Hub:
 
-✅ Maglaan ng oras para mag-research at basahin ang overview ng IoT Hub sa [Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+[![Video na pangkalahatang-ideya ng Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-Ang mga cloud services na available sa Azure ay maaaring i-configure gamit ang web-based portal, o sa pamamagitan ng command-line interface (CLI). Para sa task na ito, gagamitin mo ang CLI.
+> 🎥 I-click ang larawan sa itaas para manood ng video
 
-### Task - i-install ang Azure CLI
+✅ Maglaan ng sandali para magsaliksik at basahin ang pangkalahatang-ideya ng IoT Hub sa [dokumentasyon ng Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Para magamit ang Azure CLI, kailangan muna itong i-install sa iyong PC o Mac.
+Maaaring i-configure ang mga serbisyo ng cloud na makukuha sa Azure sa pamamagitan ng web-based na portal o command-line interface (CLI). Gagamitin mo ang CLI para sa gawaing ito.
 
-1. Sundin ang mga tagubilin sa [Azure CLI documentation](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) para i-install ang CLI.
+### Gawain - i-install ang Azure CLI
 
-1. Ang Azure CLI ay sumusuporta sa iba't ibang extensions na nagdadagdag ng kakayahan para pamahalaan ang malawak na hanay ng Azure services. I-install ang IoT extension sa pamamagitan ng pag-run ng sumusunod na command mula sa iyong command line o terminal:
+Para magamit ang Azure CLI, kailangan muna itong i-install sa PC o Mac mo.
+
+1. Sundin ang mga tagubilin sa [dokumentasyon ng Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) para i-install ang CLI.
+
+1. Sinusuportahan ng Azure CLI ang ilang extension na nagdaragdag ng mga kakayahan para mapangasiwaan ang sari-saring serbisyo ng Azure. I-install ang IoT extension sa pamamagitan ng pagpapatakbo ng sumusunod na command mula sa command line o terminal mo:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Mula sa iyong command line o terminal, i-run ang sumusunod na command para mag-log in sa iyong Azure subscription gamit ang Azure CLI.
+1. Mula sa command line o terminal mo, patakbuhin ang sumusunod na command para mag-log in sa Azure subscription mo gamit ang Azure CLI.
 
     ```sh
     az login
     ```
 
-    Magbubukas ang isang web page sa iyong default browser. Mag-log in gamit ang account na ginamit mo para mag-sign up sa iyong Azure subscription. Kapag naka-log in ka na, maaari mong isara ang browser tab.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Kung mayroon kang maraming Azure subscriptions, tulad ng isang school-provided subscription at ang iyong sariling Azure for Students subscription, kailangan mong piliin ang subscription na gusto mong gamitin. I-run ang sumusunod na command para makita ang lahat ng subscriptions na mayroon kang access:
+1. Kung marami kang Azure subscription, gaya ng ibinigay ng paaralan at sarili mong Azure for Students subscription, kakailanganin mong piliin kung alin ang gusto mong gamitin. Patakbuhin ang sumusunod na command para ilista ang lahat ng subscription na may access ka:
 
     ```sh
     az account list --output table
@@ -178,23 +180,23 @@ Para magamit ang Azure CLI, kailangan muna itong i-install sa iyong PC o Mac.
     az account set --subscription <SubscriptionId>
     ```
 
-    Palitan ang `<SubscriptionId>` ng Id ng subscription na gusto mong gamitin. Pagkatapos i-run ang command na ito, i-run muli ang command para makita ang iyong mga accounts. Makikita mo na ang `IsDefault` column ay naka-mark bilang `True` para sa subscription na kakapili mo lang.
+    Palitan ang `<SubscriptionId>` ng Id ng subscription na gusto mong gamitin. Pagkatapos patakbuhin ang command na ito, patakbuhin ulit ang command para ilista ang iyong mga account. Makikita mong ang `IsDefault` column ay mamarkahan bilang `True` para sa subscription na itinakda mo.
 
-### Task - gumawa ng resource group
+### Gawain - gumawa ng resource group
 
-Ang mga Azure services, tulad ng IoT Hub instances, virtual machines, databases, o AI services, ay tinatawag na **resources**. Ang bawat resource ay kailangang nasa loob ng isang **Resource Group**, isang lohikal na grupo ng isa o higit pang resources.
+Ang mga serbisyo ng Azure, gaya ng mga IoT Hub instance, virtual machine, database, o AI service, ay tinatawag na **resource**. Dapat nasa loob ng isang **Resource Group**, ang bawat resource; isa itong lohikal na pagpapangkat ng isa o higit pang resource.
 
-> 💁 Ang paggamit ng resource groups ay nangangahulugan na maaari mong pamahalaan ang maraming services nang sabay-sabay. Halimbawa, kapag natapos mo na ang lahat ng lessons para sa proyektong ito, maaari mong i-delete ang resource group, at lahat ng resources sa loob nito ay awtomatikong made-delete.
+> 💁 Kapag gumagamit ka ng mga resource group, maaari mong pamahalaan ang maraming serbisyo nang sabay-sabay. Halimbawa, kapag natapos mo na ang lahat ng aralin para sa proyektong ito, maaari mong tanggalin ang resource group at awtomatikong matatanggal ang lahat ng resource sa loob nito.
 
-1. Mayroong maraming Azure data centers sa buong mundo, na hinati sa mga rehiyon. Kapag gumagawa ka ng Azure resource o resource group, kailangan mong tukuyin kung saan mo ito gustong gawin. I-run ang sumusunod na command para makuha ang listahan ng mga lokasyon:
+1. Maraming Azure data center sa buong mundo na hinati-hati sa mga rehiyon. Kapag gumawa ka ng Azure resource o resource group, kailangan mong tukuyin kung saan mo ito gustong gawin. Patakbuhin ang sumusunod na command para kunin ang listahan ng mga lokasyon:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Makikita mo ang listahan ng mga lokasyon. Mahaba ang listahan na ito.
+    Makakakita ka ng listahan ng mga lokasyon. Mahaba ang listahang ito.
 
-    > 💁 Sa oras ng pagsulat, mayroong 65 lokasyon kung saan maaari kang mag-deploy.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,22 +208,22 @@ Ang mga Azure services, tulad ng IoT Hub instances, virtual machines, databases,
     ...
     ```
 
-    Tandaan ang value mula sa `Name` column ng rehiyon na pinakamalapit sa iyo. Maaari mong makita ang mga rehiyon sa mapa sa [Azure geographies page](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Itala ang value mula sa `Name` column ng rehiyong pinakamalapit sa iyo. Makikita mo ang mga rehiyon sa isang mapa sa [pahina ng mga heograpiya ng Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. I-run ang sumusunod na command para gumawa ng resource group na tinatawag na `soil-moisture-sensor`. Ang mga pangalan ng resource group ay kailangang unique sa iyong subscription.
+1. Patakbuhin ang sumusunod na command para gumawa ng resource group na pinangalanang `soil-moisture-sensor`. Dapat natatangi sa loob ng iyong subscription ang mga pangalan ng resource group.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Palitan ang `<location>` ng lokasyon na pinili mo sa nakaraang hakbang.
+    Palitan ang `<location>` ng lokasyong pinili mo sa naunang hakbang.
 
-### Task - gumawa ng IoT Hub
+### Gawain - gumawa ng IoT Hub
 
-Ngayon ay maaari ka nang gumawa ng IoT Hub resource sa iyong resource group.
+Maaari ka na ngayong gumawa ng IoT Hub resource sa iyong resource group.
 
-1. Gamitin ang sumusunod na command para gumawa ng IoT Hub resource:
+1. Gamitin ang sumusunod na command para gawin ang iyong IoT Hub resource:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,64 +232,64 @@ Ngayon ay maaari ka nang gumawa ng IoT Hub resource sa iyong resource group.
                       --name <hub_name>
     ```
 
-    Palitan ang `<hub_name>` ng pangalan para sa iyong hub. Ang pangalan na ito ay kailangang globally unique - ibig sabihin, walang ibang IoT Hub na ginawa ng kahit sino ang maaaring magkaroon ng parehong pangalan. Ang pangalan na ito ay ginagamit sa isang URL na tumutukoy sa hub, kaya kailangang unique. Gumamit ng isang bagay tulad ng `soil-moisture-sensor-` at magdagdag ng unique identifier sa dulo, tulad ng ilang random na salita o ang iyong pangalan.
+    Palitan ang `<hub_name>` ng pangalan para sa iyong hub. Dapat natatangi sa buong mundo ang pangalang ito—ibig sabihin, walang ibang IoT Hub na ginawa ng sinuman ang maaaring magkaroon ng kaparehong pangalan. Ginagamit ang pangalang ito sa isang URL na tumuturo sa hub, kaya dapat itong natatangi. Gumamit ng gaya ng `soil-moisture-sensor-` at magdagdag ng natatanging identifier sa dulo, gaya ng ilang random na salita o pangalan mo.
 
-    Ang `--sku F1` option ay nagsasabi na gamitin ang free tier. Ang free tier ay sumusuporta sa 8,000 messages kada araw kasama ang karamihan sa mga features ng full-price tiers.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Ang iba't ibang pricing levels ng Azure services ay tinatawag na tiers. Ang bawat tier ay may iba't ibang halaga at nagbibigay ng iba't ibang features o data volumes.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Kung gusto mong matuto pa tungkol sa pricing, maaari mong tingnan ang [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Ang `--partition-count 2` option ay nagde-define kung ilang streams ng data ang sinusuportahan ng IoT Hub, mas maraming partitions ang nagbabawas ng data blocking kapag maraming bagay ang nagbabasa at nagsusulat mula sa IoT Hub. Ang partitions ay labas sa saklaw ng mga lessons na ito, ngunit ang value na ito ay kailangang i-set para makagawa ng free tier IoT Hub.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Maaari ka lamang magkaroon ng isang free tier IoT Hub kada subscription.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-Ang IoT Hub ay gagawin. Maaaring tumagal ng isang minuto o higit pa para makumpleto ito.
+Gagawin ang IoT Hub. Maaaring umabot nang isang minuto o higit pa bago ito matapos.
 
 ## Makipag-ugnayan sa IoT Hub
 
-Sa nakaraang lesson, ginamit mo ang MQTT at nagpadala ng mga mensahe pabalik-balik sa iba't ibang topics, na may iba't ibang layunin ang bawat topic. Sa halip na magpadala ng mga mensahe sa iba't ibang topics, ang IoT Hub ay may ilang defined na paraan para makipag-ugnayan ang device sa Hub, o ang Hub sa device.
+Sa naunang aralin, gumamit ka ng MQTT at nagpadala ng mga mensahe pabalik-balik sa magkakaibang topic, na may kanya-kanyang layunin. Sa halip na magpadala ng mga mensahe sa magkakaibang topic, may ilang itinakdang paraan ang IoT Hub para makipag-ugnayan ang device sa Hub, o ang Hub sa device.
 
-> 💁 Sa ilalim ng hood, ang komunikasyon sa pagitan ng IoT Hub at ng iyong device ay maaaring gumamit ng MQTT, HTTPS, o AMQP.
+> 💁 Sa likod ng mga eksena, maaaring gumamit ng MQTT, HTTPS o AMQP ang komunikasyong ito sa pagitan ng IoT Hub at ng iyong device.
 
-* Mga mensahe mula sa device papunta sa cloud (D2C) - ito ay mga mensahe na ipinapadala mula sa isang device papunta sa IoT Hub, tulad ng telemetry. Maaari itong basahin mula sa IoT Hub ng iyong application code.
+* Mula device papunta sa cloud (D2C) mga mensahe - mga mensaheng ipinapadala mula sa device papunta sa IoT Hub, gaya ng telemetry. Maaari itong basahin mula sa IoT Hub ng code ng iyong application.
 
-    > 🎓 Sa ilalim ng hood, ang IoT Hub ay gumagamit ng Azure service na tinatawag na [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kapag nagsusulat ka ng code para basahin ang mga mensaheng ipinadala sa hub, madalas itong tinatawag na events.
+    > 🎓 Sa likod ng mga eksena, gumagamit ang IoT Hub ng serbisyo ng Azure na tinatawag na [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kapag nagsusulat ka ng code para magbasa ng mga mensaheng ipinadala sa hub, madalas na tinatawag na mga event ang mga ito.
 
-* Mga mensahe mula sa cloud papunta sa device (C2D) - ito ay mga mensahe na ipinapadala mula sa application code, sa pamamagitan ng IoT Hub papunta sa IoT device.
+* Mula cloud papunta sa device (C2D) mga mensahe - mga mensaheng ipinapadala mula sa code ng application, sa pamamagitan ng IoT Hub, papunta sa IoT device
 
-* Mga direct method requests - ito ay mga mensahe na ipinapadala mula sa application code sa pamamagitan ng IoT Hub papunta sa IoT device para hilingin na gawin ng device ang isang bagay, tulad ng pag-control sa actuator. Ang mga mensaheng ito ay nangangailangan ng response para malaman ng iyong application code kung ito ay matagumpay na naiproseso.
+* Mga kahilingan sa direct method - mga mensaheng ipinapadala mula sa code ng application, sa pamamagitan ng IoT Hub, papunta sa IoT device para hilinging gumawa ng isang bagay ang device, gaya ng pagkontrol sa actuator. Nangangailangan ng tugon ang mga mensaheng ito para malaman ng code ng iyong application kung matagumpay na naproseso ang mga ito.
 
-* Device twins - ito ay mga JSON documents na synchronized sa pagitan ng device at IoT Hub, at ginagamit para mag-store ng settings o iba pang properties na ini-report ng device, o dapat i-set sa device (tinatawag na desired) ng IoT Hub.
+* Mga device twin - mga JSON na dokumentong pinananatiling naka-synchronize sa pagitan ng device at IoT Hub, at ginagamit para mag-imbak ng mga setting o iba pang property na iniulat ng device o dapat itakda sa device (na tinatawag na desired) ng IoT Hub.
 
-Ang IoT Hub ay maaaring mag-store ng mga mensahe at direct method requests para sa isang configurable na panahon (default ay isang araw), kaya kung ang isang device o application code ay nawalan ng koneksyon, maaari pa rin nitong makuha ang mga mensaheng ipinadala habang offline ito kapag nag-reconnect. Ang device twins ay permanenteng naka-store sa IoT Hub, kaya anumang oras ay maaaring mag-reconnect ang device at makuha ang pinakabagong device twin.
+Maaaring mag-imbak ang IoT Hub ng mga mensahe at kahilingan sa direct method sa loob ng panahong maaaring i-configure (na isang araw bilang default), kaya kung mawalan ng koneksyon ang device o code ng application, makukuha pa rin nito ang mga mensaheng ipinadala habang offline ito pagkakakonekta nitong muli. Permanenteng iniingatan ang mga device twin sa IoT Hub, kaya anumang oras ay maaari muling kumonekta ang device at kunin ang pinakabagong device twin.
 
-✅ Mag-research: Basahin ang higit pa tungkol sa mga uri ng mensahe sa [Device-to-cloud communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), at ang [Cloud-to-device communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) sa IoT Hub documentation.
+✅ Magsaliksik: Magbasa pa tungkol sa mga uri ng mensaheng ito sa [gabay sa mga komunikasyong mula device papunta sa cloud](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), at sa [gabay sa mga komunikasyong mula cloud papunta sa device](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) sa dokumentasyon ng IoT Hub.
 
-## Ikonekta ang iyong device sa IoT service
+## Ikonekta ang iyong device sa serbisyo ng IoT
 
-Kapag nagawa na ang hub, maaari nang kumonekta ang iyong IoT device dito. Ang mga registered devices lamang ang maaaring kumonekta sa service, kaya kailangan mo munang i-register ang iyong device. Kapag nag-register ka, makakakuha ka ng connection string na magagamit ng device para kumonekta. Ang connection string na ito ay specific sa device, at naglalaman ng impormasyon tungkol sa IoT Hub, sa device, at isang secret key na magpapahintulot sa device na kumonekta.
+Kapag nagawa na ang hub, makakakonekta rito ang iyong IoT device. Mga nakarehistrong device lang ang maaaring kumonekta sa isang serbisyo, kaya kailangan mo munang irehistro ang iyong device. Kapag nagparehistro ka, makakakuha ka ng connection string na magagamit ng device para kumonekta. Para lang sa partikular na device ang connection string na ito, at naglalaman ito ng impormasyon tungkol sa IoT Hub, sa device, at ng lihim na key na magbibigay-daan sa device na ito na kumonekta.
 
-> 🎓 Ang connection string ay isang generic na term para sa isang piraso ng text na naglalaman ng connection details. Ginagamit ang mga ito kapag kumokonekta sa IoT Hubs, databases, at maraming iba pang services. Karaniwan itong binubuo ng identifier para sa service, tulad ng URL, at security information tulad ng secret key. Ang mga ito ay ipinapasa sa SDKs para kumonekta sa service.
+> 🎓 Pangkalahatang tawag ang connection string sa isang piraso ng text na naglalaman ng mga detalye ng koneksyon. Ginagamit ito kapag kumokonekta sa mga IoT Hub, database at marami pang ibang serbisyo. Karaniwang naglalaman ang mga ito ng identifier ng serbisyo, gaya ng URL, at impormasyon sa seguridad, gaya ng lihim na key. Ipinapasa ang mga ito sa mga SDK para kumonekta sa serbisyo.
 
-> ⚠️ Ang connection strings ay dapat panatilihing secure! Ang seguridad ay tatalakayin nang mas detalyado sa susunod na lesson.
+> ⚠️ Dapat panatilihing ligtas ang mga connection string! Tatalakayin nang mas detalyado ang seguridad sa susunod na aralin.
 
-### Task - i-register ang iyong IoT device
+### Gawain - irehistro ang iyong IoT device
 
-Ang IoT device ay maaaring i-register sa iyong IoT Hub gamit ang Azure CLI.
+Maaaring irehistro ang IoT device sa iyong IoT Hub gamit ang Azure CLI.
 
-1. I-run ang sumusunod na command para i-register ang isang device:
+1. Patakbuhin ang sumusunod na command para magrehistro ng device:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Palitan ang `<hub_name>` ng pangalan na ginamit mo para sa iyong IoT Hub.
+    Palitan ang `<hub_name>` ng pangalang ginamit mo para sa iyong IoT Hub.
 
-    Ito ay gagawa ng device na may ID na `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Kapag kumonekta ang iyong IoT device sa iyong IoT Hub gamit ang SDK, kailangan nitong gumamit ng connection string na nagbibigay ng URL ng hub, kasama ang secret key. I-run ang sumusunod na command para makuha ang connection string:
+1. Kapag kumonekta ang iyong IoT device sa IoT Hub gamit ang SDK, kailangan nitong gumamit ng connection string na naglalaman ng URL ng hub at isang lihim na key. Patakbuhin ang sumusunod na command para kunin ang connection string:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ Ang IoT device ay maaaring i-register sa iyong IoT Hub gamit ang Azure CLI.
                                                       --hub-name <hub_name>
     ```
 
-    Palitan ang `<hub_name>` ng pangalan na ginamit mo para sa iyong IoT Hub.
+    Palitan ang `<hub_name>` ng pangalang ginamit mo para sa iyong IoT Hub.
 
-1. I-store ang connection string na ipinakita sa output dahil kakailanganin mo ito mamaya.
+1. Itago ang connection string na ipinapakita sa output dahil kakailanganin mo ito mamaya.
 
-### Task - ikonekta ang iyong IoT device sa cloud
+### Gawain - ikonekta ang iyong IoT device sa cloud
 
-Sundin ang kaukulang guide para ikonekta ang iyong IoT device sa cloud:
+Sundin ang naaangkop na gabay para ikonekta ang iyong IoT device sa cloud:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-connect-hub.md)
+* [Single-board computer - Raspberry Pi/Virtual na IoT device](single-board-computer-connect-hub.md)
 
-### Task - i-monitor ang events
+### Gawain - subaybayan ang mga event
 
-Sa ngayon, hindi mo muna ia-update ang iyong server code. Sa halip, maaari mong gamitin ang Azure CLI para i-monitor ang events mula sa iyong IoT device.
+Sa ngayon, hindi mo ia-update ang code ng iyong server. Sa halip, maaari mong gamitin ang Azure CLI para subaybayan ang mga event mula sa iyong IoT device.
 
-1. Siguraduhin na ang iyong IoT device ay tumatakbo at nagpapadala ng soil moisture telemetry values.
+1. Tiyaking tumatakbo ang iyong IoT device at nagpapadala ito ng mga value ng telemetry ng kahalumigmigan ng lupa
 
-1. I-run ang sumusunod na command sa iyong command prompt o terminal para i-monitor ang mga mensaheng ipinadala sa iyong IoT Hub:
+1. Patakbuhin ang sumusunod na command sa command prompt o terminal mo para subaybayan ang mga mensaheng ipinadala sa iyong IoT Hub:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Palitan ang `<hub_name>` ng pangalan na ginamit mo para sa iyong IoT Hub.
+    Palitan ang `<hub_name>` ng pangalang ginamit mo para sa iyong IoT Hub.
 
-    Makikita mo ang mga mensahe na lumalabas sa console output habang ipinapadala ito ng iyong IoT device.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ Sa ngayon, hindi mo muna ia-update ang iyong server code. Sa halip, maaari mong 
     }
     ```
 
-    Ang nilalaman ng `payload` ay magmamatch sa mensaheng ipinadala ng iyong IoT device.
+    Tutugma ang nilalaman ng `payload` sa mensaheng ipinadala ng iyong IoT device.
 
-    > Sa oras ng pagsulat, ang `az iot` extension ay hindi pa ganap na gumagana sa Apple Silicon. Kung gumagamit ka ng Apple Silicon device, kailangan mong i-monitor ang mga mensahe sa ibang paraan, tulad ng paggamit ng [Azure IoT Tools para sa Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Ang mga mensaheng ito ay may ilang properties na awtomatikong naka-attach sa kanila, tulad ng timestamp kung kailan sila ipinadala. Ang mga ito ay tinatawag na *annotations*. Para makita ang lahat ng message annotations, gamitin ang sumusunod na command:
+1. Awtomatikong ikinakabit sa mga mensaheng ito ang ilang property, gaya ng timestamp kung kailan ipinadala ang mga ito. Tinatawag na *mga annotation*. ang mga ito. Para makita ang lahat ng annotation ng mensahe, gamitin ang sumusunod na command:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Palitan ang `<hub_name>` ng pangalan na ginamit mo para sa iyong IoT Hub.
+    Palitan ang `<hub_name>` ng pangalang ginamit mo para sa iyong IoT Hub.
 
-    Makikita mo ang mga mensahe na lumalabas sa console output habang ipinapadala ito ng iyong IoT device.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Sa ngayon, hindi mo muna ia-update ang iyong server code. Sa halip, maaari mong 
     }
     ```
 
-    Ang mga time values sa annotations ay nasa [UNIX time](https://wikipedia.org/wiki/Unix_time), na kumakatawan sa bilang ng mga segundo mula sa hatinggabi noong 1<sup>st</sup> Enero 1970.
+    Nasa [UNIX time](https://wikipedia.org/wiki/Unix_time)ang mga value ng oras sa mga annotation; kinakatawan ng mga ito ang bilang ng segundo mula hatinggabi noong ika-1 ng<sup>ika</sup> Enero 1970.
 
-    Lumabas sa event monitor kapag tapos ka na.
+    Exit the event monitor when you are done.
 
-### Task - kontrolin ang iyong IoT device
+### Gawain - kontrolin ang iyong IoT device
 
-Maaari mo ring gamitin ang Azure CLI para tawagin ang direct methods sa iyong IoT device.
+Maaari mo ring gamitin ang Azure CLI para tumawag ng mga direct method sa iyong IoT device.
 
-1. I-run ang sumusunod na command sa iyong command prompt o terminal para i-invoke ang `relay_on` method sa IoT device:
+1. Patakbuhin ang sumusunod na command sa command prompt o terminal mo para tawagin ang `relay_on` method sa IoT device:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ Maaari mo ring gamitin ang Azure CLI para tawagin ang direct methods sa iyong Io
                                     --hub-name <hub_name>
     ```
 
-    Palitan ang `
-<hub_name>
-` gamit ang pangalan na ginamit mo para sa iyong IoT Hub.
+    Palitan ang `<hub_name>` ng pangalang ginamit mo para sa iyong IoT Hub.
 
-    Ito ay nagpapadala ng direktang kahilingan para sa method na tinukoy sa `method-name`. Ang mga direktang method ay maaaring magdala ng payload na naglalaman ng data para sa method, at ito ay maaaring tukuyin sa parameter na `method-payload` bilang JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Makikita mo ang relay na magbukas, at ang kaukulang output mula sa iyong IoT device:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Ulitin ang hakbang sa itaas, ngunit itakda ang `--method-name` sa `relay_off`. Makikita mo ang relay na magsara at ang kaukulang output mula sa IoT device.
+1. Ulitin ang naunang hakbang, pero itakda ang `--method-name` sa `relay_off`. Makikita mong mamamatay ang relay at lalabas ang katumbas na output mula sa IoT device.
 
 ---
 
 ## 🚀 Hamon
 
-Ang libreng tier ng IoT Hub ay nagpapahintulot ng 8,000 mensahe kada araw. Ang code na ginawa mo ay nagpapadala ng telemetry messages tuwing 10 segundo. Ilang mensahe ang maipapadala sa isang araw kung ang isang mensahe ay ipinapadala tuwing 10 segundo?
+Pinapayagan ng libreng tier ng IoT Hub ang 8,000 mensahe sa isang araw. Nagpapadala ng mga mensahe ng telemetry kada 10 segundo ang isinulat mong code. Ilang mensahe sa isang araw ang katumbas ng pagpapadala ng isang mensahe kada 10 segundo?
 
-Pag-isipan kung gaano kadalas dapat ipadala ang mga sukat ng soil moisture? Paano mo mababago ang iyong code upang manatili sa loob ng libreng tier at masuri nang madalas ngunit hindi sobra? Paano kung gusto mong magdagdag ng pangalawang device?
+Pag-isipan kung gaano kadalas dapat ipadala ang mga sukat ng kahalumigmigan ng lupa. Paano mo mababago ang code mo para manatili sa libreng tier at makapagsuri nang kasingdalas ng kailangan pero hindi sobra-sobra? Paano kung gusto mong magdagdag ng pangalawang device?
 
-## Quiz pagkatapos ng lektura
+## Pagsusulit pagkatapos ng leksiyon
 
-[Quiz pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Pagsusulit pagkatapos ng leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at sariling pag-aaral
 
-Ang IoT Hub SDK ay open source para sa parehong Arduino at Python. Sa mga code repos sa GitHub, mayroong iba't ibang mga halimbawa na nagpapakita kung paano gamitin ang iba't ibang tampok ng IoT Hub.
+Open source ang IoT Hub SDK para sa Arduino at Python. Sa mga code repository sa GitHub, may ilang sample na nagpapakita kung paano gamitin ang iba't ibang feature ng IoT Hub.
 
-* Kung gumagamit ka ng Wio Terminal, tingnan ang [Arduino samples sa GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Kung gumagamit ka ng Raspberry Pi o Virtual device, tingnan ang [Python samples sa GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Kung gumagamit ka ng Wio Terminal, tingnan ang [mga Arduino sample sa GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Kung gumagamit ka ng Raspberry Pi o virtual na device, tingnan ang [mga Python sample sa GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
-## Takdang Aralin
+## Takdang-aralin
 
-[Alamin ang tungkol sa cloud services](assignment.md)
+[Matuto tungkol sa mga serbisyo sa cloud](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,109 +1,109 @@
-# Virtual single-board computer
+# Virtual na single-board computer
 
-Sa halip na bumili ng IoT device kasama ang mga sensor at actuator, maaari mong gamitin ang iyong computer upang i-simulate ang IoT hardware. Ang [CounterFit project](https://github.com/CounterFit-IoT/CounterFit) ay nagbibigay-daan sa iyo na magpatakbo ng isang app nang lokal na nagsi-simulate ng IoT hardware tulad ng mga sensor at actuator, at ma-access ang mga ito mula sa lokal na Python code na isinulat sa parehong paraan tulad ng gagawin mo sa isang Raspberry Pi gamit ang pisikal na hardware.
+Sa halip na bumili ng IoT device, kasama ang mga sensor at actuator, maaari mong gamitin ang computer mo upang gayahin ang IoT hardware. Ang [proyektong CounterFit](https://github.com/CounterFit-IoT/CounterFit) ay nagbibigay-daan sa iyong magpatakbo ng app nang lokal na gumagaya sa IoT hardware tulad ng mga sensor at actuator, at mag-access sa mga sensor at actuator mula sa lokal na Python code na isinulat sa paraang katulad ng code na isusulat mo sa Raspberry Pi gamit ang pisikal na hardware.
 
-## Setup
+## Pag-setup
 
-Upang magamit ang CounterFit, kailangan mong mag-install ng ilang libreng software sa iyong computer.
+Para magamit ang CounterFit, kakailanganin mong mag-install ng ilang libreng software sa computer mo.
 
 ### Gawain
 
 I-install ang kinakailangang software.
 
-1. I-install ang Python. Tingnan ang [Python downloads page](https://www.python.org/downloads/) para sa mga tagubilin kung paano i-install ang pinakabagong bersyon ng Python.
+1. I-install ang Python. Sumangguni sa [pahina ng pag-download ng Python](https://www.python.org/downloads/) para sa mga tagubilin sa pag-install ng pinakabagong bersyon ng Python.
 
-1. I-install ang Visual Studio Code (VS Code). Ito ang editor na gagamitin mo upang magsulat ng virtual device code sa Python. Tingnan ang [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) para sa mga tagubilin kung paano i-install ang VS Code.
+1. I-install ang Visual Studio Code (VS Code). Ito ang editor na gagamitin mo sa pagsulat ng code para sa iyong virtual device sa Python. Sumangguni sa [dokumentasyon ng VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) para sa mga tagubilin sa pag-install ng VS Code.
 
-    > 💁 Malaya kang gumamit ng anumang Python IDE o editor para sa mga araling ito kung mayroon kang paboritong tool, ngunit ang mga aralin ay magbibigay ng mga tagubilin batay sa paggamit ng VS Code.
+    > 💁 Malaya kang gumamit ng anumang Python IDE o editor para sa mga araling ito kung mayroon kang gustong gamitin, pero ibabatay ang mga tagubilin sa mga aralin sa paggamit ng VS Code.
 
-1. I-install ang VS Code Pylance extension. Ito ay isang extension para sa VS Code na nagbibigay ng suporta sa Python language. Tingnan ang [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) para sa mga tagubilin kung paano i-install ang extension na ito sa VS Code.
+1. I-install ang extension ng VS Code na Pylance. Isa itong extension para sa VS Code na nagbibigay ng suporta sa wikang Python. Sumangguni sa [dokumentasyon ng extension na Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) para sa mga tagubilin sa pag-install ng extension na ito sa VS Code.
 
-Ang mga tagubilin para sa pag-install at pag-configure ng CounterFit app ay ibibigay sa tamang oras sa mga tagubilin ng assignment dahil ito ay ini-install sa bawat proyekto.
+Ibibigay ang mga tagubilin sa pag-install at pag-configure ng CounterFit app sa angkop na bahagi ng mga tagubilin sa takdang-aralin, dahil ini-install ito para sa bawat proyekto.
 
 ## Hello world
 
-Karaniwan kapag nagsisimula sa isang bagong programming language o teknolohiya, gumagawa ng isang 'Hello World' application - isang maliit na application na naglalabas ng text tulad ng `"Hello World"` upang ipakita na ang lahat ng mga tool ay maayos na naka-configure.
+Nakaugalian na kapag nagsisimula sa isang bagong programming language o teknolohiya, gumawa ng application na 'Hello World' - isang maliit na application na nagpapakita ng isang bagay gaya ng tekstong `"Hello World"` upang ipakitang tama ang pagkaka-configure ng lahat ng tool.
 
-Ang Hello World app para sa virtual IoT hardware ay titiyakin na ang Python at Visual Studio Code ay maayos na na-install. Ikokonekta rin nito ang CounterFit para sa virtual IoT sensors at actuators. Hindi ito gagamit ng anumang hardware, ikokonekta lamang ito upang patunayan na gumagana ang lahat.
+Titiyakin ng Hello World app para sa virtual na IoT hardware na tama ang pagkaka-install mo ng Python at Visual Studio Code. Makakakonekta rin ito sa CounterFit para sa mga virtual na IoT sensor at actuator. Hindi ito gagamit ng anumang hardware; kokonekta lamang ito upang mapatunayang gumagana ang lahat.
 
-Ang app na ito ay ilalagay sa isang folder na tinatawag na `nightlight`, at ito ay muling gagamitin gamit ang iba't ibang code sa mga susunod na bahagi ng assignment upang bumuo ng nightlight application.
+Ilalagay ang app na ito sa isang folder na tatawaging `nightlight`, at muli itong gagamitin kasama ng ibang code sa mga susunod na bahagi ng takdang-araling ito upang buuin ang nightlight application.
 
-### I-configure ang Python virtual environment
+### Mag-configure ng virtual na kapaligiran ng Python
 
-Isa sa mga makapangyarihang tampok ng Python ay ang kakayahang mag-install ng [Pip packages](https://pypi.org) - mga package ng code na isinulat ng ibang tao at inilathala sa Internet. Maaari kang mag-install ng Pip package sa iyong computer gamit ang isang command, pagkatapos ay gamitin ang package na iyon sa iyong code. Gagamitin mo ang Pip upang mag-install ng isang package para makipag-usap sa CounterFit.
+Isa sa makapangyarihang kakayahan ng Python ang pag-install ng [mga Pip package](https://pypi.org) - mga package ito ng code na isinulat ng ibang tao at inilathala sa Internet. Maaari kang mag-install ng Pip package sa computer mo gamit ang iisang command, at pagkatapos ay gamitin ang package na iyon sa code mo. Gagamit ka ng Pip upang mag-install ng package na makikipag-ugnayan sa CounterFit.
 
-Sa default, kapag nag-install ka ng isang package, ito ay magagamit kahit saan sa iyong computer, at maaari itong magdulot ng mga problema sa mga bersyon ng package - tulad ng isang application na umaasa sa isang bersyon ng package na nasisira kapag nag-install ka ng bagong bersyon para sa ibang application. Upang maiwasan ang problemang ito, maaari kang gumamit ng [Python virtual environment](https://docs.python.org/3/library/venv.html), na mahalagang isang kopya ng Python sa isang dedikadong folder, at kapag nag-install ka ng Pip packages, ang mga ito ay mai-install lamang sa folder na iyon.
+Bilang default, kapag nag-install ka ng package, magagamit ito saanman sa computer mo, at maaari itong magdulot ng mga problema sa mga bersyon ng package - gaya ng isang application na nangangailangan ng partikular na bersyon ng package na masisira kapag nag-install ka ng bagong bersyon para sa ibang application. Upang maiwasan ang problemang ito, maaari kang gumamit ng [virtual na kapaligiran ng Python](https://docs.python.org/3/library/venv.html), na esensyal na kopya ng Python sa isang nakalaang folder. Kapag nag-install ka ng mga Pip package, sa folder na iyon lamang mai-install ang mga ito.
 
-> 💁 Kung gumagamit ka ng Raspberry Pi, hindi ka nag-set up ng virtual environment sa device na iyon upang pamahalaan ang Pip packages, sa halip ay gumagamit ka ng global packages, dahil ang Grove packages ay naka-install nang globally ng installer script.
+> 💁 Kung Raspberry Pi ang gamit mo, hindi ka nag-setup ng virtual na kapaligiran sa device na iyon para pamahalaan ang mga Pip package. Sa halip, mga global package ang ginagamit mo dahil global na ini-install ng installer script ang mga Grove package.
 
-#### Gawain - i-configure ang Python virtual environment
+#### Gawain - mag-configure ng virtual na kapaligiran ng Python
 
-I-configure ang Python virtual environment at i-install ang Pip packages para sa CounterFit.
+Mag-configure ng virtual na kapaligiran ng Python at i-install ang mga Pip package para sa CounterFit.
 
-1. Mula sa iyong terminal o command line, patakbuhin ang sumusunod sa isang lokasyon ng iyong pinili upang lumikha at mag-navigate sa isang bagong direktoryo:
+1. Sa terminal o command line mo, patakbuhin ang sumusunod sa lokasyong gusto mo upang gumawa ng bagong direktoryo at pumunta rito:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Ngayon, patakbuhin ang sumusunod upang lumikha ng virtual environment sa `.venv` folder:
+1. Ngayon, patakbuhin ang sumusunod upang gumawa ng virtual na kapaligiran sa `.venv` folder
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Kailangan mong tahasang tawagin ang `python3` upang lumikha ng virtual environment sakaling mayroon kang naka-install na Python 2 bukod sa Python 3 (ang pinakabagong bersyon). Kung mayroon kang naka-install na Python 2, ang pagtawag sa `python` ay gagamit ng Python 2 sa halip na Python 3.
+    > 💁 Kailangan mong tahasang tawagin ang `python3` upang gawin ang virtual na kapaligiran, sakaling naka-install din ang Python 2 bukod sa Python 3 (pinakabagong bersyon). Kung naka-install ang Python2, ang pagtawag sa `python` ay gagamit ng Python 2 sa halip na Python 3
 
-1. I-activate ang virtual environment:
+1. I-activate ang virtual na kapaligiran:
 
     * Sa Windows:
-        * Kung gumagamit ka ng Command Prompt, o Command Prompt sa pamamagitan ng Windows Terminal, patakbuhin:
+        * Kung Command Prompt ang ginagamit mo, o Command Prompt sa pamamagitan ng Windows Terminal, patakbuhin ang:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Kung gumagamit ka ng PowerShell, patakbuhin:
+        * Kung PowerShell ang ginagamit mo, patakbuhin ang:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Kung makakakita ka ng error tungkol sa hindi pinapayagang pagtakbo ng mga script sa sistemang ito, kakailanganin mong paganahin ang pagtakbo ng mga script sa pamamagitan ng pagtatakda ng angkop na execution policy. Magagawa mo ito sa pamamagitan ng paglulunsad ng PowerShell bilang administrator, pagkatapos ay patakbuhin ang sumusunod na command:
+            > Kung makakita ka ng error na nagsasabing hindi pinapahintulutang magpatakbo ng mga script sa sistemang ito, kakailanganin mong paganahin ang pagpapatakbo ng mga script sa pamamagitan ng pagtatakda ng naaangkop na patakaran sa pagpapatupad. Magagawa mo ito sa pamamagitan ng paglunsad ng PowerShell bilang administrator at pagpapatakbo ng sumusunod na command:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            I-type ang `Y` kapag tinanong upang kumpirmahin. Pagkatapos, i-relaunch ang PowerShell at subukang muli.
+            Ilagay ang `Y` kapag hiniling na kumpirmahin. Pagkatapos, muling buksan ang PowerShell at subukang muli.
 
-            Maaari mong i-reset ang execution policy na ito sa ibang pagkakataon kung kinakailangan. Maaari kang magbasa pa tungkol dito sa [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * Sa macOS o Linux, patakbuhin:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Ang mga command na ito ay dapat patakbuhin mula sa parehong lokasyon kung saan mo pinatakbo ang command upang lumikha ng virtual environment. Hindi mo kailangang mag-navigate sa `.venv` folder, dapat mong palaging patakbuhin ang activate command at anumang mga command upang mag-install ng mga package o magpatakbo ng code mula sa folder kung saan ka naroroon nang nilikha mo ang virtual environment.
+    > 💁 Dapat patakbuhin ang mga command na ito mula sa parehong lokasyong pinatakbuhan mo ng command para gumawa ng virtual na kapaligiran. Hindi mo kailangang pumunta sa `.venv` folder; dapat mong patakbuhin ang activation command at anumang command para mag-install ng mga package o magpatakbo ng code mula sa folder kung nasaan ka noong ginawa mo ang virtual na kapaligiran.
 
-1. Kapag na-activate na ang virtual environment, ang default na `python` command ay tatakbo gamit ang bersyon ng Python na ginamit upang lumikha ng virtual environment. Patakbuhin ang sumusunod upang makuha ang bersyon:
+1. Kapag na-activate na ang virtual na kapaligiran, ang default na `python` command ay magpapatakbo sa bersyon ng Python na ginamit sa paggawa ng virtual na kapaligiran. Patakbuhin ang sumusunod upang malaman ang bersyon:
 
     ```sh
     python --version
     ```
 
-    Ang output ay dapat maglaman ng sumusunod:
+    Dapat kasama sa output ang sumusunod:
 
     ```output
     (.venv) ➜  nightlight python --version
     Python 3.9.1
     ```
 
-    > 💁 Maaaring iba ang bersyon ng iyong Python - hangga't ito ay bersyon 3.6 o mas mataas, ayos na. Kung hindi, tanggalin ang folder na ito, mag-install ng mas bagong bersyon ng Python, at subukang muli.
+    > 💁 Maaaring iba ang bersyon ng Python mo - ayos lang basta bersyon 3.6 o mas bago ito. Kung hindi, burahin ang folder na ito, mag-install ng mas bagong bersyon ng Python at subukang muli.
 
-1. Patakbuhin ang sumusunod na mga command upang i-install ang Pip packages para sa CounterFit. Kasama sa mga package na ito ang pangunahing CounterFit app pati na rin ang mga shims para sa Grove hardware. Ang mga shims na ito ay nagbibigay-daan sa iyong magsulat ng code na parang nagpo-program ka gamit ang mga pisikal na sensor at actuator mula sa Grove ecosystem ngunit konektado sa virtual IoT devices.
+1. Patakbuhin ang mga sumusunod na command upang i-install ang mga Pip package para sa CounterFit. Kabilang sa mga package na ito ang pangunahing CounterFit app at mga shim para sa Grove hardware. Nagbibigay-daan sa iyo ang mga shim na ito na magsulat ng code na para bang nagpo-program ka gamit ang mga pisikal na sensor at actuator mula sa Grove ecosystem, pero nakakonekta ang mga ito sa mga virtual na IoT device.
 
     ```sh
     pip install CounterFit
@@ -111,25 +111,25 @@ I-configure ang Python virtual environment at i-install ang Pip packages para sa
     pip install counterfit-shims-grove
     ```
 
-    Ang mga Pip packages na ito ay mai-install lamang sa virtual environment, at hindi magagamit sa labas nito.
+    Sa virtual na kapaligiran lamang mai-install ang mga pip package na ito; hindi magiging available ang mga ito sa labas nito.
 
 ### Isulat ang code
 
-Kapag handa na ang Python virtual environment, maaari mo nang isulat ang code para sa 'Hello World' application.
+Kapag handa na ang virtual na kapaligiran ng Python, maaari mong isulat ang code para sa application na 'Hello World'
 
 #### Gawain - isulat ang code
 
-Gumawa ng Python application upang i-print ang `"Hello World"` sa console.
+Gumawa ng Python application na magpi-print ng `"Hello World"` sa console.
 
-1. Mula sa iyong terminal o command line, patakbuhin ang sumusunod sa loob ng virtual environment upang lumikha ng Python file na tinatawag na `app.py`:
+1. Sa terminal o command line mo, patakbuhin ang sumusunod sa loob ng virtual na kapaligiran upang gumawa ng Python file na tatawaging `app.py`:
 
-    * Sa Windows, patakbuhin:
+    * Sa Windows, patakbuhin ang:
 
         ```cmd
         type nul > app.py
         ```
 
-    * Sa macOS o Linux, patakbuhin:
+    * Sa macOS o Linux, patakbuhin ang:
 
         ```cmd
         touch app.py
@@ -141,25 +141,25 @@ Gumawa ng Python application upang i-print ang `"Hello World"` sa console.
     code .
     ```
 
-    > 💁 Kung ang iyong terminal ay nagbalik ng `command not found` sa macOS, nangangahulugan ito na ang VS Code ay hindi naidagdag sa iyong PATH. Maaari mong idagdag ang VS Code sa iyong PATH sa pamamagitan ng pagsunod sa mga tagubilin sa [Launching from the command line section of the VS Code documentation](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) at patakbuhin ang command pagkatapos. Ang VS Code ay awtomatikong naidagdag sa iyong PATH sa Windows at Linux.
+    > 💁 Kung ibinalik ng terminal mo ang `command not found` sa macOS, nangangahulugan itong hindi naidagdag ang VS Code sa PATH mo. Maaari mong idagdag ang VS Code sa PATH mo sa pamamagitan ng pagsunod sa mga tagubilin sa [seksyon na Paglunsad mula sa command line ng dokumentasyon ng VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) at pagkatapos ay patakbuhin ang command. Bilang default, naka-install ang VS Code sa PATH mo sa Windows at Linux.
 
-1. Kapag nag-launch ang VS Code, i-aactivate nito ang Python virtual environment. Ang napiling virtual environment ay lilitaw sa ibabang status bar:
+1. Kapag inilunsad ang VS Code, ia-activate nito ang virtual na kapaligiran ng Python. Lalabas ang napiling virtual na kapaligiran sa ibabang status bar:
 
-    ![VS Code na nagpapakita ng napiling virtual environment](../../../../../translated_images/tl/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![Ipinapakita ng VS Code ang napiling virtual na kapaligiran](../../../../../translated_images/tl/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Kung ang VS Code Terminal ay tumatakbo na kapag nag-launch ang VS Code, hindi nito maa-activate ang virtual environment dito. Ang pinakamadaling gawin ay patayin ang terminal gamit ang **Kill the active terminal instance** button:
+1. Kung tumatakbo na ang VS Code Terminal nang magsimula ang VS Code, hindi maa-activate rito ang virtual na kapaligiran. Pinakamadaling isara ang terminal sa pamamagitan ng paggamit sa button na **Isara ang aktibong instance ng terminal** :
 
-    ![VS Code Kill the active terminal instance button](../../../../../translated_images/tl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Button ng VS Code na Isara ang aktibong instance ng terminal](../../../../../translated_images/tl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Malalaman mo kung ang terminal ay may naka-activate na virtual environment dahil ang pangalan ng virtual environment ay magiging prefix sa terminal prompt. Halimbawa, maaaring ito ay:
+    Malalaman mong naka-activate ang virtual na kapaligiran sa terminal dahil magiging prefix sa prompt ng terminal ang pangalan ng virtual na kapaligiran. Halimbawa, maaaring ganito ito:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Kung wala kang `.venv` bilang prefix sa prompt, ang virtual environment ay hindi naka-activate sa terminal.
+    Kung wala kang `.venv` bilang prefix sa prompt, hindi aktibo sa terminal ang virtual na kapaligiran.
 
-1. Mag-launch ng bagong VS Code Terminal sa pamamagitan ng pagpili sa *Terminal -> New Terminal*, o sa pagpindot sa `` CTRL+` ``. Ang bagong terminal ay maglo-load ng virtual environment, at ang tawag upang i-activate ito ay lilitaw sa terminal. Ang prompt ay magkakaroon din ng pangalan ng virtual environment (`.venv`):
+1. Maglunsad ng bagong VS Code Terminal sa pamamagitan ng pagpili sa *Terminal -> Bagong Terminal, o pagpindot sa `` CTRL+` ``. Ilo-load ng bagong terminal ang virtual na kapaligiran, at makikita sa terminal ang command para i-activate ito. Lalabas din sa prompt ang pangalan ng virtual na kapaligiran (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
@@ -172,40 +172,40 @@ Gumawa ng Python application upang i-print ang `"Hello World"` sa console.
     print('Hello World!')
     ```
 
-    Ang `print` function ay nagpi-print ng anumang ipinasok dito sa console.
+    Ang `print` function ay nagpi-print sa console ng anumang ipinasa rito.
 
-1. Mula sa VS Code terminal, patakbuhin ang sumusunod upang patakbuhin ang iyong Python app:
+1. Sa VS Code terminal, patakbuhin ang sumusunod upang patakbuhin ang Python app mo:
 
     ```sh
     python app.py
     ```
 
-    Ang sumusunod ay lilitaw sa output:
+    Makikita ang sumusunod sa output:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Tagumpay ang iyong 'Hello World' program!
+😀 Tagumpay ang programang 'Hello World' mo!
 
 ### Ikonekta ang 'hardware'
 
-Bilang pangalawang hakbang ng 'Hello World', patakbuhin mo ang CounterFit app at ikonekta ang iyong code dito. Ito ang virtual na katumbas ng pag-plug in ng ilang IoT hardware sa isang dev kit.
+Bilang ikalawang hakbang ng 'Hello World', patatakbuhin mo ang CounterFit app at ikokonekta rito ang code mo. Katumbas ito sa virtual na paraan ng pagsaksak ng ilang IoT hardware sa dev kit.
 
 #### Gawain - ikonekta ang 'hardware'
 
-1. Mula sa VS Code terminal, ilunsad ang CounterFit app gamit ang sumusunod na command:
+1. Sa VS Code terminal, ilunsad ang CounterFit app gamit ang sumusunod na command:
 
     ```sh
     counterfit
     ```
 
-    Ang app ay magsisimulang tumakbo at magbubukas sa iyong web browser:
+    Magsisimulang tumakbo ang app at bubukas ito sa web browser mo:
 
-    ![Ang Counter Fit app na tumatakbo sa browser](../../../../../translated_images/tl/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/tl/counterfit-first-run.433326358b669b31.webp)
 
-    Ito ay mamarkahan bilang *Disconnected*, na may LED sa kanang-itaas na sulok na naka-off.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
 1. Idagdag ang sumusunod na code sa itaas ng `app.py`:
 
@@ -214,23 +214,25 @@ Bilang pangalawang hakbang ng 'Hello World', patakbuhin mo ang CounterFit app at
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Ang code na ito ay nag-i-import ng `CounterFitConnection` class mula sa `counterfit_connection` module, na galing sa `counterfit-connection` pip package na na-install mo kanina. Pagkatapos, ini-initialize nito ang koneksyon sa CounterFit app na tumatakbo sa `127.0.0.1`, na isang IP address na palaging magagamit upang ma-access ang iyong lokal na computer (madalas na tinatawag na *localhost*), sa port 5000.
+    Ini-import ng code na ito ang `CounterFitConnection` class mula sa `counterfit_connection` module, na nagmula sa `counterfit-connection` pip package na na-install mo kanina. Pagkatapos, sinisimulan nito ang koneksyon sa CounterFit app na tumatakbo sa `127.0.0.1`, na isang IP address na palagi mong magagamit upang ma-access ang lokal na computer mo (na madalas tawaging *localhost*), sa port 5000.
 
-    > 💁 Kung may iba kang apps na tumatakbo sa port 5000, maaari mong baguhin ito sa pamamagitan ng pag-update ng port sa code, at pagpapatakbo ng CounterFit gamit ang `CounterFit --port <port_number>`, palitan ang `<port_number>` ng port na nais mong gamitin.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Kakailanganin mong mag-launch ng bagong VS Code terminal sa pamamagitan ng pagpili sa **Create a new integrated terminal** button. Ito ay dahil ang CounterFit app ay tumatakbo sa kasalukuyang terminal.
+1. Kakailanganin mong maglunsad ng bagong VS Code terminal sa pamamagitan ng pagpili sa **Gumawa ng bagong integrated terminal** button. Ito ay dahil tumatakbo ang CounterFit app sa kasalukuyang terminal.
 
-    ![VS Code Create a new integrated terminal button](../../../../../translated_images/tl/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![Button ng VS Code na Gumawa ng bagong integrated terminal](../../../../../translated_images/tl/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Sa bagong terminal na ito, patakbuhin ang `app.py` file tulad ng dati. Ang status ng CounterFit ay magbabago sa **Connected** at ang LED ay iilaw.
+1. Sa bagong terminal na ito, patakbuhin ang `app.py` file gaya ng dati. Magiging **Nakakonekta** ang katayuan ng CounterFit at iilaw ang LED.
 
-    ![Counter Fit na nagpapakita ng konektado](../../../../../translated_images/tl/counterfit-connected.ed30b46d8f79b092.webp)
+    ![Ipinapakita ang Counter Fit bilang nakakonekta](../../../../../translated_images/tl/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Maaari mong mahanap ang code na ito sa [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Tagumpay ang iyong koneksyon sa hardware!
+😀 Tagumpay ang pagkakakonekta mo sa hardware!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

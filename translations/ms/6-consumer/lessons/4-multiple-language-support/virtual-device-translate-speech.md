@@ -1,16 +1,16 @@
-# Terjemah Ucapan - Peranti IoT Maya
+# Terjemahkan pertuturan - Peranti IoT Maya
 
-Dalam bahagian pelajaran ini, anda akan menulis kod untuk menterjemah ucapan semasa menukarnya kepada teks menggunakan perkhidmatan ucapan, kemudian menterjemah teks menggunakan perkhidmatan Translator sebelum menghasilkan respons dalam bentuk ucapan.
+Dalam bahagian pelajaran ini, anda akan menulis kod untuk menterjemahkan pertuturan semasa menukarkannya kepada teks menggunakan perkhidmatan pertuturan, kemudian menterjemahkan teks menggunakan perkhidmatan Translator sebelum menjana respons yang dituturkan.
 
-## Gunakan perkhidmatan ucapan untuk menterjemah ucapan
+## Gunakan perkhidmatan pertuturan untuk menterjemahkan pertuturan
 
-Perkhidmatan ucapan boleh mengambil ucapan dan bukan sahaja menukarnya kepada teks dalam bahasa yang sama, tetapi juga menterjemahkan output kepada bahasa lain.
+Perkhidmatan pertuturan boleh menerima pertuturan dan bukan sahaja menukarkannya kepada teks dalam bahasa yang sama, malah menterjemahkan output kepada bahasa lain.
 
-### Tugasan - gunakan perkhidmatan ucapan untuk menterjemah ucapan
+### Tugas - gunakan perkhidmatan pertuturan untuk menterjemahkan pertuturan
 
-1. Buka projek `smart-timer` dalam VS Code, dan pastikan persekitaran maya dimuatkan dalam terminal.
+1. Buka `smart-timer` projek dalam VS Code, dan pastikan persekitaran maya dimuatkan dalam terminal.
 
-1. Tambahkan pernyataan import berikut di bawah import sedia ada:
+1. Tambahkan pernyataan import berikut di bawah import yang sedia ada:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Perkhidmatan ucapan boleh mengambil ucapan dan bukan sahaja menukarnya kepada te
     import requests
     ```
 
-    Ini mengimport kelas yang digunakan untuk menterjemah ucapan, dan perpustakaan `requests` yang akan digunakan untuk membuat panggilan kepada perkhidmatan Translator kemudian dalam pelajaran ini.
+    Ini mengimport kelas yang digunakan untuk menterjemahkan pertuturan, serta pustaka `requests` yang akan digunakan untuk membuat panggilan kepada perkhidmatan Translator kemudian dalam pelajaran ini.
 
-1. Pemasa pintar anda akan mempunyai 2 bahasa yang ditetapkan - bahasa pelayan yang digunakan untuk melatih LUIS (bahasa yang sama juga digunakan untuk membina mesej untuk bercakap dengan pengguna), dan bahasa yang digunakan oleh pengguna. Kemas kini pembolehubah `language` kepada bahasa yang akan digunakan oleh pengguna, dan tambahkan pembolehubah baru yang dipanggil `server_language` untuk bahasa yang digunakan untuk melatih LUIS:
+1. Pemasa pintar anda akan ditetapkan dengan 2 bahasa - bahasa pelayan yang digunakan untuk melatih LUIS (bahasa yang sama juga digunakan untuk membina mesej yang akan dituturkan kepada pengguna), dan bahasa yang dituturkan oleh pengguna. Kemas kini pemboleh ubah `language` supaya menggunakan bahasa yang akan dituturkan oleh pengguna, dan tambahkan pemboleh ubah baharu yang dipanggil `server_language` untuk bahasa yang digunakan bagi melatih LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Gantikan `<user language>` dengan nama lokal untuk bahasa yang akan anda gunakan, contohnya `fr-FR` untuk Bahasa Perancis, atau `zn-HK` untuk Bahasa Kantonis.
+    Gantikan `<user language>` dengan nama setempat bagi bahasa yang akan anda tuturkan, contohnya `fr-FR` untuk bahasa Perancis, atau `zn-HK` untuk bahasa Kantonis.
 
-    Gantikan `<server language>` dengan nama lokal untuk bahasa yang digunakan untuk melatih LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Anda boleh mencari senarai bahasa yang disokong dan nama lokal mereka dalam [dokumentasi sokongan bahasa dan suara di Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Jika anda tidak bercakap dalam pelbagai bahasa, anda boleh menggunakan perkhidmatan seperti [Bing Translate](https://www.bing.com/translator) atau [Google Translate](https://translate.google.com) untuk menterjemah daripada bahasa pilihan anda kepada bahasa lain. Perkhidmatan ini kemudian boleh memainkan audio teks yang diterjemahkan. Perlu diingat bahawa pengenal ucapan akan mengabaikan beberapa output audio daripada peranti anda, jadi anda mungkin perlu menggunakan peranti tambahan untuk memainkan teks yang diterjemahkan.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Sebagai contoh, jika anda melatih LUIS dalam Bahasa Inggeris, tetapi ingin menggunakan Bahasa Perancis sebagai bahasa pengguna, anda boleh menterjemah ayat seperti "set a 2 minute and 27 second timer" daripada Bahasa Inggeris ke Bahasa Perancis menggunakan Bing Translate, kemudian gunakan butang **Listen translation** untuk bercakap terjemahan ke dalam mikrofon anda.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Butang listen translation pada Bing translate](../../../../../translated_images/ms/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/ms/bing-translate.348aa796d6efe2a9.webp)
 
-1. Gantikan deklarasi `recognizer_config` dan `recognizer` dengan yang berikut:
+1. Gantikan perisytiharan `recognizer_config` dan `recognizer` dengan yang berikut:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Perkhidmatan ucapan boleh mengambil ucapan dan bukan sahaja menukarnya kepada te
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Ini mencipta konfigurasi terjemahan untuk mengenali ucapan dalam bahasa pengguna, dan mencipta terjemahan dalam bahasa pengguna dan pelayan. Ia kemudian menggunakan konfigurasi ini untuk mencipta pengenal terjemahan - pengenal ucapan yang boleh menterjemah output pengenalan ucapan kepada pelbagai bahasa.
+    Ini mewujudkan konfigurasi terjemahan untuk mengecam pertuturan dalam bahasa pengguna, dan menghasilkan terjemahan dalam bahasa pengguna dan pelayan. Kemudian, konfigurasi ini digunakan untuk mencipta pengecam terjemahan - pengecam pertuturan yang boleh menterjemahkan output pengecaman pertuturan kepada berbilang bahasa.
 
-    > 💁 Bahasa asal perlu dinyatakan dalam `target_languages`, jika tidak, anda tidak akan mendapat sebarang terjemahan.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Kemas kini fungsi `recognized`, gantikan keseluruhan kandungan fungsi dengan yang berikut:
+1. Kemas kini `recognized` fungsi, dengan menggantikan keseluruhan kandungan fungsi itu dengan yang berikut:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Perkhidmatan ucapan boleh mengambil ucapan dan bukan sahaja menukarnya kepada te
             device_client.send_message(message)
     ```
 
-    Kod ini memeriksa sama ada acara yang dikenali dicetuskan kerana ucapan diterjemahkan (acara ini boleh dicetuskan pada masa lain, seperti apabila ucapan dikenali tetapi tidak diterjemahkan). Jika ucapan diterjemahkan, ia mencari terjemahan dalam kamus `args.result.translations` yang sepadan dengan bahasa pelayan.
+    Kod ini memeriksa sama ada peristiwa pengecaman dicetuskan kerana pertuturan telah diterjemahkan (peristiwa ini boleh dicetuskan pada masa lain, seperti apabila pertuturan dikenal pasti tetapi tidak diterjemahkan). Jika pertuturan telah diterjemahkan, kod ini mencari terjemahan dalam kamus `args.result.translations` yang sepadan dengan bahasa pelayan.
 
-    Kamus `args.result.translations` menggunakan kunci bahagian bahasa daripada tetapan lokal, bukan keseluruhan tetapan. Sebagai contoh, jika anda meminta terjemahan ke dalam `fr-FR` untuk Bahasa Perancis, kamus akan mengandungi entri untuk `fr`, bukan `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Teks yang diterjemahkan kemudian dihantar ke IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Jalankan kod ini untuk menguji terjemahan. Pastikan aplikasi fungsi anda berjalan, dan minta pemasa dalam bahasa pengguna, sama ada dengan bercakap dalam bahasa itu sendiri, atau menggunakan aplikasi terjemahan.
+1. Jalankan kod ini untuk menguji terjemahan. Pastikan aplikasi fungsi anda sedang berjalan, kemudian minta pemasa dalam bahasa pengguna, sama ada dengan menuturkan bahasa itu sendiri atau menggunakan aplikasi terjemahan.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,11 +82,11 @@ Perkhidmatan ucapan boleh mengambil ucapan dan bukan sahaja menukarnya kepada te
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Menterjemah teks menggunakan perkhidmatan Translator
+## Terjemahkan teks menggunakan perkhidmatan Translator
 
-Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebaliknya anda boleh menggunakan perkhidmatan Translator untuk menterjemah teks. Perkhidmatan ini mempunyai REST API yang boleh anda gunakan untuk menterjemah teks.
+Perkhidmatan pertuturan tidak menyokong terjemahan teks kembali kepada pertuturan. Sebaliknya, anda boleh menggunakan perkhidmatan Translator untuk menterjemahkan teks. Perkhidmatan ini mempunyai REST API yang boleh anda gunakan untuk menterjemahkan teks.
 
-### Tugasan - gunakan sumber Translator untuk menterjemah teks
+### Tugas - gunakan sumber Translator untuk menterjemahkan teks
 
 1. Tambahkan kunci API Translator di bawah `speech_api_key`:
 
@@ -96,13 +96,13 @@ Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebal
 
     Gantikan `<key>` dengan kunci API untuk sumber perkhidmatan Translator anda.
 
-1. Di atas fungsi `say`, tentukan fungsi `translate_text` yang akan menterjemah teks daripada bahasa pelayan kepada bahasa pengguna:
+1. Di atas fungsi `say` takrifkan fungsi `translate_text` yang akan menterjemahkan teks daripada bahasa pelayan kepada bahasa pengguna:
 
     ```python
     def translate_text(text):
     ```
 
-1. Di dalam fungsi ini, tentukan URL dan header untuk panggilan REST API:
+1. Di dalam fungsi ini, takrifkan URL dan pengepala untuk panggilan REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebal
     }
     ```
 
-    URL untuk API ini tidak khusus lokasi, sebaliknya lokasi dihantar sebagai header. Kunci API digunakan secara langsung, jadi tidak seperti perkhidmatan ucapan, tiada keperluan untuk mendapatkan token akses daripada API penerbit token.
+    URL untuk API ini tidak khusus kepada lokasi; sebaliknya, lokasi dihantar sebagai pengepala. Kunci API digunakan secara langsung, jadi tidak seperti perkhidmatan pertuturan, anda tidak perlu mendapatkan token akses daripada API pengeluar token.
 
-1. Di bawah ini, tentukan parameter dan badan untuk panggilan:
+1. Di bawah ini, takrifkan parameter dan isi untuk panggilan tersebut:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebal
     }]
     ```
 
-    `params` menentukan parameter untuk dihantar kepada panggilan API, menghantar bahasa asal dan bahasa sasaran. Panggilan ini akan menterjemah teks dalam bahasa `from` kepada bahasa `to`.
+    Bahagian `params` mentakrifkan parameter untuk dihantar kepada panggilan API, dengan menghantar bahasa sumber dan sasaran. Panggilan ini akan menterjemahkan teks dalam bahasa `from` kepada bahasa `to` .
 
-    `body` mengandungi teks untuk diterjemahkan. Ini adalah array, kerana beberapa blok teks boleh diterjemahkan dalam panggilan yang sama.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Buat panggilan kepada REST API, dan dapatkan respons:
+1. Buat panggilan kepada REST API dan dapatkan respons:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Respons yang diterima kembali adalah array JSON, dengan satu item yang mengandungi terjemahan. Item ini mempunyai array untuk terjemahan semua item yang dihantar dalam badan.
+    Respons yang diterima ialah tatasusunan JSON dengan satu item yang mengandungi terjemahan. Item ini mempunyai tatasusunan untuk terjemahan semua item yang dihantar dalam isi permintaan.
 
     ```json
     [
@@ -154,13 +154,13 @@ Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebal
     ]
     ```
 
-1. Kembalikan sifat `text` daripada terjemahan pertama daripada item pertama dalam array:
+1. Kembalikan `test` sifat daripada terjemahan pertama dalam item pertama tatasusunan:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Kemas kini fungsi `say` untuk menterjemah teks sebelum SSML dihasilkan:
+1. Kemas kini fungsi `say` untuk menterjemahkan teks yang akan dituturkan sebelum SSML dijana:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebal
     print('Translated:', text)
     ```
 
-    Kod ini juga mencetak versi asal dan terjemahan teks ke konsol.
+    Kod ini juga mencetak versi asal dan terjemahan teks pada konsol.
 
-1. Jalankan kod anda. Pastikan aplikasi fungsi anda berjalan, dan minta pemasa dalam bahasa pengguna, sama ada dengan bercakap dalam bahasa itu sendiri, atau menggunakan aplikasi terjemahan.
+1. Jalankan kod anda. Pastikan aplikasi fungsi anda sedang berjalan, kemudian minta pemasa dalam bahasa pengguna, sama ada dengan menuturkan bahasa itu sendiri atau menggunakan aplikasi terjemahan.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Perkhidmatan ucapan tidak menyokong terjemahan teks kembali kepada ucapan, sebal
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Disebabkan cara yang berbeza untuk mengatakan sesuatu dalam pelbagai bahasa, anda mungkin mendapat terjemahan yang sedikit berbeza daripada contoh yang anda berikan kepada LUIS. Jika ini berlaku, tambahkan lebih banyak contoh kepada LUIS, latih semula, kemudian terbitkan semula model.
+    > 💁 Disebabkan cara penyampaian yang berbeza bagi setiap bahasa, anda mungkin mendapat terjemahan yang sedikit berbeza daripada contoh yang anda berikan kepada LUIS. Jika demikian, tambahkan lebih banyak contoh kepada LUIS, latih semula kemudian terbitkan semula model itu.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 Anda boleh menemukan kod ini dalam folder [kod/peranti-iot-maya](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) folder.
 
 😀 Program pemasa berbilang bahasa anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

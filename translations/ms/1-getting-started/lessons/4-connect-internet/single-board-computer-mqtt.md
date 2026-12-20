@@ -1,12 +1,12 @@
 # Kawal lampu malam anda melalui Internet - Perkakasan IoT Maya dan Raspberry Pi
 
-Peranti IoT perlu dikodkan untuk berkomunikasi dengan *test.mosquitto.org* menggunakan MQTT untuk menghantar nilai telemetri dengan bacaan penderia cahaya, dan menerima arahan untuk mengawal LED.
+Peranti IoT perlu dikodkan untuk berkomunikasi dengan *test.mosquitto.org* menggunakan MQTT untuk menghantar nilai telemetri yang mengandungi bacaan sensor cahaya, dan menerima arahan untuk mengawal LED.
 
-Dalam bahagian pelajaran ini, anda akan menyambungkan Raspberry Pi atau peranti IoT maya anda ke broker MQTT.
+Dalam bahagian pelajaran ini, anda akan menyambungkan Raspberry Pi atau peranti IoT maya anda kepada broker MQTT.
 
 ## Pasang pakej klien MQTT
 
-Untuk berkomunikasi dengan broker MQTT, anda perlu memasang pakej pustaka MQTT pip sama ada pada Pi anda atau dalam persekitaran maya jika anda menggunakan peranti maya.
+Untuk berkomunikasi dengan broker MQTT, anda perlu memasang pakej pustaka MQTT pip pada Pi anda atau dalam persekitaran maya jika anda menggunakan peranti maya.
 
 ### Tugasan
 
@@ -16,7 +16,7 @@ Pasang pakej pip
 
 1. Jika anda menggunakan peranti IoT maya, pastikan terminal menjalankan persekitaran maya. Jika anda menggunakan Raspberry Pi, anda tidak akan menggunakan persekitaran maya.
 
-1. Jalankan arahan berikut untuk memasang pakej pip MQTT:
+1. Jalankan arahan berikut untuk memasang pakej MQTT pip:
 
     ```sh
     pip3 install "paho-mqtt>=2.1,<3"
@@ -30,7 +30,7 @@ Peranti sedia untuk dikodkan.
 
 Tulis kod peranti.
 
-1. Tambahkan import berikut pada bahagian atas `app.py` fail:
+1. Tambahkan import berikut pada bahagian atas fail `app.py` :
 
     ```python
     import paho.mqtt.client as mqtt
@@ -38,7 +38,7 @@ Tulis kod peranti.
 
     Pustaka `paho.mqtt.client` membolehkan aplikasi anda berkomunikasi melalui MQTT.
 
-1. Tambahkan kod berikut selepas takrif penderia cahaya dan LED:
+1. Tambahkan kod berikut selepas takrifan sensor cahaya dan LED:
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ Tulis kod peranti.
     client_name = id + 'nightlight_client'
     ```
 
-    Gantikan `<ID>` dengan ID unik yang akan digunakan sebagai nama klien peranti ini, dan kemudian untuk topik yang diterbitkan dan dilanggan oleh peranti ini. Broker *test.mosquitto.org* ini adalah awam dan digunakan oleh ramai orang, termasuk pelajar lain yang sedang mengerjakan tugasan ini. Nama klien MQTT dan nama topik yang unik memastikan kod anda tidak bertembung dengan kod orang lain. Anda juga memerlukan ID ini apabila mencipta kod pelayan kemudian dalam tugasan ini.
+    Gantikan `<ID>` dengan ID unik yang akan digunakan sebagai nama klien peranti ini dan kemudian untuk topik yang diterbitkan dan dilanggan oleh peranti ini. Broker *test.mosquitto.org* ialah broker awam yang digunakan oleh ramai orang, termasuk pelajar lain yang mengikuti tugasan ini. Nama klien MQTT dan nama topik yang unik memastikan kod anda tidak bercanggah dengan kod orang lain. Anda juga memerlukan ID ini apabila mencipta kod pelayan kemudian dalam tugasan ini.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Tambahkan kod berikut di bawah kod baharu ini untuk mencipta objek klien MQTT dan menyambung ke broker MQTT:
+1. Tambahkan kod berikut di bawah kod baharu ini untuk mencipta objek klien MQTT dan menyambung kepada broker MQTT:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Tulis kod peranti.
     print("MQTT connected!")
     ```
 
-    Kod ini mencipta objek klien menggunakan API panggil balik versi 2 Paho, dengan `client_id` ditetapkan kepada nama klien unik anda. Kod ini menyambung ke broker MQTT awam dan memulakan gelung pemprosesan yang berjalan dalam urutan latar belakang untuk mendengar mesej pada mana-mana topik yang dilanggan. Paho 2 memerlukan Python 3.7 atau lebih baharu; gunakan versi Python yang masih disokong.
+    Kod ini mencipta objek klien menggunakan API panggil balik Paho versi 2, dengan `client_id` ditetapkan kepada nama klien unik anda. Kod ini menyambung kepada broker MQTT awam dan memulakan gelung pemprosesan yang berjalan dalam utas latar belakang untuk mendengar mesej pada mana-mana topik yang dilanggan. Paho 2 memerlukan Python 3.7 atau yang lebih baharu; gunakan versi Python yang masih disokong.
 
-1. Jalankan kod dengan cara yang sama seperti anda menjalankan kod daripada bahagian tugasan sebelumnya. Jika anda menggunakan peranti IoT maya, pastikan aplikasi CounterFit sedang berjalan dan penderia cahaya serta LED telah dicipta pada pin yang betul.
+1. Jalankan kod dengan cara yang sama seperti anda menjalankan kod daripada bahagian tugasan sebelumnya. Jika anda menggunakan peranti IoT maya, pastikan aplikasi CounterFit sedang berjalan dan sensor cahaya serta LED telah dicipta pada pin yang betul.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,9 +74,9 @@ Tulis kod peranti.
     Light level: 0
     ```
 
-> 💁 Anda boleh menemukan kod ini dalam folder [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) atau folder [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) folder.
+> 💁 Anda boleh mendapatkan kod ini dalam folder [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) atau dalam folder [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Anda telah berjaya menyambungkan peranti anda ke broker MQTT.
+😀 Anda telah berjaya menyambungkan peranti anda kepada broker MQTT.
 
 ---
 

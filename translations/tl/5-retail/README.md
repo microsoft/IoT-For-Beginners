@@ -1,25 +1,27 @@
-# Retail - paggamit ng IoT para pamahalaan ang antas ng stock
+# Retail - paggamit ng IoT sa pamamahala ng antas ng stock
 
-Ang huling yugto ng feed bago ito makarating sa mga mamimili ay retail - ang mga palengke, tindahan ng gulay, supermarket, at mga tindahan na nagbebenta ng produkto sa mga mamimili. Ang mga tindahang ito ay nais tiyakin na may mga produkto sa mga istante para makita at mabili ng mga mamimili.
+Ang huling yugto bago makarating sa mga mamimili ang pagkain ay ang retail—ang mga pamilihan, tindahan ng gulay, supermarket, at tindahang nagbebenta ng mga produkto sa mga mamimili. Tinitiyak ng mga tindahang ito na may mga produktong nakalagay sa mga estante para makita at mabili ng mga mamimili.
 
-Isa sa mga pinaka-manwal at nakakaubos ng oras na gawain sa mga tindahan ng pagkain, lalo na sa malalaking supermarket, ay ang pagtiyak na ang mga istante ay puno ng produkto. Ang pag-check sa bawat istante upang matiyak na ang anumang puwang ay napupunan ng produkto mula sa mga imbakan ng tindahan.
+Isa sa mga gawaing pinakamanwal at pinakamatagal gawin sa mga tindahan ng pagkain, lalo na sa malalaking supermarket, ay tiyaking may laman ang mga estante. Sinusuri ang bawat estante upang matiyak na napupunan ng mga produkto mula sa mga bodega ng tindahan ang anumang bakanteng puwang.
 
-Makakatulong ang IoT dito, gamit ang mga AI model na tumatakbo sa mga IoT device upang bilangin ang stock, gamit ang mga machine learning model na hindi lamang nagkaklasipika ng mga imahe, kundi kaya ring tukuyin ang bawat indibidwal na bagay at bilangin ang mga ito.
+Makakatulong dito ang IoT: maaaring gumamit ng mga AI model na tumatakbo sa mga IoT device upang bilangin ang stock. Gumagamit ang mga ito ng mga machine learning model na hindi lang nag-uuri ng mga larawan, kundi nakakakita rin ng mga indibidwal na bagay at nakakabilang sa mga ito.
 
-Sa 2 araling ito, matututo kang mag-train ng mga AI model na batay sa imahe upang bilangin ang stock, at patakbuhin ang mga model na ito sa mga IoT device.
+Sa 2 araling ito, matututuhan mong magsanay ng mga AI model na nakabatay sa larawan upang magbilang ng stock, at patakbuhin ang mga modelong ito sa mga IoT device.
 
-> 💁 Ang mga araling ito ay gagamit ng ilang cloud resources. Kung hindi mo tatapusin ang lahat ng aralin sa proyektong ito, siguraduhing [linisin ang iyong proyekto](../clean-up.md).
+> 💁 Gagamit ang mga araling ito ng ilang mapagkukunan sa cloud. Kung hindi mo tatapusin ang lahat ng aralin sa proyektong ito, tiyaking [linisin ang iyong proyekto](../clean-up.md).
 
 ## Mga Paksa
 
-1. [Mag-train ng stock detector](./lessons/1-train-stock-detector/README.md)
+1. [Magsanay ng detektor ng stock](./lessons/1-train-stock-detector/README.md)
 1. [Suriin ang stock mula sa isang IoT device](./lessons/2-check-stock-device/README.md)
 
-## Mga Kredito
+## Mga Pasasalamat
 
-Ang lahat ng aralin ay isinulat nang may ♥️ ni [Jim Bennett](https://GitHub.com/JimBobBennett)
+Isinulat nang may ♥️ ni [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,31 +1,31 @@
-# Panggil detektor objek Anda dari perangkat IoT - Perangkat Keras IoT Virtual dan Raspberry Pi
+# Panggil detektor objek dari perangkat IoT Anda - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Setelah detektor objek Anda dipublikasikan, Anda dapat menggunakannya dari perangkat IoT Anda.
+Setelah detektor objek dipublikasikan, detektor tersebut dapat digunakan dari perangkat IoT Anda.
 
 ## Salin proyek pengklasifikasi gambar
 
-Sebagian besar detektor stok Anda sama dengan pengklasifikasi gambar yang Anda buat di pelajaran sebelumnya.
+Sebagian besar detektor stok barang Anda sama dengan pengklasifikasi gambar yang dibuat pada pelajaran sebelumnya.
 
 ### Tugas - salin proyek pengklasifikasi gambar
 
-1. Buat folder bernama `stock-counter` di komputer Anda jika Anda menggunakan perangkat IoT virtual, atau di Raspberry Pi Anda. Jika Anda menggunakan perangkat IoT virtual, pastikan Anda mengatur lingkungan virtual.
+1. Buat folder bernama `stock-counter` baik di komputer Anda jika menggunakan perangkat IoT virtual, maupun di Raspberry Pi Anda. Jika menggunakan perangkat IoT virtual, pastikan Anda menyiapkan lingkungan virtual.
 
 1. Siapkan perangkat keras kamera.
 
-    * Jika Anda menggunakan Raspberry Pi, Anda perlu memasang PiCamera. Anda mungkin juga ingin memposisikan kamera di tempat tetap, misalnya, dengan menggantung kabel di atas kotak atau kaleng, atau menempelkan kamera ke kotak dengan selotip dua sisi.
-    * Jika Anda menggunakan perangkat IoT virtual, Anda perlu menginstal CounterFit dan CounterFit PyCamera shim. Jika Anda akan menggunakan gambar diam, ambil beberapa gambar yang belum pernah dilihat oleh detektor objek Anda. Jika Anda akan menggunakan webcam, pastikan posisinya memungkinkan untuk melihat stok yang Anda deteksi.
+    * Jika menggunakan Raspberry Pi, Anda perlu memasang PiCamera. Anda mungkin juga ingin memasang kamera di satu posisi tetap, misalnya dengan menggantung kabelnya di atas kotak atau kaleng, atau merekatkan kamera ke kotak menggunakan selotip dua sisi.
+    * Jika menggunakan perangkat IoT virtual, Anda perlu memasang CounterFit dan shim CounterFit PyCamera. Jika akan menggunakan gambar diam, ambil beberapa gambar yang belum pernah dilihat oleh detektor objek Anda. Jika akan menggunakan kamera web, pastikan posisinya dapat menangkap stok barang yang ingin Anda deteksi.
 
-1. Ikuti langkah-langkah dari [pelajaran 2 dari proyek manufaktur](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) untuk menangkap gambar dari kamera.
+1. Ikuti kembali langkah-langkah dari [pelajaran 2 proyek manufaktur](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) untuk mengambil gambar dari kamera.
 
-1. Ikuti langkah-langkah dari [pelajaran 2 dari proyek manufaktur](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) untuk memanggil pengklasifikasi gambar. Sebagian besar kode ini akan digunakan kembali untuk mendeteksi objek.
+1. Ikuti kembali langkah-langkah dari [pelajaran 2 proyek manufaktur](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) untuk memanggil pengklasifikasi gambar. Sebagian besar kode ini akan digunakan kembali untuk mendeteksi objek.
 
 ## Ubah kode dari pengklasifikasi menjadi detektor gambar
 
-Kode yang Anda gunakan untuk mengklasifikasi gambar sangat mirip dengan kode untuk mendeteksi objek. Perbedaan utamanya adalah metode yang dipanggil pada Custom Vision SDK, dan hasil dari panggilan tersebut.
+Kode yang digunakan untuk mengklasifikasikan gambar sangat mirip dengan kode untuk mendeteksi objek. Perbedaan utamanya adalah metode yang dipanggil pada SDK Custom Vision dan hasil dari pemanggilan tersebut.
 
 ### Tugas - ubah kode dari pengklasifikasi menjadi detektor gambar
 
-1. Hapus tiga baris kode yang mengklasifikasi gambar dan memproses prediksi:
+1. Hapus tiga baris kode yang mengklasifikasikan gambar dan memproses prediksi:
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ Kode yang Anda gunakan untuk mengklasifikasi gambar sangat mirip dengan kode unt
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Kode ini memanggil metode `detect_image` pada predictor untuk menjalankan detektor objek. Kemudian, kode ini mengumpulkan semua prediksi dengan probabilitas di atas ambang batas, dan mencetaknya ke konsol.
+    Kode ini memanggil `detect_image` metode pada predictor untuk menjalankan detektor objek. Kode ini kemudian mengumpulkan semua prediksi dengan probabilitas di atas ambang batas, lalu mencetaknya ke konsol.
 
-    Berbeda dengan pengklasifikasi gambar yang hanya mengembalikan satu hasil per tag, detektor objek akan mengembalikan beberapa hasil, sehingga prediksi dengan probabilitas rendah perlu disaring.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Jalankan kode ini, dan kode tersebut akan menangkap gambar, mengirimkannya ke detektor objek, dan mencetak objek yang terdeteksi. Jika Anda menggunakan perangkat IoT virtual, pastikan Anda memiliki gambar yang sesuai di CounterFit, atau webcam Anda telah dipilih. Jika Anda menggunakan Raspberry Pi, pastikan kamera Anda mengarah ke objek di rak.
+1. Jalankan kode ini. Kode akan mengambil gambar, mengirimkannya ke detektor objek, lalu mencetak objek yang terdeteksi. Jika menggunakan perangkat IoT virtual, pastikan Anda telah menetapkan gambar yang sesuai di CounterFit atau memilih kamera web Anda. Jika menggunakan Raspberry Pi, pastikan kamera mengarah ke objek-objek di rak.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -65,15 +65,17 @@ Kode yang Anda gunakan untuk mengklasifikasi gambar sangat mirip dengan kode unt
 
     > 💁 Anda mungkin perlu menyesuaikan `threshold` ke nilai yang sesuai untuk gambar Anda.
 
-    Anda akan dapat melihat gambar yang diambil, dan nilai-nilai ini di tab **Predictions** di Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 kaleng pasta tomat di rak dengan prediksi untuk 4 deteksi masing-masing 35.8%, 33.5%, 25.7%, dan 16.6%](../../../../../translated_images/id/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/id/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Anda dapat menemukan kode ini di folder [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) atau [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device).
+> 💁 Anda dapat menemukan kode ini di folder [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) atau [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) .
 
-😀 Program penghitung stok Anda berhasil!
+😀 Program penghitung stok barang Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,22 @@
-# Gumawa ng bagong IoT device
+# Bumuo ng bagong IoT device
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Sa nakaraang 6 na aralin, natutunan mo ang tungkol sa digital na agrikultura at kung paano gamitin ang mga IoT device upang mangolekta ng datos para hulaan ang paglago ng halaman, at awtomatikong magdilig base sa mga pagbasa ng moisture sa lupa.
+Sa nakalipas na 6 na aralin, natutuhan mo ang tungkol sa digital na agrikultura at kung paano gumamit ng mga IoT device para mangalap ng datos upang mahulaan ang paglaki ng halaman, at i-automate ang pagdidilig batay sa mga sukat ng halumigmig ng lupa.
 
-Gamitin ang iyong mga natutunan upang gumawa ng bagong IoT device gamit ang isang sensor at actuator na iyong napili. Magpadala ng telemetry sa isang IoT Hub, at gamitin ito upang kontrolin ang isang actuator gamit ang serverless na code. Maaari mong gamitin ang sensor at actuator na ginamit mo na sa proyektong ito o sa nakaraang proyekto, o kung mayroon kang ibang hardware, subukan ang bago.
+Gamitin ang mga natutuhan mo upang bumuo ng bagong IoT device gamit ang sensor at actuator na pipiliin mo. Magpadala ng telemetry sa isang IoT Hub, at gamitin iyon upang kontrolin ang actuator sa pamamagitan ng serverless na code. Maaari kang gumamit ng sensor at actuator na nagamit mo na sa proyektong ito o sa naunang proyekto, o kung mayroon kang iba pang hardware, sumubok ng bago.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Napakahusay | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ----------------- | ------------------------ |
-| Mag-code ng IoT device na gumagamit ng sensor at actuator | Nakapag-code ng IoT device na gumagana gamit ang sensor at actuator | Nakapag-code ng IoT device na gumagana gamit ang sensor o actuator | Hindi nakapag-code ng IoT device na gumagamit ng sensor o actuator |
-| Ikonekta ang IoT device sa IoT Hub | Nakapag-deploy ng IoT Hub at nakapagpadala ng telemetry dito, at nakatanggap ng mga utos mula rito | Nakapag-deploy ng IoT Hub at nakapagpadala ng telemetry o nakatanggap ng mga utos | Hindi nakapag-deploy ng IoT Hub at nakipag-ugnayan dito mula sa isang IoT device |
-| Kontrolin ang actuator gamit ang serverless na code | Nakapag-deploy ng Azure Function upang kontrolin ang device na na-trigger ng mga telemetry event | Nakapag-deploy ng Azure Function na na-trigger ng mga telemetry event ngunit hindi nakontrol ang actuator | Hindi nakapag-deploy ng Azure Function |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng pagpapabuti |
+| -------- | --------- | -------- | ----------------- |
+| Mag-code ng IoT device na gagamit ng sensor at actuator | Nag-code ng IoT device na gumagana kasama ng sensor at actuator | Nag-code ng IoT device na gumagana kasama ng sensor o actuator | Hindi nakapag-code ng IoT device na gagamit ng sensor o actuator |
+| Ikonekta ang IoT device sa IoT Hub | Nakapag-deploy ng IoT Hub at nakapagpadala rito ng telemetry, at nakatanggap ng mga command mula rito | Nakapag-deploy ng IoT Hub at nakapagpadala rito ng telemetry o nakatanggap ng mga command | Hindi nakapag-deploy ng IoT Hub at hindi nakipag-ugnayan dito mula sa isang IoT device |
+| Kontrolin ang actuator gamit ang serverless na code | Nakapag-deploy ng Azure Function para kontrolin ang device kapag na-trigger ng mga kaganapan sa telemetry | Nakapag-deploy ng Azure Function na na-trigger ng mga kaganapan sa telemetry, ngunit hindi nakontrol ang actuator | Hindi nakapag-deploy ng Azure Function |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

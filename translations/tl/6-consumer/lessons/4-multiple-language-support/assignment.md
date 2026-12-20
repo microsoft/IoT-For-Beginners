@@ -1,22 +1,24 @@
-# Gumawa ng isang unibersal na tagasalin
+# Bumuo ng unibersal na tagasalin
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Ang isang unibersal na tagasalin ay isang aparato na kayang magsalin sa iba't ibang wika, na nagbibigay-daan sa mga tao na may magkaibang wika na makapag-usap. Gamitin ang mga natutunan mo sa mga nakaraang aralin upang makabuo ng isang unibersal na tagasalin gamit ang 2 IoT na aparato.
+Ang unibersal na tagasalin ay isang device na kayang magsalin sa pagitan ng maraming wika, kaya nakakapag-usap ang mga taong nagsasalita ng magkakaibang wika. Gamitin ang mga natutuhan mo sa nakaraang ilang aralin para bumuo ng unibersal na tagasalin gamit ang 2 IoT device.
 
-> Kung wala kang 2 aparato, sundin ang mga hakbang sa mga nakaraang aralin upang mag-set up ng isang virtual na IoT na aparato bilang isa sa mga IoT na aparato.
+> Kung wala kang 2 device, sundin ang mga hakbang sa nakaraang ilang aralin para mag-set up ng virtual na IoT device bilang isa sa mga IoT device.
 
-Dapat mong i-configure ang isang aparato para sa isang wika, at ang isa naman para sa isa pang wika. Ang bawat aparato ay dapat tumanggap ng pagsasalita, i-convert ito sa teksto, ipadala ito sa kabilang aparato sa pamamagitan ng IoT Hub at isang Functions app, pagkatapos ay isalin ito at i-play ang isinaling pagsasalita.
+I-configure ang isang device para sa isang wika, at ang isa naman para sa ibang wika. Dapat makatanggap ng pagsasalita ang bawat device, i-convert ito sa text, ipadala ito sa kabilang device sa pamamagitan ng IoT Hub at isang Functions app, pagkatapos ay isalin ito at patugtugin ang isinaling pagsasalita.
 
-> 💁 Tip: Kapag nagpapadala ng pagsasalita mula sa isang aparato papunta sa isa pa, ipadala rin ang wika nito, upang mas madali itong maisalin. Maaari mo ring iparehistro ang bawat aparato gamit ang IoT Hub at isang Functions app muna, ipasa ang wikang sinusuportahan nila upang mai-store sa Azure Storage. Maaari mo nang gamitin ang isang Functions app upang gawin ang pagsasalin, at ipadala ang isinaling teksto sa IoT na aparato.
+> 💁 Tip: Kapag ipinapadala ang pagsasalita mula sa isang device papunta sa isa pa, ipadala rin kung anong wika ito para mas madaling maisalin. Maaari mo ring iparehistro muna ang bawat device gamit ang IoT Hub at isang Functions app, at ipasa ang mga wikang sinusuportahan ng mga ito para maiimbak sa Azure Storage. Pagkatapos, maaari kang gumamit ng Functions app para magsagawa ng mga pagsasalin at ipadala ang isinaling text sa IoT device.
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan | Natatangi | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | --------- | ----------------- | ------------------------ |
-| Gumawa ng unibersal na tagasalin | Naitayo ang isang unibersal na tagasalin, na nagko-convert ng pagsasalita na natukoy ng isang aparato sa pagsasalita na pinapatugtog ng isa pang aparato sa ibang wika | Naitayo ang ilang bahagi, tulad ng pagkuha ng pagsasalita o pagsasalin, ngunit hindi nagawa ang end-to-end na solusyon | Hindi nagawang makabuo ng anumang bahagi ng gumaganang unibersal na tagasalin |
+| Pamantayan | Napakahusay | Katamtaman | Nangangailangan ng pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+| Bumuo ng unibersal na tagasalin | Nakapagbuo ng unibersal na tagasalin na ginagawang pagsasalita ang pananalitang natukoy ng isang device at pinatutugtog ito ng isa pang device sa ibang wika | Nagawa niyang paganahin ang ilang bahagi, gaya ng pagkuha ng pagsasalita o pagsasalin, pero hindi niya nabuo ang kumpletong solusyon mula simula hanggang katapusan | Hindi nakabuo ng anumang bahaging gumagana para sa unibersal na tagasalin |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

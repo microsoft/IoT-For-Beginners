@@ -1,22 +1,22 @@
 # Bilangin ang stock mula sa iyong IoT device - Virtual IoT Hardware at Raspberry Pi
 
-Ang kombinasyon ng mga prediksyon at kanilang bounding boxes ay maaaring gamitin upang bilangin ang stock sa isang imahe.
+Magagamit ang kombinasyon ng mga prediksyon at ng mga kahon ng hangganan ng mga ito upang bilangin ang stock sa isang larawan
 
-## Ipakita ang bounding boxes
+## Ipakita ang mga kahon ng hangganan
 
-Bilang isang kapaki-pakinabang na hakbang sa pag-debug, hindi mo lang maaaring i-print ang bounding boxes, kundi maaari mo ring iguhit ang mga ito sa imahe na isinulat sa disk kapag ang isang imahe ay nakunan.
+Bilang kapaki-pakinabang na hakbang sa pag-debug, hindi mo lang maaaring ipakita ang mga kahon ng hangganan, maaari mo ring iguhit ang mga ito sa larawang isinulat sa disk noong kinunan ang larawan.
 
-### Gawain - i-print ang bounding boxes
+### Gawain - ipakita ang mga kahon ng hangganan
 
-1. Siguraduhing bukas ang proyekto na `stock-counter` sa VS Code, at ang virtual environment ay naka-activate kung gumagamit ka ng virtual IoT device.
+1. Tiyaking bukas ang `stock-counter` proyekto sa VS Code, at aktibo ang virtual environment kung gumagamit ka ng virtual IoT device.
 
-1. Palitan ang `print` statement sa `for` loop ng sumusunod upang i-print ang bounding boxes sa console:
+1. Palitan ang `print` pahayag sa `for` loop ng sumusunod upang ipakita ang mga kahon ng hangganan sa console:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Patakbuhin ang app habang nakatutok ang camera sa ilang stock sa isang istante. Ang bounding boxes ay ipapakita sa console, na may mga halaga ng left, top, width, at height mula 0-1.
+1. Patakbuhin ang app habang nakaturo ang camera sa stock sa isang istante. Ipapakita sa console ang mga kahon ng hangganan, kasama ang mga value ng kaliwa, itaas, lapad, at taas mula 0–1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,23 +26,23 @@ Bilang isang kapaki-pakinabang na hakbang sa pag-debug, hindi mo lang maaaring i
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Gawain - iguhit ang bounding boxes sa imahe
+### Gawain - iguhit ang mga kahon ng hangganan sa larawan
 
-1. Ang Pip package [Pillow](https://pypi.org/project/Pillow/) ay maaaring gamitin upang iguhit sa mga imahe. I-install ito gamit ang sumusunod na command:
+1. Magagamit ang Pip package na [Pillow](https://pypi.org/project/Pillow/) upang gumuhit sa mga larawan. I-install ito gamit ang sumusunod na command:
 
     ```sh
     pip3 install pillow
     ```
 
-    Kung gumagamit ka ng virtual IoT device, siguraduhing patakbuhin ito mula sa loob ng naka-activate na virtual environment.
+    Kung gumagamit ka ng virtual IoT device, tiyaking patakbuhin ito mula sa loob ng aktibong virtual environment.
 
-1. Idagdag ang sumusunod na import statement sa itaas ng `app.py` file:
+1. Idagdag ang sumusunod na pahayag na import sa itaas ng `app.py` file:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Ina-import nito ang code na kailangan upang i-edit ang imahe.
+    Ini-import nito ang code na kailangan upang baguhin ang larawan.
 
 1. Idagdag ang sumusunod na code sa dulo ng `app.py` file:
 
@@ -66,21 +66,21 @@ Bilang isang kapaki-pakinabang na hakbang sa pag-debug, hindi mo lang maaaring i
         im.save('image.jpg')
     ```
 
-    Binubuksan ng code na ito ang imahe na na-save kanina para sa pag-edit. Pagkatapos ay ini-loop nito ang mga prediksyon upang makuha ang bounding boxes, at kinakalkula ang bottom right coordinate gamit ang mga halaga ng bounding box mula 0-1. Ang mga ito ay kino-convert sa image coordinates sa pamamagitan ng pag-multiply sa kaukulang sukat ng imahe. Halimbawa, kung ang left value ay 0.5 sa isang imahe na may lapad na 600 pixels, ito ay iko-convert sa 300 (0.5 x 600 = 300).
+    Binubuksan ng code na ito para baguhin ang larawang na-save kanina. Pagkatapos, iniikot nito ang mga prediksyon upang kunin ang mga kahon ng hangganan, at kinakalkula ang koordinat ng kanang ibaba gamit ang mga value ng kahon ng hangganan mula 0–1. Kino-convert ang mga ito bilang mga koordinat sa larawan sa pamamagitan ng pagpaparami sa naaangkop na dimensyon ng larawan. Halimbawa, kung 0.5 ang value sa kaliwa sa larawang may lapad na 600 pixel, magiging 300 ito (0.5 x 600 = 300).
 
-    Ang bawat bounding box ay iginuguhit sa imahe gamit ang pulang linya. Sa huli, ang na-edit na imahe ay sine-save, pinapalitan ang orihinal na imahe.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Patakbuhin ang app habang nakatutok ang camera sa ilang stock sa isang istante. Makikita mo ang `image.jpg` file sa VS Code explorer, at maaari mo itong piliin upang makita ang bounding boxes.
+1. Patakbuhin ang app habang nakaturo ang camera sa stock sa isang istante. Makikita mo ang `image.jpg` file sa VS Code explorer, at mapipili mo ito upang makita ang mga kahon ng hangganan.
 
-    ![4 lata ng tomato paste na may bounding boxes sa paligid ng bawat lata](../../../../../translated_images/tl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 na lata ng tomato paste na may mga kahon ng hangganan sa paligid ng bawat lata](../../../../../translated_images/tl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Bilangin ang stock
 
-Sa imahe na ipinakita sa itaas, ang bounding boxes ay may kaunting overlap. Kung ang overlap na ito ay mas malaki, maaaring ipahiwatig ng bounding boxes na pareho ang object. Upang mabilang nang tama ang mga object, kailangan mong huwag pansinin ang mga kahon na may malaking overlap.
+Sa larawang ipinakita sa itaas, bahagyang nag-o-overlap ang mga kahon ng hangganan. Kung mas malaki ang overlap na ito, maaaring tumukoy ang mga kahon ng hangganan sa iisang bagay. Upang mabilang nang tama ang mga bagay, kailangan mong balewalain ang mga kahong may malaking overlap.
 
-### Gawain - bilangin ang stock na hindi isinasaalang-alang ang overlap
+### Gawain - bilangin ang stock nang hindi isinasaalang-alang ang overlap
 
-1. Ang Pip package [Shapely](https://pypi.org/project/Shapely/) ay maaaring gamitin upang kalkulahin ang intersection. Kung gumagamit ka ng Raspberry Pi, kailangan mong mag-install muna ng library dependency:
+1. Magagamit ang Pip package na [Shapely](https://pypi.org/project/Shapely/) upang kalkulahin ang intersection. Kung gumagamit ka ng Raspberry Pi, kailangan mo munang mag-install ng dependency ng library:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ Sa imahe na ipinakita sa itaas, ang bounding boxes ay may kaunting overlap. Kung
     pip3 install shapely
     ```
 
-    Kung gumagamit ka ng virtual IoT device, siguraduhing patakbuhin ito mula sa loob ng naka-activate na virtual environment.
+    Kung gumagamit ka ng virtual IoT device, tiyaking patakbuhin ito mula sa loob ng aktibong virtual environment.
 
-1. Idagdag ang sumusunod na import statement sa itaas ng `app.py` file:
+1. Idagdag ang sumusunod na pahayag na import sa itaas ng `app.py` file:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Ina-import nito ang code na kailangan upang lumikha ng polygons para kalkulahin ang overlap.
+    Ini-import nito ang code na kailangan upang gumawa ng mga polygon at kalkulahin ang overlap.
 
-1. Sa itaas ng code na gumuguhit ng bounding boxes, idagdag ang sumusunod na code:
+1. Idagdag ang sumusunod na code bago ang code na gumuguhit sa mga kahon ng hangganan:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Tinutukoy nito ang percentage overlap na pinapayagan bago ang bounding boxes ay ituring na pareho ang object. Ang 0.20 ay tumutukoy sa 20% overlap.
+    Tinutukoy nito ang porsiyento ng overlap na pinapayagan bago ituring na iisang bagay ang mga kahon ng hangganan. Ang 0.20 ay nangangahulugang 20% na overlap.
 
-1. Upang kalkulahin ang overlap gamit ang Shapely, kailangang i-convert ang bounding boxes sa Shapely polygons. Idagdag ang sumusunod na function upang gawin ito:
+1. Upang kalkulahin ang overlap gamit ang Shapely, kailangang i-convert ang mga kahon ng hangganan bilang mga Shapely polygon. Idagdag ang sumusunod na function upang gawin ito:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Sa imahe na ipinakita sa itaas, ang bounding boxes ay may kaunting overlap. Kung
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Lumilikha ito ng polygon gamit ang bounding box ng isang prediksyon.
+    Gumagawa ito ng polygon gamit ang kahon ng hangganan ng isang prediksyon.
 
-1. Ang lohika para sa pag-aalis ng overlapping objects ay kinabibilangan ng paghahambing ng lahat ng bounding boxes, at kung ang anumang pares ng prediksyon ay may bounding boxes na nag-o-overlap nang higit sa threshold, tanggalin ang isa sa mga prediksyon. Upang ihambing ang lahat ng prediksyon, ihahambing mo ang prediksyon 1 sa 2, 3, 4, at iba pa, pagkatapos ay 2 sa 3, 4, at iba pa. Ang sumusunod na code ay gumagawa nito:
+1. Kabilang sa lohika para mag-alis ng mga bagay na nag-o-overlap ang paghahambing sa lahat ng kahon ng hangganan at, kung may mga pares ng prediksyon na ang mga kahon ng hangganan ay nag-o-overlap nang higit sa itinakdang hangganan, pag-aalis sa isa sa mga prediksyon. Upang maikumpara ang lahat ng prediksyon, ikumpara ang prediksyon 1 sa 2, 3, 4, at iba pa, pagkatapos ay ang 2 sa 3, 4, at iba pa. Ginagawa ito ng sumusunod na code:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Sa imahe na ipinakita sa itaas, ang bounding boxes ay may kaunting overlap. Kung
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Ang overlap ay kinakalkula gamit ang Shapely `Polygon.intersection` method na nagbabalik ng polygon na may overlap. Ang area ay kinakalkula mula sa polygon na ito. Ang overlap threshold ay hindi isang absolute value, ngunit kailangang maging percentage ng bounding box, kaya ang pinakamaliit na bounding box ay hinahanap, at ang overlap threshold ay ginagamit upang kalkulahin kung anong area ang overlap na hindi lalampas sa percentage overlap threshold ng pinakamaliit na bounding box. Kung ang overlap ay lumampas dito, ang prediksyon ay minamarkahan para sa pagtanggal.
+    Kinakalkula ang overlap gamit ang Shapely `Polygon.intersection` method na nagbabalik ng polygon na naglalaman ng overlap. Pagkatapos, kinakalkula ang area mula sa polygon na ito. Hindi absolute value ang hangganan ng overlap na ito; dapat itong maging porsiyento ng kahon ng hangganan. Kaya hinahanap ang pinakamaliit na kahon ng hangganan, at ginagamit ang hangganan ng overlap upang kalkulahin kung gaano kalaki ang maaaring maging area ng overlap nang hindi lumalampas sa porsiyento ng overlap na itinakda para sa pinakamaliit na kahon ng hangganan. Kung lumampas dito ang overlap, mamarkahan ang prediksyon para alisin.
 
-    Kapag ang isang prediksyon ay minarkahan para sa pagtanggal, hindi na ito kailangang suriin muli, kaya ang inner loop ay nagbe-break upang suriin ang susunod na prediksyon. Hindi mo maaaring tanggalin ang mga item mula sa isang list habang ini-iterate ito, kaya ang mga bounding boxes na nag-o-overlap nang higit sa threshold ay idinadagdag sa `to_delete` list, pagkatapos ay tinatanggal sa dulo.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Sa huli, ang bilang ng stock ay ipinapakita sa console. Maaari itong ipadala sa isang IoT service upang magbigay ng alerto kung mababa ang stock levels. Ang lahat ng code na ito ay bago iguhit ang bounding boxes, kaya makikita mo ang mga prediksyon ng stock na walang overlaps sa mga na-generate na imahe.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Ito ay isang napaka-simpleng paraan upang alisin ang overlaps, na tinatanggal lang ang una sa isang overlapping pair. Para sa production code, mas maraming lohika ang dapat ilagay dito, tulad ng pagsasaalang-alang sa overlaps sa pagitan ng maraming object, o kung ang isang bounding box ay nasa loob ng isa pa.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Patakbuhin ang app habang nakatutok ang camera sa ilang stock sa isang istante. Ang output ay magpapakita ng bilang ng bounding boxes na walang overlaps na lumampas sa threshold. Subukang baguhin ang halaga ng `overlap_threshold` upang makita ang mga prediksyon na hindi isinasaalang-alang.
+1. Patakbuhin ang app habang nakaturo ang camera sa stock sa isang istante. Ipapakita sa output ang bilang ng mga kahon ng hangganan na walang overlap na lampas sa itinakdang hangganan. Subukang baguhin ang value na `overlap_threshold` upang makita kung aling mga prediksyon ang hindi isinasama.
 
-> 💁 Makikita mo ang code na ito sa [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) o [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) o [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Tagumpay ang iyong stock counter program!
+😀 Tagumpay ang iyong programa sa pagbibilang ng stock!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

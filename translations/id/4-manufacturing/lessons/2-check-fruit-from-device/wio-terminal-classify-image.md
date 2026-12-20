@@ -1,20 +1,20 @@
-# Klasifikasi Gambar - Wio Terminal
+# Klasifikasikan gambar - Wio Terminal
 
-Dalam bagian pelajaran ini, Anda akan mengirimkan gambar yang diambil oleh kamera ke layanan Custom Vision untuk diklasifikasikan.
+Pada bagian pelajaran ini, Anda akan mengirim gambar yang diambil oleh kamera ke layanan Custom Vision untuk mengklasifikasikannya.
 
-## Klasifikasi Gambar
+## Klasifikasikan gambar
 
-Layanan Custom Vision memiliki REST API yang dapat Anda panggil dari Wio Terminal untuk mengklasifikasikan gambar. REST API ini diakses melalui koneksi HTTPS - koneksi HTTP yang aman.
+Layanan Custom Vision memiliki REST API yang dapat Anda panggil dari Wio Terminal untuk mengklasifikasikan gambar. REST API ini diakses melalui koneksi HTTPS — koneksi HTTP yang aman.
 
-Saat berinteraksi dengan endpoint HTTPS, kode klien perlu meminta sertifikat kunci publik dari server yang diakses, dan menggunakannya untuk mengenkripsi lalu lintas yang dikirim. Browser web Anda melakukan ini secara otomatis, tetapi mikrokontroler tidak. Anda perlu meminta sertifikat ini secara manual dan menggunakannya untuk membuat koneksi aman ke REST API. Sertifikat ini tidak berubah, jadi setelah Anda memiliki sertifikat, sertifikat tersebut dapat dikodekan langsung dalam aplikasi Anda.
+Saat berinteraksi dengan endpoint HTTPS, kode klien perlu meminta sertifikat kunci publik dari server yang diakses, lalu menggunakannya untuk mengenkripsi lalu lintas data yang dikirim. Browser web Anda melakukannya secara otomatis, tetapi mikrokontroler tidak. Anda perlu meminta sertifikat ini secara manual dan menggunakannya untuk membuat koneksi aman ke REST API. Sertifikat ini tidak berubah, jadi setelah memiliki sertifikat, Anda dapat menuliskannya langsung dalam kode aplikasi.
 
-Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda dapat menggunakannya dalam kode sumber Anda dan membagikannya secara publik di tempat seperti GitHub.
+Sertifikat ini berisi kunci publik dan tidak perlu dijaga kerahasiaannya. Anda dapat menggunakannya dalam kode sumber dan membagikannya secara publik di tempat seperti GitHub.
 
-### Tugas - Mengatur Klien SSL
+### Tugas - siapkan klien SSL
 
-1. Buka proyek aplikasi `fruit-quality-detector` jika belum terbuka.
+1. Buka `fruit-quality-detector` proyek app jika belum terbuka.
 
-1. Buka file header `config.h`, dan tambahkan berikut ini:
+1. Buka `config.h` file header, lalu tambahkan berikut ini:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,23 +54,23 @@ Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda da
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Ini adalah *Microsoft Azure DigiCert Global Root G2 certificate* - salah satu sertifikat yang digunakan oleh banyak layanan Azure secara global.
+    Ini adalah *sertifikat Microsoft Azure DigiCert Global Root G2* — ini salah satu sertifikat yang digunakan oleh banyak layanan Azure di seluruh dunia.
 
-    > 💁 Untuk melihat bahwa ini adalah sertifikat yang digunakan, jalankan perintah berikut di macOS atau Linux. Jika Anda menggunakan Windows, Anda dapat menjalankan perintah ini menggunakan [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Output akan mencantumkan sertifikat DigiCert Global Root G2.
+    > Output akan menampilkan sertifikat DigiCert Global Root G2.
 
-1. Buka `main.cpp` dan tambahkan directive include berikut:
+1. Buka `main.cpp` dan tambahkan direktif include berikut:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Di bawah directive include, deklarasikan instance `WifiClientSecure`:
+1. Di bawah direktif include, deklarasikan sebuah instance dari `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
@@ -78,23 +78,23 @@ Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda da
 
     Kelas ini berisi kode untuk berkomunikasi dengan endpoint web melalui HTTPS.
 
-1. Dalam metode `connectWiFi`, atur WiFiClientSecure untuk menggunakan sertifikat DigiCert Global Root G2:
+1. Dalam metode `connectWiFi` atur WiFiClientSecure agar menggunakan sertifikat DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Tugas - Klasifikasi Gambar
+### Tugas - klasifikasikan gambar
 
-1. Tambahkan baris berikut sebagai tambahan ke daftar `lib_deps` dalam file `platformio.ini`:
+1. Tambahkan baris berikut sebagai baris tambahan ke `lib_deps` daftar di `platformio.ini` file:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Ini mengimpor [ArduinoJson](https://arduinojson.org), pustaka JSON untuk Arduino, yang akan digunakan untuk mendekode respons JSON dari REST API.
+    Ini mengimpor [ArduinoJson](https://arduinojson.org), sebuah pustaka JSON untuk Arduino, yang akan digunakan untuk mendekode respons JSON dari REST API.
 
-1. Dalam `config.h`, tambahkan konstanta untuk URL prediksi dan Key dari layanan Custom Vision:
+1. Di `config.h`tambahkan konstanta untuk URL prediksi dan Key dari layanan Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
@@ -103,13 +103,13 @@ Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda da
 
     Ganti `<PREDICTION_URL>` dengan URL prediksi dari Custom Vision. Ganti `<PREDICTION_KEY>` dengan kunci prediksi.
 
-1. Dalam `main.cpp`, tambahkan directive include untuk pustaka ArduinoJson:
+1. Di `main.cpp`tambahkan direktif include untuk pustaka ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Tambahkan fungsi berikut ke `main.cpp`, di atas fungsi `buttonPressed`.
+1. Tambahkan fungsi berikut ke `main.cpp`, di atas fungsi `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda da
     }
     ```
 
-    Kode ini dimulai dengan mendeklarasikan `HTTPClient` - kelas yang berisi metode untuk berinteraksi dengan REST API. Kemudian menghubungkan klien ke URL prediksi menggunakan instance `WiFiClientSecure` yang telah diatur dengan kunci publik Azure.
+    Kode ini dimulai dengan mendeklarasikan sebuah `HTTPClient` — sebuah kelas yang berisi metode untuk berinteraksi dengan REST API. Kemudian, kode menghubungkan klien ke URL prediksi menggunakan instance `WiFiClientSecure` yang disiapkan dengan kunci publik Azure.
 
-    Setelah terhubung, kode mengirimkan header - informasi tentang permintaan yang akan dilakukan terhadap REST API. Header `Content-Type` menunjukkan bahwa panggilan API akan mengirimkan data biner mentah, sedangkan header `Prediction-Key` mengirimkan kunci prediksi Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Selanjutnya, permintaan POST dibuat ke klien HTTP, mengunggah array byte. Array ini akan berisi gambar JPEG yang diambil dari kamera saat fungsi ini dipanggil.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Permintaan POST digunakan untuk mengirim data dan mendapatkan respons. Ada jenis permintaan lain seperti permintaan GET yang mengambil data. Permintaan GET digunakan oleh browser web Anda untuk memuat halaman web.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Permintaan POST mengembalikan kode status respons. Nilai-nilai ini telah didefinisikan dengan baik, dengan 200 berarti **OK** - permintaan POST berhasil.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Anda dapat melihat semua kode status respons di [Halaman Daftar Kode Status HTTP di Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Jika 200 dikembalikan, hasilnya dibaca dari klien HTTP. Ini adalah respons teks dari REST API dengan hasil prediksi dalam dokumen JSON. JSON memiliki format berikut:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda da
     }
     ```
 
-    Bagian penting di sini adalah array `predictions`. Array ini berisi prediksi, dengan satu entri untuk setiap tag yang berisi nama tag dan probabilitasnya. Probabilitas yang dikembalikan adalah angka floating point dari 0-1, dengan 0 berarti kemungkinan 0% cocok dengan tag, dan 1 berarti kemungkinan 100%.
+    Bagian penting di sini adalah array `predictions` . Array ini berisi prediksi, dengan satu entri untuk setiap tag yang mencakup nama tag dan probabilitasnya. Probabilitas yang dikembalikan berupa angka pecahan dari 0 hingga 1, dengan 0 berarti kemungkinan cocok dengan tag sebesar 0%, dan 1 berarti kemungkinan sebesar 100%.
 
-    > 💁 Pengklasifikasi gambar akan mengembalikan persentase untuk semua tag yang telah digunakan. Setiap tag akan memiliki probabilitas bahwa gambar cocok dengan tag tersebut.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    JSON ini didekodekan, dan probabilitas untuk setiap tag dikirim ke monitor serial.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Dalam fungsi `buttonPressed`, ganti kode yang menyimpan ke kartu SD dengan pemanggilan ke `classifyImage`, atau tambahkan setelah gambar ditulis, tetapi **sebelum** buffer dihapus:
+1. Dalam fungsi `buttonPressed` ganti kode yang menyimpan ke kartu SD dengan pemanggilan `classifyImage`, atau tambahkan setelah gambar ditulis, tetapi **sebelum** buffer dihapus:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Jika Anda mengganti kode yang menyimpan ke kartu SD, Anda dapat membersihkan kode Anda dengan menghapus fungsi `setupSDCard` dan `saveToSDCard`.
+    > 💁 Jika Anda mengganti kode yang menyimpan ke kartu SD, Anda dapat merapikan kode dengan menghapus fungsi `setupSDCard` dan `saveToSDCard` .
 
-1. Unggah dan jalankan kode Anda. Arahkan kamera ke beberapa buah dan tekan tombol C. Anda akan melihat output di monitor serial:
+1. Unggah dan jalankan kode Anda. Arahkan kamera ke buah lalu tekan tombol C. Anda akan melihat output di monitor serial:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Sertifikat ini berisi kunci publik dan tidak perlu disimpan dengan aman. Anda da
     unripe: 43.16%
     ```
 
-    Anda akan dapat melihat gambar yang diambil, dan nilai-nilai ini di tab **Predictions** di Custom Vision.
+    Anda dapat melihat gambar yang diambil serta nilai-nilai ini di tab **Predictions** di Custom Vision.
 
-    ![Sebuah pisang di Custom Vision diprediksi matang dengan probabilitas 56.8% dan belum matang dengan probabilitas 43.1%](../../../../../translated_images/id/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/id/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Anda dapat menemukan kode ini di folder [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
 😀 Program pengklasifikasi kualitas buah Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa terjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
 # Penyiraman tumbuhan automatik
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-7.30b5f577d3cb8e03.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/ms/lesson-7.30b5f577d3cb8e03.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
+> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk melihat versi yang lebih besar.
 
-Pelajaran ini diajar sebagai sebahagian daripada [Projek IoT untuk Pemula 2 - Siri Pertanian Digital](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) dari [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Pelajaran ini disampaikan sebagai sebahagian daripada [siri IoT for Beginners Project 2 - Digital Agriculture](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) daripada [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Penyiraman tumbuhan automatik berkuasa IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
+[![Penyiraman tumbuhan automatik berasaskan IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
 ## Kuiz sebelum kuliah
 
@@ -14,197 +14,199 @@ Pelajaran ini diajar sebagai sebahagian daripada [Projek IoT untuk Pemula 2 - Si
 
 ## Pengenalan
 
-Dalam pelajaran sebelum ini, anda telah belajar cara memantau kelembapan tanah. Dalam pelajaran ini, anda akan belajar cara membina komponen utama sistem penyiraman automatik yang bertindak balas terhadap kelembapan tanah. Anda juga akan mempelajari tentang masa - bagaimana sensor memerlukan masa untuk bertindak balas terhadap perubahan, dan bagaimana aktuator memerlukan masa untuk mengubah sifat yang diukur oleh sensor.
+Dalam pelajaran lepas, anda belajar cara memantau kelembapan tanah. Dalam pelajaran ini, anda akan belajar cara membina komponen utama sistem penyiraman automatik yang bertindak balas terhadap kelembapan tanah. Anda juga akan belajar tentang pemasaan — bagaimana sensor mungkin mengambil masa untuk bertindak balas terhadap perubahan, dan bagaimana penggerak mungkin mengambil masa untuk mengubah sifat yang diukur oleh sensor.
 
 Dalam pelajaran ini, kita akan membincangkan:
 
-* [Mengawal peranti berkuasa tinggi dari peranti IoT berkuasa rendah](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Mengawal relay](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Mengawal tumbuhan anda melalui MQTT](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Masa sensor dan aktuator](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Menambah masa pada pelayan kawalan tumbuhan anda](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Mengawal peranti berkuasa tinggi daripada peranti IoT berkuasa rendah](#control-high-power-devices-from-a-low-power-iot-device)
+* [Mengawal geganti](#control-a-relay)
+* [Mengawal tumbuhan anda melalui MQTT](#control-a-relay)
+* [Pemasaan sensor dan penggerak](#sensor-and-actuator-timing)
+* [Menambahkan pemasaan pada pelayan kawalan tumbuhan anda](#add-timing-to-your-plant-control-server)
 
-## Mengawal peranti berkuasa tinggi dari peranti IoT berkuasa rendah
+## Mengawal peranti berkuasa tinggi daripada peranti IoT berkuasa rendah
 
-Peranti IoT menggunakan voltan rendah. Walaupun ini mencukupi untuk sensor dan aktuator berkuasa rendah seperti LED, ia terlalu rendah untuk mengawal perkakasan yang lebih besar, seperti pam air yang digunakan untuk pengairan. Malah pam kecil yang boleh digunakan untuk tumbuhan rumah memerlukan arus yang terlalu tinggi untuk kit pembangunan IoT dan boleh merosakkan papan tersebut.
+Peranti IoT menggunakan voltan rendah. Voltan ini mencukupi untuk sensor dan penggerak berkuasa rendah seperti LED, tetapi terlalu rendah untuk mengawal perkakasan yang lebih besar, seperti pam air yang digunakan untuk pengairan. Malah pam kecil yang boleh digunakan untuk tumbuhan di rumah menggunakan arus yang terlalu tinggi untuk kit pembangunan IoT dan akan menyebabkan papan itu terbakar.
 
-> 🎓 Arus, diukur dalam Amper (A), adalah jumlah elektrik yang bergerak melalui litar. Voltan memberikan daya tolakan, arus adalah jumlah yang ditolak. Anda boleh membaca lebih lanjut tentang arus di [halaman arus elektrik di Wikipedia](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Arus, diukur dalam Ampere (A), ialah jumlah elektrik yang mengalir melalui litar. Voltan memberikan tolakan, manakala arus ialah jumlah yang ditolak. Anda boleh membaca lebih lanjut tentang arus di [halaman arus elektrik di Wikipedia](https://wikipedia.org/wiki/Electric_current).
 
-Penyelesaiannya adalah dengan menyambungkan pam kepada bekalan kuasa luaran, dan menggunakan aktuator untuk menghidupkan pam, sama seperti anda menghidupkan lampu. Ia hanya memerlukan sedikit kuasa (dalam bentuk tenaga dari badan anda) untuk jari anda menekan suis, dan ini menyambungkan lampu kepada elektrik utama yang berjalan pada 110v/240v.
+Penyelesaiannya adalah dengan menyambungkan pam kepada bekalan kuasa luaran, kemudian menggunakan penggerak untuk menghidupkan pam, sama seperti cara anda menghidupkan lampu. Hanya sedikit kuasa diperlukan (dalam bentuk tenaga dalam badan anda) untuk jari anda menggerakkan suis, lalu menyambungkan lampu kepada elektrik sesalur yang beroperasi pada 110v/240v.
 
-![Suis lampu menghidupkan kuasa kepada lampu](../../../../../translated_images/ms/light-switch.760317ad6ab8bd6d.webp)
+![Suis lampu menghidupkan bekalan kuasa kepada lampu](../../../../../translated_images/ms/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Elektrik utama](https://wikipedia.org/wiki/Mains_electricity) merujuk kepada elektrik yang dihantar ke rumah dan perniagaan melalui infrastruktur nasional di banyak bahagian dunia.
+> 🎓 [Elektrik sesalur](https://wikipedia.org/wiki/Mains_electricity) merujuk kepada elektrik yang dibekalkan kepada rumah dan perniagaan melalui infrastruktur kebangsaan di banyak tempat di dunia.
 
-✅ Peranti IoT biasanya boleh menyediakan 3.3V atau 5V, pada kurang daripada 1 amp (1A) arus. Bandingkan ini dengan elektrik utama yang kebanyakannya pada 230V (120V di Amerika Utara dan 100V di Jepun), dan boleh menyediakan kuasa untuk peranti yang menggunakan 30A.
+✅ Peranti IoT biasanya boleh membekalkan 3.3V atau 5V, pada arus kurang daripada 1 amp (1A) arus. Bandingkan dengan elektrik sesalur, yang biasanya pada 230V (120V di Amerika Utara dan 100V di Jepun), dan boleh membekalkan kuasa kepada peranti yang menggunakan arus 30A.
 
-Terdapat beberapa jenis aktuator yang boleh melakukan ini, termasuk peranti mekanikal yang boleh dipasang pada suis sedia ada yang meniru jari menghidupkannya. Yang paling popular ialah relay.
+Terdapat beberapa jenis penggerak yang boleh melakukan hal ini, termasuk peranti mekanikal yang boleh dipasang pada suis sedia ada untuk meniru jari yang menghidupkannya. Jenis yang paling popular ialah geganti.
 
-### Relay
+### Geganti
 
-Relay adalah suis elektromekanikal yang menukar isyarat elektrik kepada pergerakan mekanikal yang menghidupkan suis. Inti relay adalah elektromagnet.
+Geganti ialah suis elektromekanikal yang menukar isyarat elektrik kepada pergerakan mekanikal untuk menghidupkan suis. Komponen utama geganti ialah elektromagnet.
 
-> 🎓 [Elektromagnet](https://wikipedia.org/wiki/Electromagnet) adalah magnet yang dicipta dengan mengalirkan elektrik melalui gegelung wayar. Apabila elektrik dihidupkan, gegelung menjadi bermagnet. Apabila elektrik dimatikan, gegelung kehilangan kemagnetannya.
+> 🎓 [Elektromagnet](https://wikipedia.org/wiki/Electromagnet) ialah magnet yang terhasil apabila elektrik dialirkan melalui gegelung wayar. Apabila elektrik dihidupkan, gegelung itu menjadi bermagnet. Apabila elektrik dimatikan, gegelung itu kehilangan sifat kemagnetannya.
 
-![Apabila dihidupkan, elektromagnet mencipta medan magnet, menghidupkan suis untuk litar output](../../../../../translated_images/ms/relay-on.4db16a0fd6b66926.webp)
+![Apabila dihidupkan, elektromagnet menghasilkan medan magnet yang menghidupkan suis bagi litar output](../../../../../translated_images/ms/relay-on.4db16a0fd6b66926.webp)
 
-Dalam relay, litar kawalan menghidupkan elektromagnet. Apabila elektromagnet dihidupkan, ia menarik tuil yang menggerakkan suis, menutup sepasang kenalan dan melengkapkan litar output.
+Dalam geganti, litar kawalan membekalkan kuasa kepada elektromagnet. Apabila elektromagnet dihidupkan, ia menarik tuil yang menggerakkan suis, menutup sepasang sentuhan dan melengkapkan litar output.
 
-![Apabila dimatikan, elektromagnet tidak mencipta medan magnet, mematikan suis untuk litar output](../../../../../translated_images/ms/relay-off.c34a178a2960fecd.webp)
+![Apabila dimatikan, elektromagnet tidak menghasilkan medan magnet, lalu mematikan suis bagi litar output](../../../../../translated_images/ms/relay-off.c34a178a2960fecd.webp)
 
-Apabila litar kawalan dimatikan, elektromagnet dimatikan, melepaskan tuil dan membuka kenalan, mematikan litar output. Relay adalah aktuator digital - isyarat tinggi kepada relay menghidupkannya, isyarat rendah mematikannya.
+Apabila litar kawalan dimatikan, elektromagnet turut dimatikan, melepaskan tuil dan membuka sentuhan, lalu mematikan litar output. Geganti ialah penggerak digital — isyarat tinggi kepada geganti akan menghidupkannya, manakala isyarat rendah akan mematikannya.
 
-Litar output boleh digunakan untuk menghidupkan perkakasan tambahan, seperti sistem pengairan. Peranti IoT boleh menghidupkan relay, melengkapkan litar output yang menghidupkan sistem pengairan, dan tumbuhan disiram. Peranti IoT kemudian boleh mematikan relay, memutuskan kuasa kepada sistem pengairan, mematikan air.
+Litar output boleh digunakan untuk membekalkan kuasa kepada perkakasan tambahan, seperti sistem pengairan. Peranti IoT boleh menghidupkan geganti, melengkapkan litar output yang membekalkan kuasa kepada sistem pengairan, lalu menyiram tumbuhan. Kemudian, peranti IoT boleh mematikan geganti, memutuskan kuasa kepada sistem pengairan dan menghentikan aliran air.
 
-![Relay menghidupkan, menghidupkan pam yang menghantar air ke tumbuhan](../../../../../images/strawberry-pump.gif)
+![Geganti dihidupkan, lalu menghidupkan pam yang menghantar air kepada tumbuhan](../../../../../images/strawberry-pump.gif)
 
-Dalam video di atas, relay dihidupkan. LED pada relay menyala untuk menunjukkan ia dihidupkan (sesetengah papan relay mempunyai LED untuk menunjukkan sama ada relay dihidupkan atau dimatikan), dan kuasa dihantar ke pam, menghidupkannya dan mengepam air ke dalam tumbuhan.
+Dalam video di atas, geganti dihidupkan. LED pada geganti menyala untuk menunjukkan bahawa geganti dihidupkan (sesetengah papan geganti mempunyai LED untuk menunjukkan sama ada geganti dihidupkan atau dimatikan), dan kuasa dibekalkan kepada pam, lalu menghidupkannya dan mengepam air kepada tumbuhan.
 
-> 💁 Relay juga boleh digunakan untuk menukar antara dua litar output dan bukannya menghidupkan atau mematikan satu litar. Apabila tuil bergerak, ia menggerakkan suis dari melengkapkan satu litar output kepada melengkapkan litar output yang lain, biasanya berkongsi sambungan kuasa biasa, atau sambungan tanah biasa.
+> 💁 Geganti juga boleh digunakan untuk bertukar antara dua litar output, bukannya menghidupkan dan mematikan satu litar. Apabila tuil bergerak, suis beralih daripada melengkapkan satu litar output kepada melengkapkan litar output yang lain, biasanya dengan berkongsi sambungan kuasa atau sambungan bumi yang sama.
 
-✅ Lakukan penyelidikan: Terdapat pelbagai jenis relay, dengan perbezaan seperti sama ada litar kawalan menghidupkan atau mematikan relay apabila kuasa digunakan, atau pelbagai litar output. Ketahui tentang jenis-jenis ini.
+✅ Buat sedikit kajian: Terdapat pelbagai jenis geganti, dengan perbezaan seperti sama ada litar kawalan menghidupkan atau mematikan geganti apabila kuasa dibekalkan, atau sama ada geganti mempunyai berbilang litar output. Ketahui tentang jenis-jenis ini.
 
-Apabila tuil bergerak, anda biasanya boleh mendengar ia membuat sentuhan dengan elektromagnet dengan bunyi klik yang jelas.
+Apabila tuil bergerak, biasanya anda boleh mendengar bunyi klik yang jelas apabila tuil bersentuhan dengan elektromagnet.
 
-> 💁 Relay boleh disambungkan supaya membuat sambungan sebenarnya memutuskan kuasa kepada relay, mematikannya, yang kemudian menghantar kuasa kepada relay untuk menghidupkannya semula, dan seterusnya. Ini bermakna relay akan mengklik dengan sangat pantas menghasilkan bunyi berdengung. Inilah cara beberapa loceng pintu elektrik pertama berfungsi.
+> 💁 Geganti boleh disambungkan dengan cara yang menyebabkan sambungan itu sebenarnya memutuskan kuasa kepada geganti, lalu mematikannya. Kemudian, kuasa kembali mengalir kepada geganti dan menghidupkannya semula, dan seterusnya. Ini menyebabkan geganti berbunyi klik dengan sangat pantas sehingga menghasilkan bunyi berdengung. Beginilah cara sesetengah pembaz elektrik terawal yang digunakan dalam loceng pintu elektrik berfungsi.
 
-### Kuasa relay
+### Kuasa geganti
 
-Elektromagnet tidak memerlukan banyak kuasa untuk diaktifkan dan menarik tuil, ia boleh dikawal menggunakan output 3.3V atau 5V dari kit pembangunan IoT. Litar output boleh membawa kuasa yang jauh lebih tinggi, bergantung pada relay, termasuk voltan utama atau tahap kuasa yang lebih tinggi untuk kegunaan industri. Dengan cara ini, kit pembangunan IoT boleh mengawal sistem pengairan, dari pam kecil untuk satu tumbuhan, hingga sistem industri besar untuk seluruh ladang komersial.
+Elektromagnet tidak memerlukan banyak kuasa untuk diaktifkan dan menarik tuil; ia boleh dikawal menggunakan output 3.3V atau 5V daripada kit pembangunan IoT. Litar output boleh membawa kuasa yang jauh lebih tinggi, bergantung pada geganti, termasuk voltan sesalur atau tahap kuasa yang lebih tinggi untuk kegunaan industri. Dengan cara ini, kit pembangunan IoT boleh mengawal sistem pengairan, daripada pam kecil untuk satu tumbuhan hinggalah sistem industri gergasi untuk seluruh ladang komersial.
 
-![Relay Grove dengan litar kawalan, litar output dan relay dilabelkan](../../../../../translated_images/ms/grove-relay-labelled.293e068f5c3c2a19.webp)
+![Geganti Grove dengan label bagi litar kawalan, litar output dan geganti](../../../../../translated_images/ms/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Gambar di atas menunjukkan relay Grove. Litar kawalan disambungkan kepada peranti IoT dan menghidupkan atau mematikan relay menggunakan 3.3V atau 5V. Litar output mempunyai dua terminal, salah satu daripadanya boleh menjadi kuasa atau tanah. Litar output boleh mengendalikan sehingga 250V pada 10A, mencukupi untuk pelbagai peranti berkuasa utama. Anda boleh mendapatkan relay yang boleh mengendalikan tahap kuasa yang lebih tinggi.
+Imej di atas menunjukkan geganti Grove. Litar kawalan disambungkan kepada peranti IoT dan menghidupkan atau mematikan geganti menggunakan 3.3V atau 5V. Litar output mempunyai dua terminal; mana-mana satu boleh menjadi sambungan kuasa atau bumi. Litar output boleh mengendalikan sehingga 250V pada 10A, cukup untuk pelbagai peranti berkuasa sesalur. Anda juga boleh mendapatkan geganti yang mampu mengendalikan tahap kuasa yang lebih tinggi.
 
-![Pam disambungkan melalui relay](../../../../../translated_images/ms/pump-wired-to-relay.66c5cfc0d8918990.webp)
+![Pam yang disambungkan melalui geganti](../../../../../translated_images/ms/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-Dalam gambar di atas, kuasa dibekalkan kepada pam melalui relay. Terdapat wayar merah yang menyambungkan terminal +5V bekalan kuasa USB ke satu terminal litar output relay, dan satu lagi wayar merah menyambungkan terminal lain litar output ke pam. Wayar hitam menyambungkan pam ke tanah pada bekalan kuasa USB. Apabila relay dihidupkan, ia melengkapkan litar, menghantar 5V ke pam, menghidupkan pam.
+Dalam imej di atas, kuasa dibekalkan kepada pam melalui geganti. Wayar merah menyambungkan terminal +5V bekalan kuasa USB kepada satu terminal litar output geganti, dan satu lagi wayar merah menyambungkan terminal litar output yang satu lagi kepada pam. Wayar hitam menyambungkan pam kepada bumi pada bekalan kuasa USB. Apabila geganti dihidupkan, litar dilengkapkan dan 5V dibekalkan kepada pam, lalu menghidupkannya.
 
-## Mengawal relay
+## Mengawal geganti
 
-Anda boleh mengawal relay dari kit pembangunan IoT anda.
+Anda boleh mengawal geganti daripada kit pembangunan IoT anda.
 
-### Tugasan - mengawal relay
+### Tugasan - kawal geganti
 
-Ikuti panduan yang berkaitan untuk mengawal relay menggunakan peranti IoT anda:
+Ikuti panduan yang berkaitan untuk mengawal geganti menggunakan peranti IoT anda:
 
 * [Arduino - Wio Terminal](wio-terminal-relay.md)
 * [Komputer papan tunggal - Raspberry Pi](pi-relay.md)
-* [Komputer papan tunggal - Peranti maya](virtual-device-relay.md)
+* [Komputer papan tunggal - peranti maya](virtual-device-relay.md)
 
 ## Mengawal tumbuhan anda melalui MQTT
 
-Setakat ini relay anda dikawal oleh peranti IoT secara langsung berdasarkan satu bacaan kelembapan tanah. Dalam sistem pengairan komersial, logik kawalan akan disentralisasi, membolehkan keputusan penyiraman dibuat menggunakan data dari pelbagai sensor, dan membolehkan sebarang konfigurasi diubah di satu tempat sahaja. Untuk mensimulasikan ini, anda boleh mengawal relay melalui MQTT.
+Setakat ini, geganti anda dikawal terus oleh peranti IoT berdasarkan satu bacaan kelembapan tanah. Dalam sistem pengairan komersial, logik kawalan akan dipusatkan agar keputusan tentang penyiraman boleh dibuat menggunakan data daripada berbilang sensor, dan sebarang konfigurasi boleh diubah di satu tempat. Untuk mensimulasikan perkara ini, anda boleh mengawal geganti melalui MQTT.
 
-### Tugasan - mengawal relay melalui MQTT
+### Tugasan - kawal geganti melalui MQTT
 
-1. Tambahkan pustaka/pakej pip MQTT yang berkaitan dan kod ke projek `soil-moisture-sensor` anda untuk menyambung ke MQTT. Namakan ID klien sebagai `soilmoisturesensor_client` dengan awalan ID anda.
+1. Tambahkan pustaka MQTT yang berkaitan/pakej pip dan kod pada `soil-moisture-sensor` projek anda untuk menyambung kepada MQTT. Namakan ID klien sebagai `soilmoisturesensor_client` dengan awalan ID anda.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk menyambung ke MQTT dalam projek 1, pelajaran 4 jika diperlukan](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk menyambung kepada MQTT dalam projek 1, pelajaran 4 jika perlu](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Tambahkan kod peranti yang berkaitan untuk menghantar telemetri dengan tetapan kelembapan tanah. Untuk mesej telemetri, namakan sifat sebagai `soil_moisture`.
+1. Tambahkan kod peranti yang berkaitan untuk menghantar telemetri dengan tetapan kelembapan tanah. Untuk mesej telemetri, namakan sifat itu `soil_moisture`.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk menghantar telemetri ke MQTT dalam projek 1, pelajaran 4 jika diperlukan](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk menghantar telemetri kepada MQTT dalam projek 1, pelajaran 4 jika perlu](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Cipta kod pelayan tempatan untuk melanggan telemetri dan menghantar arahan untuk mengawal relay dalam folder bernama `soil-moisture-sensor-server`. Namakan sifat dalam mesej arahan sebagai `relay_on`, dan tetapkan ID klien sebagai `soilmoisturesensor_server` dengan awalan ID anda. Kekalkan struktur yang sama seperti kod pelayan yang anda tulis untuk projek 1, pelajaran 4 kerana anda akan menambah kod ini kemudian dalam pelajaran ini.
+1. Cipta kod pelayan setempat untuk melanggan telemetri dan menghantar arahan bagi mengawal geganti dalam folder bernama `soil-moisture-sensor-server`. Namakan sifat dalam mesej arahan itu `relay_on`, dan tetapkan ID klien sebagai `soilmoisturesensor_server` dengan awalan ID anda. Kekalkan struktur yang sama seperti kod pelayan yang anda tulis untuk projek 1, pelajaran 4 kerana anda akan menambahkan kod ini kemudian dalam pelajaran ini.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk menghantar telemetri ke MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) dan [menghantar arahan melalui MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) dalam projek 1, pelajaran 4 jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk menghantar telemetri kepada MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) dan [menghantar arahan melalui MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) dalam projek 1, pelajaran 4 jika perlu.
 
-1. Tambahkan kod peranti yang berkaitan untuk mengawal relay daripada arahan yang diterima, menggunakan sifat `relay_on` dari mesej. Hantar nilai true untuk `relay_on` jika `soil_moisture` lebih besar daripada 450, jika tidak hantar nilai false, sama seperti logik yang anda tambahkan untuk peranti IoT sebelum ini.
+1. Tambahkan kod peranti yang berkaitan untuk mengawal geganti daripada arahan yang diterima, menggunakan `relay_on` sifat daripada mesej itu. Hantar true jika `relay_on` adalah `soil_moisture` lebih besar daripada 450; jika tidak, hantar false, sama seperti logik yang anda tambahkan pada peranti IoT sebelum ini.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk bertindak balas kepada arahan dari MQTT dalam projek 1, pelajaran 4 jika diperlukan](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk bertindak balas terhadap arahan daripada MQTT dalam projek 1, pelajaran 4 jika perlu](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) .
 
-Pastikan kod berjalan pada peranti dan pelayan tempatan anda, dan uji dengan mengubah tahap kelembapan tanah, sama ada dengan mengubah nilai yang dihantar oleh sensor maya, atau dengan mengubah tahap kelembapan tanah dengan menambah air atau mengeluarkan sensor dari tanah.
+Pastikan kod berjalan pada peranti dan pelayan setempat anda, kemudian uji dengan mengubah tahap kelembapan tanah, sama ada dengan mengubah nilai yang dihantar oleh sensor maya, atau dengan mengubah tahap kelembapan tanah dengan menambahkan air atau mengeluarkan sensor daripada tanah.
 
-## Masa sensor dan aktuator
+## Pemasaan sensor dan penggerak
 
-Dalam pelajaran 3, anda telah membina lampu malam - LED yang menyala sebaik sahaja tahap cahaya rendah dikesan oleh sensor cahaya. Sensor cahaya mengesan perubahan tahap cahaya dengan serta-merta, dan peranti dapat bertindak balas dengan cepat, hanya terhad oleh panjang kelewatan dalam fungsi `loop` atau gelung `while True:`. Sebagai pembangun IoT, anda tidak selalu boleh bergantung pada gelung maklum balas yang begitu pantas.
+Dalam pelajaran 3, anda membina lampu malam — LED yang menyala sebaik sahaja sensor cahaya mengesan tahap cahaya yang rendah. Sensor cahaya mengesan perubahan tahap cahaya serta-merta, dan peranti dapat bertindak balas dengan pantas, hanya dibatasi oleh tempoh kelewatan dalam `loop` fungsi atau `while True:` gelung. Sebagai pembangun IoT, anda tidak boleh sentiasa mengharapkan gelung maklum balas yang sepantas itu.
 
-### Masa untuk kelembapan tanah
+### Pemasaan kelembapan tanah
 
-Jika anda telah melakukan pelajaran terakhir tentang kelembapan tanah menggunakan sensor fizikal, anda mungkin perasan bahawa bacaan kelembapan tanah mengambil masa beberapa saat untuk menurun selepas anda menyiram tumbuhan anda. Ini bukan kerana sensor lambat, tetapi kerana air memerlukan masa untuk meresap ke dalam tanah.
-💁 Jika anda menyiram terlalu dekat dengan sensor, anda mungkin melihat bacaan menurun dengan cepat, kemudian naik semula - ini disebabkan oleh air berhampiran sensor yang tersebar ke seluruh tanah, mengurangkan kelembapan tanah di sekitar sensor.
-![Bacaan kelembapan tanah sebanyak 658 tidak berubah semasa penyiraman, ia hanya turun kepada 320 selepas penyiraman apabila air telah meresap ke dalam tanah](../../../../../translated_images/ms/soil-moisture-travel.a0e31af222cf1438.webp)
+Jika anda mengikuti pelajaran lepas tentang kelembapan tanah menggunakan sensor fizikal, anda mungkin menyedari bahawa bacaan kelembapan tanah mengambil masa beberapa saat untuk menurun selepas anda menyiram tumbuhan. Ini bukan kerana sensor itu perlahan, tetapi kerana air mengambil masa untuk meresap melalui tanah.
 
-Dalam rajah di atas, bacaan kelembapan tanah menunjukkan 658. Tumbuhan disiram, tetapi bacaan ini tidak berubah dengan segera kerana air belum sampai ke sensor. Penyiraman boleh selesai sebelum air sampai ke sensor dan nilai turun untuk mencerminkan tahap kelembapan yang baru.
+> 💁 Jika anda menyiram terlalu dekat dengan sensor, anda mungkin melihat bacaan menurun dengan cepat, kemudian meningkat semula — ini disebabkan air berhampiran sensor merebak ke seluruh tanah, lalu mengurangkan kelembapan tanah di kawasan sensor.
 
-Jika anda menulis kod untuk mengawal sistem pengairan melalui relay berdasarkan tahap kelembapan tanah, anda perlu mengambil kira kelewatan ini dan membina pemasaan yang lebih pintar ke dalam peranti IoT anda.
+![Bacaan kelembapan tanah 658 tidak berubah semasa penyiraman; bacaan hanya menurun kepada 320 selepas air meresap melalui tanah](../../../../../translated_images/ms/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Luangkan masa untuk memikirkan bagaimana anda boleh melakukannya.
+Dalam rajah di atas, bacaan kelembapan tanah menunjukkan 658. Tumbuhan disiram, tetapi bacaan ini tidak berubah serta-merta kerana air masih belum sampai kepada sensor. Penyiraman mungkin selesai sebelum air sampai kepada sensor dan nilainya menurun untuk menggambarkan tahap kelembapan baharu.
 
-### Kawal pemasaan sensor dan penggerak
+Jika anda menulis kod untuk mengawal sistem pengairan melalui geganti berdasarkan tahap kelembapan tanah, anda perlu mengambil kira kelewatan ini dan memasukkan pemasaan yang lebih bijak ke dalam peranti IoT anda.
 
-Bayangkan anda diberi tugas untuk membina sistem pengairan untuk ladang. Berdasarkan jenis tanah, tahap kelembapan tanah yang ideal untuk tanaman yang ditanam telah didapati sepadan dengan bacaan voltan analog 400-450.
+✅ Luangkan masa sejenak untuk memikirkan cara anda boleh melakukannya.
 
-Anda boleh memprogramkan peranti dengan cara yang sama seperti lampu malam - setiap kali sensor membaca di atas 450, hidupkan relay untuk menghidupkan pam. Masalahnya ialah air mengambil masa untuk sampai dari pam, melalui tanah ke sensor. Sensor akan menghentikan air apabila ia mengesan tahap 450, tetapi tahap air akan terus turun kerana air yang dipam terus meresap ke dalam tanah. Hasil akhirnya ialah pembaziran air dan risiko kerosakan akar.
+### Mengawal pemasaan sensor dan penggerak
 
-✅ Ingat - terlalu banyak air boleh menjadi buruk untuk tanaman seperti terlalu sedikit, dan membazirkan sumber yang berharga.
+Bayangkan anda ditugaskan untuk membina sistem pengairan bagi sebuah ladang. Berdasarkan jenis tanah, tahap kelembapan tanah yang ideal untuk tumbuhan yang ditanam didapati sepadan dengan bacaan voltan analog 400-450.
 
-Penyelesaian yang lebih baik ialah memahami bahawa terdapat kelewatan antara penggerak dihidupkan dan sifat yang dibaca oleh sensor berubah. Ini bermakna bukan sahaja sensor perlu menunggu seketika sebelum mengukur nilai semula, tetapi penggerak perlu dimatikan seketika sebelum pengukuran sensor seterusnya diambil.
+Anda boleh memprogram peranti dengan cara yang sama seperti lampu malam — selagi sensor membaca nilai melebihi 450, hidupkan geganti untuk menghidupkan pam. Masalahnya, air mengambil masa untuk mengalir dari pam, meresap melalui tanah dan sampai kepada sensor. Sensor akan menghentikan aliran air apabila mengesan bacaan 450, tetapi bacaan akan terus menurun sementara air yang dipam terus meresap melalui tanah. Kesannya, air dibazirkan dan akar berisiko rosak.
 
-Berapa lama relay perlu dihidupkan setiap kali? Lebih baik berhati-hati dan hanya menghidupkan relay untuk masa yang singkat, kemudian tunggu air meresap, kemudian periksa semula tahap kelembapan. Lagipun, anda sentiasa boleh menghidupkannya semula untuk menambah lebih banyak air, tetapi anda tidak boleh mengeluarkan air dari tanah.
+✅ Ingat — terlalu banyak air boleh sama memudaratkan tumbuhan seperti terlalu sedikit air, dan membazirkan sumber yang berharga.
 
-> 💁 Kawalan pemasaan seperti ini sangat khusus untuk peranti IoT yang anda bina, sifat yang anda ukur dan sensor serta penggerak yang digunakan.
+Penyelesaian yang lebih baik ialah memahami bahawa terdapat kelewatan antara penggerak dihidupkan dengan perubahan pada sifat yang dibaca oleh sensor. Ini bermakna sensor bukan sahaja perlu menunggu seketika sebelum mengukur nilai itu sekali lagi, malah penggerak juga perlu dimatikan seketika sebelum pengukuran sensor seterusnya dibuat.
 
-![Tumbuhan strawberi disambungkan kepada air melalui pam, dengan pam disambungkan kepada relay. Relay dan sensor kelembapan tanah dalam tumbuhan kedua-duanya disambungkan kepada Raspberry Pi](../../../../../translated_images/ms/strawberry-with-pump.b410fc72ac6aabad.webp)
+Berapa lamakah geganti patut dihidupkan setiap kali? Lebih baik mengambil langkah berjaga-jaga dan menghidupkan geganti untuk tempoh yang singkat sahaja, kemudian menunggu air meresap, sebelum memeriksa semula tahap kelembapan. Lagipun, anda sentiasa boleh menghidupkannya semula untuk menambah air, tetapi anda tidak boleh mengeluarkan air daripada tanah.
 
-Sebagai contoh, saya mempunyai tumbuhan strawberi dengan sensor kelembapan tanah dan pam yang dikawal oleh relay. Saya telah memerhatikan bahawa apabila saya menambah air, ia mengambil masa kira-kira 20 saat untuk bacaan kelembapan tanah stabil. Ini bermakna saya perlu mematikan relay dan menunggu 20 saat sebelum memeriksa tahap kelembapan. Saya lebih suka mempunyai terlalu sedikit air daripada terlalu banyak - saya sentiasa boleh menghidupkan pam semula, tetapi saya tidak boleh mengeluarkan air dari tumbuhan.
+> 💁 Kawalan pemasaan seperti ini sangat khusus kepada peranti IoT yang anda bina, sifat yang anda ukur serta sensor dan penggerak yang digunakan.
 
-![Langkah 1, ambil pengukuran. Langkah 2, tambah air. Langkah 3, tunggu air meresap ke dalam tanah. Langkah 4, ambil pengukuran semula](../../../../../translated_images/ms/soil-moisture-delay.865f3fae206db01d.webp)
+![Pokok strawberi yang disambungkan kepada air melalui pam, dengan pam disambungkan kepada geganti. Geganti dan sensor kelembapan tanah dalam pasu pokok itu kedua-duanya disambungkan kepada Raspberry Pi](../../../../../translated_images/ms/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-Ini bermakna proses terbaik ialah kitaran penyiraman yang seperti berikut:
+Sebagai contoh, saya mempunyai pokok strawberi dengan sensor kelembapan tanah dan pam yang dikawal oleh geganti. Saya mendapati bahawa apabila saya menambah air, bacaan kelembapan tanah mengambil masa kira-kira 20 saat untuk menjadi stabil. Ini bermakna saya perlu mematikan geganti dan menunggu selama 20 saat sebelum memeriksa tahap kelembapan. Saya lebih rela air terlalu sedikit daripada terlalu banyak — saya sentiasa boleh menghidupkan semula pam, tetapi saya tidak boleh mengeluarkan air daripada pokok.
+
+![Langkah 1, ambil ukuran. Langkah 2, tambah air. Langkah 3, tunggu air meresap ke dalam tanah. Langkah 4, ambil semula ukuran](../../../../../translated_images/ms/soil-moisture-delay.865f3fae206db01d.webp)
+
+Ini bermakna proses terbaik ialah kitaran penyiraman yang lebih kurang seperti berikut:
 
 * Hidupkan pam selama 5 saat
 * Tunggu 20 saat
 * Periksa kelembapan tanah
-* Jika tahap masih di atas apa yang diperlukan, ulang langkah di atas
+* Jika tahapnya masih melebihi nilai yang diperlukan, ulangi langkah di atas
 
-5 saat mungkin terlalu lama untuk pam, terutamanya jika tahap kelembapan hanya sedikit di atas tahap yang diperlukan. Cara terbaik untuk mengetahui pemasaan yang perlu digunakan ialah mencubanya, kemudian laraskan apabila anda mempunyai data sensor, dengan gelung maklum balas yang berterusan. Ini boleh membawa kepada pemasaan yang lebih terperinci, seperti menghidupkan pam selama 1 saat untuk setiap 100 di atas tahap kelembapan tanah yang diperlukan, bukannya 5 saat tetap.
+5 saat mungkin terlalu lama untuk pam, terutamanya jika tahap kelembapan hanya sedikit melebihi nilai yang diperlukan. Cara terbaik untuk menentukan pemasaan yang sesuai adalah dengan mencubanya, kemudian membuat pelarasan apabila anda mempunyai data sensor, menggunakan gelung maklum balas yang berterusan. Ini malah boleh menghasilkan pemasaan yang lebih terperinci, seperti menghidupkan pam selama 1s bagi setiap 100 unit melebihi kelembapan tanah yang diperlukan, dan bukannya menggunakan tempoh tetap selama 5 saat.
 
-✅ Lakukan penyelidikan: Adakah terdapat pertimbangan pemasaan lain? Bolehkah tumbuhan disiram pada bila-bila masa apabila kelembapan tanah terlalu rendah, atau adakah terdapat masa tertentu dalam sehari yang baik dan buruk untuk menyiram tumbuhan?
+✅ Buat sedikit penyelidikan: Adakah terdapat pertimbangan pemasaan yang lain? Bolehkah tumbuhan disiram pada bila-bila masa apabila kelembapan tanah terlalu rendah, atau adakah waktu tertentu dalam sehari yang sesuai atau tidak sesuai untuk menyiram tumbuhan?
 
-> 💁 Ramalan cuaca juga boleh diambil kira apabila mengawal sistem penyiraman automatik untuk penanaman luar. Jika hujan dijangka, maka penyiraman boleh ditangguhkan sehingga selepas hujan selesai. Pada ketika itu tanah mungkin cukup lembap sehingga tidak memerlukan penyiraman, jauh lebih cekap daripada membazirkan air dengan menyiram sebelum hujan.
+> 💁 Ramalan cuaca juga boleh diambil kira apabila mengawal sistem penyiraman automatik untuk tanaman luar. Jika hujan dijangka turun, penyiraman boleh ditangguhkan sehingga hujan berhenti. Pada masa itu, tanah mungkin sudah cukup lembap dan tidak perlu disiram. Ini jauh lebih cekap daripada membazirkan air dengan menyiram sebelum hujan.
 
-## Tambah pemasaan kepada pelayan kawalan tumbuhan anda
+## Tambahkan pemasaan pada pelayan kawalan tumbuhan anda
 
-Kod pelayan boleh diubah suai untuk menambah kawalan sekitar pemasaan kitaran penyiraman, dan menunggu tahap kelembapan tanah berubah. Logik pelayan untuk mengawal pemasaan relay adalah:
+Kod pelayan boleh diubah suai untuk menambah kawalan pemasaan kitaran penyiraman dan menunggu tahap kelembapan tanah berubah. Logik pelayan untuk mengawal pemasaan geganti adalah seperti berikut:
 
 1. Mesej telemetri diterima
 1. Periksa tahap kelembapan tanah
-1. Jika ia ok, jangan buat apa-apa. Jika bacaan terlalu tinggi (bermaksud kelembapan tanah terlalu rendah) maka:
-    1. Hantar arahan untuk menghidupkan relay
+1. Jika nilainya sesuai, jangan lakukan apa-apa. Jika bacaannya terlalu tinggi (bermaksud kelembapan tanah terlalu rendah) maka:
+    1. Hantar arahan untuk menghidupkan geganti
     1. Tunggu selama 5 saat
-    1. Hantar arahan untuk mematikan relay
-    1. Tunggu selama 20 saat untuk tahap kelembapan tanah stabil
+    1. Hantar arahan untuk mematikan geganti
+    1. Tunggu selama 20 saat agar tahap kelembapan tanah menjadi stabil
 
-Kitaran penyiraman, proses daripada menerima mesej telemetri sehingga bersedia untuk memproses tahap kelembapan tanah semula, mengambil masa kira-kira 25 saat. Kami menghantar tahap kelembapan tanah setiap 10 saat, jadi terdapat pertindihan di mana mesej diterima semasa pelayan sedang menunggu tahap kelembapan tanah stabil, yang boleh memulakan kitaran penyiraman lain.
+Kitaran penyiraman, iaitu proses daripada menerima mesej telemetri hingga bersedia untuk memproses tahap kelembapan tanah sekali lagi, mengambil masa kira-kira 25 saat. Kami menghantar tahap kelembapan tanah setiap 10 saat, jadi terdapat pertindihan apabila mesej diterima semasa pelayan sedang menunggu tahap kelembapan tanah menjadi stabil. Hal ini boleh memulakan satu lagi kitaran penyiraman.
 
 Terdapat dua pilihan untuk mengatasi masalah ini:
 
-* Tukar kod peranti IoT untuk hanya menghantar telemetri setiap minit, dengan cara ini kitaran penyiraman akan selesai sebelum mesej seterusnya dihantar
+* Ubah kod peranti IoT supaya telemetri hanya dihantar setiap minit. Dengan cara ini, kitaran penyiraman akan selesai sebelum mesej seterusnya dihantar
 * Nyahlanggan telemetri semasa kitaran penyiraman
 
-Pilihan pertama tidak selalu menjadi penyelesaian yang baik untuk ladang besar. Petani mungkin ingin menangkap tahap kelembapan tanah semasa tanah disiram untuk analisis kemudian, contohnya untuk mengetahui aliran air di kawasan yang berbeza di ladang bagi membimbing penyiraman yang lebih disasarkan. Pilihan kedua adalah lebih baik - kod hanya mengabaikan telemetri apabila ia tidak boleh digunakan, tetapi telemetri masih ada untuk perkhidmatan lain yang mungkin melanggannya.
+Pilihan pertama tidak semestinya penyelesaian yang baik untuk ladang yang besar. Petani mungkin mahu merekodkan tahap kelembapan tanah semasa tanah sedang disiram untuk dianalisis kemudian, contohnya untuk mengetahui aliran air di kawasan ladang yang berbeza supaya penyiraman yang lebih bersasar dapat dilakukan. Pilihan kedua lebih baik — kod hanya mengabaikan telemetri apabila ia tidak dapat menggunakannya, tetapi telemetri itu masih tersedia untuk perkhidmatan lain yang mungkin melanggannya.
 
-> 💁 Data IoT tidak dihantar dari hanya satu peranti kepada satu perkhidmatan sahaja, sebaliknya banyak peranti boleh menghantar data kepada broker, dan banyak perkhidmatan boleh mendengar data daripada broker. Sebagai contoh, satu perkhidmatan boleh mendengar data kelembapan tanah dan menyimpannya dalam pangkalan data untuk analisis pada masa akan datang. Perkhidmatan lain juga boleh mendengar telemetri yang sama untuk mengawal sistem pengairan.
+> 💁 Data IoT bukan sahaja dihantar daripada satu peranti kepada satu perkhidmatan. Sebaliknya, banyak peranti boleh menghantar data kepada broker dan banyak perkhidmatan boleh mendengar data daripada broker tersebut. Contohnya, satu perkhidmatan boleh mendengar data kelembapan tanah dan menyimpannya dalam pangkalan data untuk dianalisis kemudian. Perkhidmatan lain juga boleh mendengar telemetri yang sama untuk mengawal sistem pengairan.
 
-### Tugasan - tambah pemasaan kepada pelayan kawalan tumbuhan anda
+### Tugasan - tambahkan pemasaan pada pelayan kawalan tumbuhan anda
 
-Kemas kini kod pelayan anda untuk menjalankan relay selama 5 saat, kemudian tunggu 20 saat.
+Kemas kini kod pelayan anda supaya geganti berjalan selama 5 saat, kemudian tunggu selama 20 saat.
 
-1. Buka folder `soil-moisture-sensor-server` dalam VS Code jika ia belum dibuka. Pastikan persekitaran maya diaktifkan.
+1. Buka `soil-moisture-sensor-server` folder dalam VS Code jika belum dibuka. Pastikan persekitaran maya telah diaktifkan.
 
-1. Buka fail `app.py`
+1. Buka fail `app.py` tersebut
 
-1. Tambahkan kod berikut ke fail `app.py` di bawah import sedia ada:
+1. Tambahkan kod berikut pada fail `app.py` di bawah import sedia ada:
 
     ```python
     import threading
     ```
 
-    Pernyataan ini mengimport `threading` daripada pustaka Python, threading membolehkan Python melaksanakan kod lain semasa menunggu.
+    Pernyataan ini mengimport `threading` daripada pustaka Python. threading membolehkan Python melaksanakan kod lain semasa menunggu.
 
 1. Tambahkan kod berikut sebelum fungsi `handle_telemetry` yang mengendalikan mesej telemetri yang diterima oleh kod pelayan:
 
@@ -213,7 +215,7 @@ Kemas kini kod pelayan anda untuk menjalankan relay selama 5 saat, kemudian tung
     wait_time = 20
     ```
 
-    Ini mentakrifkan berapa lama untuk menjalankan relay (`water_time`), dan berapa lama untuk menunggu selepas itu untuk memeriksa kelembapan tanah (`wait_time`).
+    Ini menetapkan tempoh untuk menghidupkan geganti (`water_time`), dan tempoh menunggu selepas itu sebelum memeriksa kelembapan tanah (`wait_time`).
 
 1. Di bawah kod ini, tambahkan yang berikut:
 
@@ -224,9 +226,9 @@ Kemas kini kod pelayan anda untuk menjalankan relay selama 5 saat, kemudian tung
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Kod ini mentakrifkan fungsi yang dipanggil `send_relay_command` yang menghantar arahan melalui MQTT untuk mengawal relay. Telemetri dicipta sebagai kamus, kemudian ditukar kepada rentetan JSON. Nilai yang dimasukkan ke dalam `state` menentukan sama ada relay harus dihidupkan atau dimatikan.
+    Kod ini mentakrifkan fungsi yang dipanggil `send_relay_command` yang menghantar arahan melalui MQTT untuk mengawal geganti. Telemetri dibentuk sebagai kamus, kemudian ditukar menjadi rentetan JSON. Nilai yang dihantar kepada `state` menentukan sama ada geganti patut dihidupkan atau dimatikan.
 
-1. Selepas fungsi `send_relay_code`, tambahkan kod berikut:
+1. Selepas fungsi `send_relay_code` tambahkan kod berikut:
 
     ```python
     def control_relay(client):
@@ -243,9 +245,9 @@ Kemas kini kod pelayan anda untuk menjalankan relay selama 5 saat, kemudian tung
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Ini mentakrifkan fungsi untuk mengawal relay berdasarkan pemasaan yang diperlukan. Ia bermula dengan nyahlanggan telemetri supaya mesej kelembapan tanah tidak diproses semasa penyiraman berlaku. Seterusnya ia menghantar arahan untuk menghidupkan relay. Ia kemudian menunggu `water_time` sebelum menghantar arahan untuk mematikan relay. Akhirnya ia menunggu tahap kelembapan tanah stabil selama `wait_time` saat. Ia kemudian melanggan semula telemetri.
+    Ini mentakrifkan fungsi untuk mengawal geganti berdasarkan pemasaan yang diperlukan. Fungsi ini bermula dengan menyahlanggan telemetri supaya mesej kelembapan tanah tidak diproses semasa penyiraman berlangsung. Seterusnya, fungsi ini menghantar arahan untuk menghidupkan geganti. Kemudian, fungsi ini menunggu selama `water_time` sebelum menghantar arahan untuk mematikan geganti. Akhir sekali, fungsi ini menunggu sehingga tahap kelembapan tanah menjadi stabil selama `wait_time` saat. Kemudian, fungsi ini melanggan semula telemetri.
 
-1. Tukar fungsi `handle_telemetry` kepada yang berikut:
+1. Ubah fungsi `handle_telemetry` kepada yang berikut:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -256,9 +258,9 @@ Kemas kini kod pelayan anda untuk menjalankan relay selama 5 saat, kemudian tung
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Kod ini memeriksa tahap kelembapan tanah. Jika ia lebih besar daripada 450, tanah memerlukan penyiraman, jadi ia memanggil fungsi `control_relay`. Fungsi ini dijalankan pada thread berasingan, berjalan di latar belakang.
+    Kod ini memeriksa tahap kelembapan tanah. Jika nilainya lebih tinggi daripada 450, tanah perlu disiram, jadi kod ini memanggil fungsi `control_relay` . Fungsi ini dijalankan pada utas yang berasingan di latar belakang.
 
-1. Pastikan peranti IoT anda berjalan, kemudian jalankan kod ini. Tukar tahap kelembapan tanah dan perhatikan apa yang berlaku kepada relay - ia sepatutnya dihidupkan selama 5 saat kemudian kekal mati sekurang-kurangnya 20 saat, hanya dihidupkan jika tahap kelembapan tanah tidak mencukupi.
+1. Pastikan peranti IoT anda sedang berjalan, kemudian jalankan kod ini. Ubah tahap kelembapan tanah dan perhatikan apa yang berlaku pada geganti — geganti sepatutnya dihidupkan selama 5 saat, kemudian kekal dimatikan selama sekurang-kurangnya 20 saat. Geganti hanya akan dihidupkan semula jika tahap kelembapan tanah tidak mencukupi.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,30 +272,30 @@ Kemas kini kod pelayan anda untuk menjalankan relay selama 5 saat, kemudian tung
     Message received: {'soil_moisture': 302}
     ```
 
-    Cara yang baik untuk menguji ini dalam sistem pengairan simulasi ialah menggunakan tanah kering, kemudian tuangkan air secara manual semasa relay dihidupkan, berhenti menuang apabila relay dimatikan.
+    Cara yang baik untuk menguji sistem ini dalam sistem pengairan simulasi adalah dengan menggunakan tanah kering, kemudian menuang air secara manual semasa geganti dihidupkan. Berhenti menuang apabila geganti dimatikan.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing).
+> 💁 Anda boleh menemui kod ini dalam folder [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) .
 
-> 💁 Jika anda ingin menggunakan pam untuk membina sistem pengairan sebenar, maka anda boleh menggunakan [pam air 6V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) dengan [bekalan kuasa terminal USB](https://www.adafruit.com/product/3628). Pastikan kuasa kepada atau dari pam disambungkan melalui relay.
+> 💁 Jika anda ingin menggunakan pam untuk membina sistem pengairan sebenar, anda boleh menggunakan [pam air 6V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) dengan [bekalan kuasa terminal USB](https://www.adafruit.com/product/3628). Pastikan bekalan kuasa ke atau dari pam disambungkan melalui geganti.
 
 ---
 
 ## 🚀 Cabaran
 
-Bolehkah anda memikirkan peranti IoT atau peranti elektrik lain yang mempunyai masalah serupa di mana ia mengambil masa untuk hasil penggerak sampai ke sensor? Anda mungkin mempunyai beberapa di rumah atau sekolah anda.
+Bolehkah anda fikirkan peranti IoT atau peranti elektrik lain yang mempunyai masalah serupa, iaitu mengambil masa untuk kesan penggerak sampai kepada sensor? Anda mungkin mempunyai beberapa peranti seperti ini di rumah atau sekolah.
 
-* Sifat apa yang mereka ukur?
-* Berapa lama masa yang diambil untuk sifat berubah selepas penggerak digunakan?
-* Adakah ok untuk sifat berubah melebihi nilai yang diperlukan?
-* Bagaimana ia boleh dikembalikan kepada nilai yang diperlukan jika perlu?
+* Apakah sifat yang diukur oleh peranti itu?
+* Berapa lamakah masa yang diambil untuk sifat itu berubah selepas penggerak digunakan?
+* Adakah tidak mengapa jika sifat itu berubah melepasi nilai yang diperlukan?
+* Bagaimanakah sifat itu boleh dikembalikan kepada nilai yang diperlukan jika perlu?
 
 ## Kuiz selepas kuliah
 
 [Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
 
-## Kajian Semula & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-* Baca lebih lanjut tentang relay termasuk penggunaannya secara sejarah dalam pertukaran telefon di [laman Wikipedia relay](https://wikipedia.org/wiki/Relay).
+* Baca lebih lanjut tentang geganti, termasuk penggunaannya dalam sejarah pertukaran telefon, di [halaman Wikipedia tentang geganti](https://wikipedia.org/wiki/Relay).
 
 ## Tugasan
 
@@ -301,5 +303,7 @@ Bolehkah anda memikirkan peranti IoT atau peranti elektrik lain yang mempunyai m
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

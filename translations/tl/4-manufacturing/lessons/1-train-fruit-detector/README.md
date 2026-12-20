@@ -1,110 +1,110 @@
-# Mag-train ng detector ng kalidad ng prutas
+# Magsanay ng tagasuri ng kalidad ng prutas
 
-![Isang sketchnote overview ng aralin na ito](../../../../../translated_images/tl/lesson-15.843d21afdc6fb2bb.webp)
+![Pangkalahatang ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-Ang video na ito ay nagbibigay ng overview ng Azure Custom Vision service, isang serbisyo na tatalakayin sa aralin na ito.
+Nagbibigay ang video na ito ng pangkalahatang ideya tungkol sa serbisyong Azure Custom Vision, na tatalakayin sa araling ito.
 
-[![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – Pinadaling Machine Learning | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 I-click ang imahe sa itaas para panoorin ang video
+> 🎥 I-click ang larawan sa itaas para panoorin ang video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Panimula
 
-Ang kamakailang pag-usbong ng Artificial Intelligence (AI) at Machine Learning (ML) ay nagbibigay ng malawak na kakayahan sa mga developer ngayon. Ang mga ML model ay maaaring i-train upang makilala ang iba't ibang bagay sa mga larawan, kabilang ang mga hilaw na prutas, at ito ay maaaring gamitin sa mga IoT device upang makatulong sa pag-aayos ng mga produkto habang inaani o sa panahon ng pagpoproseso sa mga pabrika o warehouse.
+Ang kamakailang pag-usbong ng Artificial Intelligence (AI) at Machine Learning (ML) ay nagbibigay sa mga developer ngayon ng malawak na hanay ng mga kakayahan. Maaaring sanayin ang mga modelo ng ML na kumilala ng iba't ibang bagay sa mga larawan, kabilang ang hilaw na prutas, at magagamit ito sa mga IoT device para makatulong sa pagsasala ng ani habang inaani ito o habang pinoproseso sa mga pabrika o bodega.
 
-Sa aralin na ito, matututunan mo ang tungkol sa image classification - paggamit ng ML models upang makilala ang mga larawan ng iba't ibang bagay. Matututunan mo kung paano mag-train ng image classifier upang makilala ang prutas na maganda, at prutas na hindi maganda, tulad ng hilaw, sobrang hinog, may pasa, o bulok.
+Sa araling ito, matututuhan mo ang tungkol sa pag-uuri ng larawan—paggamit ng mga modelo ng ML para makilala ang mga larawan ng iba't ibang bagay. Matututuhan mo kung paano magsanay ng tagauri ng larawan para makilala ang de-kalidad na prutas at ang sirang prutas, hilaw man o sobrang hinog, may pasa, o bulok.
 
-Sa aralin na ito, tatalakayin natin:
+Sa araling ito, tatalakayin natin ang:
 
-* [Paggamit ng AI at ML sa pag-aayos ng pagkain](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Image classification gamit ang Machine Learning](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Mag-train ng image classifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Subukan ang iyong image classifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [I-retrain ang iyong image classifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Paggamit ng AI at ML sa pagsasala ng pagkain](#using-ai-and-ml-to-sort-food)
+* [Pag-uuri ng larawan sa pamamagitan ng Machine Learning](#image-classification-via-machine-learning)
+* [Magsanay ng tagauri ng larawan](#train-an-image-classifier)
+* [Subukan ang iyong tagauri ng larawan](#test-your-image-classifier)
+* [Sanayin muli ang iyong tagauri ng larawan](#retrain-your-image-classifier)
 
-## Paggamit ng AI at ML sa pag-aayos ng pagkain
+## Paggamit ng AI at ML sa pagsasala ng pagkain
 
-Ang pagpapakain sa pandaigdigang populasyon ay mahirap, lalo na sa presyong abot-kaya para sa lahat. Isa sa pinakamalaking gastos ay ang labor, kaya't ang mga magsasaka ay lalong umaasa sa automation at mga tool tulad ng IoT upang mabawasan ang kanilang gastos sa labor. Ang pag-aani gamit ang kamay ay labor-intensive (at madalas na nakakapagod), at napapalitan na ng makinarya, lalo na sa mga mayayamang bansa. Sa kabila ng pagtitipid sa gastos ng paggamit ng makinarya sa pag-aani, may downside - ang kakayahang mag-ayos ng pagkain habang inaani.
+Mahirap pakainin ang buong populasyon ng mundo, lalo na sa presyong abot-kaya ng lahat ang pagkain. Isa sa pinakamalalaking gastusin ang pasahod, kaya lalong umaasa ang mga magsasaka sa automation at mga kagamitang tulad ng IoT para mabawasan ang gastos sa paggawa. Malaki ang kailangang paggawa sa pag-aani nang mano-mano (at kadalasan ay napakabigat na trabaho), kaya napapalitan ito ng makinarya, lalo na sa mas mayayamang bansa. Bagama't nakatitipid sa gastos ang paggamit ng makinarya sa pag-aani, may kapalit ito—hindi na madaling maisala ang pagkain habang inaani ito.
 
-Hindi lahat ng pananim ay sabay-sabay na hinog. Halimbawa, ang mga kamatis ay maaaring may mga berdeng bunga pa sa puno habang ang karamihan ay handa na para anihin. Bagama't sayang na anihin ang mga ito nang maaga, mas mura at mas madali para sa magsasaka na anihin ang lahat gamit ang makinarya at itapon ang mga hilaw na produkto pagkatapos.
+Hindi sabay-sabay nahihinog ang lahat ng pananim. Halimbawa, maaaring may mga berdeng kamatis pa sa baging kahit handa nang anihin ang karamihan. Sayang man kung aanihin ang mga ito nang maaga, mas mura at mas madali para sa magsasaka na anihin ang lahat gamit ang makinarya at itapon na lang ang hilaw na ani pagkatapos.
 
-✅ Tingnan ang iba't ibang prutas o gulay, alinman sa tumutubo malapit sa iyo sa mga sakahan o sa iyong hardin, o sa mga tindahan. Pare-pareho ba ang kanilang pagkahinog, o may nakikita kang pagkakaiba?
+✅ Tingnan ang iba't ibang prutas o gulay, sa mga bukid na malapit sa iyo, sa iyong hardin, o sa mga tindahan. Pare-pareho ba ang pagkakahinog ng mga ito, o may nakikita kang pagkakaiba?
 
-Ang pag-usbong ng automated harvesting ay inilipat ang pag-aayos ng produkto mula sa pag-aani patungo sa pabrika. Ang pagkain ay dumadaan sa mahabang conveyor belts na may mga team ng tao na pumipili sa mga produkto upang alisin ang anumang hindi pumasa sa kinakailangang pamantayan ng kalidad. Mas mura ang pag-aani dahil sa makinarya, ngunit may gastos pa rin sa manual na pag-aayos ng pagkain.
+Dahil sa pag-usbong ng awtomatikong pag-aani, nailipat ang pagsasala ng ani mula sa bukid papunta sa pabrika. Dinadala ang pagkain sa mahahabang conveyor belt, kung saan pinipili ng mga pangkat ng tao ang ani at inaalis ang anumang hindi pasok sa pamantayan ng kalidad. Nakatipid sa gastos ang pag-aani dahil sa makinarya, pero may gastos pa rin sa manu-manong pagsasala ng pagkain.
 
-![Kapag natukoy ang pulang kamatis, magpapatuloy ito nang walang abala. Kapag natukoy ang berdeng kamatis, ito ay itinatapon sa basurahan gamit ang lever](../../../../../translated_images/tl/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Kung matukoy ang pulang kamatis, magpapatuloy ito sa paglalakbay nang walang sagabal. Kung matukoy ang berdeng kamatis, itutulak ito ng pingga papunta sa basurahan](../../../../../translated_images/tl/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Ang susunod na ebolusyon ay ang paggamit ng mga makina sa pag-aayos, alinman sa built-in sa harvester, o sa mga processing plants. Ang unang henerasyon ng mga makinang ito ay gumamit ng optical sensors upang matukoy ang mga kulay, na kumokontrol sa mga actuator upang itulak ang mga berdeng kamatis sa basurahan gamit ang mga lever o puffs ng hangin, habang ang mga pulang kamatis ay nagpapatuloy sa network ng conveyor belts.
+Ang sumunod na hakbang ay paggamit ng mga makinang nagsasala, na maaaring ikabit sa mismong taga-ani o ilagay sa mga pabrika ng pagpoproseso. Gumamit ang unang henerasyon ng mga makinang ito ng mga optical sensor para tumukoy ng mga kulay, at kinokontrol ang mga actuator para itulak ang berdeng mga kamatis papunta sa basurahan gamit ang mga pingga o bugso ng hangin. Dahil dito, nakapagpapatuloy ang mga pulang kamatis sa mga conveyor belt.
 
-Sa video na ito, habang bumabagsak ang mga kamatis mula sa isang conveyor belt patungo sa isa pa, natutukoy ang mga berdeng kamatis at itinatapon sa basurahan gamit ang mga lever.
+Sa video na ito, habang nahuhulog ang mga kamatis mula sa isang conveyor belt papunta sa isa pa, tinutukoy ang mga berdeng kamatis at itinutulak papunta sa lalagyan gamit ang mga pingga.
 
-✅ Anong mga kondisyon ang kakailanganin mo sa isang pabrika o sa isang sakahan para gumana nang maayos ang mga optical sensors na ito?
+✅ Anong mga kondisyon ang kailangan sa isang pabrika o bukid para gumana nang tama ang mga optical sensor na ito?
 
-Ang pinakabagong ebolusyon ng mga sorting machine na ito ay gumagamit ng AI at ML, gamit ang mga model na na-train upang makilala ang magandang produkto mula sa hindi maganda, hindi lamang sa halatang pagkakaiba ng kulay tulad ng berdeng kamatis kumpara sa pula, kundi pati na rin sa mas banayad na pagkakaiba sa hitsura na maaaring magpahiwatig ng sakit o pasa.
+Sinasamantala ng pinakabagong mga makinang nagsasala ang AI at ML, at gumagamit ng mga modelong sinanay na makilala ang de-kalidad at sirang ani. Hindi lang ito nakabatay sa halatang pagkakaiba ng kulay, gaya ng berdeng kamatis kumpara sa pula, kundi pati sa mas banayad na pagkakaiba sa hitsura na maaaring magpahiwatig ng sakit o pasa.
 
-## Image classification gamit ang Machine Learning
+## Pag-uuri ng larawan sa pamamagitan ng Machine Learning
 
-Ang tradisyunal na programming ay kung saan kinukuha mo ang data, ina-apply ang algorithm sa data, at nakakakuha ng output. Halimbawa, sa huling proyekto, kinuha mo ang GPS coordinates at isang geofence, ina-apply ang algorithm na ibinigay ng Azure Maps, at nakakuha ng resulta kung ang punto ay nasa loob o labas ng geofence. Mag-input ka ng mas maraming data, makakakuha ka ng mas maraming output.
+Sa tradisyonal na programming, kumukuha ka ng datos, naglalapat ng algorithm sa datos, at nakakakuha ng output. Halimbawa, sa nakaraang proyekto, kumuha ka ng mga GPS coordinate at isang geofence, naglapat ng algorithm na ibinigay ng Azure Maps, at nakakuha ng resulta kung nasa loob o labas ng geofence ang punto. Maglagay ka ng mas maraming datos, at makakakuha ka ng mas maraming output.
 
-![Ang tradisyunal na development ay kumukuha ng input at algorithm at nagbibigay ng output. Ang machine learning ay gumagamit ng input at output data upang mag-train ng model, at ang model na ito ay maaaring kumuha ng bagong input data upang makabuo ng bagong output](../../../../../translated_images/tl/traditional-vs-ml.5c20c169621fa539.webp)
+![Sa tradisyonal na development, kumukuha ng input at algorithm at nagbibigay ng output. Sa machine learning, ginagamit ang input at output na datos para magsanay ng modelo, at maaaring gamitin ng modelong ito ang bagong input na datos para makabuo ng bagong output](../../../../../translated_images/tl/traditional-vs-ml.5c20c169621fa539.webp)
 
-Ang machine learning ay binabaliktad ito - nagsisimula ka sa data at kilalang outputs, at ang machine learning algorithm ay natututo mula sa data. Maaari mong kunin ang na-train na algorithm, na tinatawag na *machine learning model* o *model*, at mag-input ng bagong data upang makakuha ng bagong output.
+Binabaligtad ito ng machine learning—nagsisimula ka sa datos at mga kilalang output, at natututo mula sa datos ang algorithm ng machine learning. Pagkatapos, magagamit mo ang sinanay na algorithm na ito, na tinatawag na *modelo ng machine learning* o *modelo*, at maglagay ng bagong datos para makakuha ng bagong output.
 
-> 🎓 Ang proseso ng machine learning algorithm na natututo mula sa data ay tinatawag na *training*. Ang inputs at kilalang outputs ay tinatawag na *training data*.
+> 🎓 Ang prosesong natututo ang algorithm ng machine learning mula sa datos ay tinatawag na *pagsasanay*. Ang mga input at kilalang output ay tinatawag na *datos ng pagsasanay*.
 
-Halimbawa, maaari kang magbigay ng model ng milyon-milyong larawan ng hilaw na saging bilang input training data, na may training output na `hilaw`, at milyon-milyong larawan ng hinog na saging bilang training data na may output na `hinog`. Ang ML algorithm ay gagawa ng model base sa data na ito. Pagkatapos, magbibigay ka ng bagong larawan ng saging sa model na ito at ito ay magpe-predict kung ang bagong larawan ay hinog o hilaw na saging.
+Halimbawa, maaari kang magbigay sa isang modelo ng milyun-milyong larawan ng hilaw na saging bilang input na datos ng pagsasanay, at itakda ang output ng pagsasanay bilang `unripe`, at magbigay ng milyun-milyong larawan ng hinog na saging bilang datos ng pagsasanay na may output na nakatakda sa `ripe`. Pagkatapos, gagawa ang algorithm ng ML ng modelo batay sa datos na ito. Pagkatapos ay magbibigay ka sa modelong ito ng bagong larawan ng saging, at huhulaan nito kung hinog o hilaw ang saging sa bagong larawan.
 
-> 🎓 Ang resulta ng ML models ay tinatawag na *predictions*
+> 🎓 Ang mga resulta ng mga modelo ng ML ay tinatawag na *mga hula*
 
-![2 saging, isang hinog na may prediction na 99.7% hinog, 0.3% hilaw, at isang hilaw na may prediction na 1.4% hinog, 98.6% hilaw](../../../../../translated_images/tl/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Dalawang saging: hinog ang isa, na may hulang 99.7% na hinog at 0.3% na hilaw; hilaw ang isa, na may hulang 1.4% na hinog at 98.6% na hilaw](../../../../../translated_images/tl/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-Ang ML models ay hindi nagbibigay ng binary na sagot, sa halip nagbibigay ito ng probabilities. Halimbawa, ang isang model ay maaaring bigyan ng larawan ng saging at mag-predict ng `hinog` sa 99.7% at `hilaw` sa 0.3%. Ang iyong code ay pipili ng pinakamahusay na prediction at magdedesisyon na ang saging ay hinog.
+Hindi binary na sagot ang ibinibigay ng mga modelo ng ML; sa halip, nagbibigay ang mga ito ng mga probabilidad. Halimbawa, maaaring bigyan ang isang modelo ng larawan ng saging at mahulaan nitong `ripe` na 99.7% ito at `unripe` na 0.3%. Pipiliin naman ng iyong code ang pinakamalamang na hula at magpapasyang hinog ang saging.
 
-Ang ML model na ginagamit upang matukoy ang mga larawan tulad nito ay tinatawag na *image classifier* - binibigyan ito ng mga labelled images, at pagkatapos ay nagka-classify ng mga bagong larawan base sa mga label na ito.
+Ang modelong ML na ginagamit para tumukoy ng mga larawang gaya nito ay tinatawag na *tagauri ng larawan* —binibigyan ito ng mga larawang may label, at inuuri nito ang mga bagong larawan batay sa mga label na iyon.
 
-> 💁 Ito ay isang simpleng paliwanag, at mayroong maraming iba pang paraan upang mag-train ng models na hindi palaging nangangailangan ng labelled outputs, tulad ng unsupervised learning. Kung nais mong matuto pa tungkol sa ML, tingnan ang [ML for beginners, isang 24 na aralin na kurikulum sa Machine Learning](https://aka.ms/ML-beginners).
+> 💁 Sobra itong pagpapasimple, at marami pang ibang paraan ng pagsasanay ng mga modelo na hindi palaging nangangailangan ng mga output na may label, gaya ng unsupervised learning. Kung gusto mong matuto pa tungkol sa ML, tingnan ang [ML for beginners, isang kurikulum na may 24 na aralin tungkol sa Machine Learning](https://aka.ms/ML-beginners).
 
-## Mag-train ng image classifier
+## Magsanay ng tagauri ng larawan
 
-Upang matagumpay na mag-train ng image classifier, kailangan mo ng milyon-milyong larawan. Sa kabutihang palad, kapag mayroon ka nang image classifier na na-train sa milyon-milyon o bilyon-bilyong assorted images, maaari mo itong i-reuse at i-retrain gamit ang maliit na set ng images at makakuha ng magagandang resulta, gamit ang proseso na tinatawag na *transfer learning*.
+Para matagumpay na makapagsanay ng tagauri ng larawan, kailangan mo ng milyun-milyong larawan. Gayunman, kapag nasanay na ang tagauri ng larawan gamit ang milyun-milyon o bilyun-bilyong sari-saring larawan, maaari mo itong gamitin muli at sanayin uli gamit ang maliit na pangkat ng mga larawan para makakuha ng magagandang resulta. Ang prosesong ito ay tinatawag na *transfer learning*.
 
-> 🎓 Ang transfer learning ay kung saan inililipat mo ang natutunan mula sa isang existing ML model patungo sa bagong model base sa bagong data.
+> 🎓 Ang transfer learning ay paglilipat ng natutuhan ng isang umiiral na modelo ng ML papunta sa bagong modelo batay sa bagong datos.
 
-Kapag ang isang image classifier ay na-train para sa malawak na iba't ibang larawan, ang mga internal nito ay mahusay sa pagkilala ng mga hugis, kulay, at pattern. Ang transfer learning ay nagbibigay-daan sa model na gamitin ang natutunan nito sa pagkilala ng mga bahagi ng larawan, at gamitin ito upang makilala ang mga bagong larawan.
+Kapag nasanay na ang isang tagauri ng larawan sa maraming iba't ibang larawan, mahusay na itong kumilala ng mga hugis, kulay, at pattern sa loob nito. Dahil sa transfer learning, magagamit ng modelo ang natutuhan na nito sa pagkilala ng mga bahagi ng larawan para makakilala ng mga bagong larawan.
 
-![Kapag kaya mong kilalanin ang mga hugis, maaari itong ilagay sa iba't ibang configuration upang makabuo ng bangka o pusa](../../../../../translated_images/tl/shapes-to-images.1a309f0ea88dd66f.webp)
+![Kapag nakikilala mo na ang mga hugis, maaari mong pagsama-samahin ang mga ito sa iba't ibang paraan para makabuo ng bangka o pusa](../../../../../translated_images/tl/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Maaari mong isipin ito na parang mga libro ng hugis para sa mga bata, kung saan kapag kaya mong kilalanin ang semi-circle, rectangle, at triangle, maaari mong kilalanin ang isang sailboat o pusa depende sa configuration ng mga hugis na ito. Ang image classifier ay maaaring kilalanin ang mga hugis, at ang transfer learning ang nagtuturo dito kung anong kombinasyon ang bumubuo ng bangka o pusa - o hinog na saging.
+Maihahalintulad mo ito sa mga aklat pambata tungkol sa mga hugis. Kapag nakikilala mo na ang kalahating bilog, parihaba, at tatsulok, makikilala mo ang bangkang may layag o pusa depende sa pagkakaayos ng mga hugis na ito. Nakikilala ng tagauri ng larawan ang mga hugis, at itinuturo ng transfer learning kung aling kombinasyon ang bumubuo ng bangka o pusa—o hinog na saging.
 
-Mayroong malawak na hanay ng mga tool na makakatulong sa iyo na gawin ito, kabilang ang mga cloud-based services na makakatulong sa iyo na mag-train ng iyong model, pagkatapos ay gamitin ito sa pamamagitan ng web APIs.
+Maraming iba't ibang kasangkapan ang makatutulong sa iyo rito, kabilang ang mga serbisyong nakabatay sa cloud na makatutulong sa pagsasanay ng iyong modelo at paggamit nito sa pamamagitan ng mga web API.
 
-> 💁 Ang pag-train ng mga model na ito ay nangangailangan ng maraming computer power, karaniwang sa pamamagitan ng Graphics Processing Units, o GPUs. Ang parehong specialized hardware na nagpapaganda ng mga laro sa iyong Xbox ay maaari ring gamitin upang mag-train ng machine learning models. Sa pamamagitan ng paggamit ng cloud, maaari kang magrenta ng oras sa mga makapangyarihang computer na may GPUs upang mag-train ng mga model na ito, na nagbibigay sa iyo ng access sa computing power na kailangan mo, para lamang sa oras na kailangan mo ito.
+> 💁 Malaki ang kailangan na lakas ng pag-compute para sanayin ang mga modelong ito, at kadalasang gumagamit ito ng Graphics Processing Units, o GPU. Magagamit din sa pagsasanay ng mga modelo ng machine learning ang parehong espesyal na hardware na nagpapaganda sa mga laro sa Xbox mo. Sa paggamit ng cloud, maaari kang umupa ng oras sa malalakas na computer na may GPU para sanayin ang mga modelong ito, at makuha ang lakas ng pag-compute na kailangan mo sa panahong kailangan mo lang ito.
 
 ## Custom Vision
 
-Ang Custom Vision ay isang cloud-based tool para sa pag-train ng image classifiers. Pinapayagan ka nitong mag-train ng classifier gamit lamang ang maliit na bilang ng mga larawan. Maaari kang mag-upload ng mga larawan sa pamamagitan ng web portal, web API, o SDK, na binibigyan ang bawat larawan ng *tag* na may classification ng larawan. Pagkatapos ay i-train mo ang model, at subukan ito upang makita kung gaano ito kahusay. Kapag nasiyahan ka na sa model, maaari mong i-publish ang mga bersyon nito na maaaring ma-access sa pamamagitan ng web API o SDK.
+Ang Custom Vision ay isang tool na nakabatay sa cloud para magsanay ng mga tagauri ng larawan. Nagbibigay-daan ito sa iyong magsanay ng tagauri gamit lang ang kaunting larawan. Maaari kang mag-upload ng mga larawan sa pamamagitan ng web portal, web API, o SDK, at bigyan ang bawat larawan ng *tag* na naglalarawan sa uri ng larawan. Pagkatapos, sinasanay mo ang modelo at sinusubukan kung gaano ito kahusay gumana. Kapag nasiyahan ka na sa modelo, maaari kang mag-publish ng mga bersyon nito na maa-access sa pamamagitan ng web API o SDK.
 
-![Ang Azure Custom Vision logo](../../../../../translated_images/tl/custom-vision-logo.d3d4e7c8a87ec9da.webp)
+![Logo ng Azure Custom Vision](../../../../../translated_images/tl/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Maaari kang mag-train ng custom vision model gamit ang hindi bababa sa 5 larawan bawat classification, ngunit mas marami ay mas maganda. Mas maganda ang resulta kung may hindi bababa sa 30 larawan.
+> 💁 Maaari kang magsanay ng custom vision model gamit ang 5 larawan lang para sa bawat uri, pero mas marami ang mas mabuti. Mas magagandang resulta ang makukuha mo kung gagamit ka ng hindi bababa sa 30 larawan.
 
-Ang Custom Vision ay bahagi ng hanay ng mga AI tools mula sa Microsoft na tinatawag na Cognitive Services. Ito ay mga AI tools na maaaring gamitin alinman nang walang anumang training, o may maliit na training. Kasama dito ang speech recognition at translation, language understanding, at image analysis. Available ang mga ito na may free tier bilang mga serbisyo sa Azure.
+Bahagi ang Custom Vision ng hanay ng mga AI tool ng Microsoft na tinatawag na Cognitive Services. Mga AI tool ang mga ito na magagamit nang walang anumang pagsasanay o matapos sanayin nang kaunti. Kabilang dito ang pagkilala at pagsasalin ng pananalita, pag-unawa sa wika, at pagsusuri ng larawan. Available ang mga ito bilang mga serbisyo sa Azure na may libreng antas.
 
-> 💁 Ang free tier ay higit pa sa sapat upang lumikha ng model, i-train ito, pagkatapos ay gamitin ito para sa development work. Maaari mong basahin ang tungkol sa mga limitasyon ng free tier sa [Custom Vision Limits and quotas page sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Sapat na ang libreng antas para gumawa ng modelo, sanayin ito, at gamitin ito sa gawaing pang-development. Mababasa mo ang mga limitasyon ng libreng antas sa [pahina ng Custom Vision Limits and quotas sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Gawain - gumawa ng cognitive services resource
+### Gawain - gumawa ng resource para sa cognitive services
 
-Upang magamit ang Custom Vision, kailangan mo munang gumawa ng dalawang cognitive services resources sa Azure gamit ang Azure CLI, isa para sa Custom Vision training at isa para sa Custom Vision prediction.
+Para magamit ang Custom Vision, kailangan mo munang gumawa ng dalawang resource para sa cognitive services sa Azure gamit ang Azure CLI: isa para sa pagsasanay ng Custom Vision at isa para sa paghula ng Custom Vision.
 
-1. Gumawa ng Resource Group para sa proyektong ito na tinatawag na `fruit-quality-detector`
+1. Gumawa ng Resource Group para sa proyektong ito na pinangalanang `fruit-quality-detector`
 
-1. Gamitin ang sumusunod na command upang gumawa ng libreng Custom Vision training resource:
+1. Gamitin ang sumusunod na command para gumawa ng libreng resource para sa pagsasanay ng Custom Vision:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Upang magamit ang Custom Vision, kailangan mo munang gumawa ng dalawang cognitiv
                                         --location <location>
     ```
 
-    Palitan ang `<location>` ng lokasyon na ginamit mo noong gumawa ng Resource Group.
+    Palitan ang `<location>` ng lokasyong ginamit mo sa paggawa ng Resource Group.
 
-    Ito ay gagawa ng Custom Vision training resource sa iyong Resource Group. Tatawagin itong `fruit-quality-detector-training` at gagamit ng `F0` sku, na siyang free tier. Ang `--yes` na opsyon ay nangangahulugang sumasang-ayon ka sa mga terms and conditions ng cognitive services.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Gamitin ang `S0` sku kung mayroon ka nang libreng account na gumagamit ng alinman sa Cognitive Services.
+> 💁 Gamitin ang `S0` sku kung mayroon ka nang libreng account para sa alinman sa Cognitive Services.
 
-1. Gamitin ang sumusunod na command upang gumawa ng libreng Custom Vision prediction resource:
+1. Gamitin ang sumusunod na command para gumawa ng libreng resource para sa paghula ng Custom Vision:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,104 +132,108 @@ Upang magamit ang Custom Vision, kailangan mo munang gumawa ng dalawang cognitiv
                                         --location <location>
     ```
 
-    Palitan ang `<location>` ng lokasyon na ginamit mo noong gumawa ng Resource Group.
+    Palitan ang `<location>` ng lokasyong ginamit mo sa paggawa ng Resource Group.
 
-    Ito ay gagawa ng Custom Vision prediction resource sa iyong Resource Group. Tatawagin itong `fruit-quality-detector-prediction` at gagamit ng `F0` sku, na siyang free tier. Ang `--yes` na opsyon ay nangangahulugang sumasang-ayon ka sa mga terms and conditions ng cognitive services.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Gawain - gumawa ng image classifier project
+### Gawain - gumawa ng proyekto ng tagauri ng larawan
 
-1. I-launch ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai), at mag-sign in gamit ang Microsoft account na ginamit mo para sa iyong Azure account.
+1. Buksan ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai), at mag-sign in gamit ang Microsoft account na ginamit mo para sa iyong Azure account.
 
-1. Sundin ang [create a new Project section ng build a classifier quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) upang gumawa ng bagong Custom Vision project. Ang UI ay maaaring magbago at ang mga docs na ito ang palaging pinaka-up-to-date na reference.
+1. Sundin ang seksyong [gumawa ng bagong proyekto sa seksyong build a classifier quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) para gumawa ng bagong proyekto sa Custom Vision. Maaaring magbago ang UI, at palaging pinakabagong sanggunian ang mga dokumentong ito.
 
-    Tawagin ang iyong project na `fruit-quality-detector`.
+    Pangalanan ang iyong proyekto `fruit-quality-detector`.
 
-    Kapag ginawa mo ang iyong project, siguraduhing gamitin ang `fruit-quality-detector-training` resource na ginawa mo kanina. Gumamit ng *Classification* project type, isang *Multiclass* classification type, at ang *Food* domain.
+    Kapag ginagawa mo ang proyekto, tiyaking gamitin ang `fruit-quality-detector-training` resource na ginawa mo kanina. Pumili ng *Classification* na uri ng proyekto, *Multiclass* na uri ng pag-uuri, at ang *Food* domain.
 
-    ![Ang mga settings para sa custom vision project na may pangalan na fruit-quality-detector, walang description, ang resource na nakatakda sa fruit-quality-detector-training, ang project type na nakatakda sa classification, ang classification types na nakatakda sa multi class at ang domains na nakatakda sa food](../../../../../translated_images/tl/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Mga setting ng proyekto sa custom vision na pinangalanang fruit-quality-detector, walang paglalarawan, ginagamit ang resource na fruit-quality-detector-training, ang uri ng proyekto ay classification, ang mga uri ng pag-uuri ay multiclass, at ang domain ay food](../../../../../translated_images/tl/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Maglaan ng oras upang galugarin ang Custom Vision UI para sa iyong image classifier.
+✅ Maglaan ng panahon para tuklasin ang UI ng Custom Vision para sa iyong tagauri ng larawan.
 
-### Gawain - i-train ang iyong image classifier project
+### Gawain - sanayin ang iyong proyekto ng tagauri ng larawan
 
-Upang mag-train ng image classifier, kakailanganin mo ng maraming larawan ng prutas, parehong maganda at hindi maganda ang kalidad upang i-tag bilang maganda at hindi maganda, tulad ng hinog at sobrang hinog na saging.
-💁 Ang mga classifier na ito ay maaaring mag-uri ng mga larawan ng kahit ano, kaya kung wala kang prutas na may iba't ibang kalidad, maaari kang gumamit ng dalawang magkaibang uri ng prutas, o mga pusa at aso!
-Ideally, ang bawat larawan ay dapat ipakita lamang ang prutas, na may pare-parehong background o iba't ibang klase ng background. Siguraduhing walang bagay sa background na nagpapakita kung hinog o hilaw ang prutas.
+Para magsanay ng tagauri ng larawan, kakailanganin mo ng maraming larawan ng prutas na may mabuti at hindi mabuting kalidad para lagyan ng mga tag na mabuti at hindi mabuti, gaya ng hinog at sobrang hinog na saging.
 
-> 💁 Mahalaga na walang partikular na background o mga bagay na hindi kaugnay sa bagay na ikinuklasipika para sa bawat tag. Kung hindi, maaaring magklasipika ang classifier base sa background. May isang classifier para sa skin cancer na sinanay gamit ang mga larawan ng normal at cancerous na nunal. Ang mga cancerous na nunal ay may mga ruler sa tabi upang sukatin ang laki. Lumabas na halos 100% tama ang classifier sa pagtukoy ng ruler sa mga larawan, hindi sa cancerous na nunal.
+> 💁 Kayang uriin ng mga tagauring ito ang mga larawan ng kahit ano. Kaya kung wala kang makuhang prutas na may iba't ibang kalidad, maaari kang gumamit ng dalawang magkaibang uri ng prutas, o mga pusa at aso!
 
-Ang mga image classifier ay tumatakbo sa napakababang resolusyon. Halimbawa, ang Custom Vision ay maaaring tumanggap ng mga training at prediction images hanggang 10240x10240, ngunit sinasanay at pinapatakbo ang modelo sa mga larawan na 227x227. Ang mas malalaking larawan ay pinaliliit sa sukat na ito, kaya siguraduhing ang bagay na iyong ikinuklasipika ay sumasakop sa malaking bahagi ng larawan. Kung hindi, maaaring masyadong maliit ito sa mas maliit na larawang ginagamit ng classifier.
+Hangga't maaari, prutas lang ang dapat nasa bawat larawan, na may pare-parehong background o maraming iba't ibang background. Tiyaking walang anumang bagay sa background na partikular na nauugnay sa hinog o hilaw na prutas.
 
-1. Magtipon ng mga larawan para sa iyong classifier. Kakailanganin mo ng hindi bababa sa 5 larawan para sa bawat label upang sanayin ang classifier, ngunit mas marami, mas mabuti. Kakailanganin mo rin ng ilang karagdagang larawan upang subukan ang classifier. Ang mga larawang ito ay dapat iba-iba ngunit ng parehong bagay. Halimbawa:
+> 💁 Mahalagang walang partikular na background o bagay na walang kaugnayan sa inuuri para sa bawat tag; kung hindi, maaaring batay lang sa background ang pag-uuri ng tagauri. May isang tagauri para sa kanser sa balat na sinanay gamit ang mga nunal na normal at may kanser. May mga ruler sa tabi ng lahat ng nunal na may kanser para masukat ang laki ng mga ito. Lumabas na halos 100% ang katumpakan ng tagauri sa pagtukoy ng mga ruler sa mga larawan, hindi ng mga nunal na may kanser.
 
-    * Gamit ang 2 hinog na saging, kumuha ng ilang larawan ng bawat isa mula sa iba't ibang anggulo, kumuha ng hindi bababa sa 7 larawan (5 para sa training, 2 para sa testing), ngunit mas mainam kung mas marami.
+Gumagana ang mga classifier ng larawan sa napakababang resolution. Halimbawa, tumatanggap ang Custom Vision ng mga larawan para sa pagsasanay at paghula na hanggang 10240x10240, pero sinasanay at pinapatakbo nito ang modelo gamit ang mga larawang 227x227. Pinaliliit ang mas malalaking larawan para maging ganito ang sukat, kaya tiyaking malaking bahagi ng larawan ang bagay na inuuri mo; kung hindi, maaaring maging napakaliit nito sa larawang ginagamit ng classifier.
+
+1. Mangolekta ng mga larawan para sa iyong classifier. Kakailanganin mo ng hindi bababa sa 5 larawan para sa bawat label upang sanayin ang classifier, pero mas marami ay mas mainam. Kakailanganin mo rin ng ilang karagdagang larawan para subukan ang classifier. Dapat magkakaibang larawan ang mga ito ng iisang bagay. Halimbawa:
+
+    * Gamit ang 2 hinog na saging, kumuha ng mga larawan ng bawat isa mula sa ilang magkakaibang anggulo, at kumuha ng hindi bababa sa 7 larawan (5 para sa pagsasanay, 2 para sa pagsubok), pero mas marami sana.
 
         ![Mga larawan ng 2 magkaibang saging](../../../../../translated_images/tl/banana-training-images.530eb203346d73bc.webp)
 
-    * Ulitin ang parehong proseso gamit ang 2 hilaw na saging.
+    * Ulitin ang parehong proseso gamit ang 2 hilaw na saging
 
-    Dapat kang magkaroon ng hindi bababa sa 10 training images, na may hindi bababa sa 5 hinog at 5 hilaw, at 4 na testing images, 2 hinog, 2 hilaw. Ang iyong mga larawan ay dapat nasa png o jpeg format, mas maliit sa 6MB. Kung gagamit ka ng iPhone halimbawa, maaaring mataas ang resolusyon ng mga larawan (HEIC format), kaya kailangang i-convert at posibleng paliitin. Mas maraming larawan, mas mabuti, at dapat magkapareho ang bilang ng hinog at hilaw.
+    Dapat ay mayroon kang hindi bababa sa 10 larawan para sa pagsasanay, na may hindi bababa sa 5 hinog at 5 hilaw, at 4 na larawan para sa pagsubok: 2 hinog at 2 hilaw. Dapat png o jpeg ang mga larawan mo at mas maliit sa 6MB. Halimbawa, kung gagawin mo ang mga ito gamit ang iPhone, maaaring mga HEIC na larawang may mataas na resolution ang mga ito, kaya kakailanganin mong i-convert at posibleng paliitin ang mga ito. Mas marami ay mas mainam, at dapat magkahalintulad ang bilang ng mga hinog at hilaw na larawan.
 
-    Kung wala kang parehong hinog at hilaw na prutas, maaari kang gumamit ng ibang prutas o anumang dalawang bagay na mayroon ka. Maaari ka ring makahanap ng mga halimbawa ng larawan sa [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) folder ng hinog at hilaw na saging na maaari mong gamitin.
+    Kung wala kang parehong hinog at hilaw na prutas, maaari kang gumamit ng magkakaibang prutas o alinmang dalawang bagay na mayroon ka. Makakahanap ka rin ng ilang halimbawang larawan sa [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) na folder ng mga hinog at hilaw na saging na magagamit mo.
 
-1. Sundin ang [upload and tag images section ng build a classifier quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) upang i-upload ang iyong mga training images. I-tag ang hinog na prutas bilang `ripe`, at ang hilaw na prutas bilang `unripe`.
+1. Sundin ang [bahagi tungkol sa pag-upload at paglalagay ng mga tag sa mga larawan sa mabilisang pagsisimula ng pagbuo ng classifier sa dokumentasyon ng Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) upang i-upload ang iyong mga larawan para sa pagsasanay. Lagyan ng tag ang mga hinog na prutas bilang `ripe`, at ang mga hilaw na prutas bilang `unripe`.
 
-    ![Ang upload dialogs na nagpapakita ng pag-upload ng mga larawan ng hinog at hilaw na saging](../../../../../translated_images/tl/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Mga dialog ng pag-upload na nagpapakita ng pag-upload ng mga larawan ng hinog at hilaw na saging](../../../../../translated_images/tl/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Sundin ang [train the classifier section ng build a classifier quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) upang sanayin ang image classifier gamit ang iyong mga na-upload na larawan.
+1. Sundin ang [bahagi tungkol sa pagsasanay ng classifier sa mabilisang pagsisimula ng pagbuo ng classifier sa dokumentasyon ng Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) upang sanayin ang classifier ng larawan gamit ang mga larawang na-upload mo.
 
-    Bibigyan ka ng opsyon para sa uri ng training. Piliin ang **Quick Training**.
+    Bibigyan ka ng pagpipilian ng uri ng pagsasanay. Piliin ang **Quick Training**.
 
-Ang classifier ay magsisimulang mag-train. Aabutin ito ng ilang minuto upang makumpleto ang training.
+Sasanayin na ang classifier. Aabutin ng ilang minuto bago matapos ang pagsasanay.
 
-> 🍌 Kung magpasya kang kainin ang iyong prutas habang nagte-train ang classifier, siguraduhing mayroon kang sapat na larawan para sa testing!
+> 🍌 Kung magpapasya kang kainin ang iyong prutas habang sinasanay ang classifier, tiyaking mayroon ka munang sapat na mga larawang magagamit sa pagsubok!
 
-## Subukan ang iyong image classifier
+## Subukan ang iyong classifier ng larawan
 
-Kapag natapos ang training ng iyong classifier, maaari mo itong subukan gamit ang bagong larawan upang maiklasipika.
+Kapag nasanay na ang iyong classifier, maaari mo itong subukan sa pamamagitan ng pagbibigay dito ng bagong larawang uuriin.
 
-### Gawain - subukan ang iyong image classifier
+### Gawain - subukan ang iyong classifier ng larawan
 
-1. Sundin ang [test your model documentation sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) upang subukan ang iyong image classifier. Gamitin ang mga testing images na ginawa mo kanina, hindi ang mga larawang ginamit mo para sa training.
+1. Sundin ang [dokumentasyon tungkol sa pagsubok sa iyong modelo sa dokumentasyon ng Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) upang subukan ang iyong classifier ng larawan. Gamitin ang mga larawang ginawa mo kanina para sa pagsubok, hindi ang alinman sa mga larawang ginamit mo sa pagsasanay.
 
-    ![Isang hilaw na saging na na-predict bilang hilaw na may 98.9% probability, hinog na may 1.1% probability](../../../../../translated_images/tl/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Hinulaang hilaw ang isang hilaw na saging na may 98.9% posibilidad, at hinulaang hinog na may 1.1% posibilidad](../../../../../translated_images/tl/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Subukan ang lahat ng testing images na mayroon ka at obserbahan ang mga probabilities.
+1. Subukan ang lahat ng larawan para sa pagsubok na mayroon ka at obserbahan ang mga posibilidad.
 
-## I-retrain ang iyong image classifier
+## Sanayin muli ang iyong classifier ng larawan
 
-Kapag sinubukan mo ang iyong classifier, maaaring hindi nito maibigay ang mga resulta na iyong inaasahan. Ang mga image classifier ay gumagamit ng machine learning upang gumawa ng mga hula tungkol sa kung ano ang nasa larawan, base sa probabilities na ang partikular na mga katangian ng larawan ay tumutugma sa isang partikular na label. Hindi nito naiintindihan kung ano ang nasa larawan - hindi nito alam kung ano ang saging o naiintindihan kung ano ang nagpapakilala sa saging mula sa bangka. Maaari mong pagbutihin ang iyong classifier sa pamamagitan ng muling pagsasanay gamit ang mga larawang mali ang resulta.
+Kapag sinusubukan mo ang iyong classifier, maaaring hindi nito ibigay ang mga resultang inaasahan mo. Gumagamit ang mga classifier ng larawan ng machine learning upang hulaan kung ano ang nasa isang larawan, batay sa mga posibilidad na nagpapahiwatig na tumutugma ang ilang katangian ng larawan sa isang partikular na label. Hindi nito nauunawaan kung ano ang nasa larawan—hindi nito alam kung ano ang saging o nauunawaan kung bakit saging ang isang saging at hindi bangka. Mapagbubuti mo ang classifier mo sa pamamagitan ng pagsasanay muli rito gamit ang mga larawang mali ang pagkakakilala nito.
 
-Sa tuwing gagawa ka ng prediction gamit ang quick test option, ang larawan at mga resulta ay naiimbak. Maaari mong gamitin ang mga larawang ito upang muling sanayin ang iyong modelo.
+Sa tuwing gagawa ka ng hula gamit ang opsyong mabilisang pagsubok, sine-save ang larawan at mga resulta. Magagamit mo ang mga larawang ito upang sanayin muli ang modelo mo.
 
-### Gawain - i-retrain ang iyong image classifier
+### Gawain - sanayin muli ang iyong classifier ng larawan
 
-1. Sundin ang [use the predicted image for training documentation sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) upang muling sanayin ang iyong modelo, gamit ang tamang tag para sa bawat larawan.
+1. Sundin ang [dokumentasyon tungkol sa paggamit ng hinulaang larawan para sa pagsasanay sa dokumentasyon ng Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) upang sanayin muli ang modelo mo, gamit ang tamang tag para sa bawat larawan.
 
-1. Kapag na-retrain na ang iyong modelo, subukan ito gamit ang mga bagong larawan.
+1. Kapag nasanay na muli ang modelo mo, subukan ito gamit ang mga bagong larawan.
 
 ---
 
 ## 🚀 Hamon
 
-Ano sa tingin mo ang mangyayari kung gumamit ka ng larawan ng strawberry sa isang modelong sinanay sa saging, o larawan ng inflatable na saging, o tao na nakasuot ng banana suit, o kahit isang dilaw na cartoon character tulad ng isang tauhan mula sa Simpsons?
+Ano sa palagay mo ang mangyayari kung gagamit ka ng larawan ng strawberry sa modelong sinanay gamit ang mga saging, o larawan ng inflatable na saging, o taong nakasuot ng kasuotang saging, o maging dilaw na cartoon character gaya ng isang tauhan mula sa The Simpsons?
 
-Subukan ito at tingnan ang mga prediction. Maaari kang maghanap ng mga larawan gamit ang [Bing Image search](https://www.bing.com/images/trending).
+Subukan ito at tingnan ang mga hula. Makakahanap ka ng mga larawang susubukan gamit ang [Paghahanap ng Larawan sa Bing](https://www.bing.com/images/trending).
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng leksiyon
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Pagsusulit pagkatapos ng leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-* Kapag sinanay mo ang iyong classifier, makikita mo ang mga halaga para sa *Precision*, *Recall*, at *AP* na nagre-rate sa modelong ginawa. Basahin kung ano ang mga halagang ito gamit ang [evaluate the classifier section ng build a classifier quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Basahin kung paano pagbutihin ang iyong classifier mula sa [how to improve your Custom Vision model sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Noong sinanay mo ang classifier, malamang na nakita mo ang mga halaga ng *Precision*, *Recall*, at *AP* na sumusukat sa nagawang modelo. Alamin ang kahulugan ng mga halagang ito sa pamamagitan ng pagbabasa sa [bahagi tungkol sa pagsusuri ng classifier sa mabilisang pagsisimula ng pagbuo ng classifier sa dokumentasyon ng Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Alamin kung paano pagbutihin ang classifier mo sa [dokumentasyon ng Microsoft tungkol sa kung paano pagbutihin ang modelo mo sa Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
-## Takdang Aralin
+## Takdang-Aralin
 
-[Sanayin ang iyong classifier para sa iba't ibang prutas at gulay](assignment.md)
+[Sanayin ang iyong classifier para sa maraming uri ng prutas at gulay](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

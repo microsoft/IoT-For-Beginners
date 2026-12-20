@@ -1,49 +1,49 @@
-# Isalin ang pagsasalita - Raspberry Pi
+# Pagsasalin ng pananalita - Raspberry Pi
 
-Sa bahaging ito ng aralin, magsusulat ka ng code upang isalin ang teksto gamit ang serbisyo ng tagasalin.
+Sa bahaging ito ng aralin, magsusulat ka ng code para magsalin ng text gamit ang serbisyo ng translator.
 
-## I-convert ang teksto sa pagsasalita gamit ang serbisyo ng tagasalin
+## I-convert ang text sa pananalita gamit ang serbisyo ng translator
 
-Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa halip, maaari mong gamitin ang Translator service upang isalin ang teksto na nabuo ng speech to text service, pati na rin ang teksto ng sinasalitang tugon. Ang serbisyong ito ay may REST API na magagamit mo upang isalin ang teksto.
+Hindi sinusuportahan ng REST API ng serbisyo ng speech ang direktang pagsasalin. Sa halip, maaari mong gamitin ang serbisyo ng Translator para isalin ang text na nabuo ng serbisyo ng speech-to-text, pati na ang text ng binibigkas na tugon. May REST API ang serbisyong ito na magagamit mo para magsalin ng text.
 
-### Gawain - gamitin ang translator resource upang isalin ang teksto
+### Gawain - gamitin ang resource ng translator para magsalin ng text
 
-1. Ang iyong smart timer ay magkakaroon ng 2 wika na nakatakda - ang wika ng server na ginamit upang sanayin ang LUIS (ang parehong wika ay ginagamit din upang bumuo ng mga mensahe para kausapin ang user), at ang wika na sinasalita ng user. I-update ang `language` variable upang maging wika na sinasalita ng user, at magdagdag ng bagong variable na tinatawag na `server_language` para sa wika na ginamit upang sanayin ang LUIS:
+1. Magtatakda ang iyong smart timer ng 2 wika - ang wika ng server na ginamit para sanayin ang LUIS (ginagamit din ang wikang ito sa pagbuo ng mga mensaheng sasabihin sa user), at ang wikang sinasalita ng user. I-update ang `language` variable para maging wikang sasabihin ng user, at magdagdag ng bagong variable na tatawaging `server_language` para sa wikang ginamit para sanayin ang LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Palitan ang `<user language>` ng pangalan ng locale para sa wika na iyong gagamitin, halimbawa `fr-FR` para sa French, o `zn-HK` para sa Cantonese.
+    Palitan ang `<user language>` ng pangalan ng locale para sa wikang gagamitin mo sa pagsasalita, halimbawa `fr-FR` para sa French, o `zn-HK` para sa Cantonese.
 
-    Palitan ang `<server language>` ng pangalan ng locale para sa wika na ginamit upang sanayin ang LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Maaari mong makita ang listahan ng mga suportadong wika at ang kanilang mga pangalan ng locale sa [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Kung hindi ka nagsasalita ng maraming wika, maaari mong gamitin ang serbisyo tulad ng [Bing Translate](https://www.bing.com/translator) o [Google Translate](https://translate.google.com) upang isalin mula sa iyong gustong wika patungo sa wika ng iyong pinili. Ang mga serbisyong ito ay maaari ring magpatugtog ng audio ng isinaling teksto.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Halimbawa, kung sinanay mo ang LUIS sa English, ngunit nais mong gamitin ang French bilang wika ng user, maaari mong isalin ang mga pangungusap tulad ng "set a 2 minute and 27 second timer" mula sa English patungo sa French gamit ang Bing Translate, pagkatapos ay gamitin ang **Listen translation** button upang magsalita ng pagsasalin sa iyong mikropono.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Ang listen translation button sa Bing translate](../../../../../translated_images/tl/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/tl/bing-translate.348aa796d6efe2a9.webp)
 
-1. Idagdag ang translator API key sa ibaba ng `speech_api_key`:
+1. Idagdag ang API key ng translator sa ibaba ng `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Palitan ang `<key>` ng API key para sa iyong translator service resource.
+    Palitan ang `<key>` ng API key para sa resource ng iyong serbisyo ng translator.
 
-1. Sa itaas ng `say` function, tukuyin ang isang `translate_text` function na magsasalin ng teksto mula sa server language patungo sa user language:
+1. Sa itaas ng `say` function, magtakda ng `translate_text` function na magsasalin ng text mula sa wika ng server papunta sa wika ng user:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Ang mga wika na "from" at "to" ay ipinapasa sa function na ito - kailangang i-convert ng iyong app mula sa user language patungo sa server language kapag kinikilala ang pagsasalita, at mula sa server language patungo sa user language kapag nagbibigay ng sinasalitang feedback.
+    Ipinapasa sa function na ito ang mga wikang pinagmulan at patutunguhan - kailangang mag-convert ang iyong app mula sa wika ng user papunta sa wika ng server kapag kinikilala ang pananalita, at mula sa wika ng server papunta sa wika ng user kapag nagbibigay ng binibigkas na feedback.
 
-1. Sa loob ng function na ito, tukuyin ang URL at headers para sa REST API call:
+1. Sa loob ng function na ito, tukuyin ang URL at mga header para sa tawag sa REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa 
     }
     ```
 
-    Ang URL para sa API na ito ay hindi location-specific, sa halip ang lokasyon ay ipinapasa bilang header. Ang API key ay direktang ginagamit, kaya hindi tulad ng speech service, walang pangangailangan na kumuha ng access token mula sa token issuer API.
+    Hindi nakatali sa partikular na lokasyon ang URL para sa API na ito; sa halip, ipinapasa ang lokasyon bilang header. Direktang ginagamit ang API key, kaya hindi tulad ng serbisyo ng speech, hindi kailangang kumuha ng access token mula sa token issuer API.
 
-1. Sa ibaba nito, tukuyin ang mga parameters at body para sa tawag:
+1. Sa ibaba nito, tukuyin ang mga parameter at body para sa tawag:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa 
     }]
     ```
 
-    Ang `params` ay tumutukoy sa mga parameter na ipapasa sa API call, na ipinapasa ang "from" at "to" na mga wika. Ang tawag na ito ay magsasalin ng teksto mula sa "from" language patungo sa "to" language.
+    Ang `params` ang tumutukoy sa mga parameter na ipapasa sa tawag sa API, kasama ang mga wikang pinagmulan at patutunguhan. Isasalin ng tawag na ito ang text mula sa wikang `from` papunta sa wikang `to` .
 
-    Ang `body` ay naglalaman ng teksto na isasalin. Ito ay isang array, dahil maraming mga bloke ng teksto ang maaaring isalin sa parehong tawag.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Gawin ang tawag sa REST API, at kunin ang tugon:
+1. Tawagan ang REST API at kunin ang tugon:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Ang tugon na bumabalik ay isang JSON array, na may isang item na naglalaman ng mga pagsasalin. Ang item na ito ay may array para sa mga pagsasalin ng lahat ng mga item na ipinasa sa body.
+    Ang tugong matatanggap ay isang JSON array na may isang item na naglalaman ng mga pagsasalin. May array ang item na ito para sa mga pagsasalin ng lahat ng item na ipinasa sa body.
 
     ```json
     [
@@ -95,13 +95,13 @@ Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa 
     ]
     ```
 
-1. Ibalik ang `text` property mula sa unang pagsasalin mula sa unang item sa array:
+1. Ibalik ang `test` property mula sa unang pagsasalin ng unang item sa array:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. I-update ang `while True` loop upang isalin ang teksto mula sa tawag sa `convert_speech_to_text` mula sa user language patungo sa server language:
+1. I-update ang `while True` loop para isalin ang text mula sa tawag sa `convert_speech_to_text` mula sa wika ng user papunta sa wika ng server:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa 
         device_client.send_message(message)
     ```
 
-    Ang code na ito ay nagpi-print din ng orihinal at isinaling bersyon ng teksto sa console.
+    Nagpi-print din ang code na ito sa console ng orihinal at isinaling bersyon ng text.
 
-1. I-update ang `say` function upang isalin ang teksto na sasabihin mula sa server language patungo sa user language:
+1. I-update ang `say` function para isalin ang text na sasabihin mula sa wika ng server papunta sa wika ng user:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa 
         play_speech(speech)
     ```
 
-    Ang code na ito ay nagpi-print din ng orihinal at isinaling bersyon ng teksto sa console.
+    Nagpi-print din ang code na ito sa console ng orihinal at isinaling bersyon ng text.
 
-1. Patakbuhin ang iyong code. Siguraduhin na ang iyong function app ay tumatakbo, at humiling ng timer sa user language, alinman sa pamamagitan ng pagsasalita ng wika na iyon mismo, o gamit ang translation app.
+1. Patakbuhin ang iyong code. Tiyaking tumatakbo ang iyong function app, at humiling ng timer sa wika ng user, sa pamamagitan man ng pagsasalita mo mismo sa wikang iyon o paggamit ng translation app.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ Ang REST API ng speech service ay hindi sumusuporta sa direktang pagsasalin. Sa 
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Dahil sa iba't ibang paraan ng pagsasabi ng isang bagay sa iba't ibang wika, maaaring makakuha ka ng mga pagsasalin na bahagyang naiiba sa mga halimbawa na ibinigay mo sa LUIS. Kung ganito ang kaso, magdagdag ng mas maraming halimbawa sa LUIS, muling sanayin, pagkatapos ay muling i-publish ang modelo.
+    > 💁 Dahil magkakaiba ang paraan ng pagsasabi ng isang bagay sa iba't ibang wika, maaaring bahagyang mag-iba ang mga pagsasalin kumpara sa mga halimbawang ibinigay mo sa LUIS. Kung mangyari ito, magdagdag pa ng mga halimbawa sa LUIS, sanayin itong muli, at pagkatapos ay i-publish muli ang modelo.
 
-> 💁 Maaari mong makita ang code na ito sa [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) folder.
+> 💁 Makikita mo ang code na ito sa [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) na folder.
 
-😀 Tagumpay ang iyong multilingual timer program!
+😀 Tagumpay ang iyong programang timer na maraming wika!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

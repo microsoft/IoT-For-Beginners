@@ -1,54 +1,55 @@
-# Migrasikan Logika Aplikasi Anda ke Cloud
+# Migrasikan logika aplikasi Anda ke cloud
 
-![Gambaran sketchnote dari pelajaran ini](../../../../../translated_images/id/lesson-9.dfe99c8e891f48e1.webp)
+![Gambaran umum pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/id/lesson-9.dfe99c8e891f48e1.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
+> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk melihat versi yang lebih besar.
 
-Pelajaran ini diajarkan sebagai bagian dari [Proyek IoT untuk Pemula - Seri Pertanian Digital](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) dari [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Kontrol perangkat IoT Anda dengan kode tanpa server](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+Pelajaran ini diajarkan sebagai bagian dari [seri IoT for Beginners Project 2 - Digital Agriculture](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) dari [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-## Kuis Pra-Pelajaran
+[![Kendalikan perangkat IoT Anda dengan kode tanpa server](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-[Kuis Pra-Pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+## Kuis prapelajaran
+
+[Kuis prapelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Pendahuluan
 
-Pada pelajaran sebelumnya, Anda telah belajar cara menghubungkan pemantauan kelembapan tanah tanaman dan kontrol relay ke layanan IoT berbasis cloud. Langkah berikutnya adalah memindahkan kode server yang mengontrol waktu relay ke cloud. Dalam pelajaran ini, Anda akan belajar cara melakukannya menggunakan fungsi tanpa server.
+Pada pelajaran sebelumnya, Anda telah mempelajari cara menghubungkan pemantauan kelembapan tanah tanaman dan kendali relay ke layanan IoT berbasis cloud. Langkah berikutnya adalah memindahkan kode server yang mengendalikan pengaturan waktu relay ke cloud. Dalam pelajaran ini, Anda akan mempelajari cara melakukannya menggunakan fungsi tanpa server.
 
-Dalam pelajaran ini kita akan membahas:
+Dalam pelajaran ini, kita akan membahas:
 
-* [Apa itu tanpa server?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Membuat aplikasi tanpa server](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Membuat pemicu acara IoT Hub](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Mengirim permintaan metode langsung dari kode tanpa server](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Menyebarkan kode tanpa server Anda ke cloud](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Apa itu tanpa server?](#what-is-serverless)
+* [Membuat aplikasi tanpa server](#create-a-serverless-application)
+* [Membuat pemicu peristiwa IoT Hub](#create-an-iot-hub-event-trigger)
+* [Mengirim permintaan metode langsung dari kode tanpa server](#send-direct-method-requests-from-serverless-code)
+* [Menerapkan kode tanpa server ke cloud](#deploy-your-serverless-code-to-the-cloud)
 
 ## Apa itu tanpa server?
 
-Tanpa server, atau komputasi tanpa server, melibatkan pembuatan blok kode kecil yang dijalankan di cloud sebagai respons terhadap berbagai jenis acara. Ketika acara terjadi, kode Anda dijalankan dan diberikan data tentang acara tersebut. Acara ini dapat berasal dari berbagai hal, termasuk permintaan web, pesan yang dimasukkan ke dalam antrean, perubahan data dalam database, atau pesan yang dikirim ke layanan IoT oleh perangkat IoT.
+Komputasi tanpa server melibatkan pembuatan blok-blok kode kecil yang dijalankan di cloud sebagai respons terhadap berbagai jenis peristiwa. Saat peristiwa terjadi, kode Anda dijalankan dan diberi data tentang peristiwa tersebut. Peristiwa ini dapat berasal dari banyak hal, termasuk permintaan web, pesan yang dimasukkan ke antrean, perubahan data dalam basis data, atau pesan yang dikirim ke layanan IoT oleh perangkat IoT.
 
-![Acara yang dikirim dari layanan IoT ke layanan tanpa server, semuanya diproses secara bersamaan oleh beberapa fungsi yang dijalankan](../../../../../translated_images/id/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Peristiwa yang dikirim dari layanan IoT ke layanan tanpa server, semuanya diproses secara bersamaan oleh beberapa fungsi yang berjalan](../../../../../translated_images/id/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Jika Anda pernah menggunakan pemicu database sebelumnya, Anda dapat menganggap ini sebagai hal yang sama, yaitu kode yang dipicu oleh acara seperti memasukkan baris.
+> 💁 Jika Anda pernah menggunakan pemicu basis data, Anda dapat menganggap ini sebagai hal yang sama: kode dipicu oleh suatu peristiwa, seperti penyisipan baris.
 
-![Ketika banyak acara dikirim secara bersamaan, layanan tanpa server meningkat untuk menjalankan semuanya secara bersamaan](../../../../../translated_images/id/serverless-scaling.f8c769adf0413fd1.webp)
+![Saat banyak peristiwa dikirim secara bersamaan, layanan tanpa server meningkatkan kapasitasnya untuk menjalankan semuanya pada saat yang sama](../../../../../translated_images/id/serverless-scaling.f8c769adf0413fd1.webp)
 
-Kode Anda hanya dijalankan ketika acara terjadi, tidak ada yang menjaga kode Anda tetap aktif di waktu lain. Acara terjadi, kode Anda dimuat dan dijalankan. Ini membuat tanpa server sangat skalabel - jika banyak acara terjadi secara bersamaan, penyedia cloud dapat menjalankan fungsi Anda sebanyak yang Anda butuhkan secara bersamaan di berbagai server yang tersedia. Kekurangannya adalah jika Anda perlu berbagi informasi antar acara, Anda harus menyimpannya di tempat lain seperti database daripada menyimpannya di memori.
+Kode Anda hanya dijalankan saat peristiwa terjadi; di waktu lainnya tidak ada yang membuat kode Anda tetap aktif. Peristiwa terjadi, lalu kode Anda dimuat dan dijalankan. Hal ini membuat komputasi tanpa server sangat mudah diskalakan: jika banyak peristiwa terjadi secara bersamaan, penyedia cloud dapat menjalankan fungsi Anda sebanyak yang diperlukan pada saat yang sama di server mana pun yang tersedia. Kekurangannya, jika Anda perlu berbagi informasi antarperistiwa, Anda harus menyimpannya di suatu tempat seperti basis data, bukan menyimpannya di memori.
 
-Kode Anda ditulis sebagai fungsi yang mengambil detail tentang acara sebagai parameter. Anda dapat menggunakan berbagai bahasa pemrograman untuk menulis fungsi tanpa server ini.
+Kode Anda ditulis sebagai fungsi yang menerima detail tentang peristiwa sebagai parameter. Anda dapat menggunakan berbagai bahasa pemrograman untuk menulis fungsi tanpa server ini.
 
-> 🎓 Tanpa server juga disebut sebagai Functions as a Service (FaaS) karena setiap pemicu acara diimplementasikan sebagai fungsi dalam kode.
+> 🎓 Komputasi tanpa server juga disebut Functions as a Service (FaaS) karena setiap pemicu peristiwa diterapkan sebagai fungsi dalam kode.
 
-Meskipun namanya tanpa server, sebenarnya menggunakan server. Penamaan ini karena Anda sebagai pengembang tidak perlu peduli tentang server yang diperlukan untuk menjalankan kode Anda, yang Anda pedulikan hanyalah bahwa kode Anda dijalankan sebagai respons terhadap acara. Penyedia cloud memiliki *runtime* tanpa server yang mengelola alokasi server, jaringan, penyimpanan, CPU, memori, dan semua hal lain yang diperlukan untuk menjalankan kode Anda. Model ini berarti Anda tidak dapat membayar per server untuk layanan tersebut, karena tidak ada server. Sebaliknya, Anda membayar untuk waktu kode Anda berjalan dan jumlah memori yang digunakan.
+Terlepas dari namanya, komputasi tanpa server sebenarnya menggunakan server. Penamaan ini digunakan karena sebagai pengembang, Anda tidak perlu memikirkan server yang diperlukan untuk menjalankan kode; yang penting bagi Anda hanyalah kode dijalankan sebagai respons terhadap suatu peristiwa. Penyedia cloud memiliki *runtime* tanpa server yang mengelola penyediaan server, jaringan, penyimpanan, CPU, memori, dan segala hal lain yang diperlukan untuk menjalankan kode Anda. Dengan model ini, Anda tidak membayar layanan per server karena tidak ada server khusus. Sebagai gantinya, Anda membayar berdasarkan lama kode berjalan dan jumlah memori yang digunakan.
 
-> 💰 Tanpa server adalah salah satu cara termurah untuk menjalankan kode di cloud. Misalnya, pada saat penulisan, satu penyedia cloud memungkinkan semua fungsi tanpa server Anda dijalankan sebanyak 1.000.000 kali per bulan sebelum mereka mulai mengenakan biaya, dan setelah itu mereka mengenakan biaya US$0,20 untuk setiap 1.000.000 eksekusi. Ketika kode Anda tidak berjalan, Anda tidak membayar.
+> 💰 Komputasi tanpa server adalah salah satu cara termurah untuk menjalankan kode di cloud. Misalnya, saat tulisan ini dibuat, salah satu penyedia cloud mengizinkan semua fungsi tanpa server Anda dijalankan dengan total gabungan 1.000.000 kali per bulan sebelum mulai mengenakan biaya. Setelah itu, biayanya adalah US$0.20 untuk setiap 1.000.000 eksekusi. Saat kode Anda tidak berjalan, Anda tidak perlu membayar.
 
 Sebagai pengembang IoT, model tanpa server sangat ideal. Anda dapat menulis fungsi yang dipanggil sebagai respons terhadap pesan yang dikirim dari perangkat IoT mana pun yang terhubung ke layanan IoT yang dihosting di cloud. Kode Anda akan menangani semua pesan yang dikirim, tetapi hanya berjalan saat diperlukan.
 
-✅ Lihat kembali kode yang Anda tulis sebagai kode server yang mendengarkan pesan melalui MQTT. Bagaimana ini dapat berjalan di cloud menggunakan tanpa server? Bagaimana menurut Anda kode tersebut mungkin perlu diubah untuk mendukung komputasi tanpa server?
+✅ Tinjau kembali kode yang Anda tulis sebagai kode server untuk mendengarkan pesan melalui MQTT. Bagaimana kode ini dapat berjalan di cloud dengan model tanpa server? Menurut Anda, bagaimana kode tersebut perlu diubah agar mendukung komputasi tanpa server?
 
-> 💁 Model tanpa server sedang bergerak ke layanan cloud lainnya selain menjalankan kode. Misalnya, database tanpa server tersedia di cloud menggunakan model harga tanpa server di mana Anda membayar per permintaan yang dilakukan terhadap database, seperti kueri atau penyisipan, biasanya menggunakan harga berdasarkan seberapa banyak pekerjaan yang dilakukan untuk melayani permintaan tersebut. Misalnya, satu perintah select untuk satu baris terhadap kunci utama akan lebih murah daripada operasi yang rumit yang menggabungkan banyak tabel dan mengembalikan ribuan baris.
+> 💁 Model tanpa server mulai diterapkan pada layanan cloud lainnya selain untuk menjalankan kode. Misalnya, basis data tanpa server tersedia di cloud dengan model harga tanpa server, yaitu Anda membayar setiap permintaan yang dilakukan ke basis data, seperti kueri atau penyisipan. Biasanya, harga ditentukan berdasarkan jumlah pekerjaan untuk memenuhi permintaan tersebut. Contohnya, satu perintah select untuk satu baris menggunakan kunci utama akan lebih murah daripada operasi rumit yang menggabungkan banyak tabel dan mengembalikan ribuan baris.
 
 ## Membuat aplikasi tanpa server
 
@@ -56,39 +57,39 @@ Layanan komputasi tanpa server dari Microsoft disebut Azure Functions.
 
 ![Logo Azure Functions](../../../../../translated_images/id/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Video pendek di bawah ini memberikan gambaran tentang Azure Functions.
+Video singkat di bawah ini memberikan gambaran umum tentang Azure Functions
 
-[![Video gambaran Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Video gambaran umum Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
 > 🎥 Klik gambar di atas untuk menonton video
 
-✅ Luangkan waktu untuk melakukan penelitian dan baca gambaran umum Azure Functions di [dokumentasi Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Luangkan waktu untuk mencari informasi dan membaca gambaran umum Azure Functions di [dokumentasi Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Untuk menulis Azure Functions, Anda memulai dengan aplikasi Azure Functions dalam bahasa pilihan Anda. Secara default, Azure Functions mendukung Python, JavaScript, TypeScript, C#, F#, Java, dan Powershell. Dalam pelajaran ini, Anda akan belajar cara menulis aplikasi Azure Functions dalam Python.
+Untuk menulis Azure Functions, Anda memulai dengan aplikasi Azure Functions dalam bahasa pilihan Anda. Secara bawaan, Azure Functions mendukung Python, JavaScript, TypeScript, C#, F#, Java, dan Powershell. Dalam pelajaran ini, Anda akan mempelajari cara menulis aplikasi Azure Functions dengan Python.
 
-> 💁 Azure Functions juga mendukung custom handlers sehingga Anda dapat menulis fungsi Anda dalam bahasa apa pun yang mendukung permintaan HTTP, termasuk bahasa lama seperti COBOL.
+> 💁 Azure Functions juga mendukung handler kustom, sehingga Anda dapat menulis fungsi dalam bahasa apa pun yang mendukung permintaan HTTP, termasuk bahasa lama seperti COBOL.
 
-Aplikasi fungsi terdiri dari satu atau lebih *pemicu* - fungsi yang merespons acara. Anda dapat memiliki beberapa pemicu dalam satu aplikasi fungsi, semuanya berbagi konfigurasi umum. Misalnya, dalam file konfigurasi untuk aplikasi Functions Anda, Anda dapat memiliki detail koneksi IoT Hub Anda, dan semua fungsi dalam aplikasi dapat menggunakan ini untuk terhubung dan mendengarkan acara.
+Aplikasi Functions terdiri atas satu atau beberapa *pemicu* —fungsi yang merespons peristiwa. Anda dapat memiliki beberapa pemicu dalam satu aplikasi Functions, dan semuanya menggunakan konfigurasi bersama. Misalnya, dalam file konfigurasi aplikasi Functions, Anda dapat menyimpan detail koneksi IoT Hub, lalu semua fungsi di dalam aplikasi dapat menggunakannya untuk terhubung dan mendengarkan peristiwa.
 
-### Tugas - instal alat Azure Functions
+### Tugas - memasang alat Azure Functions
 
-> Pada saat penulisan, alat kode Azure Functions belum sepenuhnya berfungsi pada Apple Silicon dengan proyek Python. Anda perlu menggunakan Mac berbasis Intel, PC Windows, atau PC Linux sebagai gantinya.
+> Saat tulisan ini dibuat, alat kode Azure Functions belum berfungsi sepenuhnya pada Apple Silicon untuk proyek Python. Anda perlu menggunakan Mac berbasis Intel, PC Windows, atau PC Linux.
 
-Salah satu fitur hebat dari Azure Functions adalah Anda dapat menjalankannya secara lokal. Runtime yang sama yang digunakan di cloud dapat dijalankan di komputer Anda, memungkinkan Anda menulis kode yang merespons pesan IoT dan menjalankannya secara lokal. Anda bahkan dapat melakukan debug kode Anda saat acara ditangani. Setelah Anda puas dengan kode Anda, kode tersebut dapat disebarkan ke cloud.
+Salah satu keunggulan Azure Functions adalah Anda dapat menjalankannya secara lokal. Runtime yang sama dengan yang digunakan di cloud dapat dijalankan di komputer Anda. Dengan demikian, Anda dapat menulis kode yang merespons pesan IoT dan menjalankannya secara lokal. Anda bahkan dapat men-debug kode saat peristiwa ditangani. Setelah puas dengan kode Anda, kode tersebut dapat diterapkan ke cloud.
 
-Alat Azure Functions tersedia sebagai CLI, yang dikenal sebagai Azure Functions Core Tools.
+Alat Azure Functions tersedia sebagai CLI yang dikenal sebagai Azure Functions Core Tools.
 
-1. Instal alat inti Azure Functions dengan mengikuti petunjuk di [dokumentasi Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Pasang Azure Functions Core Tools dengan mengikuti petunjuk di [dokumentasi Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Instal ekstensi Azure Functions untuk VS Code. Ekstensi ini menyediakan dukungan untuk membuat, melakukan debug, dan menyebarkan fungsi Azure. Lihat [dokumentasi ekstensi Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) untuk petunjuk tentang cara menginstal ekstensi ini di VS Code.
+1. Pasang ekstensi Azure Functions untuk VS Code. Ekstensi ini menyediakan dukungan untuk membuat, men-debug, dan menerapkan Azure Functions. Lihat [dokumentasi ekstensi Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) untuk petunjuk memasang ekstensi ini di VS Code.
 
-Ketika Anda menyebarkan aplikasi Azure Functions Anda ke cloud, aplikasi tersebut perlu menggunakan sedikit penyimpanan cloud untuk menyimpan hal-hal seperti file aplikasi dan file log. Ketika Anda menjalankan aplikasi Functions Anda secara lokal, Anda tetap perlu terhubung ke penyimpanan cloud, tetapi alih-alih menggunakan penyimpanan cloud yang sebenarnya, Anda dapat menggunakan emulator penyimpanan yang disebut [Azurite](https://github.com/Azure/Azurite). Emulator ini berjalan secara lokal tetapi bertindak seperti penyimpanan cloud.
+Saat menerapkan aplikasi Azure Functions ke cloud, aplikasi tersebut memerlukan sedikit penyimpanan cloud untuk menyimpan hal-hal seperti file aplikasi dan file log. Saat menjalankan aplikasi Functions secara lokal, Anda tetap perlu terhubung ke penyimpanan cloud. Namun, alih-alih menggunakan penyimpanan cloud sungguhan, Anda dapat menggunakan emulator penyimpanan bernama [Azurite](https://github.com/Azure/Azurite). Emulator ini berjalan secara lokal, tetapi berfungsi seperti penyimpanan cloud.
 
-> 🎓 Di Azure, penyimpanan yang digunakan Azure Functions adalah Azure Storage Account. Akun ini dapat menyimpan file, blob, data dalam tabel, atau data dalam antrean. Anda dapat berbagi satu akun penyimpanan antara banyak aplikasi, seperti aplikasi Functions dan aplikasi web.
+> 🎓 Di Azure, penyimpanan yang digunakan Azure Functions adalah Azure Storage Account. Akun ini dapat menyimpan file, blob, data dalam tabel, atau data dalam antrean. Anda dapat berbagi satu akun penyimpanan di antara banyak aplikasi, seperti aplikasi Functions dan aplikasi web.
 
-1. Azurite adalah aplikasi Node.js, jadi Anda perlu menginstal Node.js. Anda dapat menemukan unduhan dan petunjuk instalasi di [situs web Node.js](https://nodejs.org/). Jika Anda menggunakan Mac, Anda juga dapat menginstalnya dari [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite adalah aplikasi Node.js, jadi Anda perlu memasang Node.js. Petunjuk untuk mengunduh dan memasangnya tersedia di [situs web Node.js](https://nodejs.org/). Jika Anda menggunakan Mac, Anda juga dapat memasangnya dari [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Instal Azurite menggunakan perintah berikut (`npm` adalah alat yang diinstal saat Anda menginstal Node.js):
+1. Pasang Azurite menggunakan perintah berikut (`npm` adalah alat yang dipasang saat Anda memasang Node.js):
 
     ```sh
     npm install -g azurite
@@ -100,13 +101,13 @@ Ketika Anda menyebarkan aplikasi Azure Functions Anda ke cloud, aplikasi tersebu
     mkdir azurite
     ```
 
-1. Jalankan Azurite, dengan memberikan folder baru ini:
+1. Jalankan Azurite dengan meneruskan folder baru ini:
 
     ```sh
     azurite --location azurite
     ```
 
-    Emulator penyimpanan Azurite akan diluncurkan dan siap untuk runtime Functions lokal untuk terhubung.
+    Emulator penyimpanan Azurite akan dimulai dan siap dihubungkan ke runtime Functions lokal.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,11 +119,11 @@ Ketika Anda menyebarkan aplikasi Azure Functions Anda ke cloud, aplikasi tersebu
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Tugas - buat proyek Azure Functions
+### Tugas - membuat proyek Azure Functions
 
 CLI Azure Functions dapat digunakan untuk membuat aplikasi Functions baru.
 
-1. Buat folder untuk aplikasi Functions Anda dan navigasikan ke dalamnya. Beri nama `soil-moisture-trigger`.
+1. Buat folder untuk aplikasi Functions Anda, lalu buka folder tersebut. Beri nama `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
@@ -138,13 +139,13 @@ CLI Azure Functions dapat digunakan untuk membuat aplikasi Functions baru.
 1. Aktifkan lingkungan virtual:
 
     * Di Windows:
-        * Jika Anda menggunakan Command Prompt, atau Command Prompt melalui Windows Terminal, jalankan:
+        * Jika menggunakan Command Prompt, atau Command Prompt melalui Windows Terminal, jalankan:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Jika Anda menggunakan PowerShell, jalankan:
+        * Jika menggunakan PowerShell, jalankan:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
@@ -156,41 +157,41 @@ CLI Azure Functions dapat digunakan untuk membuat aplikasi Functions baru.
         source ./.venv/bin/activate
         ```
 
-    > 💁 Perintah ini harus dijalankan dari lokasi yang sama di mana Anda menjalankan perintah untuk membuat lingkungan virtual. Anda tidak perlu pernah menavigasi ke dalam folder `.venv`, Anda harus selalu menjalankan perintah aktivasi dan perintah apa pun untuk menginstal paket atau menjalankan kode dari folder tempat Anda berada saat membuat lingkungan virtual.
+    > 💁 Perintah-perintah ini harus dijalankan dari lokasi yang sama dengan lokasi Anda menjalankan perintah untuk membuat lingkungan virtual. Anda tidak perlu masuk ke folder `.venv` ; Anda harus selalu menjalankan perintah aktivasi, serta perintah untuk memasang paket atau menjalankan kode, dari folder tempat Anda membuat lingkungan virtual.
 
-1. Jalankan perintah berikut untuk membuat aplikasi Functions di dalam folder ini:
+1. Jalankan perintah berikut untuk membuat aplikasi Functions di folder ini:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    Ini akan membuat tiga file di dalam folder saat ini:
+    Perintah ini akan membuat tiga file di dalam folder saat ini:
 
-    * `host.json` - dokumen JSON ini berisi pengaturan untuk aplikasi Functions Anda. Anda tidak perlu memodifikasi pengaturan ini.
-    * `local.settings.json` - dokumen JSON ini berisi pengaturan yang akan digunakan aplikasi Anda saat berjalan secara lokal, seperti string koneksi untuk IoT Hub Anda. Pengaturan ini hanya lokal, dan tidak boleh ditambahkan ke kontrol kode sumber. Ketika Anda menyebarkan aplikasi ke cloud, pengaturan ini tidak disebarkan, melainkan pengaturan Anda dimuat dari pengaturan aplikasi. Ini akan dibahas lebih lanjut dalam pelajaran ini.
-    * `requirements.txt` - ini adalah [file persyaratan Pip](https://pip.pypa.io/en/stable/user_guide/#requirements-files) yang berisi paket Pip yang diperlukan untuk menjalankan aplikasi Functions Anda.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. File `local.settings.json` memiliki pengaturan untuk akun penyimpanan yang akan digunakan aplikasi Functions. Ini default ke pengaturan kosong, jadi perlu diatur. Untuk terhubung ke emulator penyimpanan lokal Azurite, atur nilai ini ke:
+1. File `local.settings.json` berisi pengaturan akun penyimpanan yang akan digunakan aplikasi Functions. Nilai bawaannya adalah kosong, jadi perlu diatur. Untuk terhubung ke emulator penyimpanan lokal Azurite, atur nilainya seperti berikut:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Instal paket Pip yang diperlukan menggunakan file persyaratan:
+1. Pasang paket Pip yang diperlukan menggunakan file requirements:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Paket Pip yang diperlukan harus ada di file ini, sehingga ketika aplikasi Functions disebarkan ke cloud, runtime dapat memastikan bahwa ia menginstal paket yang benar.
+    > 💁 Paket Pip yang diperlukan harus tercantum dalam file ini agar saat aplikasi Functions diterapkan ke cloud, runtime dapat memastikan paket yang benar dipasang.
 
-1. Untuk menguji apakah semuanya berfungsi dengan benar, Anda dapat memulai runtime Functions. Jalankan perintah berikut untuk melakukannya:
+1. Untuk menguji apakah semuanya berfungsi dengan benar, Anda dapat memulai runtime Functions. Jalankan perintah berikut:
 
     ```sh
     func start
     ```
 
-    Anda akan melihat runtime mulai dan melaporkan bahwa ia tidak menemukan fungsi pekerjaan apa pun (pemicu).
+    Anda akan melihat runtime dimulai dan melaporkan bahwa runtime tidak menemukan fungsi pekerjaan apa pun (pemicu).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ CLI Azure Functions dapat digunakan untuk membuat aplikasi Functions baru.
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Jika Anda menerima pemberitahuan firewall, berikan akses karena aplikasi `func` perlu dapat membaca dan menulis ke jaringan Anda.
-> ⚠️ Jika Anda menggunakan macOS, mungkin ada peringatan dalam output:
->
-> ```output
+
+    > ⚠️ Jika muncul pemberitahuan firewall, izinkan akses karena aplikasi `func` harus dapat membaca dan menulis ke jaringan Anda.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,18 +220,18 @@ CLI Azure Functions dapat digunakan untuk membuat aplikasi Functions baru.
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Anda dapat mengabaikannya selama aplikasi Functions berjalan dengan benar dan menampilkan fungsi yang sedang berjalan. Seperti yang disebutkan dalam [pertanyaan ini di Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), peringatan ini dapat diabaikan.
+    >
+    > Anda dapat mengabaikan peringatan ini selama aplikasi Functions dimulai dengan benar dan menampilkan daftar fungsi yang berjalan. Seperti yang disebutkan dalam [pertanyaan ini di Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) peringatan tersebut dapat diabaikan.
 
 1. Hentikan aplikasi Functions dengan menekan `ctrl+c`.
 
-1. Buka folder saat ini di VS Code, baik dengan membuka VS Code lalu membuka folder ini, atau dengan menjalankan perintah berikut:
+1. Buka folder saat ini di VS Code, baik dengan membuka VS Code lalu membuka folder ini, maupun dengan menjalankan perintah berikut:
 
     ```sh
     code .
     ```
 
-    VS Code akan mendeteksi proyek Functions Anda dan menampilkan notifikasi yang mengatakan:
+    VS Code akan mendeteksi proyek Functions Anda dan menampilkan notifikasi yang berbunyi:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
@@ -237,27 +240,27 @@ CLI Azure Functions dapat digunakan untuk membuat aplikasi Functions baru.
 
     ![Notifikasi](../../../../../translated_images/id/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Pilih **Yes** dari notifikasi ini.
+    Select **Yes** from this notification.
 
-1. Pastikan lingkungan virtual Python berjalan di terminal VS Code. Hentikan dan mulai ulang jika diperlukan.
+1. Pastikan lingkungan virtual Python sedang berjalan di terminal VS Code. Hentikan lalu mulai ulang jika perlu.
 
-## Membuat Trigger Event IoT Hub
+## Buat pemicu peristiwa IoT Hub
 
-Aplikasi Functions adalah kerangka kerja untuk kode serverless Anda. Untuk merespons event IoT Hub, Anda dapat menambahkan trigger IoT Hub ke aplikasi ini. Trigger ini perlu terhubung ke aliran pesan yang dikirim ke IoT Hub dan meresponsnya. Untuk mendapatkan aliran pesan ini, trigger Anda perlu terhubung ke *event hub compatible endpoint* dari IoT Hub.
+Aplikasi Functions adalah kerangka untuk kode serverless Anda. Untuk merespons peristiwa IoT Hub, Anda dapat menambahkan pemicu IoT Hub ke aplikasi ini. Pemicu ini perlu terhubung ke aliran pesan yang dikirim ke IoT Hub dan merespons pesan tersebut. Untuk mendapatkan aliran pesan ini, pemicu Anda perlu terhubung ke *endpoint yang kompatibel dengan event hub*.
 
-IoT Hub didasarkan pada layanan Azure lain yang disebut Azure Event Hubs. Event Hubs adalah layanan yang memungkinkan Anda mengirim dan menerima pesan, sementara IoT Hub memperluasnya dengan menambahkan fitur untuk perangkat IoT. Cara Anda terhubung untuk membaca pesan dari IoT Hub sama seperti jika Anda menggunakan Event Hubs.
+IoT Hub didasarkan pada layanan Azure lain yang disebut Azure Event Hubs. Event Hubs adalah layanan yang memungkinkan Anda mengirim dan menerima pesan. IoT Hub memperluas layanan ini dengan menambahkan fitur untuk perangkat IoT. Cara Anda terhubung untuk membaca pesan dari IoT Hub sama dengan cara yang digunakan jika Anda memakai Event Hubs.
 
-✅ Lakukan penelitian: Baca ikhtisar Event Hubs di [dokumentasi Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Bagaimana fitur dasarnya dibandingkan dengan IoT Hub?
+✅ Lakukan riset: Baca ringkasan Event Hubs di [dokumentasi Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Bagaimana perbandingan fitur dasarnya dengan IoT Hub?
 
-Agar perangkat IoT dapat terhubung ke IoT Hub, perangkat tersebut harus menggunakan kunci rahasia yang memastikan hanya perangkat yang diizinkan yang dapat terhubung. Hal yang sama berlaku saat terhubung untuk membaca pesan; kode Anda memerlukan string koneksi yang berisi kunci rahasia, bersama dengan detail IoT Hub.
+Agar perangkat IoT dapat terhubung ke IoT Hub, perangkat tersebut harus menggunakan kunci rahasia yang memastikan hanya perangkat yang diizinkan yang dapat terhubung. Hal yang sama berlaku saat menghubungkan untuk membaca pesan. Kode Anda akan memerlukan string koneksi yang berisi kunci rahasia beserta detail IoT Hub.
 
-> 💁 String koneksi default yang Anda dapatkan memiliki izin **iothubowner**, yang memberikan kode apa pun yang menggunakannya izin penuh pada IoT Hub. Idealnya, Anda harus terhubung dengan tingkat izin terendah yang diperlukan. Ini akan dibahas dalam pelajaran berikutnya.
+> 💁 String koneksi default yang Anda dapatkan memiliki izin **iothubowner** , yang memberikan izin penuh pada IoT Hub kepada kode apa pun yang menggunakannya. Sebaiknya Anda terhubung dengan tingkat izin serendah mungkin yang diperlukan. Hal ini akan dibahas pada pelajaran berikutnya.
 
-Setelah trigger Anda terhubung, kode di dalam fungsi akan dipanggil untuk setiap pesan yang dikirim ke IoT Hub, terlepas dari perangkat mana yang mengirimnya. Trigger akan menerima pesan sebagai parameter.
+Setelah pemicu Anda terhubung, kode di dalam fungsi akan dipanggil untuk setiap pesan yang dikirim ke IoT Hub, terlepas dari perangkat yang mengirimkannya. Pesan akan diteruskan ke pemicu sebagai parameter.
 
-### Tugas - mendapatkan string koneksi endpoint Event Hub compatible
+### Tugas - dapatkan string koneksi endpoint yang kompatibel dengan Event Hub
 
-1. Dari terminal VS Code, jalankan perintah berikut untuk mendapatkan string koneksi untuk endpoint Event Hub compatible dari IoT Hub:
+1. Jalankan perintah berikut dari terminal VS Code untuk mendapatkan string koneksi endpoint IoT Hub yang kompatibel dengan Event Hub:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,31 +268,31 @@ Setelah trigger Anda terhubung, kode di dalam fungsi akan dipanggil untuk setiap
                                       --hub-name <hub_name>
     ```
 
-    Ganti `<hub_name>` dengan nama yang Anda gunakan untuk IoT Hub Anda.
+    Ganti `<hub_name>` dengan nama yang Anda gunakan untuk IoT Hub.
 
-1. Di VS Code, buka file `local.settings.json`. Tambahkan nilai tambahan berikut di dalam bagian `Values`:
+1. Di VS Code, buka file `local.settings.json` . Tambahkan nilai berikut di dalam bagian `Values` :
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    Ganti `<connection string>` dengan nilai dari langkah sebelumnya. Anda perlu menambahkan koma setelah baris di atas agar ini menjadi JSON yang valid.
+    Ganti `<connection string>` dengan nilai dari langkah sebelumnya. Anda perlu menambahkan koma setelah baris di atas agar JSON ini valid.
 
-### Tugas - membuat trigger event
+### Tugas - buat pemicu peristiwa
 
-Sekarang Anda siap untuk membuat trigger event.
+Sekarang Anda siap membuat pemicu peristiwa.
 
-1. Dari terminal VS Code, jalankan perintah berikut dari dalam folder `soil-moisture-trigger`:
+1. Jalankan perintah berikut dari terminal VS Code di dalam folder `soil-moisture-trigger` :
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    Ini akan membuat Fungsi baru bernama `iot-hub-trigger`. Trigger ini akan terhubung ke endpoint Event Hub compatible di IoT Hub, sehingga Anda dapat menggunakan trigger event hub. Tidak ada trigger khusus untuk IoT Hub.
+    Perintah ini membuat Function baru bernama `iot-hub-trigger`. Pemicu akan terhubung ke endpoint IoT Hub yang kompatibel dengan Event Hub, sehingga Anda dapat menggunakan pemicu event hub. Tidak ada pemicu khusus untuk IoT Hub.
 
-Ini akan membuat folder di dalam folder `soil-moisture-trigger` bernama `iot-hub-trigger` yang berisi fungsi ini. Folder ini akan memiliki file berikut di dalamnya:
+Perintah ini akan membuat folder di dalam folder `soil-moisture-trigger` bernama `iot-hub-trigger` yang berisi fungsi ini. Folder ini akan berisi file-file berikut:
 
-* `__init__.py` - ini adalah file kode Python yang berisi trigger, menggunakan konvensi penamaan file Python standar untuk mengubah folder ini menjadi modul Python.
+* `__init__.py` - ini adalah file kode Python yang berisi pemicu, menggunakan konvensi penamaan file Python standar untuk mengubah folder ini menjadi modul Python.
 
     File ini akan berisi kode berikut:
 
@@ -304,58 +307,58 @@ Ini akan membuat folder di dalam folder `soil-moisture-trigger` bernama `iot-hub
                     event.get_body().decode('utf-8'))
     ```
 
-    Inti dari trigger adalah fungsi `main`. Fungsi inilah yang dipanggil dengan event dari IoT Hub. Fungsi ini memiliki parameter bernama `event` yang berisi `EventHubEvent`. Setiap kali pesan dikirim ke IoT Hub, fungsi ini dipanggil dengan pesan tersebut sebagai `event`, bersama dengan properti yang sama seperti anotasi yang Anda lihat di pelajaran sebelumnya.
+    Inti pemicunya adalah fungsi `main` . Fungsi inilah yang dipanggil dengan peristiwa dari IoT Hub. Fungsi ini memiliki parameter bernama `event` yang berisi sebuah `EventHubEvent`. Setiap kali pesan dikirim ke IoT Hub, fungsi ini dipanggil dengan pesan tersebut sebagai `event`, beserta properti yang sama dengan anotasi yang Anda lihat pada pelajaran sebelumnya.
 
-    Inti dari fungsi ini adalah mencatat event.
+    The core of this function logs the event.
 
-* `function.json` - ini berisi konfigurasi untuk trigger. Konfigurasi utama ada di bagian bernama `bindings`. Binding adalah istilah untuk koneksi antara Azure Functions dan layanan Azure lainnya. Fungsi ini memiliki input binding ke event hub - ia terhubung ke event hub dan menerima data.
+* `function.json` - ini berisi konfigurasi untuk pemicu. Konfigurasi utamanya berada di bagian bernama `bindings`. Binding adalah istilah untuk koneksi antara Azure Functions dan layanan Azure lainnya. Fungsi ini memiliki binding input ke event hub - fungsi ini terhubung ke event hub dan menerima data.
 
-    > 💁 Anda juga dapat memiliki output binding sehingga output dari fungsi dikirim ke layanan lain. Misalnya, Anda dapat menambahkan output binding ke database dan mengembalikan event IoT Hub dari fungsi, dan itu akan secara otomatis dimasukkan ke dalam database.
+    > 💁 Anda juga dapat memiliki binding output agar output suatu fungsi dikirim ke layanan lain. Misalnya, Anda dapat menambahkan binding output ke database dan mengembalikan peristiwa IoT Hub dari fungsi tersebut; peristiwa itu akan otomatis dimasukkan ke database.
 
-    ✅ Lakukan penelitian: Baca tentang binding di [dokumentasi konsep triggers dan bindings Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Lakukan riset: Pelajari binding di [dokumentasi konsep pemicu dan binding Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    Bagian `bindings` mencakup konfigurasi untuk binding. Nilai-nilai yang menarik adalah:
+    Bagian `bindings` mencakup konfigurasi binding. Nilai yang perlu diperhatikan adalah:
 
-  * `"type": "eventHubTrigger"` - ini memberi tahu fungsi bahwa ia perlu mendengarkan event dari Event Hub
-  * `"name": "events"` - ini adalah nama parameter untuk event Event Hub. Ini sesuai dengan nama parameter dalam fungsi `main` di kode Python.
-  * `"direction": "in"` - ini adalah input binding, data dari event hub masuk ke fungsi
-  * `"connection": ""` - ini mendefinisikan nama pengaturan untuk membaca string koneksi. Saat berjalan secara lokal, ini akan membaca pengaturan ini dari file `local.settings.json`.
+  * `"type": "eventHubTrigger"` - ini memberi tahu fungsi bahwa fungsi perlu mendengarkan peristiwa dari Event Hub
+  * `"name": "events"` - ini adalah nama parameter yang digunakan untuk peristiwa Event Hub. Nama ini sama dengan nama parameter pada `main` fungsi di kode Python.
+  * `"direction": "in"` - ini adalah binding input; data dari event hub masuk ke dalam fungsi
+  * `"connection": ""` - ini menentukan nama pengaturan tempat string koneksi dibaca. Saat dijalankan secara lokal, pengaturan ini akan dibaca dari file `local.settings.json` .
 
-    > 💁 String koneksi tidak dapat disimpan di file `function.json`, harus dibaca dari pengaturan. Ini untuk mencegah Anda secara tidak sengaja mengekspos string koneksi Anda.
+    > 💁 String koneksi tidak dapat disimpan di file `function.json` , melainkan harus dibaca dari pengaturan. Tujuannya agar string koneksi Anda tidak terekspos secara tidak sengaja.
 
-1. Karena [bug dalam template Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250), file `function.json` memiliki nilai yang salah untuk field `cardinality`. Perbarui field ini dari `many` menjadi `one`:
+1. Karena [ada bug pada templat Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250), nilai pada `function.json` untuk bidang `cardinality` tidak benar. Ubah bidang ini dari `many` menjadi `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Perbarui nilai `"connection"` di file `function.json` untuk menunjuk ke nilai baru yang Anda tambahkan ke file `local.settings.json`:
+1. Ubah nilai `"connection"` di file `function.json` agar mengarah ke nilai baru yang Anda tambahkan ke file `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Ingat - ini harus menunjuk ke pengaturan, bukan berisi string koneksi sebenarnya.
+    > 💁 Ingat - ini harus mengarah ke pengaturan, bukan berisi string koneksi yang sebenarnya.
 
-1. String koneksi berisi nilai `eventHubName`, jadi nilai ini di file `function.json` perlu dikosongkan. Perbarui nilai ini menjadi string kosong:
+1. String koneksi berisi nilai `eventHubName` , jadi nilai untuk ini di file `function.json` harus dikosongkan. Ubah nilai ini menjadi string kosong:
 
     ```json
     "eventHubName": "",
     ```
 
-### Tugas - menjalankan trigger event
+### Tugas - jalankan pemicu peristiwa
 
-1. Pastikan Anda tidak menjalankan monitor event IoT Hub. Jika ini berjalan bersamaan dengan aplikasi Functions, aplikasi Functions tidak akan dapat terhubung dan mengonsumsi event.
+1. Pastikan Anda tidak sedang menjalankan pemantau peristiwa IoT Hub. Jika pemantau ini berjalan bersamaan dengan aplikasi Functions, aplikasi Functions tidak akan dapat terhubung dan menggunakan peristiwa.
 
-    > 💁 Beberapa aplikasi dapat terhubung ke endpoint IoT Hub menggunakan *consumer groups* yang berbeda. Ini akan dibahas dalam pelajaran berikutnya.
+    > 💁 Beberapa aplikasi dapat terhubung ke endpoint IoT Hub menggunakan *grup konsumen*. Hal ini akan dibahas pada pelajaran berikutnya.
 
-1. Untuk menjalankan aplikasi Functions, jalankan perintah berikut dari terminal VS Code:
+1. Untuk menjalankan aplikasi Functions, jalankan perintah berikut dari terminal VS Code
 
     ```sh
     func start
     ```
 
-    Aplikasi Functions akan mulai, dan akan mendeteksi fungsi `iot-hub-trigger`. Aplikasi ini kemudian akan memproses event apa pun yang telah dikirim ke IoT Hub dalam satu hari terakhir.
+    Aplikasi Functions akan dimulai dan menemukan fungsi `iot-hub-trigger` . Aplikasi kemudian akan memproses peristiwa apa pun yang telah dikirim ke IoT Hub dalam satu hari terakhir.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,47 +381,47 @@ Ini akan membuat folder di dalam folder `soil-moisture-trigger` bernama `iot-hub
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Setiap panggilan ke fungsi akan dikelilingi oleh blok `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` di output, sehingga Anda dapat melihat berapa banyak pesan yang diproses dalam setiap panggilan fungsi.
+    Setiap pemanggilan fungsi akan diapit oleh blok `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` pada output, sehingga Anda dapat melihat jumlah pesan yang diproses dalam setiap pemanggilan fungsi.
 
 1. Pastikan perangkat IoT Anda berjalan. Anda akan melihat pesan kelembapan tanah baru muncul di aplikasi Functions.
 
-1. Hentikan dan mulai ulang aplikasi Functions. Anda akan melihat bahwa aplikasi ini tidak akan memproses pesan sebelumnya lagi, hanya pesan baru yang akan diproses.
+1. Hentikan lalu mulai ulang aplikasi Functions. Anda akan melihat bahwa aplikasi tidak akan memproses ulang pesan sebelumnya, tetapi hanya memproses pesan baru.
 
-> 💁 VS Code juga mendukung debugging untuk Functions Anda. Anda dapat menetapkan breakpoint dengan mengklik pada tepi di awal setiap baris kode, atau meletakkan kursor pada baris kode dan memilih *Run -> Toggle breakpoint*, atau menekan `F9`. Anda dapat meluncurkan debugger dengan memilih *Run -> Start debugging*, menekan `F5`, atau memilih panel *Run and debug* dan memilih tombol **Start debugging**. Dengan melakukan ini, Anda dapat melihat detail dari event yang sedang diproses.
+> 💁 VS Code juga mendukung proses debug Functions. Anda dapat menetapkan titik henti dengan mengeklik tepi di samping awal setiap baris kode, atau menempatkan kursor pada baris kode lalu memilih *Jalankan -> Alihkan titik henti*, atau menekan `F9`. Anda dapat meluncurkan debugger dengan memilih *Jalankan -> Mulai proses debug*, menekan `F5`, atau memilih panel *Jalankan dan debug* lalu memilih tombol **Mulai proses debug** . Dengan demikian, Anda dapat melihat detail peristiwa yang sedang diproses.
 
-#### Pemecahan Masalah
+#### Pemecahan masalah
 
-* Jika Anda mendapatkan error berikut:
+* Jika Anda mendapatkan kesalahan berikut:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Periksa apakah Azurite berjalan dan Anda telah menetapkan `AzureWebJobsStorage` di file `local.settings.json` ke `UseDevelopmentStorage=true`.
+    Pastikan Azurite berjalan dan Anda telah menetapkan `AzureWebJobsStorage` di file `local.settings.json` ke `UseDevelopmentStorage=true`.
 
-* Jika Anda mendapatkan error berikut:
+* Jika Anda mendapatkan kesalahan berikut:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Periksa apakah Anda telah menetapkan `cardinality` di file `function.json` ke `one`.
+    Pastikan Anda telah menetapkan `cardinality` di file `function.json` ke `one`.
 
-* Jika Anda mendapatkan error berikut:
+* Jika Anda mendapatkan kesalahan berikut:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Periksa apakah Anda telah menetapkan `eventHubName` di file `function.json` ke string kosong.
+    Pastikan Anda telah menetapkan `eventHubName` di file `function.json` ke string kosong.
 
-## Mengirim Permintaan Metode Langsung dari Kode Serverless
+## Kirim permintaan metode langsung dari kode serverless
 
-Sejauh ini, aplikasi Functions Anda mendengarkan pesan dari IoT Hub menggunakan endpoint Event Hub compatible. Sekarang Anda perlu mengirim perintah ke perangkat IoT. Ini dilakukan dengan menggunakan koneksi berbeda ke IoT Hub melalui *Registry Manager*. Registry Manager adalah alat yang memungkinkan Anda melihat perangkat apa saja yang terdaftar di IoT Hub, dan berkomunikasi dengan perangkat-perangkat tersebut dengan mengirim pesan cloud-to-device, permintaan metode langsung, atau memperbarui device twin. Anda juga dapat menggunakannya untuk mendaftarkan, memperbarui, atau menghapus perangkat IoT dari IoT Hub.
+Sejauh ini, aplikasi Functions Anda mendengarkan pesan dari IoT Hub menggunakan endpoint yang kompatibel dengan Event Hub. Sekarang Anda perlu mengirim perintah ke perangkat IoT. Caranya adalah dengan menggunakan koneksi berbeda ke IoT Hub melalui *Registry Manager*. Registry Manager adalah alat yang memungkinkan Anda melihat perangkat yang terdaftar di IoT Hub dan berkomunikasi dengan perangkat tersebut dengan mengirim pesan dari cloud ke perangkat, permintaan metode langsung, atau memperbarui perangkat twin. Anda juga dapat menggunakannya untuk mendaftarkan, memperbarui, atau menghapus perangkat IoT dari IoT Hub.
 
 Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
 
-### Tugas - mendapatkan string koneksi Registry Manager
+### Tugas - dapatkan string koneksi Registry Manager
 
 1. Untuk mendapatkan string koneksi, jalankan perintah berikut:
 
@@ -428,21 +431,21 @@ Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
                                       --hub-name <hub_name>
     ```
 
-    Ganti `<hub_name>` dengan nama yang Anda gunakan untuk IoT Hub Anda.
+    Ganti `<hub_name>` dengan nama yang Anda gunakan untuk IoT Hub.
 
-    String koneksi diminta untuk kebijakan *ServiceConnect* menggunakan parameter `--policy-name service`. Saat Anda meminta string koneksi, Anda dapat menentukan izin apa yang akan diizinkan oleh string koneksi tersebut. Kebijakan ServiceConnect memungkinkan kode Anda terhubung dan mengirim pesan ke perangkat IoT.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Lakukan penelitian: Baca tentang kebijakan yang berbeda di [dokumentasi izin IoT Hub](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. Di VS Code, buka file `local.settings.json`. Tambahkan nilai tambahan berikut di dalam bagian `Values`:
+1. Di VS Code, buka file `local.settings.json` . Tambahkan nilai berikut di dalam bagian `Values` :
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    Ganti `<connection string>` dengan nilai dari langkah sebelumnya. Anda perlu menambahkan koma setelah baris di atas agar ini menjadi JSON yang valid.
+    Ganti `<connection string>` dengan nilai dari langkah sebelumnya. Anda perlu menambahkan koma setelah baris di atas agar JSON ini valid.
 
-### Tugas - mengirim permintaan metode langsung ke perangkat
+### Tugas - kirim permintaan metode langsung ke perangkat
 
 1. SDK untuk Registry Manager tersedia melalui paket Pip. Tambahkan baris berikut ke file `requirements.txt` untuk menambahkan dependensi pada paket ini:
 
@@ -450,13 +453,13 @@ Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
     azure-iot-hub
     ```
 
-1. Pastikan terminal VS Code memiliki lingkungan virtual yang diaktifkan, dan jalankan perintah berikut untuk menginstal paket Pip:
+1. Pastikan terminal VS Code telah mengaktifkan lingkungan virtual, lalu jalankan perintah berikut untuk memasang paket Pip:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Tambahkan impor berikut ke file `__init__.py`:
+1. Tambahkan impor berikut ke file `__init__.py` :
 
     ```python
     import json
@@ -467,9 +470,9 @@ Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
 
     Ini mengimpor beberapa pustaka sistem, serta pustaka untuk berinteraksi dengan Registry Manager dan mengirim permintaan metode langsung.
 
-1. Hapus kode dari dalam metode `main`, tetapi pertahankan metode itu sendiri.
+1. Hapus kode dari dalam metode `main` , tetapi biarkan metodenya tetap ada.
 
-1. Dalam metode `main`, tambahkan kode berikut:
+1. Di dalam metode `main` , tambahkan kode berikut:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,13 +481,13 @@ Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Kode ini mengekstrak isi dari event yang berisi pesan JSON yang dikirim oleh perangkat IoT.
+    Kode ini mengekstrak isi peristiwa yang berisi pesan JSON yang dikirim oleh perangkat IoT.
 
-    Kemudian mendapatkan ID perangkat dari anotasi yang diteruskan bersama pesan. Isi dari event berisi pesan yang dikirim sebagai telemetri, sedangkan kamus `iothub_metadata` berisi properti yang diatur oleh IoT Hub seperti ID perangkat pengirim dan waktu pengiriman pesan.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Informasi ini kemudian dicatat. Anda akan melihat pencatatan ini di terminal saat Anda menjalankan aplikasi Function secara lokal.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Di bawah ini, tambahkan kode berikut:
+1. Di bawah bagian ini, tambahkan kode berikut:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -495,9 +498,9 @@ Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Kode ini mendapatkan kelembapan tanah dari pesan. Kemudian memeriksa kelembapan tanah, dan tergantung pada nilainya, membuat kelas pembantu untuk permintaan metode langsung untuk metode `relay_on` atau `relay_off`. Permintaan metode tidak memerlukan payload, jadi dokumen JSON kosong dikirim.
+    Kode ini mengambil kelembapan tanah dari pesan. Kode tersebut kemudian memeriksa kelembapan tanah dan, bergantung pada nilainya, membuat kelas pembantu untuk permintaan metode langsung untuk `relay_on` atau `relay_off` metode langsung. Permintaan metode tersebut tidak memerlukan payload, jadi dokumen JSON kosong akan dikirim.
 
-1. Di bawah ini tambahkan kode berikut:
+1. Di bawah bagian ini, tambahkan kode berikut:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -505,11 +508,12 @@ Untuk terhubung ke Registry Manager, Anda memerlukan string koneksi.
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Kode ini memuat `REGISTRY_MANAGER_CONNECTION_STRING` dari file `local.settings.json`. Nilai-nilai dalam file ini tersedia sebagai variabel lingkungan, dan dapat dibaca menggunakan fungsi `os.environ`, sebuah fungsi yang mengembalikan dictionary dari semua variabel lingkungan.
 
-> 💁 Ketika kode ini diterapkan ke cloud, nilai-nilai dalam file `local.settings.json` akan diatur sebagai *Application Settings*, dan dapat dibaca dari variabel lingkungan.
+    Kode ini memuat `REGISTRY_MANAGER_CONNECTION_STRING` dari file `local.settings.json` . Nilai dalam file ini tersedia sebagai variabel lingkungan, dan dapat dibaca menggunakan fungsi `os.environ` , yaitu fungsi yang mengembalikan kamus berisi semua variabel lingkungan.
 
-Kode kemudian membuat instance dari kelas pembantu Registry Manager menggunakan connection string.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
+
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
 1. Tambahkan kode berikut di bawah ini:
 
@@ -519,21 +523,21 @@ Kode kemudian membuat instance dari kelas pembantu Registry Manager menggunakan 
     logging.info('Direct method request sent!')
     ```
 
-    Kode ini memberi tahu registry manager untuk mengirim permintaan metode langsung ke perangkat yang mengirimkan telemetry.
+    Kode ini memberi tahu pengelola registri untuk mengirim permintaan metode langsung ke perangkat yang mengirim telemetri.
 
-    > 💁 Pada versi aplikasi yang Anda buat di pelajaran sebelumnya menggunakan MQTT, perintah kontrol relay dikirim ke semua perangkat. Kode tersebut mengasumsikan Anda hanya memiliki satu perangkat. Versi kode ini mengirimkan permintaan metode ke satu perangkat, sehingga akan berfungsi jika Anda memiliki beberapa pengaturan sensor kelembaban tanah dan relay, mengirimkan permintaan metode langsung yang tepat ke perangkat yang tepat.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Jalankan aplikasi Functions, dan pastikan perangkat IoT Anda mengirimkan data. Anda akan melihat pesan diproses dan permintaan metode langsung dikirim. Pindahkan sensor kelembaban tanah masuk dan keluar dari tanah untuk melihat nilai berubah dan relay menyala dan mati.
+1. Jalankan aplikasi Functions, dan pastikan perangkat IoT Anda mengirim data. Anda akan melihat pesan diproses dan permintaan metode langsung dikirim. Gerakkan sensor kelembapan tanah keluar masuk tanah untuk melihat nilainya berubah dan relai menyala serta mati
 
-> 💁 Anda dapat menemukan kode ini di folder [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+> 💁 Anda dapat menemukan kode ini di folder [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) .
 
-## Terapkan kode serverless Anda ke cloud
+## Terapkan kode tanpa server Anda ke cloud
 
-Kode Anda sekarang berfungsi secara lokal, jadi langkah berikutnya adalah menerapkan aplikasi Functions ke cloud.
+Kode Anda kini berfungsi secara lokal, jadi langkah berikutnya adalah menerapkan Functions App ke cloud.
 
-### Tugas - buat sumber daya cloud
+### Tugas - membuat sumber daya cloud
 
-Aplikasi Functions Anda perlu diterapkan ke sumber daya Functions App di Azure, yang berada di dalam Resource Group yang Anda buat untuk IoT Hub Anda. Anda juga perlu membuat Storage Account di Azure untuk menggantikan emulator yang Anda jalankan secara lokal.
+Aplikasi Functions Anda perlu diterapkan ke sumber daya Functions App di Azure, yang berada di dalam Resource Group yang Anda buat untuk IoT Hub. Anda juga perlu membuat Storage Account di Azure untuk menggantikan akun yang diemulasikan dan berjalan secara lokal.
 
 1. Jalankan perintah berikut untuk membuat storage account:
 
@@ -543,11 +547,11 @@ Aplikasi Functions Anda perlu diterapkan ke sumber daya Functions App di Azure, 
                               --name <storage_name> 
     ```
 
-    Ganti `<storage_name>` dengan nama untuk storage account Anda. Nama ini harus unik secara global karena menjadi bagian dari URL yang digunakan untuk mengakses storage account. Anda hanya dapat menggunakan huruf kecil dan angka untuk nama ini, tanpa karakter lain, dan dibatasi hingga 24 karakter. Gunakan sesuatu seperti `sms` dan tambahkan pengidentifikasi unik di akhir, seperti beberapa kata acak atau nama Anda.
+    Ganti `<storage_name>` dengan nama untuk storage account Anda. Nama ini harus unik secara global karena menjadi bagian dari URL yang digunakan untuk mengakses storage account. Nama ini hanya boleh menggunakan huruf kecil dan angka, tanpa karakter lain, dan panjangnya dibatasi hingga 24 karakter. Gunakan nama seperti `sms` lalu tambahkan pengenal unik di bagian akhir, seperti beberapa kata acak atau nama Anda.
 
-    Opsi `--sku Standard_LRS` memilih tingkat harga, memilih akun tujuan umum dengan biaya terendah. Tidak ada tingkat gratis untuk penyimpanan, dan Anda membayar sesuai penggunaan. Biaya relatif rendah, dengan penyimpanan paling mahal kurang dari US$0.05 per bulan per gigabyte yang disimpan.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Baca lebih lanjut tentang harga di [halaman harga Azure Storage Account](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
 1. Jalankan perintah berikut untuk membuat Function App:
 
@@ -561,23 +565,23 @@ Aplikasi Functions Anda perlu diterapkan ke sumber daya Functions App di Azure, 
                           --name <functions_app_name>
     ```
 
-    Ganti `<location>` dengan lokasi yang Anda gunakan saat membuat Resource Group di pelajaran sebelumnya.
+    Ganti `<location>` dengan lokasi yang Anda gunakan saat membuat Resource Group pada pelajaran sebelumnya.
 
-    Ganti `<storage_name>` dengan nama storage account yang Anda buat di langkah sebelumnya.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Ganti `<functions_app_name>` dengan nama unik untuk Functions App Anda. Nama ini harus unik secara global karena menjadi bagian dari URL yang dapat digunakan untuk mengakses Functions App. Gunakan sesuatu seperti `soil-moisture-sensor-` dan tambahkan pengidentifikasi unik di akhir, seperti beberapa kata acak atau nama Anda.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    Opsi `--functions-version 3` mengatur versi Azure Functions yang akan digunakan. Versi 3 adalah versi terbaru.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    Opsi `--os-type Linux` memberi tahu runtime Functions untuk menggunakan Linux sebagai OS untuk menjalankan fungsi-fungsi ini. Functions dapat dijalankan di Linux atau Windows, tergantung pada bahasa pemrograman yang digunakan. Aplikasi Python hanya didukung di Linux.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Tugas - unggah pengaturan aplikasi Anda
+### Tugas - mengunggah pengaturan aplikasi
 
-Saat Anda mengembangkan Functions App Anda, Anda menyimpan beberapa pengaturan di file `local.settings.json` untuk connection string ke IoT Hub Anda. Pengaturan ini perlu ditulis ke Application Settings di Functions App Anda di Azure agar dapat digunakan oleh kode Anda.
+Saat mengembangkan Functions App, Anda menyimpan beberapa pengaturan di file `local.settings.json` untuk string koneksi IoT Hub Anda. Pengaturan ini perlu ditulis ke Application Settings di Functions App Anda di Azure agar dapat digunakan oleh kode Anda.
 
-> 🎓 File `local.settings.json` hanya untuk pengaturan pengembangan lokal, dan tidak boleh dimasukkan ke dalam kontrol kode sumber, seperti GitHub. Ketika diterapkan ke cloud, Application Settings digunakan. Application Settings adalah pasangan key/value yang di-host di cloud dan dibaca dari variabel lingkungan baik di dalam kode Anda atau oleh runtime saat menghubungkan kode Anda ke IoT Hub.
+> 🎓 File `local.settings.json` hanya digunakan untuk pengaturan pengembangan lokal, dan file ini tidak boleh dimasukkan ke kontrol kode sumber seperti GitHub. Saat diterapkan ke cloud, Application Settings digunakan. Application Settings adalah pasangan kunci/nilai yang dihosting di cloud dan dibaca dari variabel lingkungan, baik dalam kode Anda maupun oleh runtime saat menghubungkan kode Anda ke IoT Hub.
 
-1. Jalankan perintah berikut untuk mengatur pengaturan `IOT_HUB_CONNECTION_STRING` di Application Settings Functions App:
+1. Jalankan perintah berikut untuk menetapkan pengaturan `IOT_HUB_CONNECTION_STRING` di Application Settings Functions App:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Saat Anda mengembangkan Functions App Anda, Anda menyimpan beberapa pengaturan d
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Ganti `<functions_app_name>` dengan nama yang Anda gunakan untuk Functions App Anda.
+    Ganti `<functions_app_name>` dengan nama yang Anda gunakan untuk Functions App.
 
-    Ganti `<connection string>` dengan nilai `IOT_HUB_CONNECTION_STRING` dari file `local.settings.json` Anda.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Ulangi langkah di atas, tetapi atur nilai `REGISTRY_MANAGER_CONNECTION_STRING` ke nilai yang sesuai dari file `local.settings.json` Anda.
+1. Ulangi langkah di atas, tetapi tetapkan nilai `REGISTRY_MANAGER_CONNECTION_STRING` ke nilai yang sesuai dari file `local.settings.json` Anda.
 
-Ketika Anda menjalankan perintah ini, mereka juga akan menghasilkan daftar semua Application Settings untuk Functions App. Anda dapat menggunakan ini untuk memeriksa apakah nilai-nilai Anda diatur dengan benar.
+Saat menjalankan perintah ini, daftar semua Application Settings untuk function app juga akan ditampilkan. Anda dapat menggunakannya untuk memeriksa apakah nilai-nilai Anda telah ditetapkan dengan benar.
 
-> 💁 Anda akan melihat nilai yang sudah diatur untuk `AzureWebJobsStorage`. Di file `local.settings.json` Anda, ini diatur ke nilai untuk menggunakan emulator penyimpanan lokal. Ketika Anda membuat Functions App, Anda memberikan storage account sebagai parameter, dan ini diatur secara otomatis dalam pengaturan ini.
+> 💁 Anda akan melihat bahwa nilai untuk `AzureWebJobsStorage`sudah ditetapkan. Di file `local.settings.json` Anda, nilai ini ditetapkan untuk menggunakan emulator penyimpanan lokal. Saat membuat Functions App, Anda meneruskan storage account sebagai parameter, dan nilai ini otomatis ditetapkan di pengaturan tersebut.
 
-### Tugas - terapkan Functions App Anda ke cloud
+### Tugas - menerapkan Functions App ke cloud
 
-Sekarang Functions App sudah siap, kode Anda dapat diterapkan.
+Kini Functions App siap, kode Anda dapat diterapkan.
 
-1. Jalankan perintah berikut dari terminal VS Code untuk mempublikasikan Functions App Anda:
+1. Jalankan perintah berikut dari terminal VS Code untuk menerbitkan Functions App Anda:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Ganti `<functions_app_name>` dengan nama yang Anda gunakan untuk Functions App Anda.
+    Ganti `<functions_app_name>` dengan nama yang Anda gunakan untuk Functions App.
 
-Kode akan dikemas dan dikirim ke Functions App, di mana kode tersebut akan diterapkan dan dijalankan. Akan ada banyak output konsol, diakhiri dengan konfirmasi penerapan dan daftar fungsi yang diterapkan. Dalam kasus ini, daftar hanya akan berisi trigger.
+Kode akan dikemas dan dikirim ke Functions App, tempat kode tersebut akan diterapkan dan dijalankan. Akan ada banyak keluaran konsol, yang diakhiri dengan konfirmasi penerapan dan daftar fungsi yang diterapkan. Dalam kasus ini, daftar tersebut hanya akan berisi pemicu.
 
 ```output
 Deployment successful.
@@ -617,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Pastikan perangkat IoT Anda berjalan. Ubah tingkat kelembaban dengan menyesuaikan kelembaban tanah, atau memindahkan sensor masuk dan keluar dari tanah. Anda akan melihat relay menyala dan mati saat kelembaban tanah berubah.
+Pastikan perangkat IoT Anda berjalan. Ubah tingkat kelembapan dengan menyesuaikan kelembapan tanah, atau menggerakkan sensor keluar masuk tanah. Anda akan melihat relai menyala dan mati saat kelembapan tanah berubah.
 
 ---
 
 ## 🚀 Tantangan
 
-Pada pelajaran sebelumnya, Anda mengelola waktu untuk relay dengan berhenti berlangganan dari pesan MQTT saat relay menyala, dan untuk beberapa saat setelah relay dimatikan. Anda tidak dapat menggunakan metode ini di sini - Anda tidak dapat berhenti berlangganan dari trigger IoT Hub Anda.
+Pada pelajaran sebelumnya, Anda mengatur waktu kerja relai dengan berhenti berlangganan pesan MQTT saat relai menyala dan untuk beberapa saat setelah relai dimatikan. Anda tidak dapat menggunakan metode ini di sini - Anda tidak dapat berhenti berlangganan pemicu IoT Hub.
 
-Pikirkan cara berbeda yang dapat Anda gunakan untuk menangani ini di Functions App Anda.
+Pikirkan berbagai cara untuk menangani hal ini di Functions App Anda.
 
-## Kuis setelah pelajaran
+## Kuis pascapelajaran
 
-[Kuis setelah pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Kuis pascapelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-* Baca tentang komputasi serverless di [halaman Serverless Computing di Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
-* Baca tentang penggunaan serverless di Azure termasuk beberapa contoh lainnya di [posting blog Azure Go serverless for your IoT needs](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Pelajari lebih lanjut tentang Azure Functions di [saluran YouTube Azure Functions](https://www.youtube.com/c/AzureFunctions)
+* Pelajari komputasi tanpa server di [halaman Komputasi Tanpa Server di Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
+* Baca tentang penggunaan komputasi tanpa server di Azure, termasuk beberapa contoh lainnya, di [artikel blog Go serverless for your IoT needs Azure](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Pelajari lebih lanjut tentang Azure Functions di [kanal YouTube Azure Functions](https://www.youtube.com/c/AzureFunctions)
 
 ## Tugas
 
-[Tambahkan kontrol relay manual](assignment.md)
+[Tambahkan kontrol relai manual](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
